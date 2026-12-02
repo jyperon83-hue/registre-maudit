@@ -19,7 +19,9 @@
 - Aucun logo, illustration, police ou texte d'ambiance Games Workshop dans l'application.
 
 ## Architecture
-- `assets/rules/` : données de règles en JSON (lecture seule). Un fichier par bande dans `warbands/`, tables communes dans `common/`.
+- `assets/rules/` : données de règles en JSON (lecture seule). Un fichier par bande dans `warbands/`, tables communes dans `common/`, schémas JSON dans `schema/`, liste des bandes activées dans `index.json`. Format documenté champ par champ dans `docs/SCHEMA.md` : le tenir à jour à chaque changement de schéma.
+- `lib/data/rules/` : chargement des règles au démarrage (`RulesLoader`) : syntaxe JSON, puis schéma (validateur maison, sous-ensemble de JSON Schema, messages en français), puis cohérence entre fichiers (`rules_integrity.dart`). Toutes les erreurs sont collectées et affichées.
+- `lib/domain/models/rules/` : modèles typés et immuables des règles (`freezed`). Le domaine est en Dart pur : n'y importer aucun paquet Flutter.
 - `lib/domain/engine/` : moteur de règles en Dart pur, sans dépendance à l'interface. Il prend un état et une action, et renvoie un nouvel état ou une liste d'erreurs.
 - `lib/data/db/` : base SQLite via `drift`.
 - `lib/ui/` : écrans et widgets Flutter, état géré avec Riverpod.
@@ -28,15 +30,17 @@
 
 ## Commandes
 - Dépendances : `flutter pub get`
-- Génération de code (freezed, json_serializable, drift) : `dart run build_runner build --delete-conflicting-outputs`
+- Génération de code (freezed, json_serializable, drift) : `dart run build_runner build --delete-conflicting-outputs`. Le code généré n'est pas versionné : lancer cette commande après `flutter pub get` et après chaque modification d'un modèle.
 - Analyse : `flutter analyze`
+- Formatage : `dart format lib test` (largeur 120, réglée dans `analysis_options.yaml`)
 - Tests : `flutter test`
 - Couverture : `flutter test --coverage` (objectif : ≥ 80 % sur `lib/domain/engine`)
-- Build Android : `flutter build appbundle --release`
+- Build Android : `flutter build appbundle --release` (APK de test : `flutter build apk --debug`)
 
 ## Méthode de travail
 - Travailler **lot par lot** (L0 à L6, voir la section 6 de `docs/SPEC.md`). Ne pas commencer le lot suivant sans validation.
 - `flutter analyze` et `flutter test` doivent passer avant de déclarer un lot terminé.
 - Un commit par étape logique, avec un message explicite.
+- Tests de données : `test/support/rules_sources.dart` fournit une copie en mémoire des vraies règles, modifiable par test (`editJson`).
 - Commenter le code. Chaque règle de jeu implémentée cite sa source en commentaire, par exemple `// Livre de règles : table de progression des Héros`.
 - En fin de lot, présenter un résumé : ce qui est fait, ce qui reste, les écarts avec la spécification.
