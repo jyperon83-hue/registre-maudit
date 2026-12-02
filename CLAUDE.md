@@ -24,6 +24,8 @@
 - `lib/data/rules/` : chargement des règles au démarrage (`RulesLoader`) : syntaxe JSON, puis schéma (validateur maison, sous-ensemble de JSON Schema, messages en français), puis cohérence entre fichiers (`rules_integrity.dart`). Toutes les erreurs sont collectées et affichées.
 - `lib/domain/models/rules/` : modèles typés et immuables des règles (`freezed`). Le domaine est en Dart pur : n'y importer aucun paquet Flutter.
 - `lib/domain/engine/` : moteur de règles en Dart pur, sans dépendance à l'interface. Il prend un état et une action, et renvoie un nouvel état ou une liste d'erreurs.
+- Moteur de création (`creation_engine.dart`) : `apply(état, action)` renvoie `Accepted(nouvel état)` ou `Rejected(violations)`. Une action est refusée si elle introduit une règle enfreinte (limites, budget, équipement, contraintes) ; retirer quelque chose reste toujours possible. `validate(état)` donne toutes les erreurs de la bande (F06). Coûts, trésor (budget − dépenses) et valeur de bande sont **calculés**, jamais stockés dans `WarbandState`.
+- `lib/domain/models/warband/` : état de la bande du joueur (choix uniquement), sérialisable en JSON pour les instantanés.
 - `lib/data/db/` : base SQLite via `drift`.
 - `lib/ui/` : écrans et widgets Flutter, état géré avec Riverpod.
 - Le profil courant d'un guerrier est **calculé** (profil de base + progressions), jamais stocké en dur.

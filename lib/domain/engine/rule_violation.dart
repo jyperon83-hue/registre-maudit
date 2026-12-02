@@ -1,0 +1,64 @@
+/// Nature d'une erreur de règle, pour les tests et l'interface.
+enum ViolationCode {
+  // Structure des actions.
+  unknownWarbandType,
+  unknownWarriorType,
+  wrongWarriorKind,
+  unknownWarrior,
+  duplicateWarriorId,
+  invalidStartingGold,
+  noSuchItem,
+
+  // Composition de la bande (Livre de règles : création de bande).
+  missingLeader,
+  tooFewWarriors,
+  tooManyWarriors,
+  tooManyHeroes,
+  typeMaximum,
+  typeMinimum,
+  groupSize,
+  constraint,
+  negativeTreasury,
+
+  // Équipement (Livre de règles : équipement).
+  noEquipmentAllowed,
+  itemNotInList,
+  itemRestricted,
+  itemExcluded,
+  pairNotAvailable,
+  invalidBaseItem,
+  tooManyMeleeWeapons,
+  tooManyMissileWeapons,
+  duplicateMissileWeapon,
+
+  // Options payantes (mutations, bénédictions).
+  optionsNotAllowed,
+  unknownOption,
+  duplicateOption,
+  optionsBelowMinimum,
+}
+
+/// Une règle non respectée, avec un message en français destiné au joueur.
+class RuleViolation {
+  const RuleViolation(this.code, this.message, {this.subject});
+
+  final ViolationCode code;
+  final String message;
+
+  /// Id du guerrier ou du type de guerrier concerné, `null` pour la bande.
+  final String? subject;
+
+  /// Clé de comparaison : même règle, même sujet (le message peut changer
+  /// avec les nombres).
+  (ViolationCode, String?) get key => (code, subject);
+
+  @override
+  bool operator ==(Object other) =>
+      other is RuleViolation && other.code == code && other.subject == subject && other.message == message;
+
+  @override
+  int get hashCode => Object.hash(code, subject, message);
+
+  @override
+  String toString() => message;
+}
