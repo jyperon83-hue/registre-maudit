@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "id": "kislevites",
+  "name": "Kislevites",
+  "nameEn": "Kislevites",
+  "grade": "1a",
+  "source": "Town Cryer 16",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "specialRules": [
+    {
+      "id": "ancient_enemies",
+      "name": "Ennemis ancestraux",
+      "effect": "Ne s'allie jamais avec une bande du Chaos"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "druzhina_captain",
+      "name": "Capitaine de la druzhina",
+      "nameEn": "Druzhina Captain",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "kislev",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "inheritance",
+          "name": "Héritage",
+          "effect": "À la création, achète un objet de sa liste à moitié prix"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "esaul",
+      "name": "Esaul",
+      "nameEn": "Esaul",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "kislev",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true,
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      }
+    },
+    {
+      "id": "bear_tamer",
+      "name": "Dresseur d'ours",
+      "nameEn": "Bear Tamer",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "kislev",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "bear_handler",
+          "name": "Maître de l'ours",
+          "effect": "Permet de recruter un Ours dressé"
+        },
+        {
+          "id": "fiercely_loyal",
+          "name": "Loyauté farouche",
+          "effect": "Protège le dresseur de certains résultats de blessure grave tant que l'ours est en jeu"
+        }
+      ],
+      "gainsXp": true,
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      }
+    },
+    {
+      "id": "youth",
+      "name": "Jeunot",
+      "nameEn": "Youth",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "kislev",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true,
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      }
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "warrior",
+      "name": "Guerrier",
+      "nameEn": "Warrior",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "kislev",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "cossack",
+      "name": "Cosaque",
+      "nameEn": "Cossack",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "kislev",
+      "specialRules": [
+        {
+          "id": "hate_chaos",
+          "name": "Haine du Chaos",
+          "effect": "Hait toutes les forces du Chaos"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "streltsi",
+      "name": "Streltsi",
+      "nameEn": "Streltsi",
+      "type": "henchman",
+      "min": 0,
+      "max": 3,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "streltsi",
+      "specialRules": [
+        {
+          "id": "gun_rest",
+          "name": "Appui",
+          "effect": "Avec hallebarde et arquebuse : +1 pour toucher s'il n'a pas bougé"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "trained_bear",
+      "name": "Ours dressé",
+      "nameEn": "Trained Bear",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 125,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 0,
+        "S": 5,
+        "T": 5,
+        "W": 2,
+        "I": 2,
+        "A": 2,
+        "Ld": 6
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "trained",
+          "name": "Dressé",
+          "effect": "Stupidité, sauf à 6\" du Dresseur d'ours"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "bear_hug",
+          "name": "Étreinte de l'ours",
+          "effect": "Peut remplacer ses deux attaques par une étreinte"
+        },
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false,
+      "constraints": [
+        {
+          "type": "requires",
+          "unit": "bear_tamer",
+          "text": "Nécessite un Dresseur d'ours dans la bande"
+        }
+      ]
+    }
+  ],
+  "equipmentLists": {
+    "kislev": {
+      "name": "Équipement des Guerriers kislevites",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 25,
+          "costBrace": 50
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "streltsi": {
+      "name": "Équipement des Streltsi",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 25,
+          "costBrace": 50
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

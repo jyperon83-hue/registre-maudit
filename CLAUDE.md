@@ -1,0 +1,42 @@
+# CLAUDE.md — Application de gestion de bandes Mordheim
+
+## Spécification de référence
+- La spécification complète est dans `docs/SPEC.md` (cahier des charges).
+- Lis `docs/SPEC.md` en entier avant de commencer un lot.
+- En cas de conflit entre ce fichier et `docs/SPEC.md`, c'est `docs/SPEC.md` qui fait foi.
+
+## Projet en bref
+- App Flutter (Dart 3), **Android uniquement en V1**, code compatible iOS (aucune dépendance propre à Android).
+- Périmètre V1 : **création de bande** + **progression en expérience** + **campagnes avec historique** (instantané de bande par partie).
+- 13 bandes Core + 1a uniquement (15 listes avec les variantes de Mercenaires).
+- Interface et données **en français uniquement**.
+- Fonctionne **entièrement hors ligne**.
+
+## Interdits
+- **Aucun lancer de dés virtuel** : le joueur saisit toujours le résultat de ses propres dés.
+- Pas de séquence post-bataille complète : pas de blessures, d'exploration ni de vente de malepierre.
+- Ne jamais inventer une valeur de règle (coût, profil, limite, seuil) : si une donnée manque, la signaler et laisser un `TODO` explicite.
+- Aucun logo, illustration, police ou texte d'ambiance Games Workshop dans l'application.
+
+## Architecture
+- `assets/rules/` : données de règles en JSON (lecture seule). Un fichier par bande dans `warbands/`, tables communes dans `common/`.
+- `lib/domain/engine/` : moteur de règles en Dart pur, sans dépendance à l'interface. Il prend un état et une action, et renvoie un nouvel état ou une liste d'erreurs.
+- `lib/data/db/` : base SQLite via `drift`.
+- `lib/ui/` : écrans et widgets Flutter, état géré avec Riverpod.
+- Le profil courant d'un guerrier est **calculé** (profil de base + progressions), jamais stocké en dur.
+- Un instantané de bande (`warband_snapshots`) n'est **jamais modifié** après son enregistrement.
+
+## Commandes
+- Dépendances : `flutter pub get`
+- Génération de code (freezed, json_serializable, drift) : `dart run build_runner build --delete-conflicting-outputs`
+- Analyse : `flutter analyze`
+- Tests : `flutter test`
+- Couverture : `flutter test --coverage` (objectif : ≥ 80 % sur `lib/domain/engine`)
+- Build Android : `flutter build appbundle --release`
+
+## Méthode de travail
+- Travailler **lot par lot** (L0 à L6, voir la section 6 de `docs/SPEC.md`). Ne pas commencer le lot suivant sans validation.
+- `flutter analyze` et `flutter test` doivent passer avant de déclarer un lot terminé.
+- Un commit par étape logique, avec un message explicite.
+- Commenter le code. Chaque règle de jeu implémentée cite sa source en commentaire, par exemple `// Livre de règles : table de progression des Héros`.
+- En fin de lot, présenter un résumé : ce qui est fait, ce qui reste, les écarts avec la spécification.

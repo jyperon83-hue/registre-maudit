@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "id": "chasseurs_de_sorcieres",
+  "name": "Chasseurs de sorcières",
+  "nameEn": "Witch Hunters",
+  "grade": "core",
+  "source": "Livre de règles Mordheim",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "specialRules": [],
+  "specialSkills": null,
+  "spellLists": [
+    "prayers_of_sigmar"
+  ],
+  "heroes": [
+    {
+      "id": "witch_hunter_captain",
+      "name": "Capitaine répurgateur",
+      "nameEn": "Witch Hunter Captain",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "repurgateurs",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "burn_the_witch",
+          "name": "Au bûcher !",
+          "effect": "Hait tous les lanceurs de sorts"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "witch_hunter",
+      "name": "Répurgateur",
+      "nameEn": "Witch Hunter",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "repurgateurs",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "burn_the_witch",
+          "name": "Au bûcher !",
+          "effect": "Hait tous les lanceurs de sorts"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "warrior_priest",
+      "name": "Prêtre-guerrier",
+      "nameEn": "Warrior-Priest",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "repurgateurs",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "prayers",
+          "name": "Prières de Sigmar",
+          "effect": "Commence avec une prière ; peut apprendre une prière au lieu d'une compétence"
+        }
+      ],
+      "gainsXp": true,
+      "spellList": "prayers_of_sigmar"
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "flagellant",
+      "name": "Flagellant",
+      "nameEn": "Flagellant",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 10
+      },
+      "equipmentList": "flagellants",
+      "specialRules": [
+        {
+          "id": "fanatical",
+          "name": "Fanatique",
+          "effect": "Réussit automatiquement les tests de Cd ; ne peut pas devenir chef ; n'utilise jamais d'arme de tir"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "zealot",
+      "name": "Zélote",
+      "nameEn": "Zealot",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "zelotes",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "war_hound",
+      "name": "Chien de guerre",
+      "nameEn": "War Hound",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "repurgateurs": {
+      "name": "Équipement des Répurgateurs",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "crossbow_pistol",
+          "cost": 35
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "flagellants": {
+      "name": "Équipement des Flagellants",
+      "items": [
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        }
+      ]
+    },
+    "zelotes": {
+      "name": "Équipement des Zélotes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

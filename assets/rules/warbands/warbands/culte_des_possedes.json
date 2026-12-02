@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "id": "culte_des_possedes",
+  "name": "Culte des Possédés",
+  "nameEn": "Cult of the Possessed",
+  "grade": "core",
+  "source": "Livre de règles Mordheim",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "specialRules": [],
+  "specialSkills": null,
+  "spellLists": [
+    "chaos_rituals"
+  ],
+  "purchasableOptions": {
+    "mutations": {
+      "name": "Mutations",
+      "pricing": "first_normal_then_double",
+      "pricingNote": "La première mutation au prix indiqué, chaque suivante sur le même guerrier au double. Achat uniquement au recrutement.",
+      "items": [
+        {
+          "id": "daemon_soul",
+          "name": "Âme démoniaque",
+          "cost": 20,
+          "effect": "Sauvegarde 4+ contre les sorts et prières"
+        },
+        {
+          "id": "blackblood",
+          "name": "Sang noir",
+          "cost": 30,
+          "effect": "Touche F3 les adversaires au contact quand il perd un PV au corps à corps"
+        },
+        {
+          "id": "cloven_hoofs",
+          "name": "Sabots fourchus",
+          "cost": 40,
+          "effect": "+1 M"
+        },
+        {
+          "id": "extra_arm",
+          "name": "Bras supplémentaire",
+          "cost": 40,
+          "effect": "+1 A avec une arme à une main, ou un bouclier"
+        },
+        {
+          "id": "great_claw",
+          "name": "Grande pince",
+          "cost": 50,
+          "effect": "+1 A à +1 F, pas d'arme dans ce bras"
+        },
+        {
+          "id": "hideous",
+          "name": "Hideux",
+          "cost": 40,
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "scorpion_tail",
+          "name": "Queue de scorpion",
+          "cost": 40,
+          "effect": "+1 A de F5 à chaque phase de corps à corps"
+        },
+        {
+          "id": "spines",
+          "name": "Épines",
+          "cost": 35,
+          "effect": "Touche automatique F1 sur chaque adversaire au contact"
+        },
+        {
+          "id": "tentacle",
+          "name": "Tentacule",
+          "cost": 35,
+          "effect": "-1 A à l'adversaire (minimum 1)"
+        }
+      ]
+    }
+  },
+  "heroes": [
+    {
+      "id": "magister",
+      "name": "Magister",
+      "nameEn": "Magister",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "possedes",
+      "skillLists": [
+        "combat",
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Commence avec un sort des Rituels du Chaos ; peut apprendre un sort au lieu d'une compétence"
+        }
+      ],
+      "gainsXp": true,
+      "spellList": "chaos_rituals"
+    },
+    {
+      "id": "possessed",
+      "name": "Possédé",
+      "nameEn": "The Possessed",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 90,
+      "startingXp": 8,
+      "race": "possede",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 4,
+        "W": 2,
+        "I": 4,
+        "A": 2,
+        "Ld": 7
+      },
+      "equipmentList": null,
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "no_equipment",
+          "name": "Sans équipement",
+          "effect": "N'utilise jamais d'arme ni d'armure"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "mutations",
+        "min": 0
+      }
+    },
+    {
+      "id": "mutant",
+      "name": "Mutant",
+      "nameEn": "Mutant",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "possedes",
+      "skillLists": [
+        "combat",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true,
+      "options": {
+        "list": "mutations",
+        "min": 1
+      }
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "darksoul",
+      "name": "Damné",
+      "nameEn": "Darksoul",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "damnes",
+      "specialRules": [
+        {
+          "id": "crazed",
+          "name": "Fou",
+          "effect": "Réussit automatiquement tous les tests de Cd"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "beastman",
+      "name": "Homme-bête",
+      "nameEn": "Beastman (Gor)",
+      "type": "henchman",
+      "min": 0,
+      "max": 3,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 45,
+      "startingXp": 0,
+      "race": "homme_bete",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 2,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "damnes",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "brethren",
+      "name": "Initié",
+      "nameEn": "Brethren",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "possedes",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "possedes": {
+      "name": "Équipement des Possédés",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 15
+        },
+        {
+          "item": "short_bow",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "damnes": {
+      "name": "Équipement des Damnés (Damnés et Hommes-bêtes)",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

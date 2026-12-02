@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "id": "hommes_betes_pillards",
+  "name": "Hommes-bêtes pillards",
+  "nameEn": "Beastmen Raiders",
+  "grade": "1a",
+  "source": "Empire in Flames",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "specialRules": [
+    {
+      "id": "no_hired_swords",
+      "name": "Bêtes",
+      "effect": "Ne peut pas recruter d'épées à louer, sauf mention contraire"
+    }
+  ],
+  "specialSkills": {
+    "id": "beastmen_special",
+    "name": "Compétences des Hommes-bêtes",
+    "skills": [
+      {
+        "id": "shaggy_hide",
+        "name": "Peau hirsute",
+        "effect": "Sauvegarde 6+ cumulable avec l'armure",
+        "restriction": null
+      },
+      {
+        "id": "mutant",
+        "name": "Mutant",
+        "effect": "Peut acheter une mutation (liste du Culte des Possédés)",
+        "restriction": null
+      },
+      {
+        "id": "fearless",
+        "name": "Sans peur",
+        "effect": "Immunisé à la peur et au test Seul contre tous",
+        "restriction": null
+      },
+      {
+        "id": "horned_one",
+        "name": "Cornu",
+        "effect": "+1 A à F de base au tour où il charge",
+        "restriction": null
+      },
+      {
+        "id": "bellowing_roar",
+        "name": "Rugissement",
+        "effect": "Relance les tests de déroute ratés",
+        "restriction": "Chef uniquement"
+      },
+      {
+        "id": "manhater",
+        "name": "Haine des hommes",
+        "effect": "Hait les bandes humaines",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "chaos_rituals"
+  ],
+  "heroes": [
+    {
+      "id": "chieftain",
+      "name": "Chef homme-bête",
+      "nameEn": "Beastmen Chieftain",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 65,
+      "startingXp": 20,
+      "race": "homme_bete",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hommes_betes",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "beastmen_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "shaman",
+      "name": "Chaman homme-bête",
+      "nameEn": "Beastmen Shaman",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 11,
+      "race": "homme_bete",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "hommes_betes",
+      "skillLists": [
+        "combat",
+        "speed",
+        "beastmen_special"
+      ],
+      "specialRules": [
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Utilise les Rituels du Chaos ; ne porte pas d'armure"
+        }
+      ],
+      "gainsXp": true,
+      "spellList": "chaos_rituals",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      }
+    },
+    {
+      "id": "bestigor",
+      "name": "Bestigor",
+      "nameEn": "Bestigor",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "homme_bete",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hommes_betes",
+      "skillLists": [
+        "combat",
+        "strength",
+        "beastmen_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "centigor",
+      "name": "Centigor",
+      "nameEn": "Centigor",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 80,
+      "startingXp": 8,
+      "race": "centigor",
+      "profile": {
+        "M": 8,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hommes_betes",
+      "skillLists": [
+        "combat",
+        "strength",
+        "beastmen_special"
+      ],
+      "specialRules": [
+        {
+          "id": "drunken",
+          "name": "Ivre",
+          "effect": "Début de tour : 1 = test de stupidité, 6 = frénésie"
+        },
+        {
+          "id": "woodland_dwelling",
+          "name": "Sylvestre",
+          "effect": "Aucun malus de mouvement en forêt"
+        },
+        {
+          "id": "trample",
+          "name": "Piétinement",
+          "effect": "+1 A de sabots (notée « 1(2) » dans la source)"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "ungor",
+      "name": "Ungor",
+      "nameEn": "Ungor",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "ungor",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "ungors",
+      "specialRules": [
+        {
+          "id": "lowest_of_the_low",
+          "name": "Le plus bas des bas",
+          "effect": "Relance « Le gars a du talent »"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "gor",
+      "name": "Gor",
+      "nameEn": "Gor",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "homme_bete",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "hommes_betes",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "chaos_warhound",
+      "name": "Chien du Chaos",
+      "nameEn": "Warhound of Chaos",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "homme_bete",
+      "profile": {
+        "M": 7,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "minotaur",
+      "name": "Minotaure",
+      "nameEn": "Minotaur",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 200,
+      "startingXp": 0,
+      "race": "minotaure",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 3,
+        "I": 4,
+        "A": 3,
+        "Ld": 8
+      },
+      "equipmentList": "hommes_betes",
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "bloodgreed",
+          "name": "Soif de sang",
+          "effect": "Frénétique sur 4+ après avoir mis tous ses adversaires hors de combat"
+        },
+        {
+          "id": "animal_hero",
+          "name": "Animal",
+          "effect": "Gagne de l'expérience mais ne devient jamais Héros"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": true,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "hommes_betes": {
+      "name": "Équipement des Hommes-bêtes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "ungors": {
+      "name": "Équipement des Ungors",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        }
+      ]
+    }
+  }
+}

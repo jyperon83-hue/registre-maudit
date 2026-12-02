@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "warbands": [
+    {
+      "id": "mercenaires_reikland",
+      "name": "Mercenaires de Reikland",
+      "grade": "core",
+      "file": "warbands/mercenaires_reikland.json",
+      "enabled": true
+    },
+    {
+      "id": "mercenaires_middenheim",
+      "name": "Mercenaires de Middenheim",
+      "grade": "core",
+      "file": "warbands/mercenaires_middenheim.json",
+      "enabled": true
+    },
+    {
+      "id": "mercenaires_marienburg",
+      "name": "Mercenaires de Marienburg",
+      "grade": "core",
+      "file": "warbands/mercenaires_marienburg.json",
+      "enabled": true
+    },
+    {
+      "id": "culte_des_possedes",
+      "name": "Culte des Possédés",
+      "grade": "core",
+      "file": "warbands/culte_des_possedes.json",
+      "enabled": true
+    },
+    {
+      "id": "soeurs_de_sigmar",
+      "name": "Sœurs de Sigmar",
+      "grade": "core",
+      "file": "warbands/soeurs_de_sigmar.json",
+      "enabled": true
+    },
+    {
+      "id": "skaven_eshin",
+      "name": "Skaven du Clan Eshin",
+      "grade": "core",
+      "file": "warbands/skaven_eshin.json",
+      "enabled": true
+    },
+    {
+      "id": "morts_vivants",
+      "name": "Morts-vivants",
+      "grade": "core",
+      "file": "warbands/morts_vivants.json",
+      "enabled": true
+    },
+    {
+      "id": "chasseurs_de_sorcieres",
+      "name": "Chasseurs de sorcières",
+      "grade": "core",
+      "file": "warbands/chasseurs_de_sorcieres.json",
+      "enabled": true
+    },
+    {
+      "id": "averlanders",
+      "name": "Averlanders",
+      "grade": "1a",
+      "file": "warbands/averlanders.json",
+      "enabled": true
+    },
+    {
+      "id": "hommes_betes_pillards",
+      "name": "Hommes-bêtes pillards",
+      "grade": "1a",
+      "file": "warbands/hommes_betes_pillards.json",
+      "enabled": true
+    },
+    {
+      "id": "carnaval_du_chaos",
+      "name": "Carnaval du Chaos",
+      "grade": "1a",
+      "file": "warbands/carnaval_du_chaos.json",
+      "enabled": true
+    },
+    {
+      "id": "chasseurs_de_tresors_nains",
+      "name": "Chasseurs de trésors nains",
+      "grade": "1a",
+      "file": "warbands/chasseurs_de_tresors_nains.json",
+      "enabled": true
+    },
+    {
+      "id": "kislevites",
+      "name": "Kislevites",
+      "grade": "1a",
+      "file": "warbands/kislevites.json",
+      "enabled": true
+    },
+    {
+      "id": "horde_orque",
+      "name": "Horde orque",
+      "grade": "1a",
+      "file": "warbands/horde_orque.json",
+      "enabled": true
+    },
+    {
+      "id": "ostlanders",
+      "name": "Ostlanders",
+      "grade": "1a",
+      "file": "warbands/ostlanders.json",
+      "enabled": true
+    }
+  ]
+}

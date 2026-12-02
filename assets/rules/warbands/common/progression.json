@@ -1,0 +1,397 @@
+{
+  "_note": "Seuils d'XP issus de la feuille de bande officielle (cases à bord épais). À confirmer contre le livre de règles (point ouvert du cahier des charges).",
+  "heroThresholds": [
+    2,
+    4,
+    6,
+    8,
+    11,
+    14,
+    17,
+    20,
+    24,
+    28,
+    32,
+    36,
+    41,
+    46,
+    51,
+    57,
+    63,
+    69,
+    76,
+    83,
+    90
+  ],
+  "henchmenThresholds": [
+    2,
+    5,
+    9,
+    14
+  ],
+  "survivalXp": 1,
+  "heroAdvanceTable": [
+    {
+      "min": 2,
+      "max": 5,
+      "result": "new_skill",
+      "label": "Nouvelle compétence (ou nouveau sort pour un lanceur de sorts)"
+    },
+    {
+      "min": 6,
+      "max": 6,
+      "result": "split",
+      "label": "+1 F (1-3) ou +1 A (4-6)",
+      "split": [
+        {
+          "min": 1,
+          "max": 3,
+          "stat": "S"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "stat": "A"
+        }
+      ]
+    },
+    {
+      "min": 7,
+      "max": 7,
+      "result": "choice",
+      "label": "+1 CC ou +1 CT, au choix",
+      "choices": [
+        "WS",
+        "BS"
+      ]
+    },
+    {
+      "min": 8,
+      "max": 8,
+      "result": "split",
+      "label": "+1 I (1-3) ou +1 Cd (4-6)",
+      "split": [
+        {
+          "min": 1,
+          "max": 3,
+          "stat": "I"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "stat": "Ld"
+        }
+      ]
+    },
+    {
+      "min": 9,
+      "max": 9,
+      "result": "split",
+      "label": "+1 PV (1-3) ou +1 E (4-6)",
+      "split": [
+        {
+          "min": 1,
+          "max": 3,
+          "stat": "W"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "stat": "T"
+        }
+      ]
+    },
+    {
+      "min": 10,
+      "max": 12,
+      "result": "new_skill",
+      "label": "Nouvelle compétence (ou nouveau sort pour un lanceur de sorts)"
+    }
+  ],
+  "henchmanAdvanceTable": [
+    {
+      "min": 2,
+      "max": 4,
+      "result": "stat",
+      "stat": "I",
+      "label": "+1 I"
+    },
+    {
+      "min": 5,
+      "max": 5,
+      "result": "stat",
+      "stat": "S",
+      "label": "+1 F"
+    },
+    {
+      "min": 6,
+      "max": 7,
+      "result": "choice",
+      "choices": [
+        "WS",
+        "BS"
+      ],
+      "label": "+1 CC ou +1 CT, au choix"
+    },
+    {
+      "min": 8,
+      "max": 8,
+      "result": "stat",
+      "stat": "A",
+      "label": "+1 A"
+    },
+    {
+      "min": 9,
+      "max": 9,
+      "result": "stat",
+      "stat": "Ld",
+      "label": "+1 Cd"
+    },
+    {
+      "min": 10,
+      "max": 12,
+      "result": "lads_got_talent",
+      "label": "Le gars a du talent : un membre du groupe devient Héros (relancer si 6 Héros)"
+    }
+  ],
+  "henchmanMaxIncreasePerStat": 1,
+  "ladsGotTalent": {
+    "maxHeroes": 6,
+    "skillListsToChoose": 2,
+    "immediateHeroAdvance": true,
+    "rerollIfMaxHeroes": true
+  },
+  "statCapRule": "Si la caractéristique est au maximum racial, prendre l'autre option ou relancer ; si les deux sont au maximum, +1 à une autre caractéristique au choix non plafonnée.",
+  "underdogBonus": [
+    {
+      "min": 0,
+      "max": 50,
+      "xp": 0
+    },
+    {
+      "min": 51,
+      "max": 75,
+      "xp": 1
+    },
+    {
+      "min": 76,
+      "max": 100,
+      "xp": 2
+    },
+    {
+      "min": 101,
+      "max": 150,
+      "xp": 3
+    },
+    {
+      "min": 151,
+      "max": 300,
+      "xp": 4
+    },
+    {
+      "min": 301,
+      "max": null,
+      "xp": 5
+    }
+  ],
+  "warbandRating": {
+    "pointsPerWarrior": 5,
+    "pointsPerLargeCreature": 20,
+    "plusTotalXp": true
+  },
+  "characteristics": {
+    "M": "M",
+    "WS": "CC",
+    "BS": "CT",
+    "S": "F",
+    "T": "E",
+    "W": "PV",
+    "I": "I",
+    "A": "A",
+    "Ld": "Cd"
+  },
+  "schemaVersion": 1,
+  "source": "Mordheimer's Information Centre (mordheimer.pages.dev) — livre de règles Mordheim, Town Cryer, Empire in Flames",
+  "racialMaximums": {
+    "humain": {
+      "name": "Humain",
+      "M": 4,
+      "WS": 6,
+      "BS": 6,
+      "S": 4,
+      "T": 4,
+      "W": 3,
+      "I": 6,
+      "A": 4,
+      "Ld": 9
+    },
+    "elfe": {
+      "name": "Elfe",
+      "M": 5,
+      "WS": 7,
+      "BS": 7,
+      "S": 4,
+      "T": 4,
+      "W": 3,
+      "I": 9,
+      "A": 4,
+      "Ld": 10
+    },
+    "nain": {
+      "name": "Nain",
+      "M": 3,
+      "WS": 7,
+      "BS": 6,
+      "S": 4,
+      "T": 5,
+      "W": 3,
+      "I": 5,
+      "A": 4,
+      "Ld": 10
+    },
+    "ogre": {
+      "name": "Ogre",
+      "M": 6,
+      "WS": 6,
+      "BS": 5,
+      "S": 5,
+      "T": 5,
+      "W": 5,
+      "I": 6,
+      "A": 5,
+      "Ld": 9
+    },
+    "halfling": {
+      "name": "Halfling",
+      "M": 4,
+      "WS": 5,
+      "BS": 7,
+      "S": 3,
+      "T": 3,
+      "W": 3,
+      "I": 9,
+      "A": 4,
+      "Ld": 10
+    },
+    "possede": {
+      "name": "Possédé",
+      "M": 6,
+      "WS": 8,
+      "BS": 0,
+      "S": 6,
+      "T": 6,
+      "W": 4,
+      "I": 7,
+      "A": 5,
+      "Ld": 10
+    },
+    "vampire": {
+      "name": "Vampire",
+      "M": 6,
+      "WS": 8,
+      "BS": 6,
+      "S": 7,
+      "T": 6,
+      "W": 4,
+      "I": 9,
+      "A": 4,
+      "Ld": 10
+    },
+    "skaven": {
+      "name": "Skaven",
+      "M": 6,
+      "WS": 6,
+      "BS": 6,
+      "S": 4,
+      "T": 4,
+      "W": 3,
+      "I": 7,
+      "A": 4,
+      "Ld": 7
+    },
+    "goule": {
+      "name": "Goule",
+      "M": 5,
+      "WS": 5,
+      "BS": 2,
+      "S": 4,
+      "T": 5,
+      "W": 3,
+      "I": 5,
+      "A": 5,
+      "Ld": 7
+    },
+    "gobelin": {
+      "name": "Gobelin",
+      "M": 4,
+      "WS": 5,
+      "BS": 6,
+      "S": 4,
+      "T": 4,
+      "W": 3,
+      "I": 6,
+      "A": 4,
+      "Ld": 7
+    },
+    "orque": {
+      "name": "Orque",
+      "M": 4,
+      "WS": 6,
+      "BS": 6,
+      "S": 4,
+      "T": 5,
+      "W": 3,
+      "I": 5,
+      "A": 4,
+      "Ld": 9
+    },
+    "ungor": {
+      "name": "Ungor",
+      "M": 6,
+      "WS": 6,
+      "BS": 6,
+      "S": 4,
+      "T": 4,
+      "W": 3,
+      "I": 7,
+      "A": 4,
+      "Ld": 7
+    },
+    "centigor": {
+      "name": "Centigor",
+      "M": 9,
+      "WS": 7,
+      "BS": 6,
+      "S": 4,
+      "T": 5,
+      "W": 4,
+      "I": 6,
+      "A": 4,
+      "Ld": 9
+    },
+    "minotaure": {
+      "name": "Minotaure",
+      "M": 6,
+      "WS": 6,
+      "BS": 5,
+      "S": 5,
+      "T": 5,
+      "W": 5,
+      "I": 6,
+      "A": 5,
+      "Ld": 9
+    },
+    "homme_bete": {
+      "name": "Homme-bête (autres)",
+      "M": 5,
+      "WS": 7,
+      "BS": 6,
+      "S": 4,
+      "T": 5,
+      "W": 4,
+      "I": 6,
+      "A": 4,
+      "Ld": 9
+    }
+  }
+}

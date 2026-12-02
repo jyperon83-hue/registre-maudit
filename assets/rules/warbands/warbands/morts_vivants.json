@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "id": "morts_vivants",
+  "name": "Morts-vivants",
+  "nameEn": "Undead",
+  "grade": "core",
+  "source": "Livre de règles Mordheim",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "specialRules": [],
+  "specialSkills": null,
+  "spellLists": [
+    "necromancy"
+  ],
+  "heroes": [
+    {
+      "id": "vampire",
+      "name": "Vampire",
+      "nameEn": "Vampire",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 110,
+      "startingXp": 20,
+      "race": "vampire",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 4,
+        "W": 2,
+        "I": 5,
+        "A": 2,
+        "Ld": 8
+      },
+      "equipmentList": "morts_vivants",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Immunisé à la psychologie",
+          "effect": "Ignore la psychologie, ne fuit jamais le combat"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Immunisé au poison",
+          "effect": "Insensible aux poisons"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Un résultat « sonné » compte comme « à terre »"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "necromancer",
+      "name": "Nécromancien",
+      "nameEn": "Necromancer",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "morts_vivants",
+      "skillLists": [
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Utilise la Nécromancie ; peut apprendre un sort au lieu d'une compétence"
+        }
+      ],
+      "gainsXp": true,
+      "spellList": "necromancy"
+    },
+    {
+      "id": "dreg",
+      "name": "Dreg",
+      "nameEn": "Dreg",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "morts_vivants",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "ghoul",
+      "name": "Goule",
+      "nameEn": "Ghoul",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "goule",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 2,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "bones",
+          "name": "Os et griffes",
+          "effect": "Sans équipement, combat comme avec des armes primitives"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "dire_wolf",
+      "name": "Loup funeste",
+      "nameEn": "Dire Wolf",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 50,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 9,
+        "WS": 3,
+        "BS": 0,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "charge",
+          "name": "Charge",
+          "effect": "2 A au tour où il charge"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir mais peut charger"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Immunisé à la psychologie",
+          "effect": "Ignore la psychologie, ne fuit jamais le combat"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Immunisé au poison",
+          "effect": "Insensible aux poisons"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Un résultat « sonné » compte comme « à terre »"
+        },
+        {
+          "id": "unliving",
+          "name": "Non-vivant",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "notes": "Race sans objet : ne gagne pas d'expérience."
+    },
+    {
+      "id": "zombie",
+      "name": "Zombie",
+      "nameEn": "Zombie",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 0,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 1,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir mais peut charger"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Immunisé à la psychologie",
+          "effect": "Ignore la psychologie, ne fuit jamais le combat"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Immunisé au poison",
+          "effect": "Insensible aux poisons"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Un résultat « sonné » compte comme « à terre »"
+        },
+        {
+          "id": "no_brain",
+          "name": "Sans cervelle",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "notes": "Race sans objet : ne gagne pas d'expérience."
+    }
+  ],
+  "equipmentLists": {
+    "morts_vivants": {
+      "name": "Équipement des Morts-vivants",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

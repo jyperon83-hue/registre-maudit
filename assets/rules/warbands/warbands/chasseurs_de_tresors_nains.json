@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "id": "chasseurs_de_tresors_nains",
+  "name": "Chasseurs de trésors nains",
+  "nameEn": "Dwarf Treasure Hunters",
+  "grade": "1a",
+  "source": "Town Cryer 4",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "specialRules": [
+    {
+      "id": "hard_to_kill",
+      "name": "Difficiles à tuer",
+      "effect": "Hors de combat seulement sur un 6 au jet de blessure"
+    },
+    {
+      "id": "hard_head",
+      "name": "Tête dure",
+      "effect": "Ignore les règles spéciales des masses, gourdins…"
+    },
+    {
+      "id": "armour",
+      "name": "Armure",
+      "effect": "Aucun malus de mouvement dû à l'armure"
+    },
+    {
+      "id": "hate_greenskins",
+      "name": "Haine des peaux-vertes",
+      "effect": "Hait les Orques et les Gobelins"
+    },
+    {
+      "id": "grudgebearers",
+      "name": "Rancuniers",
+      "effect": "Aucune épée à louer ni Dramatis Personae elfe"
+    },
+    {
+      "id": "incomparable_miners",
+      "name": "Mineurs incomparables",
+      "effect": "+1 fragment de malepierre après chaque partie"
+    }
+  ],
+  "specialSkills": {
+    "id": "dwarf_special",
+    "name": "Compétences naines",
+    "skills": [
+      {
+        "id": "master_of_blades",
+        "name": "Maître des lames",
+        "effect": "Pare sur une égalité, peut parer deux fois avec deux armes de parade",
+        "restriction": null
+      },
+      {
+        "id": "extra_tough",
+        "name": "Coriace",
+        "effect": "Peut relancer une fois le jet de blessure grave",
+        "restriction": null
+      },
+      {
+        "id": "resource_hunter",
+        "name": "Chercheur de ressources",
+        "effect": "Modifie un dé d'exploration de +1 ou -1",
+        "restriction": null
+      },
+      {
+        "id": "true_grit",
+        "name": "Cran",
+        "effect": "Blessures : 1-3 à terre, 4-5 sonné, 6 hors de combat",
+        "restriction": null
+      },
+      {
+        "id": "thick_skull",
+        "name": "Crâne épais",
+        "effect": "3+ (2+ avec casque) pour ignorer un résultat sonné",
+        "restriction": null
+      }
+    ]
+  },
+  "extraSkillLists": {
+    "troll_slayer_special": {
+      "name": "Compétences de Tueur de trolls",
+      "skills": [
+        {
+          "id": "ferocious_charge",
+          "name": "Charge féroce",
+          "effect": "Double ses attaques en charge, -1 pour toucher",
+          "restriction": null
+        },
+        {
+          "id": "monster_slayer",
+          "name": "Tueur de monstres",
+          "effect": "Blesse toujours sur 4+",
+          "restriction": null
+        },
+        {
+          "id": "berserker",
+          "name": "Berserker",
+          "effect": "+1 pour toucher au corps à corps en charge",
+          "restriction": null
+        }
+      ]
+    }
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "noble",
+      "name": "Noble",
+      "nameEn": "Noble",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 85,
+      "startingXp": 20,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 5,
+        "BS": 4,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "guerrier_nain",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "dwarf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "engineer",
+      "name": "Ingénieur",
+      "nameEn": "Engineer",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 10,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "arquebusier_nain",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "dwarf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "expert_weaponsmith",
+          "name": "Armurier expert",
+          "effect": "+3\" de portée aux pistolets, +6\" aux arbalètes et arquebuses de la bande"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "troll_slayer",
+      "name": "Tueur de trolls",
+      "nameEn": "Troll Slayer",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 8,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "guerrier_nain",
+      "skillLists": [
+        "combat",
+        "strength",
+        "dwarf_special",
+        "troll_slayer_special"
+      ],
+      "specialRules": [
+        {
+          "id": "deathwish",
+          "name": "Vœu de mort",
+          "effect": "Immunisé à la psychologie, jamais de test Seul contre tous"
+        }
+      ],
+      "gainsXp": true,
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir",
+          "poudre_noire",
+          "armure"
+        ]
+      }
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "clansman",
+      "name": "Guerrier du clan",
+      "nameEn": "Dwarf Clansman",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "guerrier_nain",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "thunderer",
+      "name": "Arquebusier nain",
+      "nameEn": "Dwarf Thunderer",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "arquebusier_nain",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "beardling",
+      "name": "Barbe-courte",
+      "nameEn": "Beardling",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "guerrier_nain",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "guerrier_nain": {
+      "name": "Équipement des Guerriers nains",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "dwarf_axe",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "gromril_weapon",
+          "cost": null,
+          "costMultiplier": 3,
+          "note": "3 fois le prix de l'arme, à la création seulement"
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "gromril_armour",
+          "cost": 75
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "arquebusier_nain": {
+      "name": "Équipement des Arquebusiers nains",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  },
+  "notes": [
+    "La source signale comme incertains : coût de la lance, coût des armes en gromril, coût de la paire de pistolets, règle Chercheur de ressources et règle de l'Ingénieur."
+  ]
+}

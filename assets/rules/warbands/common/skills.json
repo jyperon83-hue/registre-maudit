@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "source": "Mordheimer's Information Centre (mordheimer.pages.dev) — livre de règles Mordheim, Town Cryer, Empire in Flames",
+  "note": "Listes de compétences standard. Les listes spéciales sont dans chaque fichier de bande.",
+  "lists": {
+    "combat": {
+      "name": "Combat",
+      "skills": [
+        {
+          "id": "strike_to_injure",
+          "name": "Coup précis",
+          "effect": "+1 aux jets de blessure causés au corps à corps",
+          "restriction": null
+        },
+        {
+          "id": "combat_master",
+          "name": "Maître d'armes",
+          "effect": "+1 A contre deux adversaires ou plus ; immunisé au test Seul contre tous",
+          "restriction": null
+        },
+        {
+          "id": "weapons_training",
+          "name": "Maniement des armes",
+          "effect": "Peut utiliser toute arme de corps à corps",
+          "restriction": null
+        },
+        {
+          "id": "web_of_steel",
+          "name": "Toile d'acier",
+          "effect": "+1 aux jets de coups critiques au corps à corps",
+          "restriction": null
+        },
+        {
+          "id": "expert_swordsman",
+          "name": "Fine lame",
+          "effect": "Relance les touches ratées en charge avec une épée ou des lames suintantes",
+          "restriction": null
+        },
+        {
+          "id": "step_aside",
+          "name": "Esquive au contact",
+          "effect": "Sauvegarde spéciale de 5+ contre chaque blessure au corps à corps",
+          "restriction": null
+        }
+      ]
+    },
+    "shooting": {
+      "name": "Tir",
+      "skills": [
+        {
+          "id": "quick_shot",
+          "name": "Tir rapide",
+          "effect": "Tire deux fois par tour à l'arc ou à l'arbalète",
+          "restriction": "Incompatible avec Agile et Lanceur de couteaux"
+        },
+        {
+          "id": "pistolier",
+          "name": "Pistolier",
+          "effect": "Avec une paire de pistolets, tire deux fois",
+          "restriction": null
+        },
+        {
+          "id": "eagle_eyes",
+          "name": "Œil de lynx",
+          "effect": "+6\" de portée à toute arme de tir",
+          "restriction": null
+        },
+        {
+          "id": "weapons_expert",
+          "name": "Expert en armes",
+          "effect": "Peut utiliser toute arme de tir",
+          "restriction": null
+        },
+        {
+          "id": "nimble",
+          "name": "Agile",
+          "effect": "Peut bouger et tirer avec les armes « bouger ou tirer »",
+          "restriction": "Incompatible avec Tir rapide"
+        },
+        {
+          "id": "trick_shooter",
+          "name": "Tireur d'élite",
+          "effect": "Ignore les modificateurs de couvert",
+          "restriction": null
+        },
+        {
+          "id": "hunter",
+          "name": "Chasseur",
+          "effect": "Tire à chaque tour avec une arquebuse ou un long fusil",
+          "restriction": null
+        },
+        {
+          "id": "knife_fighter",
+          "name": "Lanceur de couteaux",
+          "effect": "Jusqu'à trois couteaux ou étoiles de lancer par phase de tir",
+          "restriction": "Incompatible avec Tir rapide"
+        }
+      ]
+    },
+    "academic": {
+      "name": "Érudition",
+      "skills": [
+        {
+          "id": "battle_tongue",
+          "name": "Langage de bataille",
+          "effect": "+6\" à la portée de la règle Chef",
+          "restriction": "Chef uniquement, pas les Morts-vivants"
+        },
+        {
+          "id": "sorcery",
+          "name": "Sorcellerie",
+          "effect": "+1 aux jets de lancement de sorts",
+          "restriction": "Lanceurs de sorts ; ni Sœurs de Sigmar ni Prêtres-guerriers"
+        },
+        {
+          "id": "streetwise",
+          "name": "Débrouillard",
+          "effect": "+2 pour trouver des objets rares",
+          "restriction": null
+        },
+        {
+          "id": "haggle",
+          "name": "Marchandage",
+          "effect": "Réduit de 2D6 co le prix d'un objet une fois par séquence d'après-bataille",
+          "restriction": null
+        },
+        {
+          "id": "arcane_lore",
+          "name": "Savoir occulte",
+          "effect": "Peut apprendre la Magie mineure avec un Tome de magie",
+          "restriction": "Ni Répurgateurs, ni Sœurs de Sigmar, ni Prêtres-guerriers"
+        },
+        {
+          "id": "wyrdstone_hunter",
+          "name": "Chercheur de malepierre",
+          "effect": "Relance un dé d'exploration",
+          "restriction": null
+        },
+        {
+          "id": "warrior_wizard",
+          "name": "Sorcier guerrier",
+          "effect": "Peut lancer des sorts en armure",
+          "restriction": "Lanceurs de sorts uniquement"
+        }
+      ]
+    },
+    "strength": {
+      "name": "Force",
+      "skills": [
+        {
+          "id": "mighty_blow",
+          "name": "Coup puissant",
+          "effect": "+1 F au corps à corps (hors pistolets)",
+          "restriction": null
+        },
+        {
+          "id": "pit_fighter",
+          "name": "Gladiateur",
+          "effect": "+1 CC et +1 A dans les bâtiments et ruines",
+          "restriction": null
+        },
+        {
+          "id": "resilient",
+          "name": "Résistant",
+          "effect": "-1 F aux coups reçus au corps à corps",
+          "restriction": null
+        },
+        {
+          "id": "fearsome",
+          "name": "Effrayant",
+          "effect": "Provoque la peur",
+          "restriction": null
+        },
+        {
+          "id": "strongman",
+          "name": "Costaud",
+          "effect": "Arme à deux mains sans frapper en dernier",
+          "restriction": null
+        },
+        {
+          "id": "unstoppable_charge",
+          "name": "Charge irrésistible",
+          "effect": "+1 CC en charge",
+          "restriction": null
+        }
+      ]
+    },
+    "speed": {
+      "name": "Vitesse",
+      "skills": [
+        {
+          "id": "leap",
+          "name": "Bond",
+          "effect": "+D6\" de mouvement une fois par tour, saute les obstacles",
+          "restriction": null
+        },
+        {
+          "id": "sprint",
+          "name": "Sprint",
+          "effect": "Triple son M en course ou en charge",
+          "restriction": null
+        },
+        {
+          "id": "acrobat",
+          "name": "Acrobate",
+          "effect": "Chute ou saut jusqu'à 12\" sans dommage sur un test d'I",
+          "restriction": null
+        },
+        {
+          "id": "lightning_reflexes",
+          "name": "Réflexes éclair",
+          "effect": "Frappe en premier contre ceux qui le chargent",
+          "restriction": null
+        },
+        {
+          "id": "jump_up",
+          "name": "Relevé",
+          "effect": "Ignore les résultats « à terre »",
+          "restriction": null
+        },
+        {
+          "id": "dodge",
+          "name": "Esquive",
+          "effect": "Évite les tirs sur 5+",
+          "restriction": null
+        },
+        {
+          "id": "scale_sheer_surfaces",
+          "name": "Grimpeur",
+          "effect": "Escalade jusqu'à deux fois son M sans test",
+          "restriction": null
+        }
+      ]
+    }
+  }
+}

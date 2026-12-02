@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "source": "Mordheimer's Information Centre (mordheimer.pages.dev) — livre de règles Mordheim, Town Cryer, Empire in Flames",
+  "note": "Prix de référence du comptoir commercial. Le prix à la création est celui de la liste d'équipement de la bande. rarity : \"commun\", un entier N (Rare N) ou null si non renseignée.",
+  "items": [
+    {
+      "id": "dagger",
+      "name": "Dague",
+      "category": "corps_a_corps",
+      "cost": 2,
+      "firstFree": true,
+      "strength": "Utilisateur",
+      "rarity": "commun",
+      "rules": [
+        "+1 à la sauvegarde d'armure adverse (6+ si aucune)"
+      ]
+    },
+    {
+      "id": "mace",
+      "name": "Masse",
+      "category": "corps_a_corps",
+      "cost": 3,
+      "strength": "Utilisateur",
+      "rarity": "commun",
+      "rules": [
+        "Commotion : 2-4 au jet de blessure = sonné"
+      ]
+    },
+    {
+      "id": "hammer",
+      "name": "Marteau",
+      "category": "corps_a_corps",
+      "cost": 3,
+      "strength": "Utilisateur",
+      "rarity": "commun",
+      "rules": [
+        "Commotion : 2-4 au jet de blessure = sonné"
+      ]
+    },
+    {
+      "id": "club",
+      "name": "Gourdin",
+      "category": "corps_a_corps",
+      "cost": 3,
+      "strength": "Utilisateur",
+      "rarity": "commun",
+      "rules": [
+        "Commotion : 2-4 au jet de blessure = sonné"
+      ]
+    },
+    {
+      "id": "axe",
+      "name": "Hache",
+      "category": "corps_a_corps",
+      "cost": 5,
+      "strength": "Utilisateur",
+      "rarity": "commun",
+      "rules": [
+        "Tranchant : -1 supplémentaire à la sauvegarde"
+      ]
+    },
+    {
+      "id": "sword",
+      "name": "Épée",
+      "category": "corps_a_corps",
+      "cost": 10,
+      "strength": "Utilisateur",
+      "rarity": "commun",
+      "rules": [
+        "Parade"
+      ]
+    },
+    {
+      "id": "morning_star",
+      "name": "Morgenstern",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur +1",
+      "rarity": "commun",
+      "rules": [
+        "Lourde : +1 F au premier tour seulement",
+        "Difficile à manier : ni seconde arme ni rondache"
+      ]
+    },
+    {
+      "id": "double_handed",
+      "name": "Arme à deux mains",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur +2",
+      "rarity": "commun",
+      "rules": [
+        "Deux mains",
+        "Frappe en dernier"
+      ]
+    },
+    {
+      "id": "spear",
+      "name": "Lance",
+      "category": "corps_a_corps",
+      "cost": 10,
+      "strength": "Utilisateur",
+      "rarity": "commun",
+      "rules": [
+        "Frappe en premier au premier tour",
+        "Encombrante : seulement bouclier ou rondache dans l'autre main",
+        "+1 F en charge montée"
+      ]
+    },
+    {
+      "id": "halberd",
+      "name": "Hallebarde",
+      "category": "corps_a_corps",
+      "cost": 10,
+      "strength": "Utilisateur +1",
+      "rarity": "commun",
+      "rules": [
+        "Deux mains"
+      ]
+    },
+    {
+      "id": "flail",
+      "name": "Fléau",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur +2",
+      "rarity": "commun",
+      "rules": [
+        "Lourd : +2 F au premier tour seulement",
+        "Deux mains"
+      ]
+    },
+    {
+      "id": "sigmarite_warhammer",
+      "name": "Marteau de guerre sigmarite",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur +1",
+      "rarity": "commun",
+      "rules": [
+        "Commotion : 2-4 au jet de blessure = sonné",
+        "Arme sacrée : +1 pour blesser Possédés et Morts-vivants"
+      ]
+    },
+    {
+      "id": "steel_whip",
+      "name": "Fouet d'acier",
+      "category": "corps_a_corps",
+      "cost": 10,
+      "strength": "Utilisateur",
+      "rarity": "commun",
+      "rules": [
+        "Ne peut pas être paré",
+        "Claquement : +1 A en charge ou quand chargé"
+      ]
+    },
+    {
+      "id": "fighting_claws",
+      "name": "Griffes de combat (paire)",
+      "category": "corps_a_corps",
+      "cost": 35,
+      "strength": "Utilisateur",
+      "rarity": 7,
+      "rules": [
+        "Paire : +1 A",
+        "+1 I pour escalader",
+        "Parade",
+        "Encombrant : aucune autre arme de toute la bataille"
+      ]
+    },
+    {
+      "id": "weeping_blades",
+      "name": "Lames suintantes (paire)",
+      "category": "corps_a_corps",
+      "cost": 50,
+      "strength": "Utilisateur",
+      "rarity": 9,
+      "rules": [
+        "Paire : +1 A",
+        "Venin (lotus noir)",
+        "Parade"
+      ]
+    },
+    {
+      "id": "dwarf_axe",
+      "name": "Hache naine",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur",
+      "rarity": 8,
+      "rules": [
+        "Tranchant : -1 supplémentaire à la sauvegarde",
+        "Parade"
+      ]
+    },
+    {
+      "id": "gromril_weapon",
+      "name": "Arme en gromril",
+      "category": "corps_a_corps",
+      "cost": null,
+      "strength": "Selon l'arme",
+      "rarity": 11,
+      "rules": [
+        "-1 supplémentaire à la sauvegarde",
+        "Prix : multiple du prix de l'arme de base (voir liste de la bande)"
+      ]
+    },
+    {
+      "id": "ball_and_chain",
+      "name": "Boulet et chaîne",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur +2",
+      "rarity": "commun",
+      "rules": [
+        "Aucune sauvegarde, D3 blessures",
+        "Mouvement aléatoire",
+        "Aucun autre équipement",
+        "Jet de blessure après la bataille"
+      ]
+    },
+    {
+      "id": "sling",
+      "name": "Fronde",
+      "category": "tir",
+      "cost": 2,
+      "range": 18,
+      "strength": "3",
+      "rarity": "commun",
+      "rules": [
+        "Tire deux fois à demi-portée (9\") sans bouger, -1 pour toucher"
+      ]
+    },
+    {
+      "id": "short_bow",
+      "name": "Arc court",
+      "category": "tir",
+      "cost": 5,
+      "range": 16,
+      "strength": "3",
+      "rarity": "commun",
+      "rules": []
+    },
+    {
+      "id": "bow",
+      "name": "Arc",
+      "category": "tir",
+      "cost": 10,
+      "range": 24,
+      "strength": "3",
+      "rarity": "commun",
+      "rules": []
+    },
+    {
+      "id": "long_bow",
+      "name": "Arc long",
+      "category": "tir",
+      "cost": 15,
+      "range": 30,
+      "strength": "3",
+      "rarity": "commun",
+      "rules": []
+    },
+    {
+      "id": "crossbow",
+      "name": "Arbalète",
+      "category": "tir",
+      "cost": 25,
+      "range": 30,
+      "strength": "4",
+      "rarity": "commun",
+      "rules": [
+        "Bouger ou tirer"
+      ]
+    },
+    {
+      "id": "crossbow_pistol",
+      "name": "Pistolet-arbalète",
+      "category": "tir",
+      "cost": 35,
+      "range": 10,
+      "strength": "4",
+      "rarity": 9,
+      "rules": [
+        "Tir au premier round de corps à corps (-2)",
+        "Utilisable au corps à corps"
+      ]
+    },
+    {
+      "id": "throwing_knives",
+      "name": "Couteaux / étoiles de lancer",
+      "category": "tir",
+      "cost": 15,
+      "range": 6,
+      "strength": "Utilisateur",
+      "rarity": 5,
+      "rules": [
+        "Arme de jet : ni malus de portée ni de mouvement"
+      ]
+    },
+    {
+      "id": "blowpipe",
+      "name": "Sarbacane",
+      "category": "tir",
+      "cost": 25,
+      "range": 8,
+      "strength": "1",
+      "rarity": 7,
+      "rules": [
+        "Poison : un 6 pour toucher blesse automatiquement",
+        "Discrète : tir possible caché"
+      ]
+    },
+    {
+      "id": "pistol",
+      "name": "Pistolet",
+      "category": "poudre_noire",
+      "cost": 15,
+      "costBrace": 30,
+      "range": 6,
+      "strength": "4",
+      "rarity": 8,
+      "rules": [
+        "Rechargement (un tour sur deux)",
+        "Modificateur de sauvegarde -2",
+        "Utilisable au corps à corps"
+      ]
+    },
+    {
+      "id": "duelling_pistol",
+      "name": "Pistolet de duel",
+      "category": "poudre_noire",
+      "cost": 30,
+      "costBrace": 60,
+      "range": 10,
+      "strength": "4",
+      "rarity": 10,
+      "rules": [
+        "Précision : +1 pour toucher",
+        "Rechargement",
+        "Modificateur de sauvegarde -2",
+        "Utilisable au corps à corps"
+      ]
+    },
+    {
+      "id": "warplock_pistol",
+      "name": "Pistolet à malepierre",
+      "category": "poudre_noire",
+      "cost": 35,
+      "costBrace": 70,
+      "range": 8,
+      "strength": "5",
+      "rarity": 11,
+      "rules": [
+        "Rechargement",
+        "Modificateur de sauvegarde -3",
+        "Utilisable au corps à corps"
+      ]
+    },
+    {
+      "id": "handgun",
+      "name": "Arquebuse",
+      "category": "poudre_noire",
+      "cost": 35,
+      "range": 24,
+      "strength": "4",
+      "rarity": 8,
+      "rules": [
+        "Rechargement",
+        "Bouger ou tirer",
+        "Modificateur de sauvegarde -2"
+      ]
+    },
+    {
+      "id": "blunderbuss",
+      "name": "Tromblon",
+      "category": "poudre_noire",
+      "cost": 30,
+      "range": null,
+      "strength": "3",
+      "rarity": 9,
+      "rules": [
+        "Mitraille : touche tout sur une ligne de 16\" x 1\"",
+        "Un seul tir par bataille"
+      ]
+    },
+    {
+      "id": "hunting_rifle",
+      "name": "Long fusil d'Hochland",
+      "category": "poudre_noire",
+      "cost": 200,
+      "range": 48,
+      "strength": "4",
+      "rarity": 11,
+      "rules": [
+        "Bouger ou tirer",
+        "Rechargement",
+        "Choix de la cible",
+        "Modificateur de sauvegarde -2"
+      ]
+    },
+    {
+      "id": "double_barrelled_pistol",
+      "name": "Pistolet à deux canons (Ostland)",
+      "category": "poudre_noire",
+      "cost": 30,
+      "costBrace": 60,
+      "range": 6,
+      "strength": "4",
+      "rarity": 10,
+      "rules": [
+        "Deux canons"
+      ]
+    },
+    {
+      "id": "double_barrelled_hunting_rifle",
+      "name": "Long fusil à deux canons (Ostland)",
+      "category": "poudre_noire",
+      "cost": 300,
+      "range": 48,
+      "strength": "4",
+      "rarity": 12,
+      "rules": [
+        "Deux canons"
+      ]
+    },
+    {
+      "id": "light_armour",
+      "name": "Armure légère",
+      "category": "armure",
+      "cost": 20,
+      "save": "6+",
+      "rarity": "commun",
+      "rules": []
+    },
+    {
+      "id": "heavy_armour",
+      "name": "Armure lourde",
+      "category": "armure",
+      "cost": 50,
+      "save": "5+",
+      "rarity": "commun",
+      "rules": [
+        "-1 M si portée avec un bouclier"
+      ]
+    },
+    {
+      "id": "gromril_armour",
+      "name": "Armure en gromril",
+      "category": "armure",
+      "cost": 150,
+      "save": "4+",
+      "rarity": 11,
+      "rules": [
+        "Pas de malus de mouvement avec un bouclier"
+      ]
+    },
+    {
+      "id": "shield",
+      "name": "Bouclier",
+      "category": "armure",
+      "cost": 5,
+      "save": "+1",
+      "rarity": "commun",
+      "rules": [
+        "6+ seul, +1 à la sauvegarde avec une armure"
+      ]
+    },
+    {
+      "id": "buckler",
+      "name": "Rondache",
+      "category": "armure",
+      "cost": 5,
+      "save": null,
+      "rarity": "commun",
+      "rules": [
+        "Parade du premier coup à chaque round"
+      ]
+    },
+    {
+      "id": "helmet",
+      "name": "Casque",
+      "category": "armure",
+      "cost": 10,
+      "save": null,
+      "rarity": "commun",
+      "rules": [
+        "4+ pour transformer un résultat sonné en à terre"
+      ]
+    },
+    {
+      "id": "wolfcloak",
+      "name": "Cape de loup",
+      "category": "divers",
+      "cost": 10,
+      "rarity": "commun",
+      "rules": [
+        "Héros de Middenheim uniquement",
+        "+1 à la sauvegarde contre les tirs"
+      ]
+    },
+    {
+      "id": "holy_tome",
+      "name": "Livre saint",
+      "category": "divers",
+      "cost": 120,
+      "rarity": 8,
+      "rules": [
+        "+1 aux jets de prière"
+      ]
+    },
+    {
+      "id": "blessed_water",
+      "name": "Eau bénite",
+      "category": "divers",
+      "cost": 10,
+      "rarity": null,
+      "rules": [
+        "Rareté non renseignée dans la source"
+      ]
+    },
+    {
+      "id": "holy_relic",
+      "name": "Relique sacrée",
+      "category": "divers",
+      "cost": 15,
+      "rarity": null,
+      "rules": [
+        "Rareté non renseignée dans la source"
+      ]
+    },
+    {
+      "id": "hunting_arrows",
+      "name": "Flèches de chasse",
+      "category": "divers",
+      "cost": 35,
+      "rarity": null,
+      "rules": [
+        "Bergjaeger uniquement",
+        "Rareté non renseignée dans la source"
+      ]
+    },
+    {
+      "id": "squig_prodder",
+      "name": "Aiguillon à squig",
+      "category": "divers",
+      "cost": 15,
+      "rarity": null,
+      "rules": [
+        "Gobelins uniquement"
+      ]
+    },
+    {
+      "id": "mad_cap_mushrooms",
+      "name": "Champignons fous",
+      "category": "divers",
+      "cost": 25,
+      "rarity": null,
+      "rules": [
+        "Gobelins uniquement"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "id": "soeurs_de_sigmar",
+  "name": "Sœurs de Sigmar",
+  "nameEn": "Sisters of Sigmar",
+  "grade": "core",
+  "source": "Livre de règles Mordheim",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "specialRules": [],
+  "specialSkills": {
+    "id": "sisters_special",
+    "name": "Compétences des Sœurs de Sigmar",
+    "skills": [
+      {
+        "id": "sign_of_sigmar",
+        "name": "Signe de Sigmar",
+        "effect": "Possédés et Morts-vivants perdent leur première attaque contre elle au premier round",
+        "restriction": null
+      },
+      {
+        "id": "protection_of_sigmar",
+        "name": "Protection de Sigmar",
+        "effect": "Annule un sort qui la vise sur 4+",
+        "restriction": null
+      },
+      {
+        "id": "utter_determination",
+        "name": "Détermination absolue",
+        "effect": "Relance les tests de déroute ratés",
+        "restriction": "Matriarche uniquement"
+      },
+      {
+        "id": "righteous_fury",
+        "name": "Juste fureur",
+        "effect": "Hait les bandes « maléfiques » (Skaven, Morts-vivants, Possédés, Hommes-bêtes…)",
+        "restriction": null
+      },
+      {
+        "id": "absolute_faith",
+        "name": "Foi absolue",
+        "effect": "Relance les tests de peur ; pas de test Seul contre tous",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "prayers_of_sigmar"
+  ],
+  "heroes": [
+    {
+      "id": "matriarch",
+      "name": "Matriarche sigmarite",
+      "nameEn": "Sigmarite Matriarch",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "soeurs",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed",
+        "sisters_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "prayers",
+          "name": "Prières de Sigmar",
+          "effect": "Commence avec une prière ; peut apprendre une prière au lieu d'une compétence"
+        }
+      ],
+      "gainsXp": true,
+      "spellList": "prayers_of_sigmar"
+    },
+    {
+      "id": "sister_superior",
+      "name": "Sœur supérieure",
+      "nameEn": "Sister Superior",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "soeurs",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed",
+        "sisters_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "augur",
+      "name": "Augure",
+      "nameEn": "Augur",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "soeurs",
+      "skillLists": [
+        "academic",
+        "speed",
+        "sisters_special"
+      ],
+      "specialRules": [
+        {
+          "id": "blessed_sight",
+          "name": "Vision bénie",
+          "effect": "Relance les tests de caractéristique et les jets pour toucher ratés"
+        },
+        {
+          "id": "no_armour",
+          "name": "Sans armure",
+          "effect": "Ne porte jamais d'armure"
+        }
+      ],
+      "gainsXp": true,
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      }
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "sigmarite_sister",
+      "name": "Sœur sigmarite",
+      "nameEn": "Sigmarite Sister",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "soeurs",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "novice",
+      "name": "Novice",
+      "nameEn": "Novice",
+      "type": "henchman",
+      "min": 0,
+      "max": 10,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "soeurs",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "soeurs": {
+      "name": "Équipement des Sœurs de Sigmar",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "sigmarite_warhammer",
+          "cost": 15
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "steel_whip",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "holy_tome",
+          "cost": 120,
+          "restrictedTo": [
+            "matriarch",
+            "sister_superior",
+            "augur"
+          ]
+        },
+        {
+          "item": "blessed_water",
+          "cost": 10,
+          "restrictedTo": [
+            "matriarch",
+            "sister_superior",
+            "augur"
+          ]
+        },
+        {
+          "item": "holy_relic",
+          "cost": 15,
+          "restrictedTo": [
+            "matriarch",
+            "sister_superior",
+            "augur"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "source": "Mordheimer's Information Centre (mordheimer.pages.dev) — livre de règles Mordheim, Town Cryer, Empire in Flames",
+  "note": "Table D6 : le joueur lance son dé et saisit le résultat. difficulty null = automatique.",
+  "lists": {
+    "chaos_rituals": {
+      "name": "Rituels du Chaos",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "vision_of_torment",
+          "name": "Vision de tourment",
+          "difficulty": 10
+        },
+        {
+          "d6": 2,
+          "id": "eye_of_god",
+          "name": "Œil de dieu",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "dark_blood",
+          "name": "Sang noir",
+          "difficulty": 8
+        },
+        {
+          "d6": 4,
+          "id": "lure_of_chaos",
+          "name": "Appel du Chaos",
+          "difficulty": 9
+        },
+        {
+          "d6": 5,
+          "id": "wings_of_darkness",
+          "name": "Ailes de ténèbres",
+          "difficulty": 7
+        },
+        {
+          "d6": 6,
+          "id": "word_of_pain",
+          "name": "Mot de douleur",
+          "difficulty": 7
+        }
+      ]
+    },
+    "horned_rat": {
+      "name": "Magie du Rat Cornu",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "warpfire",
+          "name": "Feu de malepierre",
+          "difficulty": 8
+        },
+        {
+          "d6": 2,
+          "id": "children_of_the_horned_rat",
+          "name": "Enfants du Rat Cornu",
+          "difficulty": null
+        },
+        {
+          "d6": 3,
+          "id": "gnawdoom",
+          "name": "Rongeur fatal",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "black_fury",
+          "name": "Furie noire",
+          "difficulty": 8
+        },
+        {
+          "d6": 5,
+          "id": "eye_of_the_warp",
+          "name": "Œil du Warp",
+          "difficulty": 8
+        },
+        {
+          "d6": 6,
+          "id": "sorcerers_curse",
+          "name": "Malédiction du sorcier",
+          "difficulty": 6
+        }
+      ]
+    },
+    "necromancy": {
+      "name": "Nécromancie",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "lifestealer",
+          "name": "Voleur de vie",
+          "difficulty": 10
+        },
+        {
+          "d6": 2,
+          "id": "re_animation",
+          "name": "Réanimation",
+          "difficulty": 5
+        },
+        {
+          "d6": 3,
+          "id": "death_vision",
+          "name": "Vision de mort",
+          "difficulty": 6
+        },
+        {
+          "d6": 4,
+          "id": "spell_of_doom",
+          "name": "Sort funeste",
+          "difficulty": 9
+        },
+        {
+          "d6": 5,
+          "id": "call_of_vanhel",
+          "name": "Appel de Vanhel",
+          "difficulty": 6
+        },
+        {
+          "d6": 6,
+          "id": "spell_of_awakening",
+          "name": "Sort d'éveil",
+          "difficulty": null
+        }
+      ]
+    },
+    "prayers_of_sigmar": {
+      "name": "Prières de Sigmar",
+      "isPrayer": true,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "hammer_of_sigmar",
+          "name": "Marteau de Sigmar",
+          "difficulty": 7
+        },
+        {
+          "d6": 2,
+          "id": "hearts_of_steel",
+          "name": "Cœurs d'acier",
+          "difficulty": 8
+        },
+        {
+          "d6": 3,
+          "id": "soulfire",
+          "name": "Feu de l'âme",
+          "difficulty": 9
+        },
+        {
+          "d6": 4,
+          "id": "shield_of_faith",
+          "name": "Bouclier de la foi",
+          "difficulty": 6
+        },
+        {
+          "d6": 5,
+          "id": "healing_hand",
+          "name": "Main guérisseuse",
+          "difficulty": 5
+        },
+        {
+          "d6": 6,
+          "id": "armour_of_righteousness",
+          "name": "Armure de vertu",
+          "difficulty": 9
+        }
+      ]
+    },
+    "nurgle_rituals": {
+      "name": "Rituels de Nurgle",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "daemonic_vigour",
+          "name": "Vigueur démoniaque",
+          "difficulty": 8
+        },
+        {
+          "d6": 2,
+          "id": "buboes",
+          "name": "Bubons",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "stench_of_nurgle",
+          "name": "Puanteur de Nurgle",
+          "difficulty": 8
+        },
+        {
+          "d6": 4,
+          "id": "pestilence",
+          "name": "Pestilence",
+          "difficulty": 10
+        },
+        {
+          "d6": 5,
+          "id": "scabrous_hide",
+          "name": "Peau scabreuse",
+          "difficulty": 8
+        },
+        {
+          "d6": 6,
+          "id": "nurgles_rot",
+          "name": "Pourriture de Nurgle",
+          "difficulty": 9
+        }
+      ]
+    },
+    "waaagh_magic": {
+      "name": "Magie Waaagh!",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "ledz_go",
+          "name": "On y va !",
+          "difficulty": 9
+        },
+        {
+          "d6": 2,
+          "id": "oi_gerroff",
+          "name": "Oi ! Dégage !",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "zzap",
+          "name": "Zzap !",
+          "difficulty": 9
+        },
+        {
+          "d6": 4,
+          "id": "fooled_ya",
+          "name": "Eu !",
+          "difficulty": 6
+        },
+        {
+          "d6": 5,
+          "id": "clubba",
+          "name": "Cogneur",
+          "difficulty": 7
+        },
+        {
+          "d6": 6,
+          "id": "fire_of_gork",
+          "name": "Feu de Gork",
+          "difficulty": 8
+        }
+      ]
+    },
+    "prayers_of_taal": {
+      "name": "Prières de Taal",
+      "isPrayer": true,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "stags_leap",
+          "name": "Bond du cerf",
+          "difficulty": 7
+        },
+        {
+          "d6": 2,
+          "id": "blessed_ale",
+          "name": "Bière bénie",
+          "difficulty": 5
+        },
+        {
+          "d6": 3,
+          "id": "bears_paw",
+          "name": "Patte d'ours",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "earthshudder",
+          "name": "Frisson de la terre",
+          "difficulty": 9
+        },
+        {
+          "d6": 5,
+          "id": "tanglefoot",
+          "name": "Entrave",
+          "difficulty": 8
+        },
+        {
+          "d6": 6,
+          "id": "summon_squirrels",
+          "name": "Appel des écureuils",
+          "difficulty": 7
+        }
+      ]
+    }
+  }
+}

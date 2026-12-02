@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "id": "carnaval_du_chaos",
+  "name": "Carnaval du Chaos",
+  "nameEn": "Carnival of Chaos",
+  "grade": "1a",
+  "source": "Empire in Flames",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "specialRules": [
+    {
+      "id": "dangerous_to_know",
+      "name": "Fréquentation dangereuse",
+      "effect": "Ne peut jamais recruter d'épées à louer"
+    },
+    {
+      "id": "tainted",
+      "name": "Souillé",
+      "effect": "Compte comme une bande de Possédés pour l'exploration et les blessures graves"
+    },
+    {
+      "id": "plague_cart_size",
+      "name": "Char de la peste",
+      "effect": "Avec un Char de la peste, l'effectif maximum passe à 17"
+    }
+  ],
+  "maxWarriorsModifiers": [
+    {
+      "ifHas": "plague_cart",
+      "add": 2
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [
+    "nurgle_rituals"
+  ],
+  "purchasableOptions": {
+    "blessings": {
+      "name": "Bénédictions de Nurgle",
+      "pricing": "first_normal_then_double",
+      "pricingNote": "La première au prix indiqué, chaque suivante au double. Achat uniquement au recrutement.",
+      "items": [
+        {
+          "id": "stream_of_corruption",
+          "name": "Flot de corruption",
+          "cost": 25,
+          "effect": "Tir 6\" F3 sans sauvegarde d'armure"
+        },
+        {
+          "id": "nurgles_rot",
+          "name": "Pourriture de Nurgle",
+          "cost": 50,
+          "effect": "Immunisé au poison ; peut infecter sur un 6 pour blesser"
+        },
+        {
+          "id": "cloud_of_flies",
+          "name": "Nuée de mouches",
+          "cost": 25,
+          "effect": "-1 pour le toucher au corps à corps"
+        },
+        {
+          "id": "bloated_foulness",
+          "name": "Corruption boursouflée",
+          "cost": 40,
+          "effect": "+1 PV, +1 E, -1 M"
+        },
+        {
+          "id": "mark_of_nurgle",
+          "name": "Marque de Nurgle",
+          "cost": 35,
+          "effect": "+1 PV, immunisé au poison"
+        },
+        {
+          "id": "hideous",
+          "name": "Hideux",
+          "cost": 40,
+          "effect": "Provoque la peur"
+        }
+      ]
+    }
+  },
+  "heroes": [
+    {
+      "id": "carnival_master",
+      "name": "Maître du carnaval",
+      "nameEn": "Carnival Master",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "carnaval",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Utilise les Rituels de Nurgle"
+        }
+      ],
+      "gainsXp": true,
+      "spellList": "nurgle_rituals"
+    },
+    {
+      "id": "brute",
+      "name": "Brute",
+      "nameEn": "Brute",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 60,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 2,
+        "Ld": 7
+      },
+      "equipmentList": "brutes",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "unnatural_strength",
+          "name": "Force surnaturelle",
+          "effect": "Commence avec la compétence Costaud"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "Commence avec la compétence « strongman » (Costaud)."
+    },
+    {
+      "id": "tainted_one",
+      "name": "Souillé",
+      "nameEn": "Tainted One",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "carnaval",
+      "skillLists": [
+        "combat",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "nurgles_blessings",
+          "name": "Bénédictions de Nurgle",
+          "effect": "Doit commencer avec au moins une bénédiction"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "blessings",
+        "min": 1
+      }
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "plague_bearer",
+      "name": "Porte-peste",
+      "nameEn": "Plague Bearer",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 50,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 4,
+        "A": 2,
+        "Ld": 10
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "stream_of_corruption",
+          "name": "Flot de corruption",
+          "effect": "Tir 6\" F3 sans sauvegarde d'armure"
+        },
+        {
+          "id": "daemonic",
+          "name": "Démon",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Immunisé au poison",
+          "effect": "Insensible aux poisons et maladies"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Immunisé à la psychologie",
+          "effect": "Réussit automatiquement les tests de Cd"
+        },
+        {
+          "id": "cloud_of_flies",
+          "name": "Nuée de mouches",
+          "effect": "-1 pour le toucher au corps à corps"
+        },
+        {
+          "id": "daemonic_aura",
+          "name": "Aura démoniaque",
+          "effect": "Sauvegarde 5+ ; ses attaques sont magiques"
+        },
+        {
+          "id": "daemonic_instability",
+          "name": "Instabilité démoniaque",
+          "effect": "Retiré sur 1-3 quand il est mis hors de combat"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "notes": "Démon : ne gagne pas d'expérience."
+    },
+    {
+      "id": "nurgling",
+      "name": "Nurgling",
+      "nameEn": "Nurgling",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": null,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 0,
+        "S": 3,
+        "T": 2,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 10
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "swarm",
+          "name": "Nuée",
+          "effect": "Pas de limite de 5 par groupe"
+        },
+        {
+          "id": "daemonic",
+          "name": "Démon",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Immunisé au poison",
+          "effect": "Insensible aux poisons et maladies"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Immunisé à la psychologie",
+          "effect": "Réussit automatiquement les tests de Cd"
+        },
+        {
+          "id": "cloud_of_flies",
+          "name": "Nuée de mouches",
+          "effect": "-1 pour le toucher au corps à corps"
+        },
+        {
+          "id": "daemonic_aura",
+          "name": "Aura démoniaque",
+          "effect": "Sauvegarde 5+ ; ses attaques sont magiques"
+        },
+        {
+          "id": "daemonic_instability",
+          "name": "Instabilité démoniaque",
+          "effect": "Retiré sur 1-3 quand il est mis hors de combat"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "notes": "Démon : ne gagne pas d'expérience."
+    },
+    {
+      "id": "brethren",
+      "name": "Frère",
+      "nameEn": "Brethren",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "carnaval",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "plague_cart",
+      "name": "Char de la peste",
+      "nameEn": "Plague Cart",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 120,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "cart": {
+          "T": 8,
+          "W": 4
+        },
+        "wheel": {
+          "T": 6,
+          "W": 1
+        },
+        "horse": {
+          "M": 8,
+          "S": 3,
+          "T": 3,
+          "W": 1,
+          "I": 3
+        },
+        "guardian": {
+          "WS": 3,
+          "S": 3,
+          "T": 3,
+          "I": 3,
+          "A": 1
+        }
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "plague_cart",
+          "name": "Char démoniaque",
+          "effect": "+2 à l'effectif maximum ; Porte-peste et Nurglings relancent l'instabilité"
+        },
+        {
+          "id": "guardian",
+          "name": "Gardien",
+          "effect": "Lié au char, ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "notes": "Profil composite (char, roue, cheval, gardien). Statut de grande créature non précisé par la source."
+    }
+  ],
+  "equipmentLists": {
+    "carnaval": {
+      "name": "Équipement du Carnaval",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "short_bow",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 15
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "brutes": {
+      "name": "Équipement des Brutes",
+      "items": [
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "flail",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}
