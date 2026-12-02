@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "index.schema.json",
+  "title": "Index des bandes",
+  "description": "assets/rules/index.json : liste des bandes connues. Seules les bandes enabled: true sont chargées.",
+  "type": "object",
+  "required": ["schemaVersion", "warbands"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "warbands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "grade", "file", "enabled"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "grade": { "enum": ["core", "1a", "1b", "1c", "2a"] },
+          "file": { "type": "string", "pattern": "^warbands/[a-z0-9_]+\\.json$" },
+          "enabled": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

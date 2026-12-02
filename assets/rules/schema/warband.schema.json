@@ -1,0 +1,723 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "warband.schema.json",
+  "title": "Bande",
+  "description": "Un fichier par bande dans assets/rules/warbands/. Documentation champ par champ : docs/SCHEMA.md.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "grade",
+    "source",
+    "startingGold",
+    "minWarriors",
+    "maxWarriors",
+    "specialRules",
+    "specialSkills",
+    "spellLists",
+    "heroes",
+    "henchmen",
+    "equipmentLists"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "nameEn": {
+      "$ref": "#/$defs/text"
+    },
+    "family": {
+      "$ref": "#/$defs/id",
+      "description": "Regroupe les variantes d'une même bande (ex. mercenaires)."
+    },
+    "grade": {
+      "$ref": "#/$defs/grade"
+    },
+    "source": {
+      "$ref": "#/$defs/text"
+    },
+    "startingGold": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "minWarriors": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "maxWarriors": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "maxWarriorsModifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ifHas",
+          "add"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ifHas": {
+            "$ref": "#/$defs/id",
+            "description": "Id d'un guerrier de la bande."
+          },
+          "add": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "specialRules": {
+      "$ref": "#/$defs/specialRules"
+    },
+    "specialSkills": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "id",
+        "name",
+        "skills"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "skills": {
+          "$ref": "#/$defs/skills"
+        }
+      }
+    },
+    "extraSkillLists": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "skills"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "skills": {
+            "$ref": "#/$defs/skills"
+          }
+        }
+      }
+    },
+    "spellLists": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "heroes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/hero"
+      }
+    },
+    "henchmen": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/henchman"
+      }
+    },
+    "equipmentLists": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "items"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/equipmentEntry"
+            }
+          }
+        }
+      }
+    },
+    "purchasableOptions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "pricing",
+          "items"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "pricing": {
+            "enum": [
+              "first_normal_then_double"
+            ]
+          },
+          "pricingNote": {
+            "$ref": "#/$defs/text"
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "cost",
+                "effect"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "name": {
+                  "$ref": "#/$defs/text"
+                },
+                "cost": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "effect": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Identifiant technique : minuscules, chiffres et _."
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grade": {
+      "enum": [
+        "core",
+        "1a",
+        "1b",
+        "1c",
+        "2a"
+      ]
+    },
+    "stat": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "profile": {
+      "type": "object",
+      "description": "Profil à 9 caractéristiques (M, WS, BS, S, T, W, I, A, Ld). M peut être un jet de dés (ex. « 2D6 »). Les clés supplémentaires décrivent les éléments d'un profil composite (ex. char, cheval) ; un profil composite peut n'avoir aucune caractéristique propre. Sinon, les 9 caractéristiques sont obligatoires (contrôlé au chargement).",
+      "properties": {
+        "M": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "minimum": 0,
+          "maximum": 10,
+          "pattern": "^[1-9]?D6$"
+        },
+        "WS": {
+          "$ref": "#/$defs/stat"
+        },
+        "BS": {
+          "$ref": "#/$defs/stat"
+        },
+        "S": {
+          "$ref": "#/$defs/stat"
+        },
+        "T": {
+          "$ref": "#/$defs/stat"
+        },
+        "W": {
+          "$ref": "#/$defs/stat"
+        },
+        "I": {
+          "$ref": "#/$defs/stat"
+        },
+        "A": {
+          "$ref": "#/$defs/stat"
+        },
+        "Ld": {
+          "$ref": "#/$defs/stat"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/partialProfile"
+      }
+    },
+    "partialProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "M": {
+          "$ref": "#/$defs/stat"
+        },
+        "WS": {
+          "$ref": "#/$defs/stat"
+        },
+        "BS": {
+          "$ref": "#/$defs/stat"
+        },
+        "S": {
+          "$ref": "#/$defs/stat"
+        },
+        "T": {
+          "$ref": "#/$defs/stat"
+        },
+        "W": {
+          "$ref": "#/$defs/stat"
+        },
+        "I": {
+          "$ref": "#/$defs/stat"
+        },
+        "A": {
+          "$ref": "#/$defs/stat"
+        },
+        "Ld": {
+          "$ref": "#/$defs/stat"
+        }
+      }
+    },
+    "specialRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "effect"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "effect": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "effect"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "effect": {
+            "$ref": "#/$defs/text"
+          },
+          "restriction": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "equipmentEntry": {
+      "type": "object",
+      "required": [
+        "item",
+        "cost"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/id",
+          "description": "Id d'un objet de common/equipment.json."
+        },
+        "cost": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "null seulement avec costMultiplier."
+        },
+        "firstFree": {
+          "type": "boolean"
+        },
+        "costBrace": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "costMultiplier": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "restrictedTo": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "min",
+        "max",
+        "isLeader",
+        "cost",
+        "startingXp",
+        "race",
+        "profile",
+        "equipmentList",
+        "skillLists",
+        "specialRules",
+        "gainsXp"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "nameEn": {
+          "$ref": "#/$defs/text"
+        },
+        "type": {
+          "const": "hero"
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "isLeader": {
+          "type": "boolean"
+        },
+        "cost": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "startingXp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "race": {
+          "$ref": "#/$defs/id",
+          "description": "Clé de progression.json > racialMaximums."
+        },
+        "profile": {
+          "$ref": "#/$defs/profile"
+        },
+        "equipmentList": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "equipmentRestriction": {
+          "$ref": "#/$defs/equipmentRestriction"
+        },
+        "skillLists": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "spellList": {
+          "$ref": "#/$defs/id"
+        },
+        "specialRules": {
+          "$ref": "#/$defs/specialRules"
+        },
+        "gainsXp": {
+          "type": "boolean"
+        },
+        "options": {
+          "$ref": "#/$defs/options"
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "henchman": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "min",
+        "max",
+        "groupMin",
+        "groupMax",
+        "cost",
+        "startingXp",
+        "race",
+        "profile",
+        "equipmentList",
+        "specialRules",
+        "gainsXp",
+        "largeCreature",
+        "canBecomeHero"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "nameEn": {
+          "$ref": "#/$defs/text"
+        },
+        "type": {
+          "const": "henchman"
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "groupMin": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "groupMax": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "cost": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "startingXp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "race": {
+          "$ref": "#/$defs/id"
+        },
+        "profile": {
+          "$ref": "#/$defs/profile"
+        },
+        "equipmentList": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "equipmentRestriction": {
+          "$ref": "#/$defs/equipmentRestriction"
+        },
+        "specialRules": {
+          "$ref": "#/$defs/specialRules"
+        },
+        "gainsXp": {
+          "type": "boolean"
+        },
+        "xpMultiplier": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "largeCreature": {
+          "type": "boolean"
+        },
+        "canBecomeHero": {
+          "type": "boolean"
+        },
+        "ladsGotTalentSkillLists": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "only": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "exclude": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constraint"
+          }
+        },
+        "options": {
+          "$ref": "#/$defs/options"
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "equipmentRestriction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "excludeCategories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "corps_a_corps",
+              "tir",
+              "poudre_noire",
+              "armure",
+              "divers"
+            ]
+          }
+        },
+        "excludeItems": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "required": [
+        "list",
+        "min"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "list": {
+          "$ref": "#/$defs/id",
+          "description": "Clé de purchasableOptions."
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "requires",
+            "maxPerUnits",
+            "maxNotMoreThan"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "ratio": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "races": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}

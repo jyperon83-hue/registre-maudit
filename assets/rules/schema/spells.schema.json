@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "spells.schema.json",
+  "title": "Listes de sorts et prières",
+  "description": "assets/rules/common/spells.json. Chaque liste est une table D6 : le joueur lance son dé et saisit le résultat.",
+  "type": "object",
+  "required": ["schemaVersion", "source", "lists"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "note": { "type": "string" },
+    "lists": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "isPrayer", "spells"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "isPrayer": { "type": "boolean" },
+          "spells": {
+            "type": "array",
+            "minItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["d6", "id", "name", "difficulty"],
+              "additionalProperties": false,
+              "properties": {
+                "d6": { "type": "integer", "minimum": 1, "maximum": 6 },
+                "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+                "name": { "type": "string", "minLength": 1 },
+                "difficulty": { "type": ["integer", "null"], "minimum": 2, "maximum": 12 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

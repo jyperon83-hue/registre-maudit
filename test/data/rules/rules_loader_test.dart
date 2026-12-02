@@ -1,0 +1,259 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordheim_app/data/rules/rules_loader.dart';
+import 'package:mordheim_app/domain/models/rules/warband_def.dart';
+
+import '../../support/rules_sources.dart';
+
+/// Les 15 listes de la V1 : 13 bandes Core + 1a, dont 3 variantes de
+/// Mercenaires (SPEC §3.1).
+const v1Warbands = {
+  'mercenaires_reikland',
+  'mercenaires_middenheim',
+  'mercenaires_marienburg',
+  'culte_des_possedes',
+  'soeurs_de_sigmar',
+  'skaven_eshin',
+  'morts_vivants',
+  'chasseurs_de_sorcieres',
+  'averlanders',
+  'hommes_betes_pillards',
+  'carnaval_du_chaos',
+  'chasseurs_de_tresors_nains',
+  'kislevites',
+  'horde_orque',
+  'ostlanders',
+};
+
+/// Charge [source] et renvoie les messages d'erreur (échoue si le chargement
+/// réussit).
+Future<List<String>> loadErrors(MemoryRulesSource source) async {
+  try {
+    await RulesLoader(source).load();
+  } on RulesLoadException catch (e) {
+    return e.errors.map((e) => e.toString()).toList();
+  }
+  fail('le chargement aurait dû échouer');
+}
+
+void main() {
+  late MemoryRulesSource source;
+  setUp(() => source = MemoryRulesSource.real());
+
+  group('données réelles', () {
+    test('les 15 listes V1 (13 bandes Core + 1a) se chargent sans erreur', () async {
+      final catalog = await RulesLoader(source).load();
+      expect(catalog.warbands.map((w) => w.id).toSet(), v1Warbands);
+      expect(catalog.warbands.every((w) => w.grade == Grade.core || w.grade == Grade.g1a), isTrue);
+      expect(catalog.warbands.map((w) => w.family).whereType<String>().toSet(), {'mercenaires'});
+    });
+
+    test('catalogues communs chargés et références résolues', () async {
+      final catalog = await RulesLoader(source).load();
+      expect(catalog.equipment, contains('dagger'));
+      expect(catalog.skillLists.keys, containsAll(['combat', 'shooting', 'academic', 'strength', 'speed']));
+      expect(catalog.spellLists['horned_rat']!.forRoll(1)!.id, 'warpfire');
+      expect(catalog.progression.heroAdvanceTable, isNotEmpty);
+
+      final eshin = catalog.warband('skaven_eshin')!;
+      expect(catalog.skillList(eshin, 'skaven_special')!.name, 'Compétences Skaven');
+      expect(catalog.skillList(eshin, 'combat')!.name, 'Combat');
+      expect(catalog.skillList(eshin, 'inconnue'), isNull);
+      for (final warband in catalog.warbands) {
+        for (final w in warband.allWarriors) {
+          expect(catalog.progression.racialMaximums, contains(w.race), reason: '${warband.id}/${w.id}');
+          for (final list in w.skillLists) {
+            expect(catalog.skillList(warband, list), isNotNull, reason: '${warband.id}/${w.id}/$list');
+          }
+        }
+      }
+    });
+
+    test('une bande désactivée dans l\'index n\'est pas chargée', () async {
+      source.editJson('index.json', (j) => ((j['warbands']! as List).first as Map)['enabled'] = false);
+      source.files.remove('warbands/mercenaires_reikland.json');
+      final catalog = await RulesLoader(source).load();
+      expect(catalog.warband('mercenaires_reikland'), isNull);
+      expect(catalog.warbands, hasLength(14));
+    });
+  });
+
+  group('fichier invalide : erreur lisible', () {
+    test('JSON mal formé : ligne et colonne', () async {
+      source.files['warbands/skaven_eshin.json'] = '{\n  "id": "skaven_eshin",\n  "name": oups\n}';
+      final errors = await loadErrors(source);
+      expect(errors, hasLength(1));
+      expect(errors.single, startsWith('warbands/skaven_eshin.json : JSON invalide (ligne 3, colonne 11)'));
+    });
+
+    test('fichier de bande absent', () async {
+      source.files.remove('warbands/kislevites.json');
+      expect(await loadErrors(source), ['warbands/kislevites.json : fichier introuvable']);
+    });
+
+    test('mauvais type, champ manquant et champ inconnu, tous signalés', () async {
+      source.editJson('warbands/skaven_eshin.json', (j) {
+        final hero = (j['heroes']! as List).first as Map<String, Object?>;
+        hero['cost'] = '60';
+        hero.remove('race');
+        hero['coust'] = 60;
+      });
+      expect(
+        await loadErrors(source),
+        unorderedEquals([
+          'warbands/skaven_eshin.json, heroes[0].cost : type attendu : entier, reçu : texte « 60 »',
+          'warbands/skaven_eshin.json, heroes[0] : champ obligatoire manquant : « race »',
+          'warbands/skaven_eshin.json, heroes[0] : champ inconnu : « coust »',
+        ]),
+      );
+    });
+
+    test('erreurs de plusieurs fichiers collectées ensemble', () async {
+      source.editJson('warbands/averlanders.json', (j) => j['grade'] = 'officiel');
+      source.editJson('common/equipment.json', (j) => ((j['items']! as List).first as Map)['category'] = 'magie');
+      final errors = await loadErrors(source);
+      expect(errors, hasLength(2));
+      expect(errors, contains(startsWith('warbands/averlanders.json, grade : valeur « officiel » non autorisée')));
+      expect(errors, contains(startsWith('common/equipment.json, items[0].category : valeur « magie » non autorisée')));
+    });
+
+    test('objet d\'équipement inconnu', () async {
+      source.editJson('warbands/skaven_eshin.json', (j) {
+        final list = (j['equipmentLists']! as Map)['heros_eshin'] as Map;
+        ((list['items']! as List).first as Map)['item'] = 'laser';
+      });
+      expect(await loadErrors(source), [
+        'warbands/skaven_eshin.json, equipmentLists.heros_eshin.items[0].item : '
+            'objet inconnu dans common/equipment.json : « laser »',
+      ]);
+    });
+
+    test('références croisées inconnues (liste, compétences, sorts, race, guerrier)', () async {
+      source.editJson('warbands/skaven_eshin.json', (j) {
+        final heroes = (j['heroes']! as List).cast<Map<String, Object?>>();
+        heroes[0]['equipmentList'] = 'absente';
+        heroes[0]['skillLists'] = ['combat', 'cuisine'];
+        heroes[0]['race'] = 'martien';
+        heroes[2]['spellList'] = 'necromancy';
+        j['maxWarriorsModifiers'] = [
+          {'ifHas': 'dragon', 'add': 1},
+        ];
+      });
+      final errors = await loadErrors(source);
+      expect(
+        errors,
+        unorderedEquals([
+          contains('heroes[0].equipmentList : liste d\'équipement inconnue : « absente »'),
+          contains('heroes[0].skillLists : liste de compétences inconnue : « cuisine »'),
+          contains('heroes[0].race : race inconnue'),
+          contains('heroes[2].spellList : liste de sorts « necromancy » absente de « spellLists »'),
+          contains('maxWarriorsModifiers[0].ifHas : guerrier inconnu dans cette bande : « dragon »'),
+        ]),
+      );
+    });
+
+    test('chef manquant ou en double', () async {
+      source.editJson('warbands/skaven_eshin.json', (j) {
+        ((j['heroes']! as List).first as Map)['isLeader'] = false;
+      });
+      expect(await loadErrors(source), [
+        'warbands/skaven_eshin.json, heroes : il faut exactement un type de Héros chef (isLeader), trouvé : 0',
+      ]);
+    });
+
+    test('identifiant de guerrier en double et min > max', () async {
+      source.editJson('warbands/skaven_eshin.json', (j) {
+        final heroes = (j['heroes']! as List).cast<Map<String, Object?>>();
+        heroes[1]['id'] = 'assassin_adept';
+        heroes[3]['min'] = 3;
+        j['minWarriors'] = 30;
+      });
+      final errors = await loadErrors(source);
+      expect(
+        errors,
+        unorderedEquals([
+          contains('identifiant en double : « assassin_adept »'),
+          contains('heroes[3] : min (3) supérieur à max (2)'),
+          contains('minWarriors : effectif minimum (30) supérieur au maximum (20)'),
+        ]),
+      );
+    });
+
+    test('index incohérent avec le fichier de bande', () async {
+      source.editJson('index.json', (j) => ((j['warbands']! as List).first as Map)['grade'] = '1a');
+      expect(await loadErrors(source), [
+        'index.json, warbands[0].grade : « grade » vaut « 1a » ici mais « core » dans warbands/mercenaires_reikland.json',
+      ]);
+    });
+
+    test('table de progression avec un trou et un chevauchement', () async {
+      source.editJson('common/progression.json', (j) {
+        final rows = (j['heroAdvanceTable']! as List).cast<Map<String, Object?>>();
+        rows.first['max'] = 6; // 2-6 chevauche la ligne 6
+        rows.last['min'] = 11; // 10 n'est plus couvert
+      });
+      final errors = await loadErrors(source);
+      expect(
+        errors,
+        unorderedEquals([
+          contains('heroAdvanceTable[1] : le résultat 6 est couvert deux fois'),
+          contains('heroAdvanceTable : résultat(s) non couvert(s) : 10'),
+        ]),
+      );
+    });
+
+    test('seuils non croissants, tranche d\'outsider discontinue', () async {
+      source.editJson('common/progression.json', (j) {
+        j['henchmenThresholds'] = [2, 9, 5, 14];
+        ((j['underdogBonus']! as List)[1] as Map)['min'] = 60;
+      });
+      final errors = await loadErrors(source);
+      expect(errors, contains(contains('henchmenThresholds[2] : les seuils doivent être strictement croissants')));
+      expect(
+        errors,
+        contains(contains('underdogBonus[1].min : les tranches doivent se suivre sans trou (min attendu : 51)')),
+      );
+    });
+
+    test('table de sorts incomplète', () async {
+      source.editJson('common/spells.json', (j) {
+        final spells = ((j['lists']! as Map)['horned_rat'] as Map)['spells'] as List;
+        (spells.last as Map)['d6'] = 1;
+        (spells.last as Map)['id'] = 'autre';
+      });
+      expect(await loadErrors(source), [
+        contains('lists.horned_rat.spells : la table D6 doit couvrir 1 à 6 une seule fois (reçu : 1, 1, 2, 3, 4, 5)'),
+      ]);
+    });
+
+    test('prix absent sans multiplicateur', () async {
+      source.editJson('warbands/chasseurs_de_tresors_nains.json', (j) {
+        for (final list in (j['equipmentLists']! as Map).values) {
+          for (final item in ((list as Map)['items']! as List).cast<Map<String, Object?>>()) {
+            item.remove('costMultiplier');
+          }
+        }
+      });
+      expect(await loadErrors(source), [contains('prix absent : renseigner « cost » ou « costMultiplier »')]);
+    });
+
+    test('caractéristique manquante dans un profil non composite', () async {
+      source.editJson('warbands/skaven_eshin.json', (j) {
+        (((j['heroes']! as List).first as Map)['profile'] as Map).remove('Ld');
+      });
+      expect(await loadErrors(source), [
+        'warbands/skaven_eshin.json, heroes[0].profile : caractéristique manquante : « Ld »',
+      ]);
+    });
+
+    test('contrainte incomplète', () async {
+      source.editJson('warbands/kislevites.json', (j) {
+        for (final h in (j['henchmen']! as List).cast<Map<String, Object?>>()) {
+          for (final c in (h['constraints'] as List? ?? const []).cast<Map<String, Object?>>()) {
+            c.remove('unit');
+          }
+        }
+      });
+      expect(await loadErrors(source), [contains('la contrainte « requires » exige le champ « unit »')]);
+    });
+  });
+}

@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "progression.schema.json",
+  "title": "Progression et valeur de bande",
+  "description": "assets/rules/common/progression.json : seuils d'XP, tables de progression (résultat des dés saisi par le joueur), maximums raciaux, bonus d'outsider, valeur de bande.",
+  "type": "object",
+  "required": ["schemaVersion", "source", "heroThresholds", "henchmenThresholds", "survivalXp", "heroAdvanceTable", "henchmanAdvanceTable", "henchmanMaxIncreasePerStat", "ladsGotTalent", "statCapRule", "underdogBonus", "warbandRating", "characteristics", "racialMaximums"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "_note": { "type": "string" },
+    "heroThresholds": { "$ref": "#/$defs/thresholds" },
+    "henchmenThresholds": { "$ref": "#/$defs/thresholds" },
+    "survivalXp": { "type": "integer", "minimum": 0 },
+    "heroAdvanceTable": { "$ref": "#/$defs/advanceTable" },
+    "henchmanAdvanceTable": { "$ref": "#/$defs/advanceTable" },
+    "henchmanMaxIncreasePerStat": { "type": "integer", "minimum": 1 },
+    "ladsGotTalent": {
+      "type": "object",
+      "required": ["maxHeroes", "skillListsToChoose", "immediateHeroAdvance", "rerollIfMaxHeroes"],
+      "additionalProperties": false,
+      "properties": {
+        "maxHeroes": { "type": "integer", "minimum": 1 },
+        "skillListsToChoose": { "type": "integer", "minimum": 1 },
+        "immediateHeroAdvance": { "type": "boolean" },
+        "rerollIfMaxHeroes": { "type": "boolean" }
+      }
+    },
+    "statCapRule": { "type": "string", "minLength": 1 },
+    "underdogBonus": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["min", "max", "xp"],
+        "additionalProperties": false,
+        "properties": {
+          "min": { "type": "integer", "minimum": 0 },
+          "max": { "type": ["integer", "null"], "minimum": 0 },
+          "xp": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "warbandRating": {
+      "type": "object",
+      "required": ["pointsPerWarrior", "pointsPerLargeCreature", "plusTotalXp"],
+      "additionalProperties": false,
+      "properties": {
+        "pointsPerWarrior": { "type": "integer", "minimum": 0 },
+        "pointsPerLargeCreature": { "type": "integer", "minimum": 0 },
+        "plusTotalXp": { "type": "boolean" }
+      }
+    },
+    "characteristics": {
+      "type": "object",
+      "required": ["M", "WS", "BS", "S", "T", "W", "I", "A", "Ld"],
+      "additionalProperties": false,
+      "properties": {
+        "M": { "type": "string" }, "WS": { "type": "string" }, "BS": { "type": "string" },
+        "S": { "type": "string" }, "T": { "type": "string" }, "W": { "type": "string" },
+        "I": { "type": "string" }, "A": { "type": "string" }, "Ld": { "type": "string" }
+      }
+    },
+    "racialMaximums": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "M", "WS", "BS", "S", "T", "W", "I", "A", "Ld"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "M": { "$ref": "#/$defs/max" }, "WS": { "$ref": "#/$defs/max" }, "BS": { "$ref": "#/$defs/max" },
+          "S": { "$ref": "#/$defs/max" }, "T": { "$ref": "#/$defs/max" }, "W": { "$ref": "#/$defs/max" },
+          "I": { "$ref": "#/$defs/max" }, "A": { "$ref": "#/$defs/max" }, "Ld": { "$ref": "#/$defs/max" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "max": { "type": "integer", "minimum": 0, "maximum": 10 },
+    "statKey": { "enum": ["M", "WS", "BS", "S", "T", "W", "I", "A", "Ld"] },
+    "thresholds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "integer", "minimum": 1 } },
+    "advanceTable": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Lignes de la table 2D6. Les plages min-max doivent couvrir 2 à 12 sans trou ni chevauchement (contrôlé au chargement).",
+      "items": {
+        "type": "object",
+        "required": ["min", "max", "result", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "min": { "type": "integer", "minimum": 2, "maximum": 12 },
+          "max": { "type": "integer", "minimum": 2, "maximum": 12 },
+          "result": { "enum": ["new_skill", "stat", "choice", "split", "lads_got_talent"] },
+          "label": { "type": "string", "minLength": 1 },
+          "stat": { "$ref": "#/$defs/statKey" },
+          "choices": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/statKey" } },
+          "split": {
+            "type": "array",
+            "minItems": 2,
+            "description": "Second jet D6 : chaque plage donne une caractéristique.",
+            "items": {
+              "type": "object",
+              "required": ["min", "max", "stat"],
+              "additionalProperties": false,
+              "properties": {
+                "min": { "type": "integer", "minimum": 1, "maximum": 6 },
+                "max": { "type": "integer", "minimum": 1, "maximum": 6 },
+                "stat": { "$ref": "#/$defs/statKey" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
