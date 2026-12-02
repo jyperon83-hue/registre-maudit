@@ -14,6 +14,7 @@
 
 ## Interdits
 - **Aucun lancer de dés virtuel** : le joueur saisit toujours le résultat de ses propres dés.
+- **Pas de calcul de progression** : l'application ne détecte pas les seuils d'XP et n'applique pas les tables de progression. Le joueur saisit lui-même le gain obtenu (ex. +1 A, une compétence, un sort) ; un dépassement de maximum racial donne un avertissement non bloquant.
 - Pas de séquence post-bataille complète : pas de blessures, d'exploration ni de vente de malepierre.
 - Ne jamais inventer une valeur de règle (coût, profil, limite, seuil) : si une donnée manque, la signaler et laisser un `TODO` explicite.
 - Aucun logo, illustration, police ou texte d'ambiance Games Workshop dans l'application.

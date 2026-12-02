@@ -177,9 +177,9 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 
 | Champ | Description |
 | --- | --- |
-| `heroThresholds[]`, `henchmenThresholds[]` | Seuils d'XP, strictement croissants. **À confirmer** contre le livre de règles (SPEC §7). |
+| `heroThresholds[]`, `henchmenThresholds[]` | Seuils d'XP, strictement croissants. Non utilisés en V1 : le joueur suit lui-même les seuils (SPEC §2.3). |
 | `survivalXp` | XP de survie (+1). |
-| `heroAdvanceTable[]`, `henchmanAdvanceTable[]` | Tables 2D6. Ligne : `{min, max, result, label, stat?, choices?, split?}`. Les plages couvrent 2 à 12 sans trou ni chevauchement. |
+| `heroAdvanceTable[]`, `henchmanAdvanceTable[]` | Tables 2D6, non utilisées en V1 (gains saisis par le joueur). Ligne : `{min, max, result, label, stat?, choices?, split?}`. Les plages couvrent 2 à 12 sans trou ni chevauchement. |
 | `result` | `new_skill`, `stat` (exige `stat`), `choice` (exige `choices[]`), `split` (exige `split[]` : second jet D6, plages 1 à 6 → caractéristique), `lads_got_talent`. |
 | `henchmanMaxIncreasePerStat` | Un homme de main ne gagne qu'une fois +1 par caractéristique. |
 | `ladsGotTalent` | `{maxHeroes, skillListsToChoose, immediateHeroAdvance, rerollIfMaxHeroes}`. |
@@ -201,7 +201,6 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 
 ## Points à confirmer
 
-- Seuils d'XP des Héros et des hommes de main (`progression.json`).
 - Rareté non renseignée (`rarity: null`) pour certains objets divers : `blessed_water`, `holy_relic`, `hunting_arrows`, `squig_prodder`, `mad_cap_mushrooms`.
 - Valeurs signalées comme incertaines par la source pour les Nains (voir `notes` dans `chasseurs_de_tresors_nains.json`).
 - Statut de grande créature du Char de la peste, non précisé par la source (voir `notes` du guerrier dans `carnaval_du_chaos.json`).

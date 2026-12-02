@@ -43,26 +43,15 @@ Chaque figurine a un profil à 9 caractéristiques : M, CC, CT, F, E, PV, I, A, 
 
 ### 2.3 Expérience et progression
 
-- +1 XP pour chaque survivant d'une bataille, plus les XP du scénario (chef vainqueur, ennemis mis hors de combat…).
-- Seuils de progression Héros : 2, 4, 6, 8, 11, 14, 17, 20, 24, 28, 32, 36, 41, 46, 51, 57, 63, 69, 76, 83, 90 (maximum).
-- Seuils de progression Hommes de main : 2, 5, 9, 14 (maximum).
-- Les seuils sont à confirmer contre la feuille de bande officielle lors de la saisie des données.
-- Bonus d'outsider selon l'écart de valeur de bande : 0-50 → 0 ; 51-75 → +1 ; 76-100 → +2 ; 101-150 → +3 ; 151-300 → +4 ; 301+ → +5 XP.
+- +1 XP pour chaque survivant d'une bataille, plus les XP du scénario (chef vainqueur, ennemis mis hors de combat…). Le joueur saisit le total gagné ; l'application propose +1 de survie par défaut.
+- **Progression saisie par le joueur (décision du 2 décembre 2026).** Le joueur suit lui-même les seuils d'XP, lance ses dés et consulte la table de progression du livre de règles. Il saisit ensuite le résultat dans l'application :
+  - soit un gain de caractéristique (ex. un Nain obtient +1 A : le joueur saisit +1 en A) ;
+  - soit une nouvelle compétence ou un nouveau sort, choisi dans les listes autorisées pour ce guerrier.
+- L'application ne détecte pas les seuils et n'applique pas les tables de progression. Elle enregistre chaque gain, recalcule le profil courant (profil de base + gains) et la valeur de bande.
+- Un gain saisi pour un groupe d'hommes de main s'applique à tout le groupe.
+- Maximums raciaux : si un gain dépasse le maximum de la race, l'application affiche un avertissement mais n'empêche pas la saisie.
 
-| Jet 2D6 | Progression Héros | Progression Hommes de main |
-| --- | --- | --- |
-| 2 | Nouvelle compétence (ou sort) | +1 I |
-| 3-4 | Nouvelle compétence (ou sort) | +1 I |
-| 5 | Nouvelle compétence (ou sort) | +1 F |
-| 6 | +1 F (1-3) ou +1 A (4-6) | +1 CC ou +1 CT au choix |
-| 7 | +1 CC ou +1 CT au choix | +1 CC ou +1 CT au choix |
-| 8 | +1 I (1-3) ou +1 Cd (4-6) | +1 A |
-| 9 | +1 PV (1-3) ou +1 E (4-6) | +1 Cd |
-| 10-12 | Nouvelle compétence (ou sort) | « Le gars a du talent » : un membre devient Héros |
-
-Un homme de main ne gagne qu'une fois +1 par caractéristique, et tout le groupe progresse ensemble. Une caractéristique déjà au maximum racial impose de prendre l'autre option ou de relancer.
-
-L'application ne lance aucun dé : le joueur lance ses vrais dés et saisit le résultat (2D6, puis D6 si la table le demande). L'application applique ensuite le résultat correspondant.
+L'application ne lance aucun dé.
 
 ### 2.4 Séquence post-bataille
 
@@ -164,12 +153,12 @@ La V1 couvre exclusivement deux usages : créer une bande conforme aux règles, 
 | F05 | Équiper | Liste d'équipement propre au type de guerrier ; contrôle 2 armes de mêlée + dague gratuite, 2 armes de tir ; coût multiplié par la taille du groupe | V1 |
 | F06 | Validation de la bande | Contrôle en temps réel : 1 chef, 3 figurines minimum, effectif maximum, 6 Héros maximum, trésor jamais négatif ; message clair pour chaque erreur | V1 |
 | F07 | Fiche guerrier | Profil courant (M, CC, CT, F, E, PV, I, A, Cd), XP, équipement, compétences, sorts, règles spéciales, statut (actif ou retiré) | V1 |
-| F08 | Saisie de l'expérience | Après une partie, saisie des XP gagnés par chaque Héros et groupe ; +1 de survie proposé par défaut, valeur modifiable ; saisie rattachée à une partie de campagne | V1 |
-| F09 | Progression | Détection des seuils franchis ; saisie du résultat des dés du joueur ; application de la table Héros ou Hommes de main ; respect des maximums raciaux | V1 |
-| F10 | « Le gars a du talent » | Promotion d'un homme de main en Héros (si moins de 6 Héros), choix de 2 listes de compétences, progression immédiate | V1 |
-| F11 | Compétences et sorts | Choix d'une compétence dans les listes autorisées pour ce Héros ; choix du sort selon le résultat du dé saisi par le joueur | V1 |
+| F08 | Saisie de l'expérience | Après une partie, saisie des XP gagnés par chaque Héros et groupe ; +1 de survie proposé par défaut, valeur modifiable ; saisie rattachée à une partie de campagne. Les seuils de progression sont suivis par le joueur, pas par l'application | V1 |
+| F09 | Progression | Saisie manuelle d'un gain de caractéristique (ex. +1 A) par le joueur, pour un Héros ou tout un groupe d'hommes de main ; profil courant recalculé ; avertissement non bloquant si un maximum racial est dépassé | V1 |
+| F10 | « Le gars a du talent » | Promotion manuelle, à l'initiative du joueur, d'un homme de main en Héros (si moins de 6 Héros) ; choix de 2 listes de compétences | V1 |
+| F11 | Compétences et sorts | Saisie par le joueur d'une nouvelle compétence, choisie dans les listes autorisées pour ce Héros, ou d'un nouveau sort de sa liste | V1 |
 | F12 | Valeur de bande | Recalcul automatique : 5 par guerrier, 20 par grande créature, plus les XP | V1 |
-| F13 | Historique de progression | Journal par guerrier : XP gagnés, seuils franchis, progressions obtenues, avec date et partie ; dernière opération annulable | V1 |
+| F13 | Historique de progression | Journal par guerrier : XP gagnés, gains de caractéristiques, compétences et sorts obtenus, avec date et partie ; dernière opération annulable | V1 |
 | F14 | Campagnes | Créer une campagne (nom, date de début, notes), y inscrire plusieurs bandes de départ, en ajouter ou en retirer en cours de campagne | V1 |
 | F15 | Parties de campagne | Enregistrer une partie : numéro, date, bandes engagées, vainqueur facultatif ; elle sert de repère temporel à la saisie d'XP (F08) | V1 |
 | F16 | État de la bande dans le temps | Instantané complet de la bande enregistré à sa création puis après chaque partie ; consultation de la bande « après la partie N », en lecture seule | V1 |
@@ -217,7 +206,7 @@ lib/
     widgets/
   l10n/           # textes FR
 assets/rules/
-  common/         # équipements, compétences, tables de progression, seuils d'XP
+  common/         # équipements, compétences, sorts, maximums raciaux, valeur de bande
   warbands/       # un fichier JSON par bande
 test/
   engine/         # tests unitaires du moteur
@@ -277,7 +266,7 @@ Les valeurs de l'exemple illustrent le format ; les valeurs de référence sont 
 | `warriors` | id, bande, type, nom, est Héros, groupe d'hommes de main, effectif du groupe, XP, statut (actif ou retiré) |
 | `warrior_items` | guerrier, objet, quantité |
 | `warrior_skills` | guerrier, compétence ou sort, partie d'acquisition |
-| `advances` | guerrier, partie, date, XP gagnés, seuil franchi, résultat des dés saisi, progression appliquée |
+| `advances` | guerrier, partie, date, XP gagnés, gain saisi (caractéristique et valeur, ou compétence, ou sort) |
 | `transactions` | bande, date, type (recrutement, achat d'équipement), montant, libellé |
 | `warband_snapshots` | bande, partie (0 = création), date, valeur de bande, état complet de la bande sérialisé en JSON |
 
@@ -301,7 +290,7 @@ Le développement avance en 6 lots courts. Chaque lot se termine par une version
 | L0 — Socle | Projet Flutter, structure de dossiers, `CLAUDE.md`, schéma JSON des bandes, chargement et validation des JSON existants | `flutter analyze` sans erreur ; les 13 bandes V1 se chargent ; un fichier invalide produit une erreur lisible |
 | L1 — Moteur de création | Calcul des coûts, limites Héros et hommes de main, équipement autorisé, validation de bande (Dart pur) | Tests unitaires : bande valide, chef manquant, 7 Héros, budget dépassé, arme hors liste, groupe de 6 refusés |
 | L2 — Écrans de création | F01 à F07 + persistance SQLite | Créer une bande Skaven de 500 co sur téléphone, fermer l'app, la retrouver intacte |
-| L3 — Expérience et progression | F08 à F13 : saisie d'XP, seuils, tables de progression, « Le gars a du talent », compétences, historique | Tests unitaires de chaque seuil et de chaque résultat des tables ; maximums raciaux respectés ; aucun dé lancé par l'application |
+| L3 — Expérience et progression | F08 à F13 : saisie d'XP, saisie manuelle des gains de caractéristiques, compétences et sorts, « Le gars a du talent », historique | Tests unitaires : un gain saisi (ex. +1 A) modifie le profil courant d'un Héros et de tout un groupe ; avertissement au-delà du maximum racial ; compétence hors des listes autorisées refusée ; annulation de la dernière opération ; aucun dé lancé par l'application |
 | L4 — Campagnes et historique | F14 à F17 : campagnes, parties, instantanés, tableau de campagne | Campagne de 4 bandes sur 5 parties : l'état de chaque bande après la partie 2 est consultable et identique à ce qu'il était ; le graphique montre 6 points par bande (création + 5 parties) |
 | L5 — Export et sauvegarde | F18 et F19 : PDF, import/export JSON d'une bande ou d'une campagne | Export d'une campagne puis import sur un autre téléphone : bandes, parties et instantanés identiques ; PDF lisible sur une page A4 |
 | L6 — Publication | Icône, nom, mention « non officielle », politique de confidentialité, build signé, fiche Play Store | Build release installé en test interne Play Console |
@@ -326,13 +315,14 @@ Les fonctions hors périmètre (section 4) et les bandes des grades 1b à 2a fer
 
 ## 7. Points ouverts
 
-Sept décisions sont prises ; les autres points restent à trancher avant ou pendant le lot L0.
+Huit décisions sont prises ; les autres points restent à trancher avant ou pendant le lot L0.
 
 **Décisions prises**
 
 | Sujet | Décision |
 | --- | --- |
 | Périmètre fonctionnel | Exclusivement la création de bande et la progression en expérience. Aucun lancer de dés virtuel, pas de vente de malepierre ni de séquence post-bataille complète. |
+| Progression | Saisie manuelle (2 décembre 2026) : le joueur suit les seuils d'XP et lance les dés ; il saisit le gain obtenu (caractéristique, compétence ou sort). L'application ne détecte pas les seuils et n'applique pas les tables de progression. |
 | Campagnes et historique | Les bandes et leur évolution sont sauvegardées dans le temps (un instantané par partie). Une campagne regroupe plusieurs bandes de départ. |
 | Périmètre des bandes | V1 limitée aux 13 bandes Core + 1a (15 listes avec les variantes de Mercenaires). Les autres bandes déjà saisies restent dans le dépôt mais ne sont pas activées en V1. |
 | Sources des bandes | Aucun nouveau document source : Claude Code part des fichiers JSON existants. Les Ostermarkers (grade 1b) sont hors périmètre. |
@@ -364,4 +354,4 @@ Ces mesures réduisent le risque sans l'éliminer. Je ne suis pas juriste ; les 
 - [ ] Campagne sur un seul téléphone (l'organisateur gère toutes les bandes) ou bandes réparties sur les téléphones des joueurs ? La V1 propose le premier cas, plus l'échange de bandes par fichier JSON (F19) ; le second cas exige une synchronisation.
 - [ ] Synchronisation entre téléphones (version ultérieure) : faut-il un back-end (Firebase, Supabase) ou un simple partage de fichiers JSON suffit-il ?
 - [ ] Nom de l'application sur le Play Store : avec ou sans le mot « Mordheim » (marque GW, plus visible lors d'une recherche mais plus exposé) ?
-- [ ] Seuils d'XP et règles des variantes de Mercenaires : confirmer contre le livre de règles.
+- [ ] Règles des variantes de Mercenaires : confirmer contre le livre de règles.
