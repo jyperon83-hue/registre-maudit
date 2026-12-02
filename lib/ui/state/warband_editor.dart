@@ -1,0 +1,89 @@
+// Édition d'une bande : applique les actions du moteur, enregistre chaque
+// changement et garde l'historique pour « annuler la dernière opération »
+// (SPEC §4, règles d'ergonomie).
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../data/db/db_providers.dart';
+import '../../data/rules/rules_providers.dart';
+import '../../domain/engine/creation_actions.dart';
+import '../../domain/engine/creation_engine.dart';
+import '../../domain/engine/rule_violation.dart';
+import '../../domain/models/warband/warband_state.dart';
+
+/// Moteur de création. À n'utiliser qu'une fois les règles chargées (l'écran
+/// d'accueil attend leur chargement).
+final creationEngineProvider = Provider<CreationEngine>(
+  (ref) => CreationEngine(ref.watch(rulesCatalogProvider).requireValue),
+);
+
+/// Une opération annulable : l'état d'avant et son libellé.
+typedef UndoEntry = ({WarbandState before, String label});
+
+class EditorState {
+  const EditorState({required this.state, this.history = const []});
+
+  final WarbandState state;
+
+  /// Opérations annulables, la plus récente en dernier. L'historique ne dure
+  /// que le temps de la session.
+  final List<UndoEntry> history;
+
+  String? get lastOperation => history.isEmpty ? null : history.last.label;
+}
+
+final warbandEditorProvider = AsyncNotifierProvider.family<WarbandEditor, EditorState, String>(
+  WarbandEditor.new,
+  retry: (_, _) => null,
+);
+
+class WarbandEditor extends AsyncNotifier<EditorState> {
+  WarbandEditor(this.warbandId);
+
+  final String warbandId;
+
+  /// Nombre d'opérations annulables conservées.
+  static const maxHistory = 50;
+
+  @override
+  Future<EditorState> build() async {
+    final stored = await ref.watch(warbandRepositoryProvider).load(warbandId);
+    if (stored == null) throw StateError('Bande introuvable');
+    return EditorState(state: stored.state);
+  }
+
+  CreationEngine get _engine => ref.read(creationEngineProvider);
+
+  /// Applique [action] ; renvoie les règles enfreintes si elle est refusée
+  /// (rien n'est alors modifié).
+  Future<List<RuleViolation>> apply(CreationAction action, String label) async {
+    final current = state.requireValue;
+    switch (_engine.apply(current.state, action)) {
+      case Rejected(:final violations):
+        return violations;
+      case Accepted(state: final next):
+        await _commit(next, [...current.history, (before: current.state, label: label)]);
+        return const [];
+    }
+  }
+
+  /// Modification sans règle de jeu (ex. renommer).
+  Future<void> edit(WarbandState Function(WarbandState) change, String label) async {
+    final current = state.requireValue;
+    await _commit(change(current.state), [...current.history, (before: current.state, label: label)]);
+  }
+
+  /// Annule la dernière opération.
+  Future<void> undo() async {
+    final current = state.requireValue;
+    if (current.history.isEmpty) return;
+    await _commit(current.history.last.before, current.history.sublist(0, current.history.length - 1));
+  }
+
+  Future<void> _commit(WarbandState next, List<UndoEntry> history) async {
+    // Enregistrer d'abord : l'écran ne montre que ce qui est sauvegardé.
+    await ref.read(warbandRepositoryProvider).save(warbandId, next);
+    final trimmed = history.length > maxHistory ? history.sublist(history.length - maxHistory) : history;
+    state = AsyncData(EditorState(state: next, history: trimmed));
+  }
+}

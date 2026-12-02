@@ -1,0 +1,115 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../data/db/db_providers.dart';
+import '../../data/ids.dart';
+import '../../data/rules/rules_providers.dart';
+import '../../domain/engine/creation_engine.dart';
+import '../../domain/models/rules/warband_def.dart';
+import '../../l10n/strings.dart';
+import '../state/warband_editor.dart';
+
+/// Créer une bande (F02) : type, nom, budget de départ proposé selon la bande.
+/// Renvoie l'id de la bande créée.
+class CreateWarbandScreen extends ConsumerStatefulWidget {
+  const CreateWarbandScreen({super.key});
+
+  @override
+  ConsumerState<CreateWarbandScreen> createState() => _CreateWarbandScreenState();
+}
+
+class _CreateWarbandScreenState extends ConsumerState<CreateWarbandScreen> {
+  final _form = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _gold = TextEditingController();
+  WarbandDef? _type;
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _gold.dispose();
+    super.dispose();
+  }
+
+  void _selectType(WarbandDef type) {
+    setState(() {
+      _type = type;
+      // Budget proposé selon la bande (ex. 600 co pour Marienburg).
+      _gold.text = '${type.startingGold}';
+    });
+  }
+
+  Future<void> _create() async {
+    if (_type == null || !_form.currentState!.validate()) return;
+    setState(() => _saving = true);
+    final result = ref
+        .read(creationEngineProvider)
+        .createWarband(typeId: _type!.id, name: _name.text.trim(), startingGold: int.parse(_gold.text));
+    if (result case Accepted(:final state)) {
+      final id = newId();
+      await ref.read(warbandRepositoryProvider).create(id, state);
+      if (mounted) Navigator.pop(context, id);
+    } else {
+      setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final catalog = ref.watch(rulesCatalogProvider).requireValue;
+    return Scaffold(
+      appBar: AppBar(title: const Text(Strings.newWarband)),
+      body: Form(
+        key: _form,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            DropdownButtonFormField<WarbandDef>(
+              initialValue: _type,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: Strings.warbandType),
+              items: [
+                for (final w in catalog.warbands)
+                  DropdownMenuItem(value: w, child: Text('${w.name}  ·  ${Strings.grade(w.grade.label)}')),
+              ],
+              onChanged: (type) {
+                if (type != null) _selectType(type);
+              },
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _name,
+              decoration: const InputDecoration(labelText: Strings.warbandName),
+              textCapitalization: TextCapitalization.sentences,
+              validator: (v) => (v ?? '').trim().isEmpty ? Strings.nameRequired : null,
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _gold,
+              enabled: _type != null,
+              decoration: const InputDecoration(labelText: Strings.startingGold),
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              validator: (v) => int.tryParse(v ?? '') == null ? Strings.goldInvalid : null,
+            ),
+            if (_type != null) ...[
+              const SizedBox(height: 16),
+              Text(
+                '${_type!.source} · ${_type!.minWarriors} à ${_type!.maxWarriors} figurines',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+            const SizedBox(height: 32),
+            FilledButton.icon(
+              onPressed: _type == null || _saving ? null : _create,
+              icon: const Icon(Icons.check),
+              label: const Text(Strings.create),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

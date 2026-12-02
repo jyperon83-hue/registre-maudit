@@ -26,7 +26,8 @@
 - `lib/domain/engine/` : moteur de règles en Dart pur, sans dépendance à l'interface. Il prend un état et une action, et renvoie un nouvel état ou une liste d'erreurs.
 - Moteur de création (`creation_engine.dart`) : `apply(état, action)` renvoie `Accepted(nouvel état)` ou `Rejected(violations)`. Une action est refusée si elle introduit une règle enfreinte (limites, budget, équipement, contraintes) ; retirer quelque chose reste toujours possible. `validate(état)` donne toutes les erreurs de la bande (F06). Coûts, trésor (budget − dépenses) et valeur de bande sont **calculés**, jamais stockés dans `WarbandState`.
 - `lib/domain/models/warband/` : état de la bande du joueur (choix uniquement), sérialisable en JSON pour les instantanés.
-- `lib/data/db/` : base SQLite via `drift`.
+- `lib/data/db/` : base SQLite via `drift` (`app_database.dart`, `warband_repository.dart`). Une bande est enregistrée **en entier dans une transaction** à chaque action. Les ids de guerriers sont uniques dans toute la base (`newId()`). Tout changement de schéma : incrémenter `schemaVersion` et écrire une migration testée.
+- `lib/ui/state/warband_editor.dart` : contrôleur d'édition (Riverpod) : applique les actions du moteur, enregistre, garde l'historique d'annulation (le temps de la session).
 - `lib/ui/` : écrans et widgets Flutter, état géré avec Riverpod.
 - Le profil courant d'un guerrier est **calculé** (profil de base + progressions), jamais stocké en dur.
 - Un instantané de bande (`warband_snapshots`) n'est **jamais modifié** après son enregistrement.
@@ -44,6 +45,7 @@
 - Travailler **lot par lot** (L0 à L6, voir la section 6 de `docs/SPEC.md`). Ne pas commencer le lot suivant sans validation.
 - `flutter analyze` et `flutter test` doivent passer avant de déclarer un lot terminé.
 - Un commit par étape logique, avec un message explicite.
+- Tests d'interface : base `AppDatabase(NativeDatabase.memory())` (ou un fichier temporaire pour tester la persistance) injectée via `databaseProvider`. Ne pas utiliser `tester.pageBack()` (infobulle anglaise) : taper `find.byType(BackButton)`. Toute action qui dépense de l'or ou retire un guerrier passe par une confirmation, et `runAction` propose « Annuler ».
 - Tests de données : `test/support/rules_sources.dart` fournit une copie en mémoire des vraies règles, modifiable par test (`editJson`).
 - Commenter le code. Chaque règle de jeu implémentée cite sa source en commentaire, par exemple `// Livre de règles : table de progression des Héros`.
 - En fin de lot, présenter un résumé : ce qui est fait, ce qui reste, les écarts avec la spécification.
