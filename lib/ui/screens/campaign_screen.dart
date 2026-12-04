@@ -8,6 +8,8 @@ import '../../domain/engine/rule_violation.dart';
 import '../../domain/models/campaign/campaign.dart';
 import '../../l10n/strings.dart';
 import '../state/campaigns.dart';
+import '../state/export.dart';
+import '../widgets/backup_flow.dart';
 import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/rating_chart.dart';
@@ -71,6 +73,7 @@ class _CampaignView extends ConsumerWidget {
             onSelected: (choice) => _menu(context, ref, choice),
             itemBuilder: (_) => [
               const PopupMenuItem(value: 'edit', child: Text(Strings.editCampaign)),
+              const PopupMenuItem(value: 'export', child: Text(Strings.exportCampaign)),
               PopupMenuItem(value: 'status', child: Text(finished ? Strings.reopenCampaign : Strings.finishCampaign)),
               const PopupMenuItem(value: 'delete', child: Text(Strings.deleteCampaign)),
             ],
@@ -270,6 +273,8 @@ class _CampaignView extends ConsumerWidget {
           label: Strings.campaignNotes,
         );
         await actions.update(campaign.copyWith(name: name, notes: notes ?? campaign.notes));
+      case 'export':
+        await runExport(context, () => ref.read(exportActionsProvider).exportCampaign(campaign.id));
       case 'status':
         await actions.update(
           campaign.copyWith(

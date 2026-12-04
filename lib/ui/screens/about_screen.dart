@@ -23,6 +23,13 @@ class AboutScreen extends StatelessWidget {
             'Elle fonctionne entièrement hors ligne et ne lance jamais de dés : '
             'vous saisissez les résultats de vos propres dés.',
           ),
+          const SizedBox(height: 16),
+          // Licences des logiciels utilisés, dont la police du PDF (Roboto).
+          OutlinedButton.icon(
+            icon: const Icon(Icons.description_outlined),
+            label: const Text(Strings.licenses),
+            onPressed: () => showLicensePage(context: context, applicationName: Strings.appTitle),
+          ),
         ],
       ),
     );

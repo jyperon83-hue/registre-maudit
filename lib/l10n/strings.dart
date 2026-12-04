@@ -155,9 +155,36 @@ abstract final class Strings {
   static String campaignSummary(int warbands, int games) =>
       '$warbands bande${warbands > 1 ? 's' : ''} · $games partie${games > 1 ? 's' : ''}';
 
+  // Export et sauvegarde (F18, F19)
+  static const exportPdf = 'Feuille de bande (PDF)';
+  static const exportWarband = 'Sauvegarder la bande (fichier)';
+  static const exportCampaign = 'Sauvegarder la campagne (fichier)';
+  static const importFile = 'Importer une sauvegarde';
+  static const importAction = 'Importer';
+  static const importFailed = 'Import impossible';
+  static const exportFailed = 'Export impossible';
+  static const copySuffix = ' (copie)';
+  static const licenses = 'Licences des logiciels';
+  static String importTitle(String kind) => 'Importer : ${kind.toLowerCase()}';
+  static String importSummary({
+    required String title,
+    required int warbands,
+    required int games,
+    required int snapshots,
+    required bool campaign,
+    required bool asCopy,
+  }) => [
+    campaign
+        ? '« $title » : ${campaignSummary(warbands, games)}, $snapshots instantané${snapshots > 1 ? 's' : ''}.'
+        : '« $title ».',
+    if (asCopy) 'Elle existe déjà sur ce téléphone : elle sera importée comme copie, avec « (copie) » ajouté aux noms.',
+  ].join('\n\n');
+  static String imported(String title) => '« $title » importée.';
+
   // Dialogues
   static const cancel = 'Annuler';
   static const confirm = 'Confirmer';
+  static const ok = 'OK';
   static const recruit = 'Recruter';
   static const buy = 'Acheter';
   static const name = 'Nom';

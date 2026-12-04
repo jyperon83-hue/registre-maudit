@@ -107,7 +107,8 @@ class WarbandSnapshots extends Table {
 /// Un Héros ou un groupe d'hommes de main.
 ///
 /// L'id est unique dans toute la base (aléatoire, voir `newId`) : une bande
-/// importée (lot L5) devra recevoir de nouveaux ids de guerriers.
+/// déjà présente est importée comme copie, avec de nouveaux ids de guerriers
+/// (`BackupFile.withNewIds`, lot L5).
 @DataClassName('WarriorRow')
 class Warriors extends Table {
   TextColumn get id => text()();

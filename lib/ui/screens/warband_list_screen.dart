@@ -6,6 +6,7 @@ import '../../data/db/warband_repository.dart';
 import '../../data/rules/rules_providers.dart';
 import '../../l10n/strings.dart';
 import '../state/warband_editor.dart';
+import '../widgets/backup_flow.dart';
 import '../widgets/dialogs.dart';
 import '../state/campaigns.dart';
 import 'about_screen.dart';
@@ -23,6 +24,11 @@ class WarbandListScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text(Strings.myWarbands),
         actions: [
+          IconButton(
+            tooltip: Strings.importFile,
+            icon: const Icon(Icons.file_open_outlined),
+            onPressed: () => importBackup(context, ref),
+          ),
           IconButton(
             tooltip: Strings.about,
             icon: const Icon(Icons.info_outline),

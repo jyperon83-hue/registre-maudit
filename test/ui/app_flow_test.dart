@@ -13,11 +13,13 @@ import 'package:mordheim_app/domain/models/warband/warband_state.dart';
 import 'package:mordheim_app/data/rules/rules_providers.dart';
 import 'package:mordheim_app/l10n/strings.dart';
 import 'package:mordheim_app/ui/app.dart';
+import 'package:mordheim_app/ui/state/export.dart';
 
+import '../support/fake_files.dart';
 import '../support/rules_sources.dart';
 
 /// Lance l'application sur [db] et les vraies règles.
-Future<void> pumpApp(WidgetTester tester, AppDatabase db, {MemoryRulesSource? source}) async {
+Future<void> pumpApp(WidgetTester tester, AppDatabase db, {MemoryRulesSource? source, FileGateway? files}) async {
   // Téléphone de 6 pouces (SPEC §4) : 1080 × 2400 pixels, soit 393 × 873.
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.75;
@@ -30,6 +32,7 @@ Future<void> pumpApp(WidgetTester tester, AppDatabase db, {MemoryRulesSource? so
           ref.onDispose(db.close);
           return db;
         }),
+        fileGatewayProvider.overrideWithValue(files ?? FakeFiles()),
       ],
       child: const MordheimApp(),
     ),
@@ -337,6 +340,79 @@ void main() {
     Finder cell(String text) => find.descendant(of: find.byType(DataTable), matching: find.text(text));
     expect(cell('25'), findsNWidgets(3));
     expect(cell('27'), findsOneWidget);
+    await closeApp(tester);
+  });
+
+  testWidgets('critère L5 : feuille en PDF, sauvegarde de la bande et de la campagne, import', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    await WarbandRepository(db).create(
+      'a',
+      const WarbandState(
+        typeId: 'skaven_eshin',
+        name: 'Les Griffes',
+        startingGold: 500,
+        heroes: [WarriorState(id: 'a-chef', typeId: 'assassin_adept', startingXp: 20)],
+      ),
+    );
+    final files = FakeFiles();
+    await pumpApp(tester, db, files: files);
+
+    // F18 : la feuille de bande en PDF, partagée.
+    await tapText(tester, 'Les Griffes');
+    await tester.tap(find.byType(PopupMenuButton<String>));
+    await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      await tester.tap(find.text(Strings.exportPdf));
+      // Construction du PDF (police lue dans les assets).
+      for (var i = 0; i < 50 && files.shared.isEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+    });
+    await tester.pumpAndSettle();
+    final pdf = files.shared.single;
+    expect(pdf.name, 'les-griffes.pdf');
+    expect(pdf.mimeType, pdfMimeType);
+    expect(ascii.decode(pdf.bytes.sublist(0, 5)), '%PDF-');
+
+    // F19 : sauvegarde de la bande.
+    await tester.tap(find.byType(PopupMenuButton<String>));
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.exportWarband);
+    expect(files.shared.last.name, 'bande-les-griffes.json');
+    await goBack(tester);
+    await tester.pumpAndSettle();
+
+    // Import d'un fichier qui n'est pas une sauvegarde : message lisible.
+    files.toPick = utf8.encode('{"pas": "une sauvegarde"}');
+    await tester.tap(find.byTooltip(Strings.importFile));
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.importFailed), findsOneWidget);
+    expect(find.textContaining('pas une sauvegarde de cette application'), findsOneWidget);
+    await tapText(tester, Strings.ok);
+
+    // Import de la sauvegarde sur le même téléphone : une copie.
+    files.toPick = files.shared.last.bytes;
+    await tester.tap(find.byTooltip(Strings.importFile));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('importée comme copie'), findsOneWidget);
+    await tapText(tester, Strings.importAction);
+    expect(find.text(Strings.imported('Les Griffes (copie)')), findsOneWidget);
+    expect(find.text('Les Griffes (copie)'), findsOneWidget);
+    expect(find.text('Les Griffes'), findsOneWidget);
+
+    // Sauvegarde d'une campagne, depuis son menu.
+    await tester.pump(const Duration(seconds: 5)); // fin du message « importée »
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.campaigns);
+    await tapText(tester, Strings.newCampaign);
+    await tester.enterText(find.widgetWithText(TextFormField, Strings.campaignName), 'Hiver');
+    await tapText(tester, 'Les Griffes');
+    await tapText(tester, Strings.create);
+    await tester.tap(find.descendant(of: find.byType(AppBar), matching: find.byType(PopupMenuButton<String>)));
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.exportCampaign);
+    expect(files.shared.last.name, 'campagne-hiver.json');
+    expect(utf8.decode(files.shared.last.bytes), contains('"kind": "campaign"'));
     await closeApp(tester);
   });
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/strings.dart';
 import '../state/campaigns.dart';
+import '../widgets/backup_flow.dart';
 import 'campaign_screen.dart';
 import 'create_campaign_screen.dart';
 
@@ -14,7 +15,16 @@ class CampaignListScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final campaigns = ref.watch(campaignListProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text(Strings.campaigns)),
+      appBar: AppBar(
+        title: const Text(Strings.campaigns),
+        actions: [
+          IconButton(
+            tooltip: Strings.importFile,
+            icon: const Icon(Icons.file_open_outlined),
+            onPressed: () => importBackup(context, ref),
+          ),
+        ],
+      ),
       body: campaigns.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(child: Text('$error')),

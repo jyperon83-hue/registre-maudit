@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/db/db_providers.dart';
 import '../../data/rules/rules_providers.dart';
 import '../../domain/models/campaign/campaign.dart';
 import '../../domain/models/rules/warband_def.dart';
@@ -11,7 +12,10 @@ import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import 'experience_screen.dart';
 import 'recruit_screen.dart';
+import '../export/warband_pdf.dart';
 import '../state/campaigns.dart';
+import '../state/export.dart';
+import '../widgets/backup_flow.dart';
 import 'warband_history_screen.dart';
 import 'warrior_screen.dart';
 
@@ -67,6 +71,16 @@ class _WarbandView extends ConsumerWidget {
   final EditorState data;
   final WarbandSnapshot? snapshot;
 
+  /// Campagne de l'instantané, ou campagne actuelle de la bande, pour
+  /// l'en-tête du PDF.
+  String? _campaignName(WidgetRef ref, WarbandSnapshot? snapshot) {
+    final id =
+        snapshot?.campaignId ??
+        ref.read(warbandListProvider).value?.where((w) => w.id == warbandId).firstOrNull?.campaignId;
+    final campaigns = ref.read(campaignListProvider).value ?? const [];
+    return campaigns.where((c) => c.campaign.id == id).firstOrNull?.campaign.name;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final engine = ref.watch(creationEngineProvider);
@@ -119,6 +133,27 @@ class _WarbandView extends ConsumerWidget {
               },
             ),
           ],
+          // Export (F18, F19). Un instantané s'exporte en PDF seulement : la
+          // sauvegarde d'une bande porte sur son état courant.
+          PopupMenuButton<String>(
+            onSelected: (choice) => runExport(context, () async {
+              final export = ref.read(exportActionsProvider);
+              if (choice == 'backup') return export.exportWarband(warbandId);
+              await export.sharePdf(
+                WarbandSheet(
+                  state: state,
+                  date: snapshot?.date ?? DateTime.now(),
+                  rating: snapshot?.rating,
+                  gameNumber: snapshot?.gameNumber,
+                  campaignName: _campaignName(ref, snapshot),
+                ),
+              );
+            }),
+            itemBuilder: (_) => [
+              const PopupMenuItem(value: 'pdf', child: Text(Strings.exportPdf)),
+              if (!readOnly) const PopupMenuItem(value: 'backup', child: Text(Strings.exportWarband)),
+            ],
+          ),
         ],
       ),
       body: ListView(

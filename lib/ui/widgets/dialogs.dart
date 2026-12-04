@@ -80,3 +80,13 @@ void showRuleErrors(BuildContext context, List<Object> violations) {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(violations.join('\n'))));
 }
+
+/// Message à lire (plusieurs lignes possibles), avec un seul bouton.
+Future<void> showMessage(BuildContext context, {required String title, required String message}) => showDialog<void>(
+  context: context,
+  builder: (context) => AlertDialog(
+    title: Text(title),
+    content: SingleChildScrollView(child: Text(message)),
+    actions: [FilledButton(onPressed: () => Navigator.pop(context), child: const Text(Strings.ok))],
+  ),
+);

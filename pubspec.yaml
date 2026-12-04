@@ -31,6 +31,7 @@ dependencies:
   collection: ^1.19.1
   drift: ^2.35.4
   drift_flutter: ^0.3.1
+  file_picker: ^13.4.1
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -39,6 +40,9 @@ dependencies:
   freezed_annotation: ^3.1.0
   json_annotation: ^4.12.0
   path_provider: ^2.1.6
+  pdf: ^3.13.1
+  printing: ^5.15.1
+  share_plus: ^13.3.1
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -74,6 +78,9 @@ flutter:
     - assets/rules/common/
     - assets/rules/schema/
     - assets/rules/warbands/
+    # Police du PDF de la feuille de bande (F18) : Roboto, licence Apache 2.0
+    # (assets/fonts/Roboto_LICENSE.txt).
+    - assets/fonts/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

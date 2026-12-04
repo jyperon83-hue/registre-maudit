@@ -51,7 +51,7 @@ class CampaignRepository {
   final AppDatabase db;
 
   /// Crée une campagne et y inscrit les bandes de départ (F14).
-  Future<void> create(Campaign campaign, List<String> warbandIds) => db.transaction(() async {
+  Future<void> create(Campaign campaign, [List<String> warbandIds = const []]) => db.transaction(() async {
     await db.into(db.campaigns).insert(_toRow(campaign));
     await (db.update(
       db.warbands,
@@ -74,23 +74,8 @@ class CampaignRepository {
   /// Enregistre une partie (F15), avec l'instantané « création » des bandes
   /// qui jouent leur première partie de la campagne.
   Future<void> recordGame(CampaignGame game, List<WarbandSnapshot> creationSnapshots) => db.transaction(() async {
-    await db
-        .into(db.campaignGames)
-        .insert(
-          CampaignGamesCompanion.insert(
-            id: game.id,
-            campaignId: game.campaignId,
-            number: game.number,
-            date: game.date,
-            winnerId: Value(game.winnerId),
-          ),
-        );
-    for (final id in game.warbandIds) {
-      await db
-          .into(db.campaignGameWarbands)
-          .insert(CampaignGameWarbandsCompanion.insert(gameId: game.id, warbandId: id));
-    }
-    await _insertSnapshots(creationSnapshots);
+    await insertGame(game);
+    await insertSnapshots(creationSnapshots);
   });
 
   Future<void> setWinner(String gameId, String? winnerId) => (db.update(
@@ -104,10 +89,32 @@ class CampaignRepository {
       CampaignGamesCompanion(closedAt: Value(closedAt)),
     );
     if (updated != 1) throw StateError('Partie introuvable ou déjà clôturée : $gameId');
-    await _insertSnapshots(snapshots);
+    await insertSnapshots(snapshots);
   });
 
-  Future<void> _insertSnapshots(List<WarbandSnapshot> snapshots) async {
+  /// Insère une partie telle quelle, clôturée ou non (import, F19).
+  Future<void> insertGame(CampaignGame game) async {
+    await db
+        .into(db.campaignGames)
+        .insert(
+          CampaignGamesCompanion.insert(
+            id: game.id,
+            campaignId: game.campaignId,
+            number: game.number,
+            date: game.date,
+            winnerId: Value(game.winnerId),
+            closedAt: Value(game.closedAt),
+          ),
+        );
+    for (final id in game.warbandIds) {
+      await db
+          .into(db.campaignGameWarbands)
+          .insert(CampaignGameWarbandsCompanion.insert(gameId: game.id, warbandId: id));
+    }
+  }
+
+  /// Insère des instantanés (à la clôture d'une partie, ou à l'import).
+  Future<void> insertSnapshots(List<WarbandSnapshot> snapshots) async {
     for (final s in snapshots) {
       await db
           .into(db.warbandSnapshots)
