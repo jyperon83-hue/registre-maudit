@@ -36,6 +36,24 @@ enum ViolationCode {
   unknownOption,
   duplicateOption,
   optionsBelowMinimum,
+
+  // Progression (SPEC §2.3 : saisie manuelle par le joueur).
+  invalidValue,
+  nothingToRecord,
+  noExperience,
+  notAHero,
+  skillNotAllowed,
+  duplicateSkill,
+  noSpells,
+  spellNotInList,
+  duplicateSpell,
+  promotionNotAllowed,
+  invalidSkillListChoice,
+
+  // Avertissements non bloquants (l'action est acceptée).
+  racialMaximum,
+  henchmanStatLimit,
+  skillRestriction,
 }
 
 /// Une règle non respectée, avec un message en français destiné au joueur.

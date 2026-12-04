@@ -1,0 +1,337 @@
+// Moteur de progression (lot L3), en Dart pur.
+//
+// Décision du 2 décembre 2026 (SPEC §2.3) : le joueur suit lui-même les
+// seuils d'XP, lance ses dés et consulte les tables de progression du livre
+// de règles. Ce moteur ne détecte aucun seuil, n'applique aucune table et ne
+// lance aucun dé : il contrôle et enregistre ce que le joueur saisit, dans le
+// journal du guerrier, et en déduit le profil courant.
+//
+// Sources : Livre de règles Mordheim (révision 2005), « Expérience » (+1 XP
+// de survie, « Le gars a du talent », maximums raciaux), résumé dans
+// docs/SPEC.md §2.3. Les valeurs viennent de assets/rules/common/progression.json.
+
+import '../models/rules/progression_rules.dart';
+import '../models/rules/rules_catalog.dart';
+import '../models/rules/skills.dart';
+import '../models/rules/stat.dart';
+import '../models/rules/warband_def.dart';
+import '../models/warband/advance.dart';
+import '../models/warband/warband_state.dart';
+import 'creation_engine.dart';
+import 'progression_actions.dart';
+import 'rule_violation.dart';
+
+class ProgressionEngine {
+  ProgressionEngine(this.rules);
+
+  final RulesCatalog rules;
+
+  ProgressionRules get _progression => rules.progression;
+
+  /// Livre de règles : XP proposés par défaut à chaque survivant (+1).
+  int get survivalXp => _progression.survivalXp;
+
+  /// Applique la saisie [action] à [state].
+  ///
+  /// Refus (rien n'est modifié) : guerrier qui ne gagne pas d'expérience,
+  /// compétence hors des listes autorisées, sort hors de la liste, promotion
+  /// impossible… Avertissements non bloquants dans [Accepted.warnings] :
+  /// maximum racial dépassé, limite de progression d'un homme de main,
+  /// restriction écrite d'une compétence.
+  EngineResult apply(WarbandState state, ProgressionAction action) {
+    final def = _def(state);
+    return switch (action) {
+      RecordExperience() => _recordExperience(def, state, action),
+      AddStatGain() => _addStatGain(def, state, action),
+      AddSkill() => _addSkill(def, state, action),
+      AddSpell() => _addSpell(def, state, action),
+      PromoteHenchman() => _promote(def, state, action),
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // F08 : expérience
+  // ---------------------------------------------------------------------------
+
+  EngineResult _recordExperience(WarbandDef def, WarbandState state, RecordExperience action) {
+    final errors = <RuleViolation>[];
+    var next = state;
+    for (final MapEntry(key: id, value: xp) in action.gains.entries) {
+      if (xp == 0) continue;
+      final w = state.warrior(id);
+      if (w == null) return _unknownWarrior(id);
+      final type = def.warrior(w.typeId)!;
+      if (xp < 0) {
+        errors.add(_error(ViolationCode.invalidValue, w, type, 'les XP gagnés ne peuvent pas être négatifs.'));
+      } else if (!type.gainsXp) {
+        // Données de bande (`gainsXp: false`) : animaux, créatures…
+        errors.add(_error(ViolationCode.noExperience, w, type, 'ne gagne pas d\'expérience.'));
+      } else {
+        next = _append(next, w.id, Advance.experience(date: action.date, gameId: action.gameId, xp: xp));
+      }
+    }
+    if (errors.isNotEmpty) return Rejected(errors);
+    if (identical(next, state)) {
+      return const Rejected([RuleViolation(ViolationCode.nothingToRecord, 'Aucune expérience saisie.')]);
+    }
+    return Accepted(next);
+  }
+
+  // ---------------------------------------------------------------------------
+  // F09 : gains de caractéristiques
+  // ---------------------------------------------------------------------------
+
+  EngineResult _addStatGain(WarbandDef def, WarbandState state, AddStatGain action) {
+    final w = state.warrior(action.warriorId);
+    if (w == null) return _unknownWarrior(action.warriorId);
+    final type = def.warrior(w.typeId)!;
+    if (action.value <= 0) {
+      return Rejected([_error(ViolationCode.invalidValue, w, type, 'un gain de caractéristique est d\'au moins +1.')]);
+    }
+    if (!type.gainsXp) {
+      return Rejected([
+        _error(ViolationCode.noExperience, w, type, 'ne gagne pas d\'expérience, donc aucune progression.'),
+      ]);
+    }
+
+    final warnings = <RuleViolation>[];
+    final stat = action.stat;
+
+    // Livre de règles : maximums raciaux. Le joueur reste maître de sa
+    // saisie (SPEC §2.3) : simple avertissement.
+    final base = type.profile[stat];
+    final max = racialMaximum(type);
+    final after = base == null ? null : base + (w.statGains[stat] ?? 0) + action.value;
+    if (after != null && max != null && after > max[stat]) {
+      warnings.add(
+        _error(
+          ViolationCode.racialMaximum,
+          w,
+          type,
+          '${stat.label} $after dépasse le maximum racial (${max.name} : ${max[stat]}).',
+        ),
+      );
+    }
+
+    // progression.json > henchmanMaxIncreasePerStat : limite de progression
+    // d'une caractéristique pour un homme de main. Avertissement seulement.
+    final cap = _progression.henchmanMaxIncreasePerStat;
+    final total = (w.statGains[stat] ?? 0) + action.value;
+    if (!state.isHero(w.id) && total > cap) {
+      warnings.add(
+        _error(
+          ViolationCode.henchmanStatLimit,
+          w,
+          type,
+          'un homme de main ne gagne que +$cap en ${stat.label} au maximum (total saisi : +$total).',
+        ),
+      );
+    }
+
+    final gain = Advance.stat(date: action.date, gameId: action.gameId, stat: stat, value: action.value);
+    return Accepted(_append(state, w.id, gain), warnings: warnings);
+  }
+
+  /// Valeur courante d'une caractéristique : profil de base (JSON) + gains
+  /// saisis. `null` si elle n'est pas un nombre fixe (ex. mouvement « 2D6 »).
+  int? currentStat(WarbandState state, WarriorState w, Stat stat) {
+    final base = _def(state).warrior(w.typeId)!.profile[stat];
+    return base == null ? null : base + (w.statGains[stat] ?? 0);
+  }
+
+  /// Maximums raciaux du type, `null` si la race n'en a pas.
+  RacialMaximum? racialMaximum(WarriorDef type) => _progression.racialMaximums[type.race];
+
+  /// Caractéristiques du profil courant au-delà du maximum racial.
+  Set<Stat> statsOverMaximum(WarbandState state, WarriorState w) {
+    final max = racialMaximum(_def(state).warrior(w.typeId)!);
+    if (max == null) return const {};
+    return {
+      for (final stat in Stat.values)
+        if (currentStat(state, w, stat) case final value? when value > max[stat]) stat,
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // F11 : compétences et sorts
+  // ---------------------------------------------------------------------------
+
+  /// Listes de compétences dans lesquelles ce guerrier peut choisir : celles
+  /// de son type pour un Héros, celles choisies à la promotion pour un homme
+  /// de main promu, aucune pour un homme de main.
+  List<String> allowedSkillLists(WarbandState state, WarriorState w) {
+    if (!state.isHero(w.id)) return const [];
+    if (w.promotion case final promotion?) return promotion.skillLists;
+    return _def(state).warrior(w.typeId)!.skillLists;
+  }
+
+  EngineResult _addSkill(WarbandDef def, WarbandState state, AddSkill action) {
+    final w = state.warrior(action.warriorId);
+    if (w == null) return _unknownWarrior(action.warriorId);
+    final type = def.warrior(w.typeId)!;
+    if (!state.isHero(w.id)) {
+      return Rejected([_error(ViolationCode.notAHero, w, type, 'seuls les Héros apprennent des compétences.')]);
+    }
+
+    // Livre de règles : un Héros choisit ses compétences dans les listes
+    // accessibles à son type.
+    final allowed = allowedSkillLists(state, w);
+    final list = allowed.contains(action.listId) ? rules.skillList(def, action.listId) : null;
+    final skill = list?.skills.where((s) => s.id == action.skillId).firstOrNull;
+    if (list == null || skill == null) {
+      final names = allowed.map((id) => rules.skillList(def, id)?.name ?? id).join(', ');
+      return Rejected([
+        _error(
+          ViolationCode.skillNotAllowed,
+          w,
+          type,
+          'cette compétence n\'est pas dans ses listes autorisées (${names.isEmpty ? 'aucune' : names}).',
+        ),
+      ]);
+    }
+    if (w.skills.any((s) => s.skillId == skill.id)) {
+      return Rejected([_error(ViolationCode.duplicateSkill, w, type, 'possède déjà « ${skill.name} ».')]);
+    }
+
+    // Les restrictions des compétences sont du texte libre (« Chef
+    // uniquement »…) : elles sont rappelées au joueur, sans blocage.
+    final warnings = [
+      if (skill.restriction case final restriction?)
+        _error(ViolationCode.skillRestriction, w, type, '« ${skill.name} » : $restriction.'),
+    ];
+    final gain = Advance.skill(
+      date: action.date,
+      gameId: action.gameId,
+      skillId: skill.id,
+      listId: list.id ?? action.listId,
+    );
+    return Accepted(_append(state, w.id, gain), warnings: warnings);
+  }
+
+  /// Liste de sorts du guerrier, `null` s'il n'en lance pas.
+  SpellList? spellList(WarbandState state, WarriorState w) {
+    if (!state.isHero(w.id)) return null;
+    final id = _def(state).warrior(w.typeId)!.spellList;
+    return id == null ? null : rules.spellLists[id];
+  }
+
+  EngineResult _addSpell(WarbandDef def, WarbandState state, AddSpell action) {
+    final w = state.warrior(action.warriorId);
+    if (w == null) return _unknownWarrior(action.warriorId);
+    final type = def.warrior(w.typeId)!;
+    final list = spellList(state, w);
+    if (list == null) {
+      return Rejected([_error(ViolationCode.noSpells, w, type, 'ne lance ni sort ni prière.')]);
+    }
+    final spell = list.spells.where((s) => s.id == action.spellId).firstOrNull;
+    if (spell == null) {
+      return Rejected([
+        _error(ViolationCode.spellNotInList, w, type, 'ce sort n\'est pas dans sa liste (${list.name}).'),
+      ]);
+    }
+    if (w.spells.any((s) => s.spellId == spell.id)) {
+      return Rejected([_error(ViolationCode.duplicateSpell, w, type, 'connaît déjà « ${spell.name} ».')]);
+    }
+    return Accepted(_append(state, w.id, Advance.spell(date: action.date, gameId: action.gameId, spellId: spell.id)));
+  }
+
+  // ---------------------------------------------------------------------------
+  // F10 : « Le gars a du talent »
+  // ---------------------------------------------------------------------------
+
+  /// Listes proposées à un homme de main promu : celles des Héros de la
+  /// bande, restreintes par `ladsGotTalentSkillLists` du type (ex. Ogre :
+  /// Combat et Force uniquement).
+  List<String> talentSkillLists(WarbandDef def, WarriorDef type) {
+    final lists = <String>{for (final hero in def.heroes) ...hero.skillLists}.toList();
+    final restriction = type.ladsGotTalentSkillLists;
+    return [
+      for (final id in lists)
+        if ((restriction?.only?.contains(id) ?? true) && !(restriction?.exclude?.contains(id) ?? false)) id,
+    ];
+  }
+
+  /// Raison pour laquelle le groupe ne peut pas fournir de Héros, sinon `null`.
+  String? promotionBlocker(WarbandState state, WarriorState group) {
+    final def = _def(state);
+    final type = def.warrior(group.typeId)!;
+    final maxHeroes = _progression.ladsGotTalent.maxHeroes;
+    if (state.isHero(group.id)) return '${type.name} est déjà un Héros.';
+    // Données de bande : `canBecomeHero`.
+    if (!type.canBecomeHero || !type.gainsXp) return '${type.name} ne peut pas devenir un Héros.';
+    // Livre de règles : 6 Héros au maximum ; le joueur relance son jet.
+    if (state.heroes.length >= maxHeroes) return 'La bande compte déjà $maxHeroes Héros.';
+    return null;
+  }
+
+  EngineResult _promote(WarbandDef def, WarbandState state, PromoteHenchman action) {
+    final group = state.warrior(action.groupId);
+    if (group == null) return _unknownWarrior(action.groupId);
+    final type = def.warrior(group.typeId)!;
+    if (promotionBlocker(state, group) case final reason?) {
+      return Rejected([RuleViolation(ViolationCode.promotionNotAllowed, reason, subject: group.id)]);
+    }
+    if (state.warrior(action.newId) != null) {
+      return Rejected([
+        RuleViolation(
+          ViolationCode.duplicateWarriorId,
+          'Identifiant déjà utilisé : « ${action.newId} ».',
+          subject: action.newId,
+        ),
+      ]);
+    }
+
+    // Livre de règles : le nouveau Héros choisit 2 listes de compétences
+    // parmi celles accessibles aux Héros de la bande.
+    final count = _progression.ladsGotTalent.skillListsToChoose;
+    final offered = talentSkillLists(def, type);
+    final chosen = action.skillLists;
+    if (chosen.length != count || chosen.toSet().length != count || !chosen.every(offered.contains)) {
+      final names = offered.map((id) => rules.skillList(def, id)?.name ?? id).join(', ');
+      return Rejected([
+        RuleViolation(
+          ViolationCode.invalidSkillListChoice,
+          'Choisissez $count listes de compétences différentes parmi : $names.',
+          subject: group.id,
+        ),
+      ]);
+    }
+
+    // Le nouveau Héros garde l'équipement, l'expérience et l'historique du
+    // groupe ; le groupe perd un membre (et disparaît s'il était seul).
+    final hero = group.copyWith(
+      id: action.newId,
+      name: action.name,
+      size: 1,
+      advances: [
+        ...group.advances,
+        Advance.promotion(date: action.date, gameId: action.gameId, skillLists: chosen),
+      ],
+    );
+    final henchmen = [
+      for (final g in state.henchmen)
+        if (g.id != group.id) g else if (g.size > 1) g.copyWith(size: g.size - 1),
+    ];
+    return Accepted(state.copyWith(heroes: [...state.heroes, hero], henchmen: henchmen));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Utilitaires
+  // ---------------------------------------------------------------------------
+
+  WarbandDef _def(WarbandState state) =>
+      rules.warband(state.typeId) ?? (throw ArgumentError('Type de bande inconnu : ${state.typeId}'));
+
+  static WarbandState _append(WarbandState state, String id, Advance advance) {
+    WarriorState add(WarriorState w) => w.id == id ? w.copyWith(advances: [...w.advances, advance]) : w;
+    return state.copyWith(heroes: state.heroes.map(add).toList(), henchmen: state.henchmen.map(add).toList());
+  }
+
+  static RuleViolation _error(ViolationCode code, WarriorState w, WarriorDef type, String message) {
+    final label = w.name.isEmpty ? type.name : '${w.name} (${type.name})';
+    return RuleViolation(code, '$label : $message', subject: w.id);
+  }
+
+  static Rejected _unknownWarrior(String id) =>
+      Rejected([RuleViolation(ViolationCode.unknownWarrior, 'Guerrier introuvable : « $id ».', subject: id)]);
+}

@@ -21,8 +21,12 @@ sealed class EngineResult {
 }
 
 final class Accepted extends EngineResult {
-  const Accepted(this.state);
+  const Accepted(this.state, {this.warnings = const []});
   final WarbandState state;
+
+  /// Avertissements non bloquants (ex. maximum racial dépassé, SPEC §2.3) :
+  /// l'action est acceptée, mais le joueur doit en être informé.
+  final List<RuleViolation> warnings;
 }
 
 final class Rejected extends EngineResult {
@@ -111,7 +115,7 @@ class CreationEngine {
           state.copyWith(
             heroes: [
               ...state.heroes,
-              WarriorState(id: id, typeId: typeId, name: name, xp: type.startingXp),
+              WarriorState(id: id, typeId: typeId, name: name, startingXp: type.startingXp),
             ],
           ),
         );
@@ -125,7 +129,7 @@ class CreationEngine {
           state.copyWith(
             henchmen: [
               ...state.henchmen,
-              WarriorState(id: id, typeId: typeId, name: name, size: size, xp: type.startingXp),
+              WarriorState(id: id, typeId: typeId, name: name, size: size, startingXp: type.startingXp),
             ],
           ),
         );
@@ -133,7 +137,9 @@ class CreationEngine {
       case SetGroupSize(:final warriorId, :final size):
         final w = state.warrior(warriorId);
         if (w == null) return _unknownWarrior(warriorId);
-        if (def.warrior(w.typeId)!.isHero) return _wrongKind(def.warrior(w.typeId)!, expectedHero: false);
+        // Un homme de main promu Héros (« Le gars a du talent ») n'est plus un
+        // groupe : il est rangé parmi les Héros.
+        if (state.isHero(w.id)) return _wrongKind(def.warrior(w.typeId)!, expectedHero: false);
         return Accepted(_replace(state, w.copyWith(size: size)));
 
       case RemoveWarrior(:final warriorId):
@@ -532,7 +538,7 @@ class CreationEngine {
     return state.allWarriors.fold(0, (sum, w) {
       final type = def.warrior(w.typeId)!;
       final perModel =
-          (type.largeCreature ? r.pointsPerLargeCreature : r.pointsPerWarrior) + (r.plusTotalXp ? w.xp : 0);
+          (type.largeCreature ? r.pointsPerLargeCreature : r.pointsPerWarrior) + (r.plusTotalXp ? w.totalXp : 0);
       return sum + perModel * w.size;
     });
   }
@@ -544,9 +550,11 @@ class CreationEngine {
   WarbandDef _def(WarbandState state) =>
       rules.warband(state.typeId) ?? (throw ArgumentError('Type de bande inconnu : ${state.typeId}'));
 
-  /// Héros : nombre de Héros du type ; hommes de main : nombre de figurines.
+  /// Nombre de figurines du type. Un homme de main promu Héros (« Le gars a
+  /// du talent ») reste une figurine de son type : la promotion ne change
+  /// donc aucune limite par type.
   int _typeCount(WarbandState state, WarriorDef type) =>
-      (type.isHero ? state.heroes : state.henchmen).where((w) => w.typeId == type.id).fold(0, (s, w) => s + w.size);
+      state.allWarriors.where((w) => w.typeId == type.id).fold(0, (s, w) => s + w.size);
 
   int _raceCount(WarbandDef def, WarbandState state, List<String> races) =>
       state.allWarriors.where((w) => races.contains(def.warrior(w.typeId)!.race)).fold(0, (s, w) => s + w.size);

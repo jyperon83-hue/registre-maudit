@@ -223,8 +223,8 @@ void main() {
 
     test('expérience de départ', () {
       final s = ok(newBand('skaven_eshin'), [hero('chef', 'assassin_adept'), gang('v', 'verminkin', 2)]);
-      expect(s.warrior('chef')!.xp, 20);
-      expect(s.warrior('v')!.xp, 0);
+      expect(s.warrior('chef')!.totalXp, 20);
+      expect(s.warrior('v')!.totalXp, 0);
     });
 
     test('valeur de bande : 20 points par grande créature', () {

@@ -1,11 +1,15 @@
-// État d'une bande du joueur pendant sa création.
+// État d'une bande du joueur.
 //
-// Ces objets ne contiennent que des choix du joueur (types recrutés,
-// équipement acheté, options). Tout ce qui se calcule à partir des règles
-// (coûts, trésor, valeur de bande, validité) est calculé par le moteur
-// (lib/domain/engine), jamais stocké, pour rester toujours cohérent.
+// Ces objets ne contiennent que des choix et des saisies du joueur (types
+// recrutés, équipement acheté, options, journal de progression). Tout ce qui
+// se calcule à partir des règles (coûts, trésor, valeur de bande, validité,
+// profil courant) est calculé par le moteur (lib/domain/engine), jamais
+// stocké, pour rester toujours cohérent.
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../rules/stat.dart';
+import 'advance.dart';
 
 part 'warband_state.freezed.dart';
 part 'warband_state.g.dart';
@@ -33,6 +37,10 @@ abstract class WarbandState with _$WarbandState {
   List<WarriorState> get allWarriors => [...heroes, ...henchmen];
 
   WarriorState? warrior(String id) => allWarriors.where((w) => w.id == id).firstOrNull;
+
+  /// Vrai si [id] est un Héros, y compris un homme de main promu par « Le
+  /// gars a du talent » (son type reste celui d'un homme de main).
+  bool isHero(String id) => heroes.any((w) => w.id == id);
 }
 
 /// Un Héros, ou un groupe d'hommes de main ([size] figurines au même
@@ -52,8 +60,9 @@ abstract class WarriorState with _$WarriorState {
     /// Nombre de figurines : 1 pour un Héros, taille du groupe sinon.
     @Default(1) int size,
 
-    /// Expérience (celle de chaque membre pour un groupe).
-    @Default(0) int xp,
+    /// Expérience à l'entrée dans la bande (XP de départ du type). L'XP
+    /// gagnée ensuite est dans [advances] ; voir [totalXp].
+    @Default(0) int startingXp,
 
     /// Équipement de chaque figurine (identique dans un groupe).
     @Default([]) List<OwnedItem> equipment,
@@ -61,9 +70,36 @@ abstract class WarriorState with _$WarriorState {
     /// Options payantes achetées (mutations, bénédictions), dans l'ordre
     /// d'achat : l'ordre détermine laquelle est au prix normal.
     @Default([]) List<String> options,
+
+    /// Journal de progression, du plus ancien au plus récent (F13).
+    @Default([]) List<Advance> advances,
   }) = _WarriorState;
 
+  const WarriorState._();
+
   factory WarriorState.fromJson(Map<String, Object?> json) => _$WarriorStateFromJson(json);
+
+  /// Expérience actuelle : XP de départ + XP saisis (celle de chaque membre
+  /// pour un groupe).
+  int get totalXp => advances.whereType<ExperienceGain>().fold(startingXp, (sum, a) => sum + a.xp);
+
+  /// Total des gains saisis, par caractéristique.
+  Map<Stat, int> get statGains {
+    final out = <Stat, int>{};
+    for (final a in advances.whereType<StatGain>()) {
+      out[a.stat] = (out[a.stat] ?? 0) + a.value;
+    }
+    return out;
+  }
+
+  /// Compétences obtenues, dans l'ordre.
+  List<SkillGain> get skills => advances.whereType<SkillGain>().toList();
+
+  /// Sorts obtenus, dans l'ordre.
+  List<SpellGain> get spells => advances.whereType<SpellGain>().toList();
+
+  /// Promotion par « Le gars a du talent », s'il y en a eu une.
+  Promotion? get promotion => advances.whereType<Promotion>().firstOrNull;
 }
 
 /// Un objet acheté.

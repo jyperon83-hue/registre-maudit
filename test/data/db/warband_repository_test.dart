@@ -16,7 +16,7 @@ const sample = WarbandState(
       id: 'noble',
       typeId: 'noble',
       name: 'Thorgrim',
-      xp: 20,
+      startingXp: 20,
       equipment: [
         OwnedItem(item: 'gromril_weapon', baseItem: 'axe'),
         OwnedItem(item: 'pistol', pair: true),

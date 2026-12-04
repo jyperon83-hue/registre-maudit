@@ -87,7 +87,7 @@ class WarbandRepository {
       typeId: w.typeId,
       name: w.name,
       size: w.size,
-      xp: w.xp,
+      startingXp: w.xp,
       equipment: [
         for (final i in items.where((i) => i.warriorId == w.id))
           OwnedItem(item: i.item, pair: i.pair, baseItem: i.baseItem),
@@ -121,7 +121,7 @@ class WarbandRepository {
               name: w.name,
               isHero: isHero,
               size: w.size,
-              xp: w.xp,
+              xp: w.startingXp,
               position: position++,
             ),
           );

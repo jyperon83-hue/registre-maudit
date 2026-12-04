@@ -88,7 +88,7 @@ class WarriorScreen extends ConsumerWidget {
           _ProfileTable(type: type),
           ListTile(
             title: const Text(Strings.experience),
-            trailing: Text('${w.xp} XP', style: theme.textTheme.titleMedium),
+            trailing: Text('${w.totalXp} XP', style: theme.textTheme.titleMedium),
             subtitle: type.gainsXp ? null : const Text('Ne gagne pas d\'expérience'),
           ),
 
