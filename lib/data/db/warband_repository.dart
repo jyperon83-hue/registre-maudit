@@ -5,6 +5,8 @@
 
 import 'package:drift/drift.dart';
 
+import '../../domain/models/rules/stat.dart';
+import '../../domain/models/warband/advance.dart';
 import '../../domain/models/warband/warband_state.dart';
 import 'app_database.dart';
 
@@ -42,7 +44,7 @@ class WarbandRepository {
       WarbandsCompanion(typeId: Value(state.typeId), name: Value(state.name), startingGold: Value(state.startingGold)),
     );
     if (updated != 1) throw StateError('Bande introuvable : $id');
-    // Les objets et options sont supprimés en cascade avec les guerriers.
+    // Objets, options et journal sont supprimés en cascade avec les guerriers.
     await (db.delete(db.warriors)..where((w) => w.warbandId.equals(id))).go();
     await _writeWarriors(id, state);
   });
@@ -81,6 +83,11 @@ class WarbandRepository {
               ..where((o) => o.warriorId.isIn(ids))
               ..orderBy([(o) => OrderingTerm.asc(o.position)]))
             .get();
+    final advances =
+        await (db.select(db.advances)
+              ..where((a) => a.warriorId.isIn(ids))
+              ..orderBy([(a) => OrderingTerm.asc(a.position)]))
+            .get();
 
     WarriorState toState(WarriorRow w) => WarriorState(
       id: w.id,
@@ -93,6 +100,7 @@ class WarbandRepository {
           OwnedItem(item: i.item, pair: i.pair, baseItem: i.baseItem),
       ],
       options: [for (final o in options.where((o) => o.warriorId == w.id)) o.optionId],
+      advances: [for (final a in advances.where((a) => a.warriorId == w.id)) _toAdvance(a)],
     );
 
     return StoredWarband(
@@ -143,6 +151,41 @@ class WarbandRepository {
             .into(db.warriorOptions)
             .insert(WarriorOptionsCompanion.insert(warriorId: w.id, position: i, optionId: option));
       }
+      for (final (i, advance) in w.advances.indexed) {
+        await db.into(db.advances).insert(_toRow(w.id, i, advance));
+      }
     }
   }
+
+  static AdvancesCompanion _toRow(String warriorId, int position, Advance a) {
+    final row = AdvancesCompanion.insert(
+      warriorId: warriorId,
+      position: position,
+      kind: switch (a) {
+        ExperienceGain() => 'experience',
+        StatGain() => 'stat',
+        SkillGain() => 'skill',
+        SpellGain() => 'spell',
+        Promotion() => 'promotion',
+      },
+      date: a.date,
+      gameId: Value(a.gameId),
+    );
+    return switch (a) {
+      ExperienceGain(:final xp) => row.copyWith(xp: Value(xp)),
+      StatGain(:final stat, :final value) => row.copyWith(stat: Value(stat.key), gain: Value(value)),
+      SkillGain(:final skillId, :final listId) => row.copyWith(refId: Value(skillId), lists: Value(listId)),
+      SpellGain(:final spellId) => row.copyWith(refId: Value(spellId)),
+      Promotion(:final skillLists) => row.copyWith(lists: Value(skillLists.join(','))),
+    };
+  }
+
+  static Advance _toAdvance(AdvanceRow r) => switch (r.kind) {
+    'experience' => Advance.experience(date: r.date, gameId: r.gameId, xp: r.xp!),
+    'stat' => Advance.stat(date: r.date, gameId: r.gameId, stat: Stat.fromKey(r.stat!)!, value: r.gain!),
+    'skill' => Advance.skill(date: r.date, gameId: r.gameId, skillId: r.refId!, listId: r.lists!),
+    'spell' => Advance.spell(date: r.date, gameId: r.gameId, spellId: r.refId!),
+    'promotion' => Advance.promotion(date: r.date, gameId: r.gameId, skillLists: r.lists!.split(',')),
+    _ => throw StateError('Entrée de journal inconnue : ${r.kind}'),
+  };
 }

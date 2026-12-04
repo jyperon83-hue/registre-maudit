@@ -5,6 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordheim_app/data/db/app_database.dart';
 import 'package:mordheim_app/data/db/warband_repository.dart';
+import 'package:mordheim_app/domain/models/rules/stat.dart';
+import 'package:mordheim_app/domain/models/warband/advance.dart';
 import 'package:mordheim_app/domain/models/warband/warband_state.dart';
 
 const sample = WarbandState(
@@ -51,6 +53,53 @@ void main() {
     final loaded = await repo.load('w1');
     expect(loaded!.state, sample);
     expect(loaded.id, 'w1');
+  });
+
+  test('le journal de progression est relu à l\'identique, dans l\'ordre', () async {
+    final day = DateTime(2026, 12, 4, 21, 30);
+    final state = sample.copyWith(
+      heroes: [
+        sample.heroes.single.copyWith(
+          advances: [
+            Advance.experience(date: day, gameId: 'g1', xp: 3),
+            Advance.stat(date: day, stat: Stat.a, value: 1),
+            Advance.skill(date: day, skillId: 'resilient', listId: 'strength'),
+            Advance.experience(date: day, xp: 1),
+          ],
+        ),
+        WarriorState(
+          id: 'promu',
+          typeId: 'clansman',
+          advances: [
+            Advance.stat(date: day, stat: Stat.ld, value: 1),
+            Advance.promotion(date: day, skillLists: const ['combat', 'strength']),
+          ],
+        ),
+      ],
+    );
+    await repo.create('w1', state);
+    expect((await repo.load('w1'))!.state, state);
+    // Remplacer l'état ne laisse pas d'entrées orphelines.
+    await repo.save('w1', sample);
+    expect((await repo.load('w1'))!.state, sample);
+    expect(await db.select(db.advances).get(), isEmpty);
+  });
+
+  test('sorts dans le journal', () async {
+    final state = WarbandState(
+      typeId: 'skaven_eshin',
+      name: 'S',
+      startingGold: 500,
+      heroes: [
+        WarriorState(
+          id: 's',
+          typeId: 'eshin_sorcerer',
+          advances: [Advance.spell(date: DateTime(2026), spellId: 'warpfire')],
+        ),
+      ],
+    );
+    await repo.create('w2', state);
+    expect((await repo.load('w2'))!.state, state);
   });
 
   test('les options gardent leur ordre d\'achat', () async {
