@@ -7,6 +7,7 @@ Application mobile (Flutter, Android en V1) qui remplace la feuille de bande pap
 - Spécification : [docs/SPEC.md](docs/SPEC.md)
 - Format des données de règles : [docs/SCHEMA.md](docs/SCHEMA.md)
 - Consignes de développement : [CLAUDE.md](CLAUDE.md)
+- Remarques à reprendre en fin de projet : [docs/REMARQUES.md](docs/REMARQUES.md)
 
 ## Installation
 
@@ -33,10 +34,10 @@ flutter build apk --debug   # APK installable
 ```
 assets/rules/      données de règles en JSON (lecture seule) et leurs schémas
 lib/data/rules/    chargement et validation des données de règles
-lib/data/db/       base locale (drift), à partir du lot L2
+lib/data/db/       base locale (drift) : bandes, journal, campagnes, instantanés
 drift_schemas/     schéma figé de chaque version de la base (tests de migration)
 lib/domain/models/ modèles (définitions de règles, bandes du joueur)
-lib/domain/engine/ moteurs de création (L1) et de progression (L3), en Dart pur
+lib/domain/engine/ moteurs de création (L1), de progression (L3) et de campagne (L4), en Dart pur
 lib/ui/            écrans et widgets (Riverpod)
 lib/l10n/          textes en français
 test/              tests

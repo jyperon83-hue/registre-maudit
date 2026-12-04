@@ -28,11 +28,14 @@
 - `lib/domain/models/warband/` : état de la bande du joueur (choix et saisies uniquement), sérialisable en JSON pour les instantanés. Chaque guerrier a son XP de départ (`startingXp`) et un **journal de progression** (`advances` : XP, gain de caractéristique, compétence, sort, promotion). XP totale, gains, compétences et sorts se déduisent du journal.
 - Moteur de progression (`progression_engine.dart`, lot L3) : contrôle et enregistre les saisies du joueur (F08 à F11), sans dé ni table. Refus : compétence hors des listes autorisées, sort hors liste, guerrier sans XP (`gainsXp: false`), promotion impossible. Avertissements non bloquants dans `Accepted.warnings` : maximum racial, limite de progression d'un homme de main, restriction écrite d'une compétence. Le profil courant = profil de base + gains (`currentStat`).
 - Un homme de main promu (« Le gars a du talent ») passe dans `heroes` en gardant son type d'homme de main : tester « est un Héros » avec `WarbandState.isHero(id)`, jamais avec `WarriorDef.isHero`. Il compte toujours dans les limites de son type.
-- `lib/data/db/` : base SQLite via `drift` (`app_database.dart`, `warband_repository.dart`). Une bande est enregistrée **en entier dans une transaction** à chaque action. Les ids de guerriers sont uniques dans toute la base (`newId()`). Tout changement de schéma : incrémenter `schemaVersion`, écrire la migration, figer le schéma dans `drift_schemas/` et compléter `test/data/db/migration_test.dart` (procédure dans `README.md`). Version actuelle : 2 (journal `advances`).
+- Moteur de campagne (`campaign_engine.dart`, lot L4) : règles de gestion des campagnes (une seule partie en cours, bandes engagées inscrites, vainqueur parmi elles, retrait impossible pendant une partie en cours) et séries du graphique de valeur de bande. Modèles dans `lib/domain/models/campaign/`.
+- Une partie est **en cours** jusqu'à sa clôture : les saisies de progression des bandes engagées y sont rattachées (`gameId`, via `openGameProvider`). L'instantané « création » (partie 0) d'une bande est pris à sa première partie de la campagne ; la clôture prend l'instantané de chaque bande engagée et vide leur historique d'annulation (`ui/state/campaigns.dart`).
+- `lib/data/db/` : base SQLite via `drift` (`app_database.dart`, `warband_repository.dart`). Une bande est enregistrée **en entier dans une transaction** à chaque action. Les ids de guerriers sont uniques dans toute la base (`newId()`). Tout changement de schéma : incrémenter `schemaVersion`, écrire la migration, figer le schéma dans `drift_schemas/` et compléter `test/data/db/migration_test.dart` (procédure dans `README.md`). Version actuelle : 3 (campagnes, parties, instantanés). `campaign_repository.dart` lit et écrit campagnes, parties et instantanés.
 - `lib/ui/state/warband_editor.dart` : contrôleur d'édition (Riverpod) : applique les actions de création (`apply`) et de progression (`progress`), enregistre, garde l'historique d'annulation (le temps de la session).
 - `lib/ui/` : écrans et widgets Flutter, état géré avec Riverpod.
 - Le profil courant d'un guerrier est **calculé** (profil de base + progressions), jamais stocké en dur.
-- Un instantané de bande (`warband_snapshots`) n'est **jamais modifié** après son enregistrement.
+- Un instantané de bande (`warband_snapshots`) n'est **jamais modifié** après son enregistrement. Il se consulte en lecture seule avec `WarbandScreen(snapshot:)` et `WarriorScreen(frozen:)`.
+- Les choix provisoires, données à confirmer et écarts avec la spécification sont listés dans `docs/REMARQUES.md`, à relire avec l'utilisateur en fin de projet : y ajouter chaque nouveau point plutôt que d'interrompre un lot.
 
 ## Commandes
 - Dépendances : `flutter pub get`
@@ -51,4 +54,4 @@
 - `test/architecture_test.dart` vérifie qu'aucun hasard n'est utilisé hors des identifiants (aucun dé) et que le domaine n'importe pas Flutter.
 - Tests de données : `test/support/rules_sources.dart` fournit une copie en mémoire des vraies règles, modifiable par test (`editJson`).
 - Commenter le code. Chaque règle de jeu implémentée cite sa source en commentaire, par exemple `// Livre de règles : table de progression des Héros`.
-- En fin de lot, présenter un résumé : ce qui est fait, ce qui reste, les écarts avec la spécification.
+- En fin de lot, présenter un résumé : ce qui est fait, ce qui reste, les écarts avec la spécification (et les reporter dans `docs/REMARQUES.md`).
