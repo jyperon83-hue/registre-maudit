@@ -2,8 +2,9 @@
 //
 // Version 1 (lot L2) : bandes, guerriers, équipement et options.
 // Version 2 (lot L3) : journal de progression (`advances`).
-// Les tables de campagne et d'instantanés arriveront avec le lot L4, par
-// migration de schéma. Chaque version est figée dans drift_schemas/ pour
+// Version 3 (lot L4) : campagnes, parties, bandes engagées, instantanés, et
+// rattachement d'une bande à une campagne (`warbands.campaign_id`).
+// Chaque version est figée dans drift_schemas/ pour
 // tester les migrations (test/data/db/migration_test.dart).
 
 import 'package:drift/drift.dart';
@@ -26,8 +27,81 @@ class Warbands extends Table {
   /// `active` ou `retired`.
   TextColumn get status => text().withDefault(const Constant('active'))();
 
+  /// Campagne de rattachement (F02, F14), facultative.
+  TextColumn get campaignId => text().nullable().references(Campaigns, #id, onDelete: KeyAction.setNull)();
+
   @override
   Set<Column> get primaryKey => {id};
+}
+
+/// Une campagne (F14).
+@DataClassName('CampaignRow')
+class Campaigns extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  DateTimeColumn get startDate => dateTime()();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+
+  /// `ongoing` ou `finished`.
+  TextColumn get status => text().withDefault(const Constant('ongoing'))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Une partie de campagne (F15).
+@DataClassName('CampaignGameRow')
+class CampaignGames extends Table {
+  TextColumn get id => text()();
+  TextColumn get campaignId => text().references(Campaigns, #id, onDelete: KeyAction.cascade)();
+  IntColumn get number => integer()();
+  DateTimeColumn get date => dateTime()();
+  TextColumn get winnerId => text().nullable().references(Warbands, #id, onDelete: KeyAction.setNull)();
+
+  /// `null` tant que la partie est en cours.
+  DateTimeColumn get closedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {campaignId, number},
+  ];
+}
+
+/// Bandes engagées dans une partie.
+@DataClassName('CampaignGameWarbandRow')
+class CampaignGameWarbands extends Table {
+  TextColumn get gameId => text().references(CampaignGames, #id, onDelete: KeyAction.cascade)();
+  TextColumn get warbandId => text().references(Warbands, #id, onDelete: KeyAction.cascade)();
+
+  @override
+  Set<Column> get primaryKey => {gameId, warbandId};
+}
+
+/// Instantané d'une bande (F16) : jamais modifié après son insertion.
+@DataClassName('WarbandSnapshotRow')
+class WarbandSnapshots extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get warbandId => text().references(Warbands, #id, onDelete: KeyAction.cascade)();
+  TextColumn get campaignId => text().references(Campaigns, #id, onDelete: KeyAction.cascade)();
+
+  /// `null` pour l'instantané de création.
+  TextColumn get gameId => text().nullable().references(CampaignGames, #id, onDelete: KeyAction.cascade)();
+
+  /// 0 = création, sinon numéro de la partie.
+  IntColumn get gameNumber => integer()();
+  DateTimeColumn get date => dateTime()();
+  IntColumn get rating => integer()();
+
+  /// État complet de la bande, en JSON (`WarbandState.toJson`).
+  TextColumn get state => text()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {warbandId, campaignId, gameNumber},
+  ];
 }
 
 /// Un Héros ou un groupe d'hommes de main.
@@ -101,21 +175,44 @@ class Advances extends Table {
   Set<Column> get primaryKey => {warriorId, position};
 }
 
-@DriftDatabase(tables: [Warbands, Warriors, WarriorItems, WarriorOptions, Advances])
+@DriftDatabase(
+  tables: [
+    Warbands,
+    Warriors,
+    WarriorItems,
+    WarriorOptions,
+    Advances,
+    Campaigns,
+    CampaignGames,
+    CampaignGameWarbands,
+    WarbandSnapshots,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   /// [executor] permet aux tests d'utiliser une base en mémoire ou un fichier.
   AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'bandes'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
+      // Chaque étape ne s'exécute que si la version cible l'inclut (les tests
+      // de migration montent version par version).
       // v1 → v2 (lot L3) : journal de progression. Les guerriers existants
       // gardent leur XP de départ et commencent avec un journal vide.
-      if (from < 2) await m.createTable(advances);
+      if (from < 2 && to >= 2) await m.createTable(advances);
+      // v2 → v3 (lot L4) : campagnes. Les bandes existantes restent hors
+      // campagne.
+      if (from < 3 && to >= 3) {
+        await m.createTable(campaigns);
+        await m.createTable(campaignGames);
+        await m.createTable(campaignGameWarbands);
+        await m.createTable(warbandSnapshots);
+        await m.addColumn(warbands, warbands.campaignId);
+      }
     },
     beforeOpen: (details) async {
       // SQLite n'applique les clés étrangères (et la suppression en

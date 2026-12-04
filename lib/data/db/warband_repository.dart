@@ -10,12 +10,16 @@ import '../../domain/models/warband/advance.dart';
 import '../../domain/models/warband/warband_state.dart';
 import 'app_database.dart';
 
-/// Bande enregistrée : son identifiant, sa date de création et son état.
+/// Bande enregistrée : son identifiant, sa date de création, sa campagne et
+/// son état.
 class StoredWarband {
-  const StoredWarband({required this.id, required this.createdAt, required this.state});
+  const StoredWarband({required this.id, required this.createdAt, required this.state, this.campaignId});
   final String id;
   final DateTime createdAt;
   final WarbandState state;
+
+  /// Campagne de rattachement (F14), facultative.
+  final String? campaignId;
 }
 
 class WarbandRepository {
@@ -23,22 +27,24 @@ class WarbandRepository {
   final AppDatabase db;
 
   /// Enregistre une nouvelle bande.
-  Future<void> create(String id, WarbandState state, {DateTime? createdAt}) => db.transaction(() async {
-    await db
-        .into(db.warbands)
-        .insert(
-          WarbandsCompanion.insert(
-            id: id,
-            typeId: state.typeId,
-            name: state.name,
-            startingGold: state.startingGold,
-            createdAt: createdAt ?? DateTime.now(),
-          ),
-        );
-    await _writeWarriors(id, state);
-  });
+  Future<void> create(String id, WarbandState state, {DateTime? createdAt, String? campaignId}) =>
+      db.transaction(() async {
+        await db
+            .into(db.warbands)
+            .insert(
+              WarbandsCompanion.insert(
+                id: id,
+                typeId: state.typeId,
+                name: state.name,
+                startingGold: state.startingGold,
+                createdAt: createdAt ?? DateTime.now(),
+                campaignId: Value(campaignId),
+              ),
+            );
+        await _writeWarriors(id, state);
+      });
 
-  /// Remplace l'état enregistré d'une bande.
+  /// Remplace l'état enregistré d'une bande (sans toucher à sa campagne).
   Future<void> save(String id, WarbandState state) => db.transaction(() async {
     final updated = await (db.update(db.warbands)..where((w) => w.id.equals(id))).write(
       WarbandsCompanion(typeId: Value(state.typeId), name: Value(state.name), startingGold: Value(state.startingGold)),
@@ -106,6 +112,7 @@ class WarbandRepository {
     return StoredWarband(
       id: row.id,
       createdAt: row.createdAt,
+      campaignId: row.campaignId,
       state: WarbandState(
         typeId: row.typeId,
         name: row.name,

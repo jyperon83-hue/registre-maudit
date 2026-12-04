@@ -12,6 +12,7 @@ import 'package:mordheim_app/domain/models/warband/advance.dart';
 
 import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1db;
+import 'generated/schema_v2.dart' as v2db;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -22,6 +23,39 @@ void main() {
     final connection = await verifier.startAt(1);
     final db = AppDatabase(connection);
     await verifier.migrateAndValidate(db, 2);
+    await db.close();
+  });
+
+  for (final (from, to) in [(1, 3), (2, 3)]) {
+    test('v$from → v$to : le schéma migré est celui d\'une base neuve', () async {
+      final connection = await verifier.startAt(from);
+      final db = AppDatabase(connection);
+      await verifier.migrateAndValidate(db, to);
+      await db.close();
+    });
+  }
+
+  test('v2 → v3 : bande et journal retrouvés intacts, hors campagne', () async {
+    final schema = await verifier.schemaAt(2);
+    // Bande écrite par la version 2 de l'application (lot L3).
+    final v2 = v2db.DatabaseAtV2(schema.newConnection());
+    for (final sql in [
+      "INSERT INTO warbands (id, type_id, name, starting_gold, created_at, status) "
+          "VALUES ('b', 'skaven_eshin', 'Les Griffes', 500, 1764806400, 'active')",
+      "INSERT INTO warriors VALUES ('chef', 'b', 'assassin_adept', 'Skrikk', 1, 1, 20, 0)",
+      "INSERT INTO advances (warrior_id, position, kind, date, xp) VALUES ('chef', 0, 'experience', 1764806400, 3)",
+      "INSERT INTO advances (warrior_id, position, kind, date, stat, gain) VALUES ('chef', 1, 'stat', 1764806400, 'A', 1)",
+    ]) {
+      await v2.customStatement(sql);
+    }
+    await v2.close();
+
+    final db = AppDatabase(schema.newConnection());
+    final stored = (await WarbandRepository(db).load('b'))!;
+    expect(stored.campaignId, isNull);
+    expect(stored.state.heroes.single.totalXp, 23);
+    expect(stored.state.heroes.single.advances, hasLength(2));
+    expect(await db.select(db.campaigns).get(), isEmpty);
     await db.close();
   });
 
