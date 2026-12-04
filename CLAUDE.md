@@ -35,6 +35,11 @@
 - `lib/ui/` : écrans et widgets Flutter, état géré avec Riverpod.
 - Le profil courant d'un guerrier est **calculé** (profil de base + progressions), jamais stocké en dur.
 - Un instantané de bande (`warband_snapshots`) n'est **jamais modifié** après son enregistrement. Il se consulte en lecture seule avec `WarbandScreen(snapshot:)` et `WarriorScreen(frozen:)`.
+- Export et sauvegarde (lot L5) :
+  - Feuille de bande en PDF (F18) : `lib/ui/export/warband_pdf.dart`, une page A4, police Roboto embarquée (`assets/fonts/`, les polices standard du PDF n'ont pas « œ » ni « ’ »). Le test `test/ui/export/warband_pdf_test.dart` vérifie qu'une bande remplie au maximum de chaque liste tient sur une page : le relancer après tout changement de mise en page (`PDF_OUT=dossier` écrit les PDF pour les relire).
+  - Sauvegarde JSON (F19) : format dans `lib/data/backup/backup_file.dart`, documenté dans `docs/SAUVEGARDE.md` (le tenir à jour). Export et import (une transaction) dans `lib/data/db/backup_repository.dart`. Un contenu déjà présent est importé comme copie avec de nouveaux ids (`withNewIds`), jamais écrasé.
+  - Partage et choix de fichiers par `fileGatewayProvider` (`lib/ui/state/export.dart`) : `printing`, `share_plus`, `file_picker`, compatibles iOS. Les tests le remplacent par `FakeFiles` (`test/support/fake_files.dart`).
+  - Sauvegarde automatique Android : `android/app/src/main/res/xml/` (dossier `app_flutter/` de la base).
 - Les choix provisoires, données à confirmer et écarts avec la spécification sont listés dans `docs/REMARQUES.md`, à relire avec l'utilisateur en fin de projet : y ajouter chaque nouveau point plutôt que d'interrompre un lot.
 
 ## Commandes

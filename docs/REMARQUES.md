@@ -40,12 +40,25 @@ Ce fichier liste les choix provisoires, les données à confirmer et les écarts
 - **Campagne terminée** : plus de nouvelle partie ni d'inscription ; on peut la reprendre.
 - **Supprimer une campagne** : supprime ses parties et ses instantanés, garde les bandes (hors campagne).
 
+## Choix d'interprétation (L5, export et sauvegarde)
+
+- **Contenu déjà présent à l'import** : importé comme copie, avec de nouveaux identifiants et « (copie) » ajouté au nom de la campagne et des bandes. L'original n'est jamais écrasé ni fusionné. Pas de choix « remplacer » : à ajouter si besoin.
+- **Sauvegarde d'une bande seule** : son état courant uniquement, sans ses instantanés (ils appartiennent à sa campagne). Elle est importée hors campagne. Son journal garde les références aux parties d'origine : l'historique du guerrier montre les dates, sans « Partie N ».
+- **Bandes retirées d'une campagne** : incluses dans la sauvegarde de la campagne (ses parties et instantanés y renvoient), importées hors campagne.
+- **Fichier refusé** s'il fait référence à une règle inconnue de l'application installée (type, objet, option, compétence, sort, liste). Un fichier venu d'une version aux règles différentes n'est donc pas importable tant que les données ne correspondent pas.
+- **Dates du fichier** : heure locale sans fuseau, relues telles quelles (une partie du 4 décembre reste au 4 décembre sur un téléphone d'un autre fuseau).
+- **Feuille PDF** : une page A4 en portrait. Elle montre le profil courant (gains en gras, astérisque au-delà du maximum racial), l'XP, l'équipement, les compétences, les sorts, les options et le **nom** des règles spéciales. Les effets des règles spéciales sont omis, faute de place sur une seule page. Pas d'historique de progression. Taille du texte : 7,5 points.
+- **Police du PDF** : Roboto (licence Apache 2.0, reprise de Flutter), embarquée : environ 340 Ko de plus dans l'application. La licence est affichée dans « À propos > Licences des logiciels ». Un caractère absent de la police (emoji…) est remplacé par « ? ».
+- **Partage** : le PDF et la sauvegarde passent par la feuille de partage du système (enregistrer dans Fichiers, envoyer, imprimer avec l'application choisie). Pas d'aperçu avant impression dans l'application.
+- **Sauvegarde automatique Android** : seule la base locale est sauvegardée (cloud Google et transfert vers un nouveau téléphone), comme le prévoit le système ; elle n'a pas été testée sur un appareil réel.
+- **Relecture visuelle du PDF** : le test vérifie qu'une bande remplie au maximum de chacune des 15 listes tient sur une page A4. Le rendu n'a pas été relu à l'œil (pas de lecteur PDF disponible dans l'environnement de développement) : à vérifier sur téléphone.
+
 ## Écarts avec la spécification
 
 - **Tables** : pas de `transactions` (le trésor est toujours recalculé) ni de `warrior_skills` (compétences et sorts se déduisent du journal `advances`). Table `warrior_options` ajoutée pour les mutations et bénédictions ; table `campaign_game_warbands` pour les bandes engagées.
 - **Annulation** : limitée à la session (perdue à la fermeture de l'application).
 - **Statut d'un guerrier (actif ou retiré, F07, §2.5)** : pas encore fait. Il demande de décider comment un mort compte : il sort de la valeur de bande et de l'effectif, mais son coût reste dépensé, et pour un groupe il faut retirer un membre sans rendre d'or. À trancher.
-- **Ajouts non prévus** : supprimer une bande, renommer une bande ou un guerrier, historique des instantanés d'une bande, tableau des valeurs sous le graphique.
+- **Ajouts non prévus** : supprimer une bande, renommer une bande ou un guerrier, historique des instantanés d'une bande, tableau des valeurs sous le graphique, écran des licences des logiciels (lot L5).
 
 ## Publication (L6)
 
