@@ -34,12 +34,26 @@ flutter build apk --debug   # APK installable
 assets/rules/      données de règles en JSON (lecture seule) et leurs schémas
 lib/data/rules/    chargement et validation des données de règles
 lib/data/db/       base locale (drift), à partir du lot L2
+drift_schemas/     schéma figé de chaque version de la base (tests de migration)
 lib/domain/models/ modèles (définitions de règles, bandes du joueur)
-lib/domain/engine/ moteur de règles en Dart pur, à partir du lot L1
+lib/domain/engine/ moteurs de création (L1) et de progression (L3), en Dart pur
 lib/ui/            écrans et widgets (Riverpod)
 lib/l10n/          textes en français
 test/              tests
 ```
+
+## Modifier la base locale
+
+1. Modifier les tables dans `lib/data/db/app_database.dart`, incrémenter `schemaVersion` et écrire l'étape de migration dans `onUpgrade`.
+2. Régénérer le code : `dart run build_runner build --delete-conflicting-outputs`.
+3. Figer le nouveau schéma, puis générer les aides de test :
+
+   ```sh
+   dart run drift_dev schema dump lib/data/db/app_database.dart drift_schemas/drift_schema_vN.json
+   dart run drift_dev schema generate drift_schemas/ test/data/db/generated/
+   ```
+
+4. Compléter `test/data/db/migration_test.dart` : schéma migré identique à une base neuve, données de la version précédente retrouvées intactes.
 
 ## Ajouter une bande
 
