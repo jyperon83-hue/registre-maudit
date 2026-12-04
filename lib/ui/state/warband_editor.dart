@@ -8,6 +8,8 @@ import '../../data/db/db_providers.dart';
 import '../../data/rules/rules_providers.dart';
 import '../../domain/engine/creation_actions.dart';
 import '../../domain/engine/creation_engine.dart';
+import '../../domain/engine/progression_actions.dart';
+import '../../domain/engine/progression_engine.dart';
 import '../../domain/engine/rule_violation.dart';
 import '../../domain/models/warband/warband_state.dart';
 
@@ -15,6 +17,11 @@ import '../../domain/models/warband/warband_state.dart';
 /// d'accueil attend leur chargement).
 final creationEngineProvider = Provider<CreationEngine>(
   (ref) => CreationEngine(ref.watch(rulesCatalogProvider).requireValue),
+);
+
+/// Moteur de progression (lot L3), mêmes conditions.
+final progressionEngineProvider = Provider<ProgressionEngine>(
+  (ref) => ProgressionEngine(ref.watch(rulesCatalogProvider).requireValue),
 );
 
 /// Une opération annulable : l'état d'avant et son libellé.
@@ -52,13 +59,19 @@ class WarbandEditor extends AsyncNotifier<EditorState> {
     return EditorState(state: stored.state);
   }
 
-  CreationEngine get _engine => ref.read(creationEngineProvider);
-
   /// Applique [action] ; renvoie les règles enfreintes si elle est refusée
   /// (rien n'est alors modifié).
-  Future<List<RuleViolation>> apply(CreationAction action, String label) async {
+  Future<List<RuleViolation>> apply(CreationAction action, String label) =>
+      _run((s) => ref.read(creationEngineProvider).apply(s, action), label);
+
+  /// Enregistre une saisie de progression (F08 à F11), annulable comme toute
+  /// opération. Les avertissements non bloquants sont à montrer avant.
+  Future<List<RuleViolation>> progress(ProgressionAction action, String label) =>
+      _run((s) => ref.read(progressionEngineProvider).apply(s, action), label);
+
+  Future<List<RuleViolation>> _run(EngineResult Function(WarbandState) step, String label) async {
     final current = state.requireValue;
-    switch (_engine.apply(current.state, action)) {
+    switch (step(current.state)) {
       case Rejected(:final violations):
         return violations;
       case Accepted(state: final next):

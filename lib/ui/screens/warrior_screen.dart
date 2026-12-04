@@ -1,21 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/ids.dart';
 import '../../data/rules/rules_providers.dart';
 import '../../domain/engine/creation_actions.dart';
 import '../../domain/engine/creation_engine.dart';
+import '../../domain/engine/progression_actions.dart';
+import '../../domain/engine/progression_engine.dart';
 import '../../domain/models/rules/rules_catalog.dart';
 import '../../domain/models/rules/stat.dart';
 import '../../domain/models/rules/warband_def.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
 import '../state/warband_editor.dart';
+import '../widgets/advance_text.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import 'equipment_screen.dart';
+import 'progression_dialogs.dart';
 
-/// Fiche guerrier (F07) : profil, XP, équipement, options, compétences, sorts,
-/// règles spéciales, statut. Pour un groupe : effectif (F04).
+/// Fiche guerrier (F07) : profil courant, XP, équipement, options,
+/// compétences, sorts, règles spéciales, statut. Pour un groupe : effectif
+/// (F04). Saisie de la progression (F08 à F11) et historique (F13).
 class WarriorScreen extends ConsumerWidget {
   const WarriorScreen({super.key, required this.warbandId, required this.warriorId});
 
@@ -27,12 +33,18 @@ class WarriorScreen extends ConsumerWidget {
     final data = ref.watch(warbandEditorProvider(warbandId)).requireValue;
     final catalog = ref.watch(rulesCatalogProvider).requireValue;
     final engine = ref.watch(creationEngineProvider);
+    final progression = ref.watch(progressionEngineProvider);
     final w = data.state.warrior(warriorId);
     // Le guerrier a pu disparaître (renvoyé, ou recrutement annulé).
     if (w == null) return Scaffold(appBar: AppBar());
 
     final def = catalog.warband(data.state.typeId)!;
     final type = def.warrior(w.typeId)!;
+    // Un homme de main promu (« Le gars a du talent ») est rangé parmi les
+    // Héros, avec son type d'origine.
+    final isHero = data.state.isHero(w.id);
+    final skillLists = progression.allowedSkillLists(data.state, w);
+    final spellList = progression.spellList(data.state, w);
     final theme = Theme.of(context);
     final title = w.name.isEmpty ? type.name : w.name;
     final modelCost = engine.modelCost(def, w);
@@ -71,7 +83,12 @@ class WarriorScreen extends ConsumerWidget {
             title: Text(type.name),
             subtitle: Text(
               [
-                type.isHero ? (type.isLeader ? 'Héros · Chef' : 'Héros') : 'Homme de main',
+                if (!isHero)
+                  'Homme de main'
+                else if (w.promotion != null)
+                  Strings.promotedHero
+                else
+                  type.isLeader ? 'Héros · Chef' : 'Héros',
                 '${Strings.status} : ${Strings.active}',
               ].join(' · '),
             ),
@@ -83,16 +100,59 @@ class WarriorScreen extends ConsumerWidget {
             ),
           ),
 
-          // Profil (profil de base tant qu'aucune progression n'est saisie, lot L3).
+          // Profil courant : profil de base + gains saisis (SPEC §5.4).
           header(Strings.profile),
-          _ProfileTable(type: type),
+          _ProfileTable(type: type, engine: progression, state: data.state, warrior: w),
           ListTile(
             title: const Text(Strings.experience),
-            trailing: Text('${w.totalXp} XP', style: theme.textTheme.titleMedium),
-            subtitle: type.gainsXp ? null : const Text('Ne gagne pas d\'expérience'),
+            trailing: Text(Strings.xp(w.totalXp), style: theme.textTheme.titleMedium),
+            subtitle: type.gainsXp ? null : const Text(Strings.noExperienceGain),
           ),
 
-          if (!type.isHero) ...[header(Strings.groupSize), _GroupSize(warbandId: warbandId, warrior: w, type: type)],
+          // Saisie de la progression (F08 à F11) : le joueur saisit le
+          // résultat de ses propres dés.
+          if (type.gainsXp) ...[
+            header(Strings.progression),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.add),
+                    label: const Text(Strings.addXp),
+                    onPressed: () => _addXp(context, ref, progression, w),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.trending_up),
+                    label: const Text(Strings.statGain),
+                    onPressed: () => _addStat(context, ref, progression, data.state, w, type),
+                  ),
+                  if (skillLists.isNotEmpty)
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.school_outlined),
+                      label: const Text(Strings.addSkill),
+                      onPressed: () => _addSkill(context, ref, progression, catalog, def, data.state, w, skillLists),
+                    ),
+                  if (spellList != null)
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.auto_awesome),
+                      label: const Text(Strings.addSpell),
+                      onPressed: () => _addSpell(context, ref, progression, catalog, data.state, w, type),
+                    ),
+                  if (!isHero && type.canBecomeHero)
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.star_outline),
+                      label: const Text(Strings.ladsGotTalent),
+                      onPressed: () => _promote(context, ref, progression, catalog, def, data.state, w, type),
+                    ),
+                ],
+              ),
+            ),
+          ],
+
+          if (!isHero) ...[header(Strings.groupSize), _GroupSize(warbandId: warbandId, warrior: w, type: type)],
 
           header(Strings.equipment),
           if (type.equipmentList == null)
@@ -162,18 +222,36 @@ class WarriorScreen extends ConsumerWidget {
             ),
           ],
 
-          if (type.isHero) ...[
+          if (isHero) ...[
             header(Strings.skills),
-            const ListTile(title: Text(Strings.noSkill)),
-            if (type.skillLists.isNotEmpty)
+            if (w.skills.isEmpty) const ListTile(title: Text(Strings.noSkill)),
+            for (final skill in w.skills)
+              ListTile(
+                title: Text(skillName(catalog, def, skill.listId, skill.skillId)),
+                subtitle: Text(
+                  catalog
+                          .skillList(def, skill.listId)
+                          ?.skills
+                          .where((s) => s.id == skill.skillId)
+                          .firstOrNull
+                          ?.effect ??
+                      '',
+                ),
+              ),
+            if (skillLists.isNotEmpty)
               ListTile(
                 title: const Text(Strings.skillLists),
-                subtitle: Text(type.skillLists.map((id) => catalog.skillList(def, id)?.name ?? id).join(', ')),
+                subtitle: Text(skillLists.map((id) => catalog.skillList(def, id)?.name ?? id).join(', ')),
               ),
-            if (type.spellList case final spellList?) ...[
-              header(Strings.spells),
-              const ListTile(title: Text(Strings.noSpell)),
-              ListTile(title: Text(catalog.spellLists[spellList]?.name ?? spellList)),
+            if (spellList != null) ...[
+              header('${Strings.spells} : ${spellList.name}'),
+              if (w.spells.isEmpty) const ListTile(title: Text(Strings.noSpell)),
+              for (final spell in w.spells)
+                if (spellList.spells.where((s) => s.id == spell.spellId).firstOrNull case final known?)
+                  ListTile(
+                    title: Text(known.name),
+                    subtitle: Text(known.difficulty == null ? 'Automatique' : 'Difficulté ${known.difficulty}'),
+                  ),
             ],
           ],
 
@@ -182,8 +260,140 @@ class WarriorScreen extends ConsumerWidget {
             for (final rule in type.specialRules) ListTile(title: Text(rule.name), subtitle: Text(rule.effect)),
           ],
           if (type.notes case final notes?) ...[header(Strings.notes), ListTile(title: Text(notes))],
+
+          // Historique de progression (F13), le plus récent d'abord. La
+          // dernière opération s'annule depuis la feuille de bande.
+          header(Strings.history),
+          if (w.advances.isEmpty) const ListTile(title: Text(Strings.noHistory)),
+          for (final advance in w.advances.reversed)
+            ListTile(
+              dense: true,
+              leading: Text(Strings.date(advance.date)),
+              title: Text(describeAdvance(catalog, def, type, advance)),
+            ),
         ],
       ),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Saisie de la progression (F08 à F11)
+  // ---------------------------------------------------------------------------
+
+  Future<void> _addXp(BuildContext context, WidgetRef ref, ProgressionEngine engine, WarriorState w) async {
+    final xp = await askXp(context, initial: engine.survivalXp);
+    if (xp == null || !context.mounted) return;
+    await runProgression(
+      context,
+      ref,
+      warbandId,
+      RecordExperience(gains: {w.id: xp}, date: DateTime.now()),
+      '+${Strings.xp(xp)}',
+    );
+  }
+
+  Future<void> _addStat(
+    BuildContext context,
+    WidgetRef ref,
+    ProgressionEngine engine,
+    WarbandState state,
+    WarriorState w,
+    WarriorDef type,
+  ) async {
+    final action = await askStatGain(context, engine: engine, state: state, warrior: w, type: type);
+    if (action == null || !context.mounted) return;
+    await runProgression(context, ref, warbandId, action, '+${action.value} ${action.stat.label}');
+  }
+
+  Future<void> _addSkill(
+    BuildContext context,
+    WidgetRef ref,
+    ProgressionEngine engine,
+    RulesCatalog catalog,
+    WarbandDef def,
+    WarbandState state,
+    WarriorState w,
+    List<String> lists,
+  ) async {
+    final choice = await pickSkill(context, catalog: catalog, def: def, warrior: w, lists: lists);
+    if (choice == null || !context.mounted) return;
+    final action = AddSkill(warriorId: w.id, listId: choice.listId, skillId: choice.skillId, date: DateTime.now());
+    final name = skillName(catalog, def, choice.listId, choice.skillId);
+    if (!await _confirmWarnings(context, engine.apply(state, action)) || !context.mounted) return;
+    await runProgression(context, ref, warbandId, action, '${Strings.addSkill} : $name');
+  }
+
+  Future<void> _addSpell(
+    BuildContext context,
+    WidgetRef ref,
+    ProgressionEngine engine,
+    RulesCatalog catalog,
+    WarbandState state,
+    WarriorState w,
+    WarriorDef type,
+  ) async {
+    final spellId = await pickSpell(context, engine: engine, state: state, warrior: w);
+    if (spellId == null || !context.mounted) return;
+    await runProgression(
+      context,
+      ref,
+      warbandId,
+      AddSpell(warriorId: w.id, spellId: spellId, date: DateTime.now()),
+      '${Strings.addSpell} : ${spellName(catalog, type, spellId)}',
+    );
+  }
+
+  /// « Le gars a du talent » (F10) : ouvre ensuite la fiche du nouveau Héros.
+  Future<void> _promote(
+    BuildContext context,
+    WidgetRef ref,
+    ProgressionEngine engine,
+    RulesCatalog catalog,
+    WarbandDef def,
+    WarbandState state,
+    WarriorState w,
+    WarriorDef type,
+  ) async {
+    if (engine.promotionBlocker(state, w) case final reason?) {
+      showRuleErrors(context, [reason]);
+      return;
+    }
+    final rules = catalog.progression.ladsGotTalent;
+    final choice = await askPromotion(
+      context,
+      catalog: catalog,
+      def: def,
+      offered: engine.talentSkillLists(def, type),
+      count: rules.skillListsToChoose,
+      immediateAdvance: rules.immediateHeroAdvance,
+    );
+    if (choice == null || !context.mounted) return;
+    final id = newId();
+    final done = await runProgression(
+      context,
+      ref,
+      warbandId,
+      PromoteHenchman(groupId: w.id, newId: id, name: choice.name, skillLists: choice.lists, date: DateTime.now()),
+      '${Strings.ladsGotTalent} : ${choice.name.isEmpty ? type.name : choice.name}',
+    );
+    if (done && context.mounted) {
+      await Navigator.pushReplacement(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => WarriorScreen(warbandId: warbandId, warriorId: id),
+        ),
+      );
+    }
+  }
+
+  /// Avertissements non bloquants : le joueur confirme ou renonce.
+  static Future<bool> _confirmWarnings(BuildContext context, EngineResult result) async {
+    if (result is! Accepted || result.warnings.isEmpty) return true;
+    return confirmAction(
+      context,
+      title: 'Attention',
+      message: result.warnings.join('\n'),
+      confirmLabel: Strings.saveAnyway,
     );
   }
 
@@ -271,34 +481,84 @@ class WarriorScreen extends ConsumerWidget {
   }
 }
 
+/// Profil courant (profil de base + gains saisis) et maximums raciaux. Une
+/// caractéristique améliorée est en couleur ; au-delà du maximum racial, elle
+/// est signalée (avertissement non bloquant, SPEC §2.3).
 class _ProfileTable extends StatelessWidget {
-  const _ProfileTable({required this.type});
+  const _ProfileTable({required this.type, required this.engine, required this.state, required this.warrior});
   final WarriorDef type;
+  final ProgressionEngine engine;
+  final WarbandState state;
+  final WarriorState warrior;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    TableRow row(List<String> cells, {bool bold = false}) => TableRow(
-      children: [
-        for (final c in cells)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Text(
-              c,
-              textAlign: TextAlign.center,
-              style: bold ? theme.textTheme.labelLarge : theme.textTheme.bodyLarge,
-            ),
-          ),
-      ],
+    final gains = warrior.statGains;
+    final over = engine.statsOverMaximum(state, warrior);
+    final max = engine.racialMaximum(type);
+
+    Widget cell(String text, {TextStyle? style}) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Text(text, textAlign: TextAlign.center, style: style ?? theme.textTheme.bodyLarge),
     );
+
+    String current(Stat s) {
+      final value = engine.currentStat(state, warrior, s);
+      if (value != null) return '$value';
+      final gain = gains[s] ?? 0;
+      return gain == 0 ? type.profile.display(s) : '${type.profile.display(s)}+$gain';
+    }
+
+    TextStyle? styleFor(Stat s) {
+      if (over.contains(s)) {
+        return theme.textTheme.bodyLarge!.copyWith(color: theme.colorScheme.error, fontWeight: FontWeight.bold);
+      }
+      if ((gains[s] ?? 0) != 0) {
+        return theme.textTheme.bodyLarge!.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.bold);
+      }
+      return null;
+    }
+
     final profile = type.profile;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Table(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          row(['', for (final s in Stat.values) s.label], bold: true),
-          row(['', for (final s in Stat.values) profile.display(s)]),
-          for (final c in profile.components.entries) row([c.key, for (final s in Stat.values) '${c.value[s] ?? '-'}']),
+          Table(
+            children: [
+              TableRow(
+                children: [
+                  cell(''),
+                  for (final s in Stat.values) cell(s.label, style: theme.textTheme.labelLarge),
+                ],
+              ),
+              TableRow(
+                children: [
+                  cell(''),
+                  for (final s in Stat.values) cell(current(s), style: styleFor(s)),
+                ],
+              ),
+              for (final c in profile.components.entries)
+                TableRow(children: [cell(c.key), for (final s in Stat.values) cell('${c.value[s] ?? '-'}')]),
+              if (max != null)
+                TableRow(
+                  children: [
+                    cell(Strings.racialMax, style: theme.textTheme.labelSmall),
+                    for (final s in Stat.values) cell('${max[s]}', style: theme.textTheme.labelSmall),
+                  ],
+                ),
+            ],
+          ),
+          if (over.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                'Au-delà du maximum racial : ${over.map((s) => s.label).join(', ')}.',
+                style: theme.textTheme.bodySmall!.copyWith(color: theme.colorScheme.error),
+              ),
+            ),
         ],
       ),
     );

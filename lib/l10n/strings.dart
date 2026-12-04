@@ -68,6 +68,34 @@ abstract final class Strings {
   static const pair = 'la paire';
   static const chooseBase = 'Arme de base';
 
+  // Expérience et progression (F08 à F13)
+  static const recordExperience = 'Saisir l\'expérience';
+  static const experienceIntro =
+      'XP gagnés lors de la partie, par Héros et par groupe : +1 de survie proposé, ajoutez les XP du scénario. '
+      'Les seuils de progression restent à suivre vous-même.';
+  static const gameDate = 'Date de la partie';
+  static const noExperienceGain = 'Ne gagne pas d\'expérience';
+  static const save = 'Enregistrer';
+  static const saveAnyway = 'Enregistrer quand même';
+  static const progression = 'Progression';
+  static const addXp = 'XP';
+  static const statGain = 'Caractéristique';
+  static const addSkill = 'Compétence';
+  static const addSpell = 'Sort';
+  static const ladsGotTalent = 'Le gars a du talent';
+  static const promote = 'Promouvoir';
+  static const history = 'Historique';
+  static const noHistory = 'Aucune progression saisie.';
+  static const racialMax = 'Max';
+  static const promotedHero = 'Héros (promu)';
+  static const chooseSkillLists = 'Listes de compétences';
+  static const spellRollHint = 'Choisissez le sort obtenu avec votre dé (D6).';
+  static const owned = 'déjà acquis';
+  static const xpGained = 'XP gagnés';
+  static const gain = 'Gain';
+  static String chooseLists(int n) => 'Choisissez $n listes de compétences.';
+  static String experienceSaved(String date) => 'Expérience : partie du $date';
+
   // Dialogues
   static const cancel = 'Annuler';
   static const confirm = 'Confirmer';
@@ -78,5 +106,10 @@ abstract final class Strings {
   static const total = 'Total';
 
   static String co(int gold) => '$gold co';
+  static String xp(int xp) => '$xp XP';
+
+  /// Date au format français, ex. « 04/12/2026 ».
+  static String date(DateTime d) =>
+      '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
   static String grade(String label) => 'Grade $label';
 }

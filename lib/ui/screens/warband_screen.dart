@@ -8,6 +8,7 @@ import '../../l10n/strings.dart';
 import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
+import 'experience_screen.dart';
 import 'recruit_screen.dart';
 import 'warrior_screen.dart';
 
@@ -136,6 +137,20 @@ class _WarbandView extends ConsumerWidget {
                     ),
             ),
           ),
+          // Saisie de l'expérience après une partie (F08).
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+            child: FilledButton.tonalIcon(
+              icon: const Icon(Icons.military_tech_outlined),
+              label: const Text(Strings.recordExperience),
+              onPressed: state.allWarriors.isEmpty
+                  ? null
+                  : () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(builder: (_) => ExperienceScreen(warbandId: warbandId)),
+                    ),
+            ),
+          ),
           _Section(
             title: Strings.heroes,
             empty: Strings.noHero,
@@ -219,11 +234,13 @@ class _Section extends ConsumerWidget {
               final type = def.warrior(w.typeId)!;
               final items = w.equipment.map((i) => catalog.equipment[i.item]?.name ?? i.item).join(', ');
               final size = heroes ? '' : '${w.size} × ';
+              final kind = [
+                if (w.name.isNotEmpty || !heroes) '$size${type.name}',
+                if (type.gainsXp) Strings.xp(w.totalXp),
+              ].join(' · ');
               return ListTile(
                 title: Text(w.name.isEmpty ? type.name : w.name),
-                subtitle: Text(
-                  [if (w.name.isNotEmpty || !heroes) '$size${type.name}', if (items.isNotEmpty) items].join('\n'),
-                ),
+                subtitle: Text([if (kind.isNotEmpty) kind, if (items.isNotEmpty) items].join('\n')),
                 trailing: Text(Strings.co(engine.warriorCost(data.state, w))),
                 onTap: () => Navigator.push(
                   context,
