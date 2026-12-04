@@ -50,6 +50,16 @@ enum ViolationCode {
   promotionNotAllowed,
   invalidSkillListChoice,
 
+  // Campagnes (F14 à F16).
+  campaignFinished,
+  gameInProgress,
+  noWarbandEngaged,
+  warbandNotEnrolled,
+  winnerNotEngaged,
+  warbandInOpenGame,
+  gameAlreadyClosed,
+  alreadyEnrolled,
+
   // Avertissements non bloquants (l'action est acceptée).
   racialMaximum,
   henchmanStatLimit,

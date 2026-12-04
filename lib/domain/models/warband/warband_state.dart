@@ -41,6 +41,10 @@ abstract class WarbandState with _$WarbandState {
   /// Vrai si [id] est un Héros, y compris un homme de main promu par « Le
   /// gars a du talent » (son type reste celui d'un homme de main).
   bool isHero(String id) => heroes.any((w) => w.id == id);
+
+  /// XP totaux de la bande : l'expérience de chaque figurine (celle du groupe
+  /// pour chaque membre), comme dans la valeur de bande (F17).
+  int get totalXp => allWarriors.fold(0, (sum, w) => sum + w.totalXp * w.size);
 }
 
 /// Un Héros, ou un groupe d'hommes de main ([size] figurines au même
