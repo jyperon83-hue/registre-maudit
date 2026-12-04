@@ -7,7 +7,7 @@ import '../../data/rules/rules_providers.dart';
 import '../../l10n/strings.dart';
 import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
-import '../widgets/disclaimer_banner.dart';
+import '../state/campaigns.dart';
 import 'about_screen.dart';
 import 'create_warband_screen.dart';
 import 'warband_screen.dart';
@@ -30,38 +30,29 @@ class WarbandListScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: warbands.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (error, _) => Center(child: Text('$error')),
-              data: (list) => list.isEmpty
-                  ? const Center(child: Text(Strings.noWarband, textAlign: TextAlign.center))
-                  : ListView(
-                      padding: const EdgeInsets.only(bottom: 88),
-                      children: [for (final w in list) _WarbandCard(warband: w)],
-                    ),
-            ),
-          ),
-          const DisclaimerBanner(),
-        ],
+      body: warbands.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, _) => Center(child: Text('$error')),
+        data: (list) => list.isEmpty
+            ? const Center(child: Text(Strings.noWarband, textAlign: TextAlign.center))
+            : ListView(
+                padding: const EdgeInsets.only(bottom: 88),
+                children: [for (final w in list) _WarbandCard(warband: w)],
+              ),
       ),
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 32),
-        child: FloatingActionButton.extended(
-          icon: const Icon(Icons.add),
-          label: const Text(Strings.newWarband),
-          onPressed: () async {
-            final id = await Navigator.push<String>(
-              context,
-              MaterialPageRoute(builder: (_) => const CreateWarbandScreen()),
-            );
-            if (id != null && context.mounted) {
-              await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => WarbandScreen(warbandId: id)));
-            }
-          },
-        ),
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'newWarband',
+        icon: const Icon(Icons.add),
+        label: const Text(Strings.newWarband),
+        onPressed: () async {
+          final id = await Navigator.push<String>(
+            context,
+            MaterialPageRoute(builder: (_) => const CreateWarbandScreen()),
+          );
+          if (id != null && context.mounted) {
+            await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => WarbandScreen(warbandId: id)));
+          }
+        },
       ),
     );
   }
@@ -79,6 +70,8 @@ class _WarbandCard extends ConsumerWidget {
     final state = warband.state;
     final typeName = catalog.warband(state.typeId)?.name ?? state.typeId;
     final valid = engine.validate(state).isEmpty;
+    final campaigns = ref.watch(campaignListProvider).value ?? const [];
+    final campaign = campaigns.where((c) => c.campaign.id == warband.campaignId).firstOrNull?.campaign;
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: ListTile(
@@ -88,7 +81,9 @@ class _WarbandCard extends ConsumerWidget {
           color: valid ? null : Theme.of(context).colorScheme.error,
         ),
         title: Text(state.name),
-        subtitle: Text('$typeName\n${Strings.noCampaign}'),
+        subtitle: Text(
+          '$typeName\n${campaign == null ? Strings.noCampaign : '${Strings.campaign} : ${campaign.name}'}',
+        ),
         isThreeLine: true,
         trailing: Column(
           mainAxisAlignment: MainAxisAlignment.center,

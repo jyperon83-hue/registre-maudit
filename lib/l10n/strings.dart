@@ -95,6 +95,65 @@ abstract final class Strings {
   static const gain = 'Gain';
   static String chooseLists(int n) => 'Choisissez $n listes de compétences.';
   static String experienceSaved(String date) => 'Expérience : partie du $date';
+  static String gameNumber(int n) => 'Partie $n';
+  static String experienceForGame(int n) => 'Expérience : partie $n';
+  static String linkedToGame(int n) => 'Saisies rattachées à la partie $n, en cours.';
+
+  // Campagnes (F14 à F17)
+  static const campaigns = 'Campagnes';
+  static const warbandsTab = 'Bandes';
+  static const newCampaign = 'Nouvelle campagne';
+  static const noCampaigns = 'Aucune campagne pour l\'instant.\nCréez une campagne et inscrivez-y vos bandes.';
+  static const campaignName = 'Nom de la campagne';
+  static const startDate = 'Date de début';
+  static const campaignNotes = 'Notes';
+  static const startingWarbands = 'Bandes de départ';
+  static const noFreeWarband = 'Toutes vos bandes sont déjà dans une campagne.';
+  static const campaign = 'Campagne';
+  static const enrolledWarbands = 'Bandes inscrites';
+  static const noEnrolled = 'Aucune bande inscrite.';
+  static const enroll = 'Inscrire une bande';
+  static const withdraw = 'Retirer de la campagne';
+  static String withdrawConfirm(String name) =>
+      'Retirer « $name » de la campagne ? La bande est conservée, ainsi que ses instantanés.';
+  static const games = 'Parties';
+  static const noGames = 'Aucune partie jouée.';
+  static const newGame = 'Nouvelle partie';
+  static const engagedWarbands = 'Bandes engagées';
+  static const winner = 'Vainqueur';
+  static const noWinner = 'Aucun (facultatif)';
+  static const inProgress = 'en cours';
+  static const closed = 'clôturée';
+  static const closeGame = 'Clôturer la partie';
+  static String closeGameConfirm(int n) =>
+      'Clôturer la partie $n ? L\'état de chaque bande engagée est enregistré tel quel et ne pourra plus être '
+      'modifié ; les saisies faites jusqu\'ici ne pourront plus être annulées.';
+  static String gameClosed(int n) => 'Partie $n clôturée : instantanés enregistrés.';
+  static String gameRecorded(int n) => 'Partie $n enregistrée.';
+  static const ratingChart = 'Évolution de la valeur de bande';
+  static const chartEmpty = 'Le graphique apparaît après la première partie.';
+  static const gamesPlayed = 'Parties';
+  static const totalXp = 'XP';
+  static const finishCampaign = 'Terminer la campagne';
+  static const reopenCampaign = 'Reprendre la campagne';
+  static const deleteCampaign = 'Supprimer la campagne';
+  static String deleteCampaignConfirm(String name) =>
+      'Supprimer « $name », ses parties et ses instantanés ? Les bandes sont conservées, hors campagne. '
+      'Cette action ne peut pas être annulée.';
+  static const editCampaign = 'Modifier';
+  static const warbandHistory = 'Historique de la bande';
+  static const noSnapshot = 'Aucun instantané : ils sont enregistrés quand la bande joue une partie de campagne.';
+  static const currentState = 'État actuel';
+  static const readOnly = 'lecture seule';
+  static const viewSnapshot = 'Voir';
+  static String snapshotTitle(int gameNumber) => gameNumber == 0 ? 'Création' : 'Après la partie $gameNumber';
+  static const recordGameXp = 'Saisir l\'expérience';
+  static const xpEntered = 'XP saisis';
+  static const xpNotEntered = 'XP à saisir';
+  static const optionalCampaign = 'Campagne (facultatif)';
+  static const winnerMark = 'vainqueur';
+  static String campaignSummary(int warbands, int games) =>
+      '$warbands bande${warbands > 1 ? 's' : ''} · $games partie${games > 1 ? 's' : ''}';
 
   // Dialogues
   static const cancel = 'Annuler';

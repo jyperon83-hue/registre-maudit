@@ -12,6 +12,8 @@ import '../../domain/models/rules/stat.dart';
 import '../../domain/models/rules/warband_def.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
+import '../../domain/models/campaign/campaign.dart';
+import '../state/campaigns.dart';
 import '../state/warband_editor.dart';
 import '../widgets/advance_text.dart';
 import '../widgets/dialogs.dart';
@@ -22,29 +24,40 @@ import 'progression_dialogs.dart';
 /// Fiche guerrier (F07) : profil courant, XP, équipement, options,
 /// compétences, sorts, règles spéciales, statut. Pour un groupe : effectif
 /// (F04). Saisie de la progression (F08 à F11) et historique (F13).
+///
+/// Avec [frozen], la fiche montre le guerrier dans un instantané de la bande
+/// (F16), en lecture seule.
 class WarriorScreen extends ConsumerWidget {
-  const WarriorScreen({super.key, required this.warbandId, required this.warriorId});
+  const WarriorScreen({super.key, required this.warbandId, required this.warriorId, this.frozen});
 
   final String warbandId;
   final String warriorId;
 
+  /// État figé de la bande (instantané) : aucune modification possible.
+  final WarbandState? frozen;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(warbandEditorProvider(warbandId)).requireValue;
+    final frozen = this.frozen;
+    final readOnly = frozen != null;
+    final state = frozen ?? ref.watch(warbandEditorProvider(warbandId)).requireValue.state;
+    // Partie en cours où la bande est engagée : les saisies y sont rattachées.
+    final game = readOnly ? null : ref.watch(openGameProvider(warbandId));
+    final gameNumbers = {for (final g in ref.watch(allGamesProvider).value ?? const <CampaignGame>[]) g.id: g.number};
     final catalog = ref.watch(rulesCatalogProvider).requireValue;
     final engine = ref.watch(creationEngineProvider);
     final progression = ref.watch(progressionEngineProvider);
-    final w = data.state.warrior(warriorId);
+    final w = state.warrior(warriorId);
     // Le guerrier a pu disparaître (renvoyé, ou recrutement annulé).
     if (w == null) return Scaffold(appBar: AppBar());
 
-    final def = catalog.warband(data.state.typeId)!;
+    final def = catalog.warband(state.typeId)!;
     final type = def.warrior(w.typeId)!;
     // Un homme de main promu (« Le gars a du talent ») est rangé parmi les
     // Héros, avec son type d'origine.
-    final isHero = data.state.isHero(w.id);
-    final skillLists = progression.allowedSkillLists(data.state, w);
-    final spellList = progression.spellList(data.state, w);
+    final isHero = state.isHero(w.id);
+    final skillLists = progression.allowedSkillLists(state, w);
+    final spellList = progression.spellList(state, w);
     final theme = Theme.of(context);
     final title = w.name.isEmpty ? type.name : w.name;
     final modelCost = engine.modelCost(def, w);
@@ -58,22 +71,24 @@ class WarriorScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(title),
         actions: [
-          IconButton(
-            tooltip: Strings.rename,
-            icon: const Icon(Icons.edit),
-            onPressed: () async {
-              final name = await askText(context, title: Strings.rename, initial: w.name);
-              if (name == null) return;
-              await ref
-                  .read(warbandEditorProvider(warbandId).notifier)
-                  .edit((s) => _rename(s, w.id, name), '${Strings.rename} : ${name.isEmpty ? type.name : name}');
-            },
-          ),
-          IconButton(
-            tooltip: Strings.dismiss,
-            icon: const Icon(Icons.person_remove_outlined),
-            onPressed: () => _dismiss(context, ref, engine, data.state, w, title),
-          ),
+          if (!readOnly) ...[
+            IconButton(
+              tooltip: Strings.rename,
+              icon: const Icon(Icons.edit),
+              onPressed: () async {
+                final name = await askText(context, title: Strings.rename, initial: w.name);
+                if (name == null) return;
+                await ref
+                    .read(warbandEditorProvider(warbandId).notifier)
+                    .edit((s) => _rename(s, w.id, name), '${Strings.rename} : ${name.isEmpty ? type.name : name}');
+              },
+            ),
+            IconButton(
+              tooltip: Strings.dismiss,
+              icon: const Icon(Icons.person_remove_outlined),
+              onPressed: () => _dismiss(context, ref, engine, state, w, title),
+            ),
+          ],
         ],
       ),
       body: ListView(
@@ -102,7 +117,7 @@ class WarriorScreen extends ConsumerWidget {
 
           // Profil courant : profil de base + gains saisis (SPEC §5.4).
           header(Strings.profile),
-          _ProfileTable(type: type, engine: progression, state: data.state, warrior: w),
+          _ProfileTable(type: type, engine: progression, state: state, warrior: w),
           ListTile(
             title: const Text(Strings.experience),
             trailing: Text(Strings.xp(w.totalXp), style: theme.textTheme.titleMedium),
@@ -111,8 +126,13 @@ class WarriorScreen extends ConsumerWidget {
 
           // Saisie de la progression (F08 à F11) : le joueur saisit le
           // résultat de ses propres dés.
-          if (type.gainsXp) ...[
+          if (type.gainsXp && !readOnly) ...[
             header(Strings.progression),
+            if (game != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: Text(Strings.linkedToGame(game.number), style: theme.textTheme.bodySmall),
+              ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Wrap(
@@ -122,37 +142,43 @@ class WarriorScreen extends ConsumerWidget {
                   OutlinedButton.icon(
                     icon: const Icon(Icons.add),
                     label: const Text(Strings.addXp),
-                    onPressed: () => _addXp(context, ref, progression, w),
+                    onPressed: () => _addXp(context, ref, progression, w, game),
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.trending_up),
                     label: const Text(Strings.statGain),
-                    onPressed: () => _addStat(context, ref, progression, data.state, w, type),
+                    onPressed: () => _addStat(context, ref, progression, state, w, type, game),
                   ),
                   if (skillLists.isNotEmpty)
                     OutlinedButton.icon(
                       icon: const Icon(Icons.school_outlined),
                       label: const Text(Strings.addSkill),
-                      onPressed: () => _addSkill(context, ref, progression, catalog, def, data.state, w, skillLists),
+                      onPressed: () => _addSkill(context, ref, progression, catalog, def, state, w, skillLists, game),
                     ),
                   if (spellList != null)
                     OutlinedButton.icon(
                       icon: const Icon(Icons.auto_awesome),
                       label: const Text(Strings.addSpell),
-                      onPressed: () => _addSpell(context, ref, progression, catalog, data.state, w, type),
+                      onPressed: () => _addSpell(context, ref, progression, catalog, state, w, type, game),
                     ),
                   if (!isHero && type.canBecomeHero)
                     OutlinedButton.icon(
                       icon: const Icon(Icons.star_outline),
                       label: const Text(Strings.ladsGotTalent),
-                      onPressed: () => _promote(context, ref, progression, catalog, def, data.state, w, type),
+                      onPressed: () => _promote(context, ref, progression, catalog, def, state, w, type, game),
                     ),
                 ],
               ),
             ),
           ],
 
-          if (!isHero) ...[header(Strings.groupSize), _GroupSize(warbandId: warbandId, warrior: w, type: type)],
+          if (!isHero) ...[
+            header(Strings.groupSize),
+            if (readOnly)
+              ListTile(title: Text('${w.size}'))
+            else
+              _GroupSize(warbandId: warbandId, warrior: w, type: type),
+          ],
 
           header(Strings.equipment),
           if (type.equipmentList == null)
@@ -162,31 +188,34 @@ class WarriorScreen extends ConsumerWidget {
             for (final (index, owned) in w.equipment.indexed)
               ListTile(
                 title: Text(_itemLabel(catalog, owned)),
-                trailing: IconButton(
-                  tooltip: 'Retirer',
-                  icon: const Icon(Icons.remove_circle_outline),
-                  onPressed: () => runAction(
+                trailing: readOnly
+                    ? null
+                    : IconButton(
+                        tooltip: 'Retirer',
+                        icon: const Icon(Icons.remove_circle_outline),
+                        onPressed: () => runAction(
+                          context,
+                          ref,
+                          warbandId,
+                          RemoveEquipment(warriorId: w.id, index: index),
+                          'Retrait : ${_itemLabel(catalog, owned)}',
+                        ),
+                      ),
+              ),
+            if (!readOnly)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.shopping_cart_outlined),
+                  label: const Text(Strings.buyEquipment),
+                  onPressed: () => Navigator.push(
                     context,
-                    ref,
-                    warbandId,
-                    RemoveEquipment(warriorId: w.id, index: index),
-                    'Retrait : ${_itemLabel(catalog, owned)}',
+                    MaterialPageRoute<void>(
+                      builder: (_) => EquipmentScreen(warbandId: warbandId, warriorId: w.id),
+                    ),
                   ),
                 ),
               ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.shopping_cart_outlined),
-                label: const Text(Strings.buyEquipment),
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => EquipmentScreen(warbandId: warbandId, warriorId: w.id),
-                  ),
-                ),
-              ),
-            ),
           ],
 
           if (type.options case final opts?) ...[
@@ -195,31 +224,34 @@ class WarriorScreen extends ConsumerWidget {
               ListTile(
                 title: Text(def.purchasableOptions[opts.list]!.items.firstWhere((o) => o.id == id).name),
                 subtitle: Text(def.purchasableOptions[opts.list]!.items.firstWhere((o) => o.id == id).effect),
-                trailing: IconButton(
-                  tooltip: 'Retirer',
-                  icon: const Icon(Icons.remove_circle_outline),
-                  onPressed: () => runAction(
-                    context,
-                    ref,
-                    warbandId,
-                    RemoveOption(warriorId: w.id, optionId: id),
-                    'Retrait : ${def.purchasableOptions[opts.list]!.items.firstWhere((o) => o.id == id).name}',
-                  ),
-                ),
+                trailing: readOnly
+                    ? null
+                    : IconButton(
+                        tooltip: 'Retirer',
+                        icon: const Icon(Icons.remove_circle_outline),
+                        onPressed: () => runAction(
+                          context,
+                          ref,
+                          warbandId,
+                          RemoveOption(warriorId: w.id, optionId: id),
+                          'Retrait : ${def.purchasableOptions[opts.list]!.items.firstWhere((o) => o.id == id).name}',
+                        ),
+                      ),
               ),
             if (def.purchasableOptions[opts.list]!.pricingNote case final note?)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(note, style: theme.textTheme.bodySmall),
               ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.add),
-                label: const Text(Strings.addOption),
-                onPressed: () => _addOption(context, ref, engine, data.state, def, w, opts),
+            if (!readOnly)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.add),
+                  label: const Text(Strings.addOption),
+                  onPressed: () => _addOption(context, ref, engine, state, def, w, opts),
+                ),
               ),
-            ),
           ],
 
           if (isHero) ...[
@@ -270,6 +302,10 @@ class WarriorScreen extends ConsumerWidget {
               dense: true,
               leading: Text(Strings.date(advance.date)),
               title: Text(describeAdvance(catalog, def, type, advance)),
+              subtitle: switch (gameNumbers[advance.gameId]) {
+                final n? => Text(Strings.gameNumber(n)),
+                null => null,
+              },
             ),
         ],
       ),
@@ -280,14 +316,25 @@ class WarriorScreen extends ConsumerWidget {
   // Saisie de la progression (F08 à F11)
   // ---------------------------------------------------------------------------
 
-  Future<void> _addXp(BuildContext context, WidgetRef ref, ProgressionEngine engine, WarriorState w) async {
+  /// Date et partie d'une saisie : celles de la partie en cours, sinon
+  /// aujourd'hui, hors partie.
+  static ({DateTime date, String? gameId}) _when(CampaignGame? game) =>
+      (date: game?.date ?? DateTime.now(), gameId: game?.id);
+
+  Future<void> _addXp(
+    BuildContext context,
+    WidgetRef ref,
+    ProgressionEngine engine,
+    WarriorState w,
+    CampaignGame? game,
+  ) async {
     final xp = await askXp(context, initial: engine.survivalXp);
     if (xp == null || !context.mounted) return;
     await runProgression(
       context,
       ref,
       warbandId,
-      RecordExperience(gains: {w.id: xp}, date: DateTime.now()),
+      RecordExperience(gains: {w.id: xp}, date: _when(game).date, gameId: game?.id),
       '+${Strings.xp(xp)}',
     );
   }
@@ -299,9 +346,17 @@ class WarriorScreen extends ConsumerWidget {
     WarbandState state,
     WarriorState w,
     WarriorDef type,
+    CampaignGame? game,
   ) async {
-    final action = await askStatGain(context, engine: engine, state: state, warrior: w, type: type);
-    if (action == null || !context.mounted) return;
+    final chosen = await askStatGain(context, engine: engine, state: state, warrior: w, type: type);
+    if (chosen == null || !context.mounted) return;
+    final action = AddStatGain(
+      warriorId: w.id,
+      stat: chosen.stat,
+      value: chosen.value,
+      date: _when(game).date,
+      gameId: game?.id,
+    );
     await runProgression(context, ref, warbandId, action, '+${action.value} ${action.stat.label}');
   }
 
@@ -314,10 +369,17 @@ class WarriorScreen extends ConsumerWidget {
     WarbandState state,
     WarriorState w,
     List<String> lists,
+    CampaignGame? game,
   ) async {
     final choice = await pickSkill(context, catalog: catalog, def: def, warrior: w, lists: lists);
     if (choice == null || !context.mounted) return;
-    final action = AddSkill(warriorId: w.id, listId: choice.listId, skillId: choice.skillId, date: DateTime.now());
+    final action = AddSkill(
+      warriorId: w.id,
+      listId: choice.listId,
+      skillId: choice.skillId,
+      date: _when(game).date,
+      gameId: game?.id,
+    );
     final name = skillName(catalog, def, choice.listId, choice.skillId);
     if (!await _confirmWarnings(context, engine.apply(state, action)) || !context.mounted) return;
     await runProgression(context, ref, warbandId, action, '${Strings.addSkill} : $name');
@@ -331,6 +393,7 @@ class WarriorScreen extends ConsumerWidget {
     WarbandState state,
     WarriorState w,
     WarriorDef type,
+    CampaignGame? game,
   ) async {
     final spellId = await pickSpell(context, engine: engine, state: state, warrior: w);
     if (spellId == null || !context.mounted) return;
@@ -338,7 +401,7 @@ class WarriorScreen extends ConsumerWidget {
       context,
       ref,
       warbandId,
-      AddSpell(warriorId: w.id, spellId: spellId, date: DateTime.now()),
+      AddSpell(warriorId: w.id, spellId: spellId, date: _when(game).date, gameId: game?.id),
       '${Strings.addSpell} : ${spellName(catalog, type, spellId)}',
     );
   }
@@ -353,6 +416,7 @@ class WarriorScreen extends ConsumerWidget {
     WarbandState state,
     WarriorState w,
     WarriorDef type,
+    CampaignGame? game,
   ) async {
     if (engine.promotionBlocker(state, w) case final reason?) {
       showRuleErrors(context, [reason]);
@@ -373,7 +437,14 @@ class WarriorScreen extends ConsumerWidget {
       context,
       ref,
       warbandId,
-      PromoteHenchman(groupId: w.id, newId: id, name: choice.name, skillLists: choice.lists, date: DateTime.now()),
+      PromoteHenchman(
+        groupId: w.id,
+        newId: id,
+        name: choice.name,
+        skillLists: choice.lists,
+        date: _when(game).date,
+        gameId: game?.id,
+      ),
       '${Strings.ladsGotTalent} : ${choice.name.isEmpty ? type.name : choice.name}',
     );
     if (done && context.mounted) {

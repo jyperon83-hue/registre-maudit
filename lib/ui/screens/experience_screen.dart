@@ -5,6 +5,7 @@ import '../../data/rules/rules_providers.dart';
 import '../../domain/engine/progression_actions.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
+import '../state/campaigns.dart';
 import '../state/warband_editor.dart';
 import '../widgets/editor_actions.dart';
 
@@ -12,8 +13,9 @@ import '../widgets/editor_actions.dart';
 ///
 /// Livre de règles : +1 XP pour chaque survivant, plus les XP du scénario. Le
 /// joueur saisit le total gagné ; +1 de survie est proposé par défaut. Les
-/// seuils de progression ne sont pas détectés (SPEC §2.3). Le rattachement à
-/// une partie de campagne arrive avec le lot L4.
+/// seuils de progression ne sont pas détectés (SPEC §2.3). Si la bande est
+/// engagée dans une partie de campagne en cours, la saisie y est rattachée,
+/// à la date de la partie (F08, F15).
 class ExperienceScreen extends ConsumerStatefulWidget {
   const ExperienceScreen({super.key, required this.warbandId});
 
@@ -30,9 +32,18 @@ class _ExperienceScreenState extends ConsumerState<ExperienceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(warbandEditorProvider(widget.warbandId)).requireValue.state;
+    final editor = ref.watch(warbandEditorProvider(widget.warbandId));
+    if (!editor.hasValue || !ref.watch(allGamesProvider).hasValue) {
+      return Scaffold(
+        appBar: AppBar(title: const Text(Strings.recordExperience)),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+    final state = editor.requireValue.state;
     final def = ref.watch(rulesCatalogProvider).requireValue.warband(state.typeId)!;
     final engine = ref.watch(progressionEngineProvider);
+    final game = ref.watch(openGameProvider(widget.warbandId));
+    final date = game?.date ?? _date;
     final theme = Theme.of(context);
 
     Widget line(WarriorState w) {
@@ -73,20 +84,27 @@ class _ExperienceScreenState extends ConsumerState<ExperienceScreen> {
         padding: const EdgeInsets.only(bottom: 88),
         children: [
           Padding(padding: const EdgeInsets.all(16), child: Text(Strings.experienceIntro)),
-          ListTile(
-            leading: const Icon(Icons.event),
-            title: const Text(Strings.gameDate),
-            subtitle: Text(Strings.date(_date)),
-            onTap: () async {
-              final picked = await showDatePicker(
-                context: context,
-                initialDate: _date,
-                firstDate: DateTime(2000),
-                lastDate: DateTime(2100),
-              );
-              if (picked != null) setState(() => _date = picked);
-            },
-          ),
+          if (game != null)
+            ListTile(
+              leading: const Icon(Icons.flag_outlined),
+              title: Text(Strings.gameNumber(game.number)),
+              subtitle: Text(Strings.date(game.date)),
+            )
+          else
+            ListTile(
+              leading: const Icon(Icons.event),
+              title: const Text(Strings.gameDate),
+              subtitle: Text(Strings.date(_date)),
+              onTap: () async {
+                final picked = await showDatePicker(
+                  context: context,
+                  initialDate: _date,
+                  firstDate: DateTime(2000),
+                  lastDate: DateTime(2100),
+                );
+                if (picked != null) setState(() => _date = picked);
+              },
+            ),
           const Divider(),
           for (final w in state.heroes) line(w),
           if (state.henchmen.isNotEmpty) const Divider(),
@@ -106,8 +124,8 @@ class _ExperienceScreenState extends ConsumerState<ExperienceScreen> {
             context,
             ref,
             widget.warbandId,
-            RecordExperience(gains: gains, date: _date),
-            Strings.experienceSaved(Strings.date(_date)),
+            RecordExperience(gains: gains, date: date, gameId: game?.id),
+            game == null ? Strings.experienceSaved(Strings.date(date)) : Strings.experienceForGame(game.number),
           );
           if (done && context.mounted) Navigator.pop(context);
         },

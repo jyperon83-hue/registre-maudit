@@ -8,10 +8,14 @@ import '../../data/rules/rules_providers.dart';
 import '../../domain/engine/creation_engine.dart';
 import '../../domain/models/rules/warband_def.dart';
 import '../../l10n/strings.dart';
+import '../../data/db/campaign_repository.dart';
+import '../../domain/models/campaign/campaign.dart';
+import '../state/campaigns.dart';
 import '../state/warband_editor.dart';
 
-/// Créer une bande (F02) : type, nom, budget de départ proposé selon la bande.
-/// Renvoie l'id de la bande créée.
+/// Créer une bande (F02) : type, nom, budget de départ proposé selon la
+/// bande, rattachement facultatif à une campagne en cours. Renvoie l'id de la
+/// bande créée.
 class CreateWarbandScreen extends ConsumerStatefulWidget {
   const CreateWarbandScreen({super.key});
 
@@ -24,6 +28,7 @@ class _CreateWarbandScreenState extends ConsumerState<CreateWarbandScreen> {
   final _name = TextEditingController();
   final _gold = TextEditingController();
   WarbandDef? _type;
+  String? _campaignId;
   bool _saving = false;
 
   @override
@@ -49,7 +54,7 @@ class _CreateWarbandScreenState extends ConsumerState<CreateWarbandScreen> {
         .createWarband(typeId: _type!.id, name: _name.text.trim(), startingGold: int.parse(_gold.text));
     if (result case Accepted(:final state)) {
       final id = newId();
-      await ref.read(warbandRepositoryProvider).create(id, state);
+      await ref.read(warbandRepositoryProvider).create(id, state, campaignId: _campaignId);
       if (mounted) Navigator.pop(context, id);
     } else {
       setState(() => _saving = false);
@@ -59,6 +64,10 @@ class _CreateWarbandScreenState extends ConsumerState<CreateWarbandScreen> {
   @override
   Widget build(BuildContext context) {
     final catalog = ref.watch(rulesCatalogProvider).requireValue;
+    final campaigns = [
+      for (final c in ref.watch(campaignListProvider).value ?? const <CampaignSummary>[])
+        if (c.campaign.status == CampaignStatus.ongoing) c.campaign,
+    ];
     return Scaffold(
       appBar: AppBar(title: const Text(Strings.newWarband)),
       body: Form(
@@ -94,6 +103,19 @@ class _CreateWarbandScreenState extends ConsumerState<CreateWarbandScreen> {
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               validator: (v) => int.tryParse(v ?? '') == null ? Strings.goldInvalid : null,
             ),
+            if (campaigns.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              DropdownButtonFormField<String?>(
+                initialValue: _campaignId,
+                isExpanded: true,
+                decoration: const InputDecoration(labelText: Strings.optionalCampaign),
+                items: [
+                  const DropdownMenuItem(child: Text(Strings.noCampaign)),
+                  for (final c in campaigns) DropdownMenuItem(value: c.id, child: Text(c.name)),
+                ],
+                onChanged: (id) => setState(() => _campaignId = id),
+              ),
+            ],
             if (_type != null) ...[
               const SizedBox(height: 16),
               Text(

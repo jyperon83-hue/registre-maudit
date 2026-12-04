@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordheim_app/data/db/app_database.dart';
 import 'package:mordheim_app/data/db/db_providers.dart';
+import 'package:mordheim_app/data/db/warband_repository.dart';
+import 'package:mordheim_app/domain/models/warband/warband_state.dart';
 import 'package:mordheim_app/data/rules/rules_providers.dart';
 import 'package:mordheim_app/l10n/strings.dart';
 import 'package:mordheim_app/ui/app.dart';
@@ -261,6 +263,80 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('3 × Vermineux · 1 XP'), findsOneWidget);
     expect(find.text('Skritt'), findsNothing);
+    await closeApp(tester);
+  });
+
+  testWidgets('critère L4 : campagne, partie, XP rattachée, clôture, instantané, tableau', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    // Deux bandes déjà constituées.
+    for (final (id, name) in [('a', 'Les Griffes'), ('b', 'Les Ombres')]) {
+      await WarbandRepository(db).create(
+        id,
+        WarbandState(
+          typeId: 'skaven_eshin',
+          name: name,
+          startingGold: 500,
+          heroes: [WarriorState(id: '$id-chef', typeId: 'assassin_adept', startingXp: 20)],
+        ),
+        createdAt: DateTime(2026, 12, id == 'a' ? 1 : 2),
+      );
+    }
+    await pumpApp(tester, db);
+
+    // F14 : créer la campagne avec ses deux bandes de départ.
+    await tapText(tester, Strings.campaigns);
+    expect(find.text(Strings.noCampaigns), findsOneWidget);
+    await tapText(tester, Strings.newCampaign);
+    await tester.enterText(find.widgetWithText(TextFormField, Strings.campaignName), 'Mordheim 1999');
+    await tapText(tester, 'Les Griffes');
+    await tapText(tester, 'Les Ombres');
+    await tapText(tester, Strings.create);
+    expect(find.text('Mordheim 1999'), findsOneWidget);
+    expect(find.text(Strings.chartEmpty), findsOneWidget);
+
+    // F15 : enregistrer la partie 1, les deux bandes engagées.
+    await tapText(tester, Strings.newGame);
+    expect(find.text('${Strings.newGame} : ${Strings.gameNumber(1)}'), findsOneWidget);
+    await tapText(tester, Strings.save);
+    expect(find.text(Strings.gameNumber(1)), findsOneWidget); // écran de la partie
+    expect(find.text(Strings.xpNotEntered), findsNWidgets(2));
+
+    // F08 : saisie d'XP rattachée à la partie en cours.
+    await tester.tap(find.text(Strings.recordGameXp).first);
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.gameNumber(1)), findsOneWidget);
+    await tester.tap(find.byTooltip('Plus').first);
+    await tester.pumpAndSettle();
+    expect(find.text('20 XP → 22 XP'), findsOneWidget);
+    await tester.tap(find.text(Strings.save));
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.xpEntered), findsOneWidget);
+
+    // F16 : clôturer la partie, avec confirmation.
+    await tapText(tester, Strings.closeGame);
+    await tester.tap(find.widgetWithText(FilledButton, Strings.closeGame).last); // confirmation
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.closed), findsOneWidget);
+
+    // Consulter « Les Griffes » après la partie 1, en lecture seule.
+    await tapText(tester, 'Les Griffes');
+    expect(find.text(Strings.snapshotTitle(1)), findsOneWidget);
+    expect(find.text(Strings.recruitHero), findsNothing);
+    expect(find.text(Strings.recordExperience), findsNothing);
+    expect(find.textContaining('22 XP'), findsOneWidget);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+    await goBack(tester);
+    await tester.pumpAndSettle();
+
+    // F17 : tableau de campagne, graphique et tableau des valeurs.
+    expect(find.byType(CustomPaint), findsWidgets);
+    await scrollTo(tester, find.text('C'));
+    // Création : 5 + 20 XP = 25 pour chacune ; après la partie 1 : 27 pour
+    // Les Griffes (+2 XP), 25 pour Les Ombres (aucune XP saisie).
+    Finder cell(String text) => find.descendant(of: find.byType(DataTable), matching: find.text(text));
+    expect(cell('25'), findsNWidgets(3));
+    expect(cell('27'), findsOneWidget);
     await closeApp(tester);
   });
 }

@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/rules/rules_providers.dart';
 import '../l10n/strings.dart';
-import 'screens/warband_list_screen.dart';
+import 'screens/home_screen.dart';
 import 'widgets/disclaimer_banner.dart';
 import 'widgets/rules_error_view.dart';
 
@@ -35,7 +35,7 @@ class _RulesGate extends ConsumerWidget {
     return ref
         .watch(rulesCatalogProvider)
         .when(
-          data: (_) => const WarbandListScreen(),
+          data: (_) => const HomeScreen(),
           loading: () => const Scaffold(body: Center(child: Text(Strings.loadingRules))),
           error: (error, _) => Scaffold(
             appBar: AppBar(title: const Text(Strings.appTitle)),

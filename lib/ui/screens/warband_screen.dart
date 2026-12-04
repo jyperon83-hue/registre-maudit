@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/rules/rules_providers.dart';
+import '../../domain/models/campaign/campaign.dart';
 import '../../domain/models/rules/warband_def.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
@@ -10,18 +11,41 @@ import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import 'experience_screen.dart';
 import 'recruit_screen.dart';
+import '../state/campaigns.dart';
+import 'warband_history_screen.dart';
 import 'warrior_screen.dart';
 
-/// Feuille de bande en cours de création : résumé, validation en temps réel
-/// (F06), Héros et groupes d'hommes de main (F03, F04).
+/// Feuille de bande : résumé, validation en temps réel (F06), Héros et
+/// groupes d'hommes de main (F03, F04).
+///
+/// Avec [snapshot], la feuille montre la bande telle qu'elle était à ce
+/// moment de la campagne (F16), en lecture seule.
 class WarbandScreen extends ConsumerWidget {
-  const WarbandScreen({super.key, required this.warbandId});
+  const WarbandScreen({super.key, required this.warbandId, this.snapshot});
 
   final String warbandId;
 
+  /// Instantané à consulter ; `null` pour l'état courant, modifiable.
+  final WarbandSnapshot? snapshot;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (snapshot case final s?) {
+      return _WarbandView(
+        warbandId: warbandId,
+        data: EditorState(state: s.state),
+        snapshot: s,
+      );
+    }
     final editor = ref.watch(warbandEditorProvider(warbandId));
+    // Les parties doivent être chargées pour rattacher les saisies à la partie
+    // en cours.
+    if (!ref.watch(allGamesProvider).hasValue) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
     return editor.when(
       loading: () => Scaffold(
         appBar: AppBar(),
@@ -37,10 +61,11 @@ class WarbandScreen extends ConsumerWidget {
 }
 
 class _WarbandView extends ConsumerWidget {
-  const _WarbandView({required this.warbandId, required this.data});
+  const _WarbandView({required this.warbandId, required this.data, this.snapshot});
 
   final String warbandId;
   final EditorState data;
+  final WarbandSnapshot? snapshot;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -49,43 +74,76 @@ class _WarbandView extends ConsumerWidget {
     final state = data.state;
     final violations = engine.validate(state);
     final theme = Theme.of(context);
+    final snapshot = this.snapshot;
+    final readOnly = snapshot != null;
+    final game = readOnly ? null : ref.watch(openGameProvider(warbandId));
 
     return Scaffold(
       appBar: AppBar(
         title: Text(state.name),
         actions: [
-          IconButton(
-            tooltip: data.lastOperation == null ? Strings.undo : '${Strings.undo} : ${data.lastOperation}',
-            icon: const Icon(Icons.undo),
-            onPressed: data.history.isEmpty
-                ? null
-                : () async {
-                    final label = data.lastOperation!;
-                    await ref.read(warbandEditorProvider(warbandId).notifier).undo();
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(SnackBar(content: Text(Strings.undone(label))));
-                    }
-                  },
-          ),
-          IconButton(
-            tooltip: Strings.rename,
-            icon: const Icon(Icons.edit),
-            onPressed: () async {
-              final name = await askText(context, title: Strings.rename, initial: state.name);
-              if (name != null && name.isNotEmpty) {
-                await ref
-                    .read(warbandEditorProvider(warbandId).notifier)
-                    .edit((s) => s.copyWith(name: name), '${Strings.rename} : $name');
-              }
-            },
-          ),
+          if (!readOnly) ...[
+            IconButton(
+              tooltip: Strings.warbandHistory,
+              icon: const Icon(Icons.history),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(builder: (_) => WarbandHistoryScreen(warbandId: warbandId)),
+              ),
+            ),
+            IconButton(
+              tooltip: data.lastOperation == null ? Strings.undo : '${Strings.undo} : ${data.lastOperation}',
+              icon: const Icon(Icons.undo),
+              onPressed: data.history.isEmpty
+                  ? null
+                  : () async {
+                      final label = data.lastOperation!;
+                      await ref.read(warbandEditorProvider(warbandId).notifier).undo();
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context)
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(SnackBar(content: Text(Strings.undone(label))));
+                      }
+                    },
+            ),
+            IconButton(
+              tooltip: Strings.rename,
+              icon: const Icon(Icons.edit),
+              onPressed: () async {
+                final name = await askText(context, title: Strings.rename, initial: state.name);
+                if (name != null && name.isNotEmpty) {
+                  await ref
+                      .read(warbandEditorProvider(warbandId).notifier)
+                      .edit((s) => s.copyWith(name: name), '${Strings.rename} : $name');
+                }
+              },
+            ),
+          ],
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
+          if (snapshot != null)
+            Card(
+              margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+              color: theme.colorScheme.tertiaryContainer,
+              child: ListTile(
+                leading: const Icon(Icons.lock_clock),
+                title: Text(Strings.snapshotTitle(snapshot.gameNumber)),
+                subtitle: Text('${Strings.date(snapshot.date)} · ${Strings.readOnly}'),
+              ),
+            ),
+          if (game != null)
+            Card(
+              margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+              color: theme.colorScheme.tertiaryContainer,
+              child: ListTile(
+                leading: const Icon(Icons.flag),
+                title: Text('${Strings.gameNumber(game.number)} ${Strings.inProgress}'),
+                subtitle: Text(Strings.linkedToGame(game.number)),
+              ),
+            ),
           // Résumé chiffré.
           Card(
             margin: const EdgeInsets.all(12),
@@ -101,7 +159,7 @@ class _WarbandView extends ConsumerWidget {
                     runSpacing: 8,
                     children: [
                       _Stat(Strings.treasury, '${Strings.co(engine.treasury(state))} / ${state.startingGold}'),
-                      _Stat(Strings.rating, '${engine.rating(state)}'),
+                      _Stat(Strings.rating, '${snapshot?.rating ?? engine.rating(state)}'),
                       _Stat(Strings.models, '${engine.modelCount(state)} / ${engine.maxWarriors(state)}'),
                       _Stat(Strings.heroes, '${state.heroes.length} / 6'),
                     ],
@@ -138,19 +196,20 @@ class _WarbandView extends ConsumerWidget {
             ),
           ),
           // Saisie de l'expérience après une partie (F08).
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-            child: FilledButton.tonalIcon(
-              icon: const Icon(Icons.military_tech_outlined),
-              label: const Text(Strings.recordExperience),
-              onPressed: state.allWarriors.isEmpty
-                  ? null
-                  : () => Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(builder: (_) => ExperienceScreen(warbandId: warbandId)),
-                    ),
+          if (!readOnly)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+              child: FilledButton.tonalIcon(
+                icon: const Icon(Icons.military_tech_outlined),
+                label: const Text(Strings.recordExperience),
+                onPressed: state.allWarriors.isEmpty
+                    ? null
+                    : () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(builder: (_) => ExperienceScreen(warbandId: warbandId)),
+                      ),
+              ),
             ),
-          ),
           _Section(
             title: Strings.heroes,
             empty: Strings.noHero,
@@ -160,6 +219,7 @@ class _WarbandView extends ConsumerWidget {
             data: data,
             buttonLabel: Strings.recruitHero,
             heroes: true,
+            frozen: readOnly ? state : null,
           ),
           _Section(
             title: Strings.henchmen,
@@ -170,6 +230,7 @@ class _WarbandView extends ConsumerWidget {
             data: data,
             buttonLabel: Strings.recruitHenchmen,
             heroes: false,
+            frozen: readOnly ? state : null,
           ),
         ],
       ),
@@ -205,6 +266,7 @@ class _Section extends ConsumerWidget {
     required this.data,
     required this.buttonLabel,
     required this.heroes,
+    this.frozen,
   });
 
   final String title;
@@ -215,6 +277,9 @@ class _Section extends ConsumerWidget {
   final EditorState data;
   final String buttonLabel;
   final bool heroes;
+
+  /// État figé (instantané) : lecture seule.
+  final WarbandState? frozen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -245,28 +310,29 @@ class _Section extends ConsumerWidget {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(
-                    builder: (_) => WarriorScreen(warbandId: warbandId, warriorId: w.id),
+                    builder: (_) => WarriorScreen(warbandId: warbandId, warriorId: w.id, frozen: frozen),
                   ),
                 ),
               );
             },
           ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: OutlinedButton.icon(
-            icon: const Icon(Icons.person_add_alt),
-            label: Text(buttonLabel),
-            onPressed: () async {
-              final label = await Navigator.push<String>(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => RecruitScreen(warbandId: warbandId, heroes: heroes),
-                ),
-              );
-              if (label != null && context.mounted) showUndoSnack(context, ref, warbandId, label);
-            },
+        if (frozen == null)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: OutlinedButton.icon(
+              icon: const Icon(Icons.person_add_alt),
+              label: Text(buttonLabel),
+              onPressed: () async {
+                final label = await Navigator.push<String>(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => RecruitScreen(warbandId: warbandId, heroes: heroes),
+                  ),
+                );
+                if (label != null && context.mounted) showUndoSnack(context, ref, warbandId, label);
+              },
+            ),
           ),
-        ),
       ],
     );
   }
