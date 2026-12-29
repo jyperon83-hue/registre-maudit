@@ -52,7 +52,15 @@ Future<void> goBack(WidgetTester tester) => tester.tap(find.byType(BackButton));
 /// Tape un texte, amené au milieu de l'écran (hors de portée d'un message
 /// « Annuler » affiché en bas).
 Future<void> tapText(WidgetTester tester, String text) async {
+  // Liste construite à la demande : faire défiler si le texte n'est pas
+  // encore construit.
+  if (find.text(text).evaluate().isEmpty) await scrollTo(tester, find.text(text));
   final finder = find.text(text).last;
+  // Un message « Annuler » en bas d'écran peut couvrir le bas de la liste.
+  if (find.ancestor(of: finder, matching: find.byType(SnackBar)).evaluate().isEmpty) {
+    ScaffoldMessenger.maybeOf(tester.element(finder))?.hideCurrentSnackBar();
+    await tester.pumpAndSettle();
+  }
   if (Scrollable.maybeOf(tester.element(finder)) != null) {
     await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
     await tester.pumpAndSettle();
@@ -551,6 +559,82 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(Strings.exportPdf), findsOneWidget);
     expect(find.text(Strings.exportWarband), findsOneWidget);
+    await closeApp(tester);
+  });
+
+  testWidgets('V2-3 : début de campagne, revenu, comptoir et jet de rareté, revente à moitié prix', (tester) async {
+    await pumpApp(tester, AppDatabase(NativeDatabase.memory()));
+    await tapText(tester, Strings.newWarband);
+    await tester.tap(find.text(Strings.warbandType));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Skaven du Clan Eshin  ·  Grade Core');
+    await tester.enterText(find.widgetWithText(TextFormField, Strings.warbandName), 'Les Griffes');
+    await tapText(tester, Strings.create);
+    await tapText(tester, Strings.recruitHero);
+    await tapText(tester, 'Adepte assassin');
+    await tapText(tester, Strings.recruit);
+    expect(find.text('440 co / 500'), findsOneWidget);
+
+    // Début de campagne (sans partie de campagne : bouton manuel).
+    await tapText(tester, Strings.treasuryAndStash);
+    expect(find.text(Strings.notStartedYet), findsOneWidget);
+    await tapText(tester, Strings.startCampaign);
+    await tester.tap(find.widgetWithText(FilledButton, Strings.startCampaign).last);
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.notStartedYet), findsNothing);
+    expect(find.text('440 co'), findsWidgets);
+
+    // Revenu saisi.
+    await tapText(tester, Strings.addIncome);
+    await tester.enterText(find.byKey(const Key('goldAmount')), '25');
+    await tester.enterText(find.byKey(const Key('goldLabel')), 'Malepierre');
+    await tapText(tester, Strings.confirm);
+    expect(find.text('465 co'), findsOneWidget);
+    expect(find.text('Revenus : Malepierre'), findsOneWidget);
+
+    // Comptoir : Griffes de combat, Rare 7. Un jet de 5 ne suffit pas.
+    await tapText(tester, Strings.buyAtTradingPost);
+    await scrollTo(tester, find.text('Griffes de combat (paire)'));
+    await tapText(tester, 'Griffes de combat (paire)');
+    await tester.enterText(find.byKey(const Key('rarityRoll')), '5');
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.rarityTotal(5, 7)), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, '${Strings.buy} (35 co)')).onPressed, isNull);
+    await tester.enterText(find.byKey(const Key('rarityRoll')), '8');
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, '${Strings.buy} (35 co)'));
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.treasuryNow(430)), findsOneWidget);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+
+    // Revente depuis la réserve : moitié du prix de base, arrondie en dessous.
+    expect(find.text('Griffes de combat (paire)'), findsOneWidget);
+    await tester.tap(find.byType(PopupMenuButton<String>));
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.sellFor(17));
+    expect(find.text('447 co'), findsOneWidget);
+    expect(find.text(Strings.emptyStash), findsOneWidget);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+
+    // Objet acheté puis retiré : vendu à moitié prix (plus de remboursement).
+    expect(find.text('447 co'), findsOneWidget);
+    await tapText(tester, 'Adepte assassin');
+    await scrollTo(tester, find.text(Strings.buyEquipment));
+    await tapText(tester, Strings.buyEquipment);
+    await tapText(tester, 'Épée');
+    await tapText(tester, Strings.buy);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.byTooltip('Retirer'));
+    await tester.tap(find.byTooltip('Retirer').first);
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.sellFor(5));
+    expect(find.byTooltip(Strings.dismiss), findsNothing, reason: 'plus de remboursement du recrutement');
+    await goBack(tester);
+    await tester.pumpAndSettle();
+    expect(find.text('442 co'), findsOneWidget);
     await closeApp(tester);
   });
 }

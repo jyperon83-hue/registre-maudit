@@ -226,6 +226,54 @@ abstract final class Strings {
   static const optionalName = 'Nom (facultatif)';
   static const total = 'Total';
 
+  // Trésor, réserve et comptoir (V2-3)
+  static const treasuryAndStash = 'Trésor et réserve';
+  static const goldJournal = 'Journal d\'or';
+  static const noGoldEntry = 'Aucune ligne pour l\'instant.';
+  static const startCampaign = 'Commencer la campagne';
+  static const startCampaignHint =
+      'La bande commence sa campagne à sa première partie (automatique pour une partie de campagne). Ensuite, '
+      'les achats et recrutements sont payés au journal d\'or, l\'équipement retiré est vendu à moitié prix ou '
+      'mis en réserve, et les objets rares demandent un jet de rareté.';
+  static const startCampaignConfirm =
+      'Les dépenses ne seront plus remboursées : l\'équipement retiré sera vendu à moitié prix ou mis en réserve.';
+  static const notStartedYet = 'Bande en création : le trésor est le budget de départ moins les dépenses.';
+  static const addIncome = 'Ajouter un revenu';
+  static const addAdjustment = 'Corriger le trésor';
+  static const amount = 'Montant (co)';
+  static const adjustmentHint = 'Négatif pour retirer de l\'or.';
+  static const reason = 'Motif';
+  static const stash = 'Réserve';
+  static const emptyStash = 'La réserve est vide.';
+  static const buyAtTradingPost = 'Acheter au comptoir';
+  static const tradingPost = 'Comptoir';
+  static const sell = 'Vendre';
+  static const giveTo = 'Donner à…';
+  static const toStash = 'Mettre en réserve';
+  static const removeItemTitle = 'Retirer cet objet ?';
+  static String sellFor(int gold) => 'Vendre (+$gold co)';
+  static const stashKeep = 'L\'objet est gardé pour plus tard, sans or rendu.';
+  static const rareItem = 'Objet rare';
+  static String rareLevel(int n) => 'Rare $n';
+  static String rarityRollIntro(String item, int n) =>
+      '« $item » est Rare $n : lancez 2D6. Il est disponible si le '
+      'résultat est au moins $n.';
+  static const rarityRoll = 'Résultat des 2D6';
+  static const searchingHero = 'Héros qui cherche';
+  static const noSearchingHero = 'Aucun';
+  static String rarityTotal(int total, int n) =>
+      total >= n ? 'Jet de $total : disponible.' : 'Jet de $total : pas disponible.';
+  static const exemptRarity = 'Commun pour ma bande (règle de la bande, sans jet)';
+  static const pricePaid = 'Prix payé par objet (co)';
+  static const pricePaidHint = 'Le prix des objets rares varie : saisissez le prix demandé.';
+  static const quantity = 'Quantité';
+  static String recruitRollIntro(int xp) =>
+      'Le groupe a $xp XP : lancez 2D6 (expérience totale des recrues '
+      'disponibles). Chaque recrue apporte $xp XP et coûte 2 co de plus par XP.';
+  static const recruitRoll = 'Résultat des 2D6';
+  static const cannotRefund = 'Campagne commencée : l\'or n\'est plus rendu.';
+  static String treasuryNow(int gold) => 'Trésor : $gold co';
+
   static String co(int gold) => '$gold co';
   static String xp(int xp) => '$xp XP';
 

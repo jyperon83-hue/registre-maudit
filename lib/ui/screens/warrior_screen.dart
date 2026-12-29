@@ -19,6 +19,7 @@ import '../state/warband_editor.dart';
 import '../widgets/advance_text.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
+import '../widgets/trading_dialogs.dart';
 import 'equipment_screen.dart';
 import 'progression_dialogs.dart';
 
@@ -88,8 +89,9 @@ class WarriorScreen extends ConsumerWidget {
               },
             ),
             // Annuler le recrutement rend l'or : impossible une fois des
-            // figurines retirées (leur or est perdu).
-            if (w.retiredCount == 0)
+            // figurines retirées (leur or est perdu) ou la campagne commencée
+            // (V2-3).
+            if (w.retiredCount == 0 && !state.started)
               IconButton(
                 tooltip: Strings.dismiss,
                 icon: const Icon(Icons.person_remove_outlined),
@@ -228,13 +230,7 @@ class WarriorScreen extends ConsumerWidget {
                     : IconButton(
                         tooltip: 'Retirer',
                         icon: const Icon(Icons.remove_circle_outline),
-                        onPressed: () => runAction(
-                          context,
-                          ref,
-                          warbandId,
-                          RemoveEquipment(warriorId: w.id, index: index),
-                          'Retrait : ${_itemLabel(catalog, owned)}',
-                        ),
+                        onPressed: () => _removeItem(context, ref, engine, state, w, index, _itemLabel(catalog, owned)),
                       ),
               ),
             if (editable)
@@ -259,7 +255,8 @@ class WarriorScreen extends ConsumerWidget {
               ListTile(
                 title: Text(def.purchasableOptions[opts.list]!.items.firstWhere((o) => o.id == id).name),
                 subtitle: Text(def.purchasableOptions[opts.list]!.items.firstWhere((o) => o.id == id).effect),
-                trailing: !editable
+                // Campagne commencée : une option achetée ne se rend plus.
+                trailing: !editable || state.started
                     ? null
                     : IconButton(
                         tooltip: 'Retirer',
@@ -589,6 +586,45 @@ class WarriorScreen extends ConsumerWidget {
     await runAction(context, ref, warbandId, ReinstateWarrior(w.id), '${Strings.reinstate} : $title');
   }
 
+  /// Retirer un objet. Avant la campagne, son prix est rendu ; ensuite, il
+  /// est vendu à moitié prix ou mis en réserve (V2-3, Livre de règles :
+  /// « Selling »).
+  Future<void> _removeItem(
+    BuildContext context,
+    WidgetRef ref,
+    CreationEngine engine,
+    WarbandState state,
+    WarriorState w,
+    int index,
+    String label,
+  ) async {
+    if (!state.started) {
+      await runAction(context, ref, warbandId, RemoveEquipment(warriorId: w.id, index: index), 'Retrait : $label');
+      return;
+    }
+    final sale = -(engine.costOf(state, RemoveEquipment(warriorId: w.id, index: index)) ?? 0);
+    final choice = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text(Strings.removeItemTitle),
+        content: Text('$label\n\n${Strings.stashKeep}'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text(Strings.cancel)),
+          TextButton(onPressed: () => Navigator.pop(context, true), child: const Text(Strings.toStash)),
+          FilledButton(onPressed: () => Navigator.pop(context, false), child: Text(Strings.sellFor(sale))),
+        ],
+      ),
+    );
+    if (choice == null || !context.mounted) return;
+    await runAction(
+      context,
+      ref,
+      warbandId,
+      RemoveEquipment(warriorId: w.id, index: index, toStash: choice),
+      choice ? '${Strings.toStash} : $label' : '${Strings.sell} : $label',
+    );
+  }
+
   /// Annuler le recrutement : confirmé, le coût est rendu au trésor.
   Future<void> _dismiss(
     BuildContext context,
@@ -630,7 +666,7 @@ class WarriorScreen extends ConsumerWidget {
               builder: (context) {
                 final result = engine.apply(state, AddOption(warriorId: w.id, optionId: option.id));
                 final price = switch (result) {
-                  Accepted(state: final next) => Strings.co(engine.totalCost(next) - engine.totalCost(state)),
+                  Accepted(state: final next) => Strings.co(engine.treasury(state) - engine.treasury(next)),
                   Rejected(:final violations) => violations.first.message,
                 };
                 return ListTile(
@@ -648,7 +684,7 @@ class WarriorScreen extends ConsumerWidget {
     if (choice == null || !context.mounted) return;
     final option = list.items.firstWhere((o) => o.id == choice);
     final next = engine.apply(state, AddOption(warriorId: w.id, optionId: choice));
-    final price = next is Accepted ? engine.totalCost(next.state) - engine.totalCost(state) : 0;
+    final price = next is Accepted ? engine.treasury(state) - engine.treasury(next.state) : 0;
     final ok = await confirmAction(
       context,
       title: '${Strings.buy} ${option.name} ?',
@@ -762,9 +798,14 @@ class _GroupSize extends ConsumerWidget {
     // l'effectif affiché est celui des membres actifs (les retirés restent
     // payés).
     final active = warrior.activeSize;
-    final grow = SetGroupSize(warriorId: warrior.id, size: warrior.size + 1);
-    final canGrow = engine.apply(state, grow) is Accepted;
-    final canShrink = active > type.groupMin;
+    // Campagne commencée (V2-3) : un groupe expérimenté demande le jet des
+    // recrues ; la sonde l'ignore. Les membres ne se renvoient plus contre
+    // remboursement (les retirer de la bande : mort ou renvoyé).
+    final needsRoll = state.started && warrior.totalXp > 0;
+    final probe = SetGroupSize(warriorId: warrior.id, size: warrior.size + 1, recruitRoll: needsRoll ? 1 << 20 : null);
+    final cost = engine.costOf(state, probe);
+    final canGrow = cost != null;
+    final canShrink = active > type.groupMin && !state.started;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -795,10 +836,11 @@ class _GroupSize extends ConsumerWidget {
           icon: const Icon(Icons.add_circle_outline),
           onPressed: canGrow
               ? () async {
-                  final cost = engine.modelCost(
-                    ref.read(rulesCatalogProvider).requireValue.warband(state.typeId)!,
-                    warrior,
-                  );
+                  int? roll;
+                  if (needsRoll) {
+                    roll = await askRecruitRoll(context, xp: warrior.totalXp);
+                    if (roll == null || !context.mounted) return;
+                  }
                   final ok = await confirmAction(
                     context,
                     title: 'Ajouter un membre ?',
@@ -806,7 +848,13 @@ class _GroupSize extends ConsumerWidget {
                     confirmLabel: Strings.recruit,
                   );
                   if (ok && context.mounted) {
-                    await runAction(context, ref, warbandId, grow, 'Effectif : ${active + 1} × ${type.name}');
+                    await runAction(
+                      context,
+                      ref,
+                      warbandId,
+                      SetGroupSize(warriorId: warrior.id, size: warrior.size + 1, recruitRoll: roll),
+                      'Effectif : ${active + 1} × ${type.name}',
+                    );
                   }
                 }
               : null,

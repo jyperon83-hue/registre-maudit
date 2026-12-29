@@ -13,6 +13,7 @@ import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import 'experience_screen.dart';
 import 'free_games_screen.dart';
+import 'treasury_screen.dart';
 import 'progression_dialogs.dart';
 import 'recruit_screen.dart';
 import '../export/warband_pdf.dart';
@@ -249,7 +250,14 @@ class _WarbandView extends ConsumerWidget {
                     spacing: 24,
                     runSpacing: 8,
                     children: [
-                      _Stat(Strings.treasury, '${Strings.co(engine.treasury(state))} / ${state.startingGold}'),
+                      // Campagne commencée (V2-3) : le trésor vient du journal
+                      // d'or, le budget de départ ne compte plus.
+                      _Stat(
+                        Strings.treasury,
+                        state.started
+                            ? Strings.co(engine.treasury(state))
+                            : '${Strings.co(engine.treasury(state))} / ${state.startingGold}',
+                      ),
                       _Stat(Strings.rating, '${snapshot?.rating ?? engine.rating(state)}'),
                       _Stat(Strings.models, '${engine.modelCount(state)} / ${engine.maxWarriors(state)}'),
                       _Stat(Strings.heroes, '${state.activeHeroes.length} / 6'),
@@ -313,6 +321,23 @@ class _WarbandView extends ConsumerWidget {
                   MaterialPageRoute<void>(
                     builder: (_) => FreeGamesScreen(warbandId: warbandId, warbandName: state.name),
                   ),
+                ),
+              ),
+            ),
+          // Trésor et réserve (V2-3).
+          if (!readOnly)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.savings_outlined),
+                label: Text(
+                  state.stash.isEmpty
+                      ? Strings.treasuryAndStash
+                      : '${Strings.treasuryAndStash} (${state.stash.length})',
+                ),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => TreasuryScreen(warbandId: warbandId)),
                 ),
               ),
             ),

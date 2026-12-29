@@ -479,6 +479,14 @@ class CreationEngine {
     return null;
   }
 
+  /// Or que coûte [action] (négatif : or reçu), `null` si elle est refusée :
+  /// différence de trésor, donc juste avant comme après le début de la
+  /// campagne (membres actifs, vente à moitié prix…).
+  int? costOf(WarbandState state, CreationAction action) => switch (apply(state, action)) {
+    Accepted(state: final next) => treasury(state) - treasury(next),
+    Rejected() => null,
+  };
+
   /// Jet de rareté total (2D6 + modificateurs du Héros), pour l'affichage.
   int rarityTotal(WarbandState state, int roll, String? heroId) {
     final hero = heroId == null ? null : state.warrior(heroId);

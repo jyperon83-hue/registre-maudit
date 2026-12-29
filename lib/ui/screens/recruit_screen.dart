@@ -133,7 +133,7 @@ class _RecruitDialogState extends State<_RecruitDialog> {
     final engine = widget.engine;
     final result = engine.apply(widget.state, widget.actionFor(_size));
     final cost = switch (result) {
-      Accepted(state: final next) => engine.totalCost(next) - engine.totalCost(widget.state),
+      Accepted(state: final next) => engine.treasury(widget.state) - engine.treasury(next),
       Rejected() => type.cost * _size,
     };
     final maxSize = type.groupMax ?? 99;

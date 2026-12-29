@@ -94,6 +94,16 @@ Sources : mordheimer.pages.dev (pages Campaigns et Trading Post), citées dans c
 - **Succession du chef** : règle générale (meilleur Cd, puis XP, puis D6) et 4 exceptions (Morts-vivants, Sœurs de Sigmar, Culte des Possédés, Carnaval du Chaos). La compétence « Chef » reste le texte de la règle spéciale du chef de chaque bande.
 - **Prêtre de Taal** : toujours sans nombre de prières de départ (V2-1).
 
+### V2-3 (trésor et achats entre les parties)
+
+- **Début de campagne** : à la première partie de campagne de la bande (automatique), ou par le bouton « Commencer la campagne » de l'écran Trésor (parties libres, bande importée). Une bande déjà commencée le reste dans une autre campagne.
+- **Arrondi de la revente** : la moitié du prix est arrondie à l'inférieur (ex. 35 co → 17 co). La source ne précise pas l'arrondi. À confirmer.
+- **Plus de remboursement après le début** : annuler un recrutement, réduire un groupe ou retirer une option est refusé ; on retire le guerrier de la bande (mort ou renvoyé). Une erreur de saisie se corrige par « Annuler » (le temps de la session) ou par un ajustement du trésor.
+- **Jet de rareté** : un jet par Héros et pas de recherche pour un Héros mis hors de combat (règles du livre) ne sont **pas contrôlés** ; seul le résultat est comparé à la rareté. Le +2 de Connaissance de la rue est appliqué si le Héros qui cherche est choisi. Les autres modificateurs propres aux bandes (texte des règles spéciales) ne le sont pas : la case « Commun pour ma bande » permet de passer le jet, avec la note de rareté affichée.
+- **Recrues d'un groupe** : le 2D6 est saisi à chaque ajout ; la règle d'un seul jet entre deux parties, partagé entre tous les groupes, n'est pas contrôlée.
+- **Groupes avec des figurines retirées** : un achat est payé pour les membres actifs seulement, une revente rend la moitié pour les membres actifs ; l'équipement des morts est perdu avec eux.
+- **Comptoir** : tout le catalogue s'achète pour la réserve ; un guerrier ne reçoit ensuite de la réserve que ce que permet sa liste d'équipement.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

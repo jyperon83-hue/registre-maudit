@@ -11,10 +11,12 @@ import '../../l10n/strings.dart';
 import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
+import '../widgets/trading_dialogs.dart';
 
 /// Acheter de l'équipement (F05) : uniquement la liste du type de guerrier,
 /// par catégorie. Un objet impossible à acheter est grisé avec la raison.
-/// Pour un groupe, le prix est multiplié par l'effectif.
+/// Pour un groupe, le prix est multiplié par l'effectif actif. Une fois la
+/// campagne commencée, un objet rare demande le jet de rareté (V2-3).
 class EquipmentScreen extends ConsumerWidget {
   const EquipmentScreen({super.key, required this.warbandId, required this.warriorId});
 
@@ -118,9 +120,13 @@ class _ItemTile extends ConsumerWidget {
     final label = pair ? '${item.name} (${Strings.pair})' : item.name;
     // Pour une arme en gromril, l'arme de base est choisie à l'achat : on
     // vérifie seulement la liste et les limites, sans arme de base.
+    // Objet rare après le début de la campagne : le jet est demandé à
+    // l'achat ; la sonde l'ignore pour montrer le prix et les autres règles.
+    final rare = state.started && item.rarity.level != null;
     final probe = AddEquipment(
       warriorId: warrior.id,
       item: OwnedItem(item: item.id, pair: pair),
+      rarity: rare ? const RarityRoll.exempt() : null,
     );
     final result = engine.apply(state, probe);
     final blocked = switch (result) {
@@ -128,17 +134,25 @@ class _ItemTile extends ConsumerWidget {
         violations.where((v) => !isMultiple || v.code != ViolationCode.invalidBaseItem).firstOrNull?.message,
       Accepted() => null,
     };
-    final delta = result is Accepted ? engine.totalCost(result.state) - engine.totalCost(state) : null;
+    final delta = engine.costOf(state, probe);
+    final count = warrior.activeSize;
     final price = delta == 0
         ? Strings.free
-        : warrior.size > 1 && delta != null
-        ? '${_unitPrice()} × ${warrior.size} = ${Strings.co(delta)}'
+        : count > 1 && delta != null
+        ? '${_unitPrice()} × $count = ${Strings.co(delta)}'
         : _unitPrice();
 
     return ListTile(
       enabled: blocked == null,
       title: Text(label),
-      subtitle: Text([item.rules.join(' · '), ?blocked, ?entry.note].where((s) => s.isNotEmpty).join('\n')),
+      subtitle: Text(
+        [
+          if (rare) '${Strings.rareLevel(item.rarity.level!)} : jet de rareté',
+          item.rules.join(' · '),
+          ?blocked,
+          ?entry.note,
+        ].where((s) => s.isNotEmpty).join('\n'),
+      ),
       trailing: Text(price, textAlign: TextAlign.end),
       onTap: () => _buy(context, ref, label),
     );
@@ -151,20 +165,52 @@ class _ItemTile extends ConsumerWidget {
       if (base == null) return;
       owned = owned.copyWith(baseItem: base);
     }
+    final count = warrior.activeSize;
+    if (state.started && item.rarity.level != null) {
+      // Objet rare (V2-3) : jet de rareté et prix payé, qui valent
+      // confirmation.
+      final probe = AddEquipment(warriorId: warrior.id, item: owned, rarity: const RarityRoll.exempt());
+      final listed = engine.costOf(state, probe);
+      if (listed == null) {
+        final r = engine.apply(state, probe);
+        if (r is Rejected && context.mounted) showRuleErrors(context, r.violations);
+        return;
+      }
+      if (!context.mounted) return;
+      final rare = await askRarePurchase(
+        context,
+        engine: engine,
+        state: state,
+        item: item,
+        listedPrice: listed ~/ (count == 0 ? 1 : count),
+        heroName: (h) => h.name.isEmpty
+            ? ref.read(rulesCatalogProvider).requireValue.warband(state.typeId)!.warrior(h.typeId)!.name
+            : h.name,
+      );
+      if (rare == null || !context.mounted) return;
+      await runAction(
+        context,
+        ref,
+        warbandId,
+        AddEquipment(warriorId: warrior.id, item: owned, rarity: rare.rarity, price: rare.price),
+        'Achat : $label',
+      );
+      return;
+    }
     final result = engine.apply(state, AddEquipment(warriorId: warrior.id, item: owned));
     if (result is Rejected) {
       if (context.mounted) showRuleErrors(context, result.violations);
       return;
     }
-    final cost = engine.totalCost((result as Accepted).state) - engine.totalCost(state);
+    final cost = engine.treasury(state) - engine.treasury((result as Accepted).state);
     if (!context.mounted) return;
     // Acheter dépense de l'or : confirmation (SPEC §4), sauf objet gratuit.
     if (cost > 0) {
       final ok = await confirmAction(
         context,
         title: '${Strings.buy} $label ?',
-        message: warrior.size > 1
-            ? '${Strings.total} : ${Strings.co(cost)} pour ${warrior.size} figurines'
+        message: count > 1
+            ? '${Strings.total} : ${Strings.co(cost)} pour $count figurines'
             : '${Strings.total} : ${Strings.co(cost)}',
         confirmLabel: Strings.buy,
       );
