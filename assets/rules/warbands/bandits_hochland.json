@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "id": "bandits_hochland",
+  "name": "Bandits du Hochland",
+  "nameEn": "Hochland Bandits",
+  "grade": "1b",
+  "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/hochland-bandits (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Le Prince utilise la liste des bandits : la « liste des Héros bandits » citée par la source n'est pas sur le site (TODO).",
+    "Fourrageurs et Savent à qui vendre ne sont pas appliqués automatiquement à la vente de malepierre ni à la revente."
+  ],
+  "specialRules": [
+    {
+      "id": "hired_swords",
+      "name": "Épées à louer",
+      "effect": "Peuvent engager toute épée à louer permise aux Mercenaires humains"
+    },
+    {
+      "id": "powders_expensive",
+      "name": "La poudre coûte cher",
+      "effect": "Armes à poudre plus chères, interdites aux hommes de main"
+    },
+    {
+      "id": "foragers",
+      "name": "Fourrageurs",
+      "effect": "Vente de la malepierre : colonne d'effectif inférieure (1-3 reste la première)"
+    },
+    {
+      "id": "know_who_to_sell_to",
+      "name": "Savent à qui vendre",
+      "effect": "Revente : moitié du prix de base plus moitié de la part aléatoire"
+    }
+  ],
+  "specialSkills": {
+    "id": "bandit_special",
+    "name": "Compétences des bandits",
+    "skills": [
+      {
+        "id": "banditry",
+        "name": "Brigandage",
+        "effect": "Au lieu de chercher un objet rare : D6, 2-6 rapporte D6+1 co, 1 = jet de blessure grave",
+        "restriction": "Pas avec « Arnaqueur » de l'Escroc"
+      },
+      {
+        "id": "hide_in_shadows",
+        "name": "Caché dans l'ombre",
+        "effect": "Caché, l'ennemi divise son Initiative par deux (arrondi au supérieur) pour le repérer",
+        "restriction": null
+      },
+      {
+        "id": "jump_back",
+        "name": "Bond en arrière",
+        "effect": "En début de mouvement, au corps à corps : test d'Initiative ; réussi, il recule de 1\" et agit normalement ; raté, il frappe en dernier",
+        "restriction": null
+      },
+      {
+        "id": "sniper",
+        "name": "Tireur embusqué",
+        "effect": "Reste caché en tirant ou en lançant un sort (pas avec une arme à poudre)",
+        "restriction": null
+      },
+      {
+        "id": "throw_voice",
+        "name": "Ventriloque",
+        "effect": "Caché, échappe au repérage sur 4+",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "bandit_prince",
+      "name": "Prince des bandits",
+      "nameEn": "Bandit Prince",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "bandit",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "bandit_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "footpad",
+      "name": "Détrousseur",
+      "nameEn": "Footpad",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "bandit",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "bandit_special"
+      ],
+      "specialRules": [
+        {
+          "id": "concealment",
+          "name": "Dissimulation",
+          "effect": "Charger un Détrousseur invisible : -1 à l'Initiative, un 6 échoue toujours"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "duelist",
+      "name": "Duelliste",
+      "nameEn": "Duelist",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "duelist",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "bandit_special"
+      ],
+      "specialRules": [
+        {
+          "id": "swordmaster",
+          "name": "Maître d'armes",
+          "effect": "Pare en égalant le jet pour toucher"
+        },
+        {
+          "id": "weapon_knowledge",
+          "name": "Connaissance des armes",
+          "effect": "Peut utiliser toute arme de corps à corps ou de tir de la bande"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "huckster",
+      "name": "Escroc",
+      "nameEn": "Huckster",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 2,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "coward",
+      "skillLists": [
+        "combat",
+        "academic",
+        "bandit_special"
+      ],
+      "specialRules": [
+        {
+          "id": "convincing_manner",
+          "name": "Bagou",
+          "effect": "Charger un membre de la bande à 12\" de l'Escroc exige un test de Cd (sauf stupides et animaux)"
+        },
+        {
+          "id": "slick_operator",
+          "name": "Arnaqueur",
+          "effect": "Entre les parties : D6, 2-6 rapporte 2D6 co ; 1, il rate la partie suivante"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "thug",
+      "name": "Brute",
+      "nameEn": "Thug",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "bandit",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "looter",
+      "name": "Pilleur",
+      "nameEn": "Looter",
+      "type": "henchman",
+      "min": 0,
+      "max": 4,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "coward",
+      "specialRules": [
+        {
+          "id": "looting_the_dead",
+          "name": "Dépouiller les morts",
+          "effect": "Après la partie, peut récupérer l'équipement des guerriers retirés (jet par Pilleur)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "blackheart",
+      "name": "Cœur noir",
+      "nameEn": "Blackheart",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "bandit",
+      "specialRules": [
+        {
+          "id": "hardened",
+          "name": "Endurci",
+          "effect": "Immunisé à la peur, jamais de test quand il est seul"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "poacher",
+      "name": "Braconnier",
+      "nameEn": "Poacher",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "poacher",
+      "specialRules": [
+        {
+          "id": "trailblazers",
+          "name": "Éclaireurs",
+          "effect": "Relance un dé d'exploration par Braconnier"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "gutterscum",
+      "name": "Racaille",
+      "nameEn": "Gutterscum",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 10,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "coward",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "bandit": {
+      "name": "Équipement des bandits",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "throwing_axe",
+          "cost": 15
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "duelist": {
+      "name": "Équipement du duelliste",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "rapier",
+          "cost": 15
+        },
+        {
+          "item": "main_gauche",
+          "cost": 7
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "pistol",
+          "cost": 20,
+          "costBrace": 40
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 30,
+          "costBrace": 60
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 10
+        }
+      ]
+    },
+    "coward": {
+      "name": "Équipement des lâches",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        }
+      ]
+    },
+    "poacher": {
+      "name": "Équipement des braconniers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

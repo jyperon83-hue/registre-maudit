@@ -661,7 +661,8 @@
       "range": 16,
       "strength": "Spéciale",
       "warbands": [
-        "amazones_lustrie"
+        "amazones_lustrie",
+        "hommes_lezards"
       ],
       "rarityNote": "Commun pour les Hommes-lézards et les Amazones (Lustrie) seulement.",
       "rarity": "commun",
@@ -1183,6 +1184,144 @@
         "+1 en Force à toutes les armes à poudre du porteur, pour une partie"
       ],
       "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "main_gauche",
+      "name": "Main gauche",
+      "category": "corps_a_corps",
+      "cost": 7,
+      "strength": "Utilisateur",
+      "warbands": [
+        "bandits_hochland"
+      ],
+      "rarity": 7,
+      "rules": [
+        "Parade",
+        "L'ennemi gagne +1 à sa sauvegarde d'armure"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "rapier",
+      "name": "Rapière",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur",
+      "rarityNote": "Reiklanders, Marienburgers, Tiléens, Bandits du Hochland et Caravanes marchandes seulement.",
+      "rarity": 5,
+      "rules": [
+        "Parade",
+        "Assaut : une touche qui ne blesse pas donne une nouvelle attaque à -1 pour toucher, tant qu'elle touche",
+        "L'ennemi gagne +1 à sa sauvegarde d'armure"
+      ],
+      "source": "Mordheim Annual 2002 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "throwing_axe",
+      "name": "Hache de jet",
+      "category": "tir",
+      "cost": 15,
+      "rarity": null,
+      "rules": [
+        "TODO : règles et rareté absentes de la page de la bande et du catalogue du site"
+      ],
+      "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/hochland-bandits (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "toughened_leathers",
+      "name": "Cuirs endurcis",
+      "category": "armure",
+      "cost": 5,
+      "save": "6+",
+      "rarityNote": "Commun pour les Pirates seulement.",
+      "rarity": "commun",
+      "rules": [
+        "Comme une armure légère (6+), cumulable seulement avec un casque ou une rondache, pas avec un bouclier",
+        "Ni donnés à un autre guerrier ni revendus"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/armour (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "blessed_stag_hide",
+      "name": "Peau de cerf bénie",
+      "category": "divers",
+      "cost": 40,
+      "warbands": [
+        "chasseurs_cornus"
+      ],
+      "rarity": 10,
+      "rules": [
+        "Relance un test d'Initiative raté une fois par tour"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "trip_wire",
+      "name": "Fil de piège",
+      "category": "divers",
+      "cost": 15,
+      "warbands": [
+        "chasseurs_cornus"
+      ],
+      "rarity": "commun",
+      "rules": [
+        "Un Héros qui passe un tour sans rien faire pose un marqueur ; une figurine à 2\" le déclenche sur 3+ : touche de F4, puis à terre ou sonnée à 2\" du marqueur"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "barding",
+      "name": "Caparaçon",
+      "category": "armure",
+      "cost": 80,
+      "save": null,
+      "rarity": 8,
+      "rules": [
+        "+1 à la sauvegarde du cavalier, -1 en mouvement",
+        "Cheval de guerre seulement",
+        "Monture tuée seulement sur un 1 si le cavalier est mis hors de combat"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/armour (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "ithilmar_armour",
+      "name": "Armure d'ithilmar",
+      "category": "armure",
+      "cost": 90,
+      "save": "5+",
+      "rarity": 11,
+      "rules": [
+        "Comme une armure lourde (5+), sans malus de mouvement ni d'Initiative"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/armour (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "black_lotus",
+      "name": "Lotus noir",
+      "category": "divers",
+      "cost": 10,
+      "rarityNote": "Prix au comptoir : 10 + 1D6 co. Interdit aux Chasseurs de sorcières, Prêtres-guerriers et Sœurs de Sigmar ; Rare 7 pour les Skavens et les Hommes-lézards ; 10 co et commun pour les Héros skinks.",
+      "rarity": 9,
+      "rules": [
+        "Un 6 pour toucher blesse automatiquement (jet de critique possible)"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "reptile_venom",
+      "name": "Venin de reptile",
+      "category": "divers",
+      "cost": 5,
+      "warbands": [
+        "hommes_lezards"
+      ],
+      "rarityNote": "Hommes de main skinks seulement, 5 co par arme.",
+      "rarity": "commun",
+      "rules": [
+        "Arme de tir : +1 en Force, sans modificateur de sauvegarde",
+        "Dure une bataille"
+      ],
+      "source": "Town Cryer 11 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
     }
   ],
   "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026)."

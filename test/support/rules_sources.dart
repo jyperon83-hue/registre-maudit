@@ -66,8 +66,12 @@ const grade1bWarbands = {
   'rangers_nains',
   'gobelins_des_forets',
   'ecole_artillerie_nuln',
+  'bandits_hochland',
+  'chasseurs_cornus',
+  'eclaireurs_imperiaux',
+  'hommes_lezards',
 };
 
 /// Lanceurs de sorts dont la source ne donne pas les sorts de départ (TODO
 /// listés dans docs/REMARQUES.md).
-const startingSpellsUnknown = {'priest_of_taal', 'sorceress'};
+const startingSpellsUnknown = {'priest_of_taal', 'sorceress', 'skink_priest'};

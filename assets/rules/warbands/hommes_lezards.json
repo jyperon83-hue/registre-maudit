@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "id": "hommes_lezards",
+  "name": "Hommes-lézards",
+  "nameEn": "Lizardmen",
+  "grade": "1b",
+  "source": "Town Cryer 11 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/lizardmen (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 20,
+  "notes": [
+    "Attaques « 1+1 » des Saurus dans la source : A = 1 dans le profil, plus l'attaque de morsure (règle spéciale).",
+    "Marques sacrées : une seule par Héros, achetée à son recrutement seulement (non contrôlé)."
+  ],
+  "specialRules": [
+    {
+      "id": "scaly_skin",
+      "name": "Peau écailleuse",
+      "effect": "Saurus 5+, Skinks 6+ ; armure légère et bouclier ajoutent chacun +1"
+    },
+    {
+      "id": "armour",
+      "name": "Armure",
+      "effect": "L'armure légère coûte toujours 50 co, même au comptoir"
+    },
+    {
+      "id": "cold_blooded",
+      "name": "Sang-froid",
+      "effect": "Tests de psychologie et de déroute : 3D6, garder les deux plus faibles ; jamais le Cd d'un Saurus ou d'un Kroxigor pour la déroute"
+    },
+    {
+      "id": "saurus_rarity",
+      "name": "Rareté des Saurus",
+      "effect": "Jamais plus de Braves saurus que de Braves skinks"
+    }
+  ],
+  "specialSkills": {
+    "id": "lizardmen_special",
+    "name": "Compétences des Hommes-lézards",
+    "skills": [
+      {
+        "id": "infiltration",
+        "name": "Infiltration",
+        "effect": "Se déploie n'importe où à plus de 12\" de l'ennemi et commence caché",
+        "restriction": "Skinks seulement"
+      },
+      {
+        "id": "great_hunter",
+        "name": "Grand chasseur",
+        "effect": "-1 de plus pour le toucher quand il est à couvert",
+        "restriction": "Skinks seulement"
+      },
+      {
+        "id": "bellowing_battle_roar",
+        "name": "Rugissement",
+        "effect": "-1 pour toucher au premier round pour les ennemis en contact",
+        "restriction": "Saurus seulement"
+      },
+      {
+        "id": "toughened_hide",
+        "name": "Cuir endurci",
+        "effect": "Hors de combat seulement sur 6+",
+        "restriction": "Saurus seulement"
+      }
+    ]
+  },
+  "spellLists": [
+    "lizardmen_magic"
+  ],
+  "heroes": [
+    {
+      "id": "skink_priest",
+      "name": "Prêtre skink",
+      "nameEn": "Skink Priest",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "skink",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "skinks",
+      "skillLists": [
+        "academic",
+        "speed",
+        "lizardmen_special"
+      ],
+      "spellList": "lizardmen_magic",
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les Hommes-lézards à 6\" ou moins peuvent utiliser son Cd ; s'il meurt, un nouveau Prêtre peut être recruté après une partie sans chef"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Utilise la Magie des Hommes-lézards"
+        },
+        {
+          "id": "scaly_skin",
+          "name": "Peau écailleuse",
+          "effect": "Sauvegarde naturelle de 6+, non modifiable par la Force, +1 avec armure légère, +1 avec bouclier"
+        },
+        {
+          "id": "aquatic",
+          "name": "Aquatique",
+          "effect": "Aucune pénalité dans l'eau, où il compte comme à couvert"
+        },
+        {
+          "id": "jungle_born",
+          "name": "Né dans la jungle",
+          "effect": "Aucune pénalité en jungle"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "sacred_markings",
+        "min": 0
+      },
+      "notes": "TODO : la source ne donne pas le nombre de sorts de départ."
+    },
+    {
+      "id": "saurus_totem_warrior",
+      "name": "Guerrier totem saurus",
+      "nameEn": "Saurus Totem Warrior",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 60,
+      "startingXp": 11,
+      "race": "saurus",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "saurus",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir",
+          "poudre_noire"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "strength",
+        "lizardmen_special"
+      ],
+      "specialRules": [
+        {
+          "id": "scaly_skin",
+          "name": "Peau écailleuse",
+          "effect": "Sauvegarde naturelle de 5+ (6+ au mieux contre la Force), +1 avec armure légère, +1 avec bouclier"
+        },
+        {
+          "id": "bite",
+          "name": "Morsure",
+          "effect": "Attaque de morsure (A « +1 ») à sa propre Force, frappe toujours en dernier"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "sacred_markings",
+        "min": 0
+      }
+    },
+    {
+      "id": "skink_great_crest",
+      "name": "Grande-crête skink",
+      "nameEn": "Skink Great Crest",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 30,
+      "startingXp": 8,
+      "race": "skink",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "skinks",
+      "skillLists": [
+        "shooting",
+        "speed",
+        "lizardmen_special"
+      ],
+      "specialRules": [
+        {
+          "id": "scaly_skin",
+          "name": "Peau écailleuse",
+          "effect": "Sauvegarde naturelle de 6+, non modifiable par la Force, +1 avec armure légère, +1 avec bouclier"
+        },
+        {
+          "id": "aquatic",
+          "name": "Aquatique",
+          "effect": "Aucune pénalité dans l'eau, où il compte comme à couvert"
+        },
+        {
+          "id": "jungle_born",
+          "name": "Né dans la jungle",
+          "effect": "Aucune pénalité en jungle"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "sacred_markings",
+        "min": 0
+      }
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "skink_brave",
+      "name": "Brave skink",
+      "nameEn": "Skink Brave",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "skink",
+      "profile": {
+        "M": 6,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "skinks",
+      "specialRules": [
+        {
+          "id": "scaly_skin",
+          "name": "Peau écailleuse",
+          "effect": "Sauvegarde naturelle de 6+, non modifiable par la Force, +1 avec armure légère, +1 avec bouclier"
+        },
+        {
+          "id": "aquatic",
+          "name": "Aquatique",
+          "effect": "Aucune pénalité dans l'eau, où il compte comme à couvert"
+        },
+        {
+          "id": "jungle_born",
+          "name": "Né dans la jungle",
+          "effect": "Aucune pénalité en jungle"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "saurus_brave",
+      "name": "Brave saurus",
+      "nameEn": "Saurus Brave",
+      "type": "henchman",
+      "min": 0,
+      "max": 4,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "saurus",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 0,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 1,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "saurus",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir",
+          "poudre_noire"
+        ]
+      },
+      "specialRules": [
+        {
+          "id": "scaly_skin",
+          "name": "Peau écailleuse",
+          "effect": "Sauvegarde naturelle de 5+ (6+ au mieux contre la Force), +1 avec armure légère, +1 avec bouclier"
+        },
+        {
+          "id": "bite",
+          "name": "Morsure",
+          "effect": "Attaque de morsure (A « +1 ») à sa propre Force, frappe toujours en dernier"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "ladsGotTalentSkillLists": {
+        "exclude": [
+          "academic"
+        ]
+      },
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "unit": "skink_brave",
+          "text": "Jamais plus de Braves saurus que de Braves skinks"
+        }
+      ]
+    },
+    {
+      "id": "kroxigor",
+      "name": "Kroxigor",
+      "nameEn": "Kroxigor",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 200,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 0,
+        "S": 5,
+        "T": 4,
+        "W": 3,
+        "I": 1,
+        "A": 3,
+        "Ld": 8
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "scaly_skin",
+          "name": "Peau écailleuse",
+          "effect": "Sauvegarde naturelle de 4+"
+        },
+        {
+          "id": "aquatic",
+          "name": "Aquatique",
+          "effect": "Aucune pénalité dans l'eau, où il compte comme à couvert"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false,
+      "notes": "Équipé d'une hallebarde (fournie)."
+    }
+  ],
+  "equipmentLists": {
+    "saurus": {
+      "name": "Équipement des Saurus",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Hache de pierre (compte comme un gourdin)"
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10,
+          "note": "Casque en os"
+        },
+        {
+          "item": "light_armour",
+          "cost": 50,
+          "note": "Toujours 50 co pour les Hommes-lézards"
+        }
+      ]
+    },
+    "skinks": {
+      "name": "Équipement des Skinks",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Hache de pierre (compte comme un gourdin)"
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "restrictedTo": [
+            "skink_priest",
+            "skink_great_crest"
+          ],
+          "note": "Héros seulement"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "bolas",
+          "cost": 5
+        },
+        {
+          "item": "javelins",
+          "cost": 10
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15
+        },
+        {
+          "item": "blowpipe",
+          "cost": 25
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10,
+          "restrictedTo": [
+            "skink_priest"
+          ],
+          "note": "Casque en os, Prêtre skink seulement"
+        },
+        {
+          "item": "dark_venom",
+          "cost": 20,
+          "restrictedTo": [
+            "skink_priest",
+            "skink_great_crest"
+          ],
+          "note": "Héros skinks, commun, armes de tir seulement"
+        },
+        {
+          "item": "black_lotus",
+          "cost": 10,
+          "restrictedTo": [
+            "skink_priest",
+            "skink_great_crest"
+          ],
+          "note": "Héros skinks, commun, armes de tir seulement"
+        },
+        {
+          "item": "reptile_venom",
+          "cost": 5,
+          "restrictedTo": [
+            "skink_brave"
+          ],
+          "note": "Par arme de tir, une bataille"
+        }
+      ]
+    }
+  },
+  "purchasableOptions": {
+    "sacred_markings": {
+      "name": "Marques sacrées",
+      "pricing": "flat",
+      "items": [
+        {
+          "id": "oversized_jaws",
+          "name": "Mâchoires énormes",
+          "cost": 40,
+          "effect": "Morsure à +1 en Force (Saurus seulement)"
+        },
+        {
+          "id": "poison_glands",
+          "name": "Glandes à venin",
+          "cost": 40,
+          "effect": "Attaques de morsure au lieu de l'arme, +1 au jet de blessure (Skinks seulement)"
+        },
+        {
+          "id": "mark_of_the_old_ones",
+          "name": "Marque des Anciens",
+          "cost": 50,
+          "effect": "Une fois par bataille, transforme un de ses jets ratés en réussite"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "id": "chasseurs_cornus",
+  "name": "Chasseurs cornus",
+  "nameEn": "Horned Hunters",
+  "grade": "1b",
+  "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/horned-hunters (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "specialRules": [
+    {
+      "id": "woodcraft",
+      "name": "Science des bois",
+      "effect": "Aucune pénalité de mouvement en terrain difficile"
+    }
+  ],
+  "specialSkills": {
+    "id": "horned_hunter_special",
+    "name": "Compétences des Chasseurs cornus",
+    "skills": [
+      {
+        "id": "master_trapper",
+        "name": "Maître trappeur",
+        "effect": "Ses fils de piège portent à 4\" et se déclenchent sur 2+",
+        "restriction": null
+      },
+      {
+        "id": "infiltration",
+        "name": "Infiltration",
+        "effect": "Se déploie après l'ennemi, n'importe où hors de vue et à plus de 12\" de tout ennemi",
+        "restriction": null
+      },
+      {
+        "id": "foul_odour",
+        "name": "Odeur infecte",
+        "effect": "Les ennemis vivants ont -1 pour le toucher au corps à corps ; aucune flamme ; le feu le touche à +1 en Force",
+        "restriction": null
+      },
+      {
+        "id": "animal_friendship",
+        "name": "Ami des bêtes",
+        "effect": "Les animaux ne l'attaquent jamais ; deux de ses chiens ne comptent pas dans l'effectif maximum",
+        "restriction": null
+      },
+      {
+        "id": "pathfinder",
+        "name": "Pisteur",
+        "effect": "Un dé d'exploration de plus",
+        "restriction": "Un seul Pisteur par bande"
+      },
+      {
+        "id": "hide_in_shadows",
+        "name": "Caché dans l'ombre",
+        "effect": "Caché, l'ennemi divise son Initiative par deux pour le repérer",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "prayers_of_taal"
+  ],
+  "heroes": [
+    {
+      "id": "horned_hunter",
+      "name": "Chasseur cornu",
+      "nameEn": "Horned Hunter",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "hh",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "horned_hunter_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "hang_the_bandit",
+          "name": "Pendez le bandit !",
+          "effect": "Hait tous les Bandits et Hors-la-loi"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "priest_of_taal",
+      "name": "Prêtre de Taal",
+      "nameEn": "Priest of Taal",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hh",
+      "equipmentRestriction": {
+        "excludeItems": [
+          "heavy_armour"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed",
+        "horned_hunter_special"
+      ],
+      "spellList": "prayers_of_taal",
+      "specialRules": [
+        {
+          "id": "prayers",
+          "name": "Prières",
+          "effect": "Utilise les Prières de Taal"
+        },
+        {
+          "id": "strictures",
+          "name": "Préceptes",
+          "effect": "Jamais d'armure lourde"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "TODO : la source ne donne pas le nombre de prières de départ."
+    },
+    {
+      "id": "initiate",
+      "name": "Initié",
+      "nameEn": "Initiate",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hh",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "horned_hunter_special"
+      ],
+      "specialRules": [
+        {
+          "id": "infiltrator",
+          "name": "Infiltrateur",
+          "effect": "Se déploie après l'ennemi, hors de vue et à plus de 12\" de tout ennemi"
+        },
+        {
+          "id": "hang_the_bandit",
+          "name": "Pendez le bandit !",
+          "effect": "Hait tous les Bandits et Hors-la-loi"
+        },
+        {
+          "id": "strictures",
+          "name": "Préceptes",
+          "effect": "Jamais d'armure"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "drunken_gang",
+      "name": "Bande de soûlards",
+      "nameEn": "Drunken Gang",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hench",
+      "specialRules": [
+        {
+          "id": "drunk",
+          "name": "Ivres",
+          "effect": "Réussissent automatiquement tous les tests de Cd"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "zealot",
+      "name": "Zélote",
+      "nameEn": "Zealot",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hench",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      },
+      "specialRules": [
+        {
+          "id": "strictures",
+          "name": "Préceptes",
+          "effect": "Jamais d'armure"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "warhound",
+      "name": "Chien de guerre",
+      "nameEn": "Warhound",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "hh": {
+      "name": "Équipement des Chasseurs cornus",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3,
+          "note": "Masse ou marteau"
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 5
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "hunting_arrows",
+          "cost": 20
+        },
+        {
+          "item": "blessed_stag_hide",
+          "cost": 40
+        },
+        {
+          "item": "trip_wire",
+          "cost": 15
+        }
+      ]
+    },
+    "hench": {
+      "name": "Équipement des hommes de main",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3,
+          "note": "Masse ou marteau"
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        }
+      ]
+    }
+  }
+}

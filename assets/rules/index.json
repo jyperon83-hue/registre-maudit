@@ -114,13 +114,6 @@
       "enabled": true
     },
     {
-      "id": "amazones_lustrie",
-      "name": "Amazones (Lustrie)",
-      "grade": "1b",
-      "file": "warbands/amazones_lustrie.json",
-      "enabled": true
-    },
-    {
       "id": "pilleurs_de_tombes_arabes",
       "name": "Pilleurs de tombes arabes",
       "grade": "1b",
@@ -174,6 +167,41 @@
       "name": "École d'artillerie de Nuln",
       "grade": "1b",
       "file": "warbands/ecole_artillerie_nuln.json",
+      "enabled": true
+    },
+    {
+      "id": "bandits_hochland",
+      "name": "Bandits du Hochland",
+      "grade": "1b",
+      "file": "warbands/bandits_hochland.json",
+      "enabled": true
+    },
+    {
+      "id": "chasseurs_cornus",
+      "name": "Chasseurs cornus",
+      "grade": "1b",
+      "file": "warbands/chasseurs_cornus.json",
+      "enabled": true
+    },
+    {
+      "id": "eclaireurs_imperiaux",
+      "name": "Éclaireurs impériaux",
+      "grade": "1b",
+      "file": "warbands/eclaireurs_imperiaux.json",
+      "enabled": true
+    },
+    {
+      "id": "hommes_lezards",
+      "name": "Hommes-lézards",
+      "grade": "1b",
+      "file": "warbands/hommes_lezards.json",
+      "enabled": true
+    },
+    {
+      "id": "amazones_lustrie",
+      "name": "Amazones (Lustrie)",
+      "grade": "1b",
+      "file": "warbands/amazones_lustrie.json",
       "enabled": true
     }
   ]

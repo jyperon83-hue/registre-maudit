@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "id": "eclaireurs_imperiaux",
+  "name": "Éclaireurs impériaux",
+  "nameEn": "Imperial Outriders",
+  "grade": "1b",
+  "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/imperial-outriders (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Compétences de Cavalerie : https://mordheimer.pages.dev/docs/campaigns/skills#cavalry-skills (Blazing Saddles, Mordheim Annual 2002).",
+    "Le cheval de selle fourni n'est pas un objet de la liste ; l'amélioration en cheval de guerre est une option payante."
+  ],
+  "specialRules": [
+    {
+      "id": "hired_swords",
+      "name": "Épées à louer",
+      "effect": "Seulement des épées à louer montées (Chevalier franc, Garde des routes) ; jamais le Bandit de grand chemin"
+    },
+    {
+      "id": "two_weapons",
+      "name": "Deux armes",
+      "effect": "Monté : jamais deux armes ni arme à deux mains ; bouclier ou rondache permis ; le pistolet au premier round remplace l'arme"
+    },
+    {
+      "id": "targeting",
+      "name": "Cibler les cavaliers",
+      "effect": "La monture n'est jamais ciblée ; un cavalier peut toujours être pris pour cible, sans +1 pour toucher"
+    },
+    {
+      "id": "injuries",
+      "name": "Blessures",
+      "effect": "Table « Ho là ! » (Blazing Saddles) pour les cavaliers blessés ; un sonné tombe de sa monture"
+    },
+    {
+      "id": "dead_horses",
+      "name": "Chevaux morts",
+      "effect": "À remplacer avant toute autre dépense (vendre les trésors) ; sans monture, pas de bataille. Un remplaçant reprend la monture d'un mort pour 40 co de moins"
+    },
+    {
+      "id": "dense_terrain",
+      "name": "Terrain dense",
+      "effect": "Ignorent la limite habituelle de deux montures en terrain dense"
+    }
+  ],
+  "specialSkills": null,
+  "extraSkillLists": {
+    "cavalry": {
+      "name": "Cavalerie",
+      "skills": [
+        {
+          "id": "ride",
+          "name": "Monte",
+          "effect": "Indispensable pour combattre monté ; propre à un type d'animal",
+          "restriction": null
+        },
+        {
+          "id": "cavalry_commander",
+          "name": "Commandant de cavalerie",
+          "effect": "Monté, +6\" à la portée de son Cd",
+          "restriction": "Chef seulement, monté"
+        },
+        {
+          "id": "trick_riding",
+          "name": "Voltige",
+          "effect": "-1 pour le toucher au tir s'il réussit un test d'Initiative, sinon table « Ho là ! »",
+          "restriction": "Exige Monte, pas d'armure lourde"
+        },
+        {
+          "id": "combat_riding",
+          "name": "Charge montée",
+          "effect": "Une attaque supplémentaire de F4 en chargeant un adversaire à pied",
+          "restriction": null
+        },
+        {
+          "id": "evade",
+          "name": "Esquive montée",
+          "effect": "Frappe toujours en premier contre les adversaires à pied",
+          "restriction": "Exige Monte"
+        },
+        {
+          "id": "running_dismount",
+          "name": "Démonte en course",
+          "effect": "Se déplace monté puis démonte ; peut faire une charge plongeante de 2\"",
+          "restriction": null
+        },
+        {
+          "id": "athletic_mount",
+          "name": "Mise en selle athlétique",
+          "effect": "Monte en selle et court ou charge, si sa monture est à la moitié de son mouvement",
+          "restriction": null
+        },
+        {
+          "id": "horse_archer",
+          "name": "Archer monté",
+          "effect": "Tire à 360° et après une course de sa monture, à -1 pour toucher",
+          "restriction": "Exige Monte"
+        },
+        {
+          "id": "mounted_combat_master",
+          "name": "Maître du combat monté",
+          "effect": "Monté contre un monté : +1 au jet « Ho là ! » de l'adversaire blessé",
+          "restriction": "Exige Monte"
+        }
+      ]
+    }
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "knight",
+      "name": "Chevalier",
+      "nameEn": "Knight",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 85,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "knight",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed",
+        "cavalry"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "ride",
+          "name": "Monte",
+          "effect": "Possède la compétence de Cavalerie « Monte »"
+        },
+        {
+          "id": "mount",
+          "name": "Monture",
+          "effect": "Vient avec un cheval de selle (voir les règles de monture de la bande)"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "warhorse_upgrade",
+        "min": 0
+      }
+    },
+    {
+      "id": "outrider",
+      "name": "Éclaireur",
+      "nameEn": "Outrider",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 65,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "outrider",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "cavalry"
+      ],
+      "specialRules": [
+        {
+          "id": "ride",
+          "name": "Monte",
+          "effect": "Possède la compétence de Cavalerie « Monte »"
+        },
+        {
+          "id": "mount",
+          "name": "Monture",
+          "effect": "Vient avec un cheval de selle (voir les règles de monture de la bande)"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "warhorse_upgrade",
+        "min": 0
+      }
+    },
+    {
+      "id": "scout",
+      "name": "Courrier",
+      "nameEn": "Scout",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "scout",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "cavalry"
+      ],
+      "specialRules": [
+        {
+          "id": "ride",
+          "name": "Monte",
+          "effect": "Possède la compétence de Cavalerie « Monte »"
+        },
+        {
+          "id": "mount",
+          "name": "Monture",
+          "effect": "Vient avec un cheval de selle (voir les règles de monture de la bande)"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "chasseur",
+      "name": "Chasseur à cheval",
+      "nameEn": "Chasseur",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 55,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "outrider",
+      "specialRules": [
+        {
+          "id": "ride",
+          "name": "Monte",
+          "effect": "Possède la compétence de Cavalerie « Monte »"
+        },
+        {
+          "id": "mount",
+          "name": "Monture",
+          "effect": "Vient avec un cheval de selle (voir les règles de monture de la bande)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "hussar",
+      "name": "Hussard",
+      "nameEn": "Hussar",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 60,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "knight",
+      "specialRules": [
+        {
+          "id": "ride",
+          "name": "Monte",
+          "effect": "Possède la compétence de Cavalerie « Monte »"
+        },
+        {
+          "id": "mount",
+          "name": "Monture",
+          "effect": "Vient avec un cheval de selle (voir les règles de monture de la bande)"
+        },
+        {
+          "id": "combat_riding",
+          "name": "Charge montée",
+          "effect": "Possède la compétence de Cavalerie « Charge montée »"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "options": {
+        "list": "warhorse_upgrade",
+        "min": 0
+      }
+    },
+    {
+      "id": "groom",
+      "name": "Palefrenier",
+      "nameEn": "Groom",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 50,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "scout",
+      "specialRules": [
+        {
+          "id": "ride",
+          "name": "Monte",
+          "effect": "Possède la compétence de Cavalerie « Monte »"
+        },
+        {
+          "id": "mount",
+          "name": "Monture",
+          "effect": "Vient avec un cheval de selle (voir les règles de monture de la bande)"
+        },
+        {
+          "id": "horse_handling",
+          "name": "Soins aux chevaux",
+          "effect": "Possède la compétence « Dressage » (Blazing Saddles)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "knight": {
+      "name": "Équipement des Éclaireurs (corps à corps et armures)",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "lance",
+          "cost": 40
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "barding",
+          "cost": 80
+        },
+        {
+          "item": "ithilmar_armour",
+          "cost": 90
+        },
+        {
+          "item": "gromril_armour",
+          "cost": 150
+        }
+      ]
+    },
+    "outrider": {
+      "name": "Équipement des Éclaireurs, armes de tir des Éclaireurs",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "lance",
+          "cost": 40
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "barding",
+          "cost": 80
+        },
+        {
+          "item": "ithilmar_armour",
+          "cost": 90
+        },
+        {
+          "item": "gromril_armour",
+          "cost": 150
+        },
+        {
+          "item": "pistol",
+          "cost": 15
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "blunderbuss",
+          "cost": 30
+        },
+        {
+          "item": "hunting_rifle",
+          "cost": 200,
+          "note": "Long fusil d'Hochland"
+        }
+      ]
+    },
+    "scout": {
+      "name": "Équipement des Éclaireurs, armes de tir des Courriers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "lance",
+          "cost": 40
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "barding",
+          "cost": 80
+        },
+        {
+          "item": "ithilmar_armour",
+          "cost": 90
+        },
+        {
+          "item": "gromril_armour",
+          "cost": 150
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15
+        }
+      ]
+    }
+  },
+  "purchasableOptions": {
+    "warhorse_upgrade": {
+      "name": "Cheval de guerre",
+      "pricing": "flat",
+      "items": [
+        {
+          "id": "warhorse",
+          "name": "Cheval de guerre au lieu du cheval de selle",
+          "cost": 40,
+          "effect": "M8 CC3 F3 E3 A1 ; relance les tests de perte de contrôle"
+        }
+      ]
+    }
+  }
+}
