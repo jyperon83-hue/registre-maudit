@@ -5,7 +5,7 @@ Ce fichier liste les choix provisoires, les données à confirmer et les écarts
 ## Données de règles à confirmer (aucune valeur inventée)
 
 - **Seuils d'XP** : non renseignés dans les données. La progression étant saisie par le joueur, ils ne servent pas pour l'instant.
-- **Rareté de 5 objets divers** : non renseignée.
+- **Rareté de 5 objets divers** : complétée en V2-2 (voir ci-dessous).
 - **Nains** : certaines valeurs sont signalées comme incertaines par la source.
 - **Char de la peste** : profil composite (char, roue, cheval, gardien), sans les 9 caractéristiques. Son statut de grande créature n'est pas précisé.
 - **Troll de la Horde orque** : sa race est `orque`, ce qui le fait compter dans le ratio des Gobelins (2 Gobelins de plus par Troll). Une race propre demanderait des maximums raciaux, à fournir.
@@ -81,6 +81,18 @@ Ce fichier liste les choix provisoires, les données à confirmer et les écarts
 - **Sort de départ** : entrée `spell` du journal marquée `starting`, sans XP ; rattachée à la partie en cours s'il y en a une. Les sorts suivants restent des progressions (F11).
 - **Parties libres** : table à part (`free_games`, base v4), pas dans l'état de la bande : elles n'entrent ni dans les instantanés ni dans l'annulation. Supprimer une bande supprime ses parties libres. Elles voyagent avec la sauvegarde de la bande ou de la campagne (format v3).
 - **Partage** : le menu d'export de la feuille de bande est remplacé par un bouton « Partager » (PDF ou fichier de bande). L'export de la campagne reste dans le menu de la campagne.
+
+### V2-2 (tables d'après-partie, données)
+
+Sources : mordheimer.pages.dev (pages Campaigns et Trading Post), citées dans chaque fichier.
+
+- **Objets hors catalogue** : 13 objets trouvés en exploration n'existent pas dans `equipment.json` (Porte-bonheur, Carte de Mordheim, Lance de cavalerie, Armure en ithilmar, Cape elfique, Artefact magique, Hache en gromril, Marteau en gromril, Hache à deux mains en gromril, Fiole d'Ombre pourpre, Flasque de poudre noire de qualité, Épée et dague ornées, Gemme de 10 co). « Bouclier ou rondache » laisse le choix entre deux objets du catalogue ; « Hache à deux mains » est reliée à l'arme à deux mains. Ils sont gardés **par leur nom seulement** : l'appli les notera dans le journal sans profil ni prix. Les ajouter au catalogue demandera leurs données sourcées.
+- **Champignons fous** : prix contradictoire, 30 + 3D6 co au comptoir, 25 co dans la liste de la Horde orque. La liste de la bande fait foi pour elle ; noté dans `rarityNote`.
+- **Raretés complétées** : eau bénite Rare 6, relique sainte Rare 8, flèches de chasse Rare 8, aiguillon à squig commun (Gobelins), champignons fous Rare 9 ; exceptions par bande dans `rarityNote`.
+- **Vendu aux arènes** (blessure 65) : saisi comme un choix gagné / perdu ; le combat lui-même se joue sur table, l'appli n'en saisit que l'issue.
+- **Table de vente de la malepierre** : lue sur l'image de la source (le texte de la page ne la contient pas). À relire contre le livre de règles.
+- **Succession du chef** : règle générale (meilleur Cd, puis XP, puis D6) et 4 exceptions (Morts-vivants, Sœurs de Sigmar, Culte des Possédés, Carnaval du Chaos). La compétence « Chef » reste le texte de la règle spéciale du chef de chaque bande.
+- **Prêtre de Taal** : toujours sans nombre de prières de départ (V2-1).
 
 ## Publication (L6)
 

@@ -11,6 +11,7 @@
 import 'dart:convert';
 
 import '../../domain/models/rules/equipment.dart';
+import '../../domain/models/rules/post_battle_rules.dart';
 import '../../domain/models/rules/progression_rules.dart';
 import '../../domain/models/rules/rules_catalog.dart';
 import '../../domain/models/rules/skills.dart';
@@ -69,6 +70,9 @@ class RulesLoader {
   static const skillsFile = 'common/skills.json';
   static const spellsFile = 'common/spells.json';
   static const progressionFile = 'common/progression.json';
+  static const injuriesFile = 'common/injuries.json';
+  static const explorationFile = 'common/exploration.json';
+  static const tradingFile = 'common/trading.json';
 
   /// Charge et valide toutes les données. Lève [RulesLoadException] si un
   /// fichier est absent, mal formé, non conforme à son schéma ou incohérent.
@@ -92,6 +96,9 @@ class RulesLoader {
     final skills = await readValid(skillsFile, 'skills');
     final spells = await readValid(spellsFile, 'spells');
     final progression = await readValid(progressionFile, 'progression');
+    final injuries = await readValid(injuriesFile, 'injuries');
+    final exploration = await readValid(explorationFile, 'exploration');
+    final trading = await readValid(tradingFile, 'trading');
 
     // Bandes activées dans l'index (les autres restent dans le dépôt sans être
     // chargées, SPEC §7).
@@ -115,6 +122,9 @@ class RulesLoader {
         skills: skills!,
         spells: spells!,
         progression: progression!,
+        injuries: injuries!,
+        exploration: exploration!,
+        trading: trading!,
         warbands: warbandJson,
       ),
     );
@@ -135,11 +145,24 @@ class RulesLoader {
           e.key: SpellList.fromJson(e.value! as Map<String, Object?>),
       },
       progression: ProgressionRules.fromJson(progression),
+      injuries: InjuryRules.fromJson(injuries),
+      exploration: ExplorationRules.fromJson(exploration),
+      trading: TradingRules.fromJson(trading),
     );
   }
 
   Future<Map<String, JsonSchemaValidator>> _loadSchemas() async {
-    const names = ['index', 'equipment', 'skills', 'spells', 'progression', 'warband'];
+    const names = [
+      'index',
+      'equipment',
+      'skills',
+      'spells',
+      'progression',
+      'warband',
+      'injuries',
+      'exploration',
+      'trading',
+    ];
     return {
       for (final name in names) name: JsonSchemaValidator.fromString(await source.read('schema/$name.schema.json')),
     };

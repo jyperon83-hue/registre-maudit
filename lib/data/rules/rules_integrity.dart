@@ -16,6 +16,9 @@ List<RulesError> checkRulesIntegrity({
   required JsonMap skills,
   required JsonMap spells,
   required JsonMap progression,
+  required JsonMap injuries,
+  required JsonMap exploration,
+  required JsonMap trading,
   required Map<String, JsonMap> warbands,
 }) {
   final errors = <RulesError>[];
@@ -28,6 +31,14 @@ List<RulesError> checkRulesIntegrity({
   _checkSkills(skills, errors);
   _checkSpells(spellLists, errors);
   _checkProgression(progression, errors);
+  // Après-partie (V2-2).
+  final warbandIds = {for (final e in (index['warbands']! as List).cast<JsonMap>()) e['id']! as String};
+  final items = {
+    for (final i in (equipment['items']! as List).cast<JsonMap>()) i['id']! as String: i['costBrace'] != null,
+  };
+  _checkInjuries(injuries, _TableChecker(RulesLoader.injuriesFile, errors, items, warbandIds));
+  _checkExploration(exploration, _TableChecker(RulesLoader.explorationFile, errors, items, warbandIds));
+  _checkSuccession(progression, warbands, warbandIds, errors);
   warbands.forEach((file, json) {
     _WarbandChecker(
       file,
@@ -335,3 +346,214 @@ class _WarbandChecker {
 }
 
 String _q(Object? v) => v is String ? '« $v »' : '$v';
+
+// -----------------------------------------------------------------------------
+// Après-partie (V2-2) : tables de blessures graves et d'exploration
+// -----------------------------------------------------------------------------
+
+/// Valeurs possibles d'un jet : `D6` (1 à 6) ou `D66` (11 à 66, dizaines et
+/// unités de 1 à 6).
+List<int> _faces(String roll) => roll == 'D66'
+    ? [
+        for (var t = 1; t <= 6; t++)
+          for (var u = 1; u <= 6; u++) t * 10 + u,
+      ]
+    : roll == 'D3'
+    ? [1, 2, 3]
+    : [1, 2, 3, 4, 5, 6];
+
+/// Contrôles communs des tables : chaque valeur du dé apparaît une seule fois,
+/// objets du catalogue, bandes connues.
+class _TableChecker {
+  _TableChecker(this.file, this.errors, this.items, this.warbandIds);
+
+  final String file;
+  final List<RulesError> errors;
+
+  /// Objets du catalogue, et s'ils s'achètent par paire.
+  final Map<String, bool> items;
+  final Set<String> warbandIds;
+
+  void error(String path, String message) => errors.add(RulesError(file, message, path: path));
+
+  /// Les lignes [results] couvrent chaque valeur de [roll] exactement une fois.
+  void coverage(String path, String roll, List<JsonMap> results) {
+    final faces = _faces(roll);
+    final seen = <int, int>{};
+    for (var i = 0; i < results.length; i++) {
+      final from = results[i]['from']! as int;
+      final to = results[i]['to']! as int;
+      if (from > to) error('$path[$i]', '« from » ($from) est supérieur à « to » ($to)');
+      for (final f in faces.where((f) => f >= from && f <= to)) {
+        seen[f] = (seen[f] ?? 0) + 1;
+      }
+      if (!faces.contains(from) || !faces.contains(to)) {
+        error('$path[$i]', 'valeur impossible pour un $roll : $from-$to');
+      }
+    }
+    final missing = faces.where((f) => seen[f] == null).toList();
+    final twice = faces.where((f) => (seen[f] ?? 0) > 1).toList();
+    if (missing.isNotEmpty) error(path, 'résultats du $roll sans ligne : ${missing.join(', ')}');
+    if (twice.isNotEmpty) error(path, 'résultats du $roll sur plusieurs lignes : ${twice.join(', ')}');
+  }
+
+  void effects(String path, List<JsonMap> list) {
+    for (var i = 0; i < list.length; i++) {
+      final e = list[i];
+      final at = '$path[$i]';
+      String? need(List<String> keys) => keys.where((k) => e[k] == null).firstOrNull;
+      final missing = switch (e['type']) {
+        'stat' => need(['stat', 'value']),
+        'missGames' => need(['games']),
+        'multiple' || 'gold' || 'shards' || 'roll' => need(['roll']),
+        'xp' => need(['value']),
+        'item' => need(['name']),
+        'explorationBonus' => need(['dice']),
+        _ => null,
+      };
+      if (missing != null) error(at, 'champ « $missing » obligatoire pour un effet ${e['type']}');
+      if (e['item'] case final String id) {
+        if (!items.containsKey(id)) {
+          error('$at.item', 'objet inconnu dans ${RulesLoader.equipmentFile} : « $id »');
+        } else if (e['pair'] == true && items[id] != true) {
+          error('$at.pair', '« $id » ne s\'achète pas par paire');
+        }
+      }
+      if (e['type'] == 'roll') {
+        final results = (e['results'] as List? ?? const []).cast<JsonMap>();
+        if (results.isEmpty) error(at, 'jet sans résultats');
+        coverage('$at.results', e['roll']! as String, results);
+        table('$at.results', results);
+      }
+      if (e['type'] == 'choice') {
+        final options = (e['options'] as List? ?? const []).cast<JsonMap>();
+        if (options.length < 2) error(at, 'un choix demande au moins deux options');
+        for (var j = 0; j < options.length; j++) {
+          for (final key in ['onlyFor', 'notFor']) {
+            for (final id in (options[j][key] as List? ?? const []).cast<String>()) {
+              if (!warbandIds.contains(id)) error('$at.options[$j].$key', 'bande inconnue : « $id »');
+            }
+          }
+          effects('$at.options[$j].effects', (options[j]['effects']! as List).cast<JsonMap>());
+        }
+      }
+    }
+  }
+
+  void table(String path, List<JsonMap> results) {
+    for (var i = 0; i < results.length; i++) {
+      effects('$path[$i].effects', (results[i]['effects']! as List).cast<JsonMap>());
+    }
+  }
+}
+
+void _checkInjuries(JsonMap json, _TableChecker c) {
+  final heroes = (json['heroes']! as List).cast<JsonMap>();
+  c.coverage('heroes', 'D66', heroes);
+  c.table('heroes', heroes);
+  final ids = <String>{};
+  for (var i = 0; i < heroes.length; i++) {
+    final id = heroes[i]['id'] as String?;
+    if (id == null) {
+      c.error('heroes[$i]', 'identifiant « id » obligatoire pour une ligne de la table des Héros');
+    } else if (!ids.add(id)) {
+      c.error('heroes[$i].id', 'identifiant en double : « $id »');
+    }
+  }
+  for (var i = 0; i < heroes.length; i++) {
+    for (final (j, e) in (heroes[i]['effects']! as List).cast<JsonMap>().indexed) {
+      for (final id in (e['reroll'] as List? ?? const []).cast<String>()) {
+        if (!ids.contains(id)) c.error('heroes[$i].effects[$j].reroll', 'résultat inconnu : « $id »');
+      }
+    }
+  }
+}
+
+void _checkExploration(JsonMap json, _TableChecker c) {
+  // Table de la malepierre : tranches contiguës à partir de 1, la dernière
+  // sans maximum.
+  final shards = (json['shards']! as List).cast<JsonMap>();
+  var next = 1;
+  for (var i = 0; i < shards.length; i++) {
+    final min = shards[i]['min']! as int;
+    final max = shards[i]['max'] as int?;
+    if (min != next) c.error('shards[$i].min', 'tranche attendue à partir de $next, reçu $min');
+    if (max == null && i != shards.length - 1) c.error('shards[$i].max', 'seule la dernière tranche est sans maximum');
+    if (max != null && max < min) c.error('shards[$i]', 'max ($max) inférieur à min ($min)');
+    next = (max ?? min) + 1;
+  }
+  if (shards.isNotEmpty && shards.last['max'] != null) c.error('shards', 'la dernière tranche doit être sans maximum');
+
+  // Lieux : un par multiple (2 à 6 dés identiques, de 1 à 6).
+  final locations = (json['locations']! as List).cast<JsonMap>();
+  _ids(locations, c.file, 'locations', c.errors);
+  final combos = <String>{};
+  for (var i = 0; i < locations.length; i++) {
+    final dice = (locations[i]['dice']! as List).cast<int>();
+    if (dice.toSet().length != 1) c.error('locations[$i].dice', 'un multiple est fait de dés identiques');
+    if (!combos.add(dice.join())) c.error('locations[$i].dice', 'multiple en double : ${dice.join(' ')}');
+    c.effects('locations[$i].effects', (locations[i]['effects']! as List).cast<JsonMap>());
+  }
+  final missing = [
+    for (var n = 2; n <= 6; n++)
+      for (var v = 1; v <= 6; v++)
+        if (!combos.contains(List.filled(n, v).join())) List.filled(n, v).join(' '),
+  ];
+  if (missing.isNotEmpty) c.error('locations', 'multiples sans lieu : ${missing.join(', ')}');
+
+  // Vente de la malepierre : tranches d'effectif contiguës, une valeur par
+  // tranche, fragments de 1 à N.
+  final sale = json['wyrdstoneSale']! as JsonMap;
+  final brackets = (sale['warriorBrackets']! as List).cast<JsonMap>();
+  next = 1;
+  for (var i = 0; i < brackets.length; i++) {
+    final min = brackets[i]['min']! as int;
+    final max = brackets[i]['max'] as int?;
+    if (min != next) c.error('wyrdstoneSale.warriorBrackets[$i].min', 'tranche attendue à partir de $next, reçu $min');
+    if (max == null && i != brackets.length - 1) {
+      c.error('wyrdstoneSale.warriorBrackets[$i].max', 'seule la dernière tranche est sans maximum');
+    }
+    next = (max ?? min) + 1;
+  }
+  final rows = (sale['rows']! as List).cast<JsonMap>();
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i]['shards'] != i + 1) c.error('wyrdstoneSale.rows[$i].shards', 'attendu ${i + 1}');
+    if ((rows[i]['gold']! as List).length != brackets.length) {
+      c.error('wyrdstoneSale.rows[$i].gold', '${brackets.length} valeurs attendues, une par tranche d\'effectif');
+    }
+    if (rows[i]['orMore'] == true && i != rows.length - 1) {
+      c.error('wyrdstoneSale.rows[$i].orMore', 'seule la dernière ligne vaut « ou plus »');
+    }
+  }
+}
+
+void _checkSuccession(
+  JsonMap progression,
+  Map<String, JsonMap> warbands,
+  Set<String> warbandIds,
+  List<RulesError> errors,
+) {
+  const file = RulesLoader.progressionFile;
+  final exceptions = ((progression['leaderSuccession']! as JsonMap)['exceptions']! as List).cast<JsonMap>();
+  for (var i = 0; i < exceptions.length; i++) {
+    final id = exceptions[i]['warband']! as String;
+    if (!warbandIds.contains(id)) {
+      errors.add(RulesError(file, 'bande inconnue : « $id »', path: 'leaderSuccession.exceptions[$i].warband'));
+      continue;
+    }
+    final successor = exceptions[i]['successor'] as String?;
+    final band = warbands.values.where((w) => w['id'] == id).firstOrNull;
+    if (successor != null && band != null) {
+      final heroes = (band['heroes']! as List).cast<JsonMap>().map((h) => h['id']).toSet();
+      if (!heroes.contains(successor)) {
+        errors.add(
+          RulesError(
+            file,
+            'Héros inconnu dans « $id » : « $successor »',
+            path: 'leaderSuccession.exceptions[$i].successor',
+          ),
+        );
+      }
+    }
+  }
+}

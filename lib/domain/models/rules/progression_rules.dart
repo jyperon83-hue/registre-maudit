@@ -3,6 +3,7 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'post_battle_rules.dart';
 import 'stat.dart';
 
 part 'progression_rules.freezed.dart';
@@ -23,6 +24,9 @@ abstract class ProgressionRules with _$ProgressionRules {
     required List<AdvanceRow> henchmanAdvanceTable,
     required int henchmanMaxIncreasePerStat,
     required LadsGotTalentRules ladsGotTalent,
+
+    /// Succession du chef (V2-2).
+    required LeaderSuccessionRules leaderSuccession,
     required String statCapRule,
     required List<UnderdogBracket> underdogBonus,
     required WarbandRatingRules warbandRating,

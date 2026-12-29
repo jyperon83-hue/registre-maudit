@@ -4,7 +4,7 @@
   "title": "Progression et valeur de bande",
   "description": "assets/rules/common/progression.json : seuils d'XP, tables de progression (résultat des dés saisi par le joueur), maximums raciaux, bonus d'outsider, valeur de bande.",
   "type": "object",
-  "required": ["schemaVersion", "source", "heroThresholds", "henchmenThresholds", "survivalXp", "heroAdvanceTable", "henchmanAdvanceTable", "henchmanMaxIncreasePerStat", "ladsGotTalent", "statCapRule", "underdogBonus", "warbandRating", "characteristics", "racialMaximums"],
+  "required": ["schemaVersion", "source", "heroThresholds", "henchmenThresholds", "survivalXp", "heroAdvanceTable", "henchmanAdvanceTable", "henchmanMaxIncreasePerStat", "ladsGotTalent", "leaderSuccession", "statCapRule", "underdogBonus", "warbandRating", "characteristics", "racialMaximums"],
   "additionalProperties": false,
   "properties": {
     "schemaVersion": { "const": 1 },
@@ -16,6 +16,31 @@
     "heroAdvanceTable": { "$ref": "#/$defs/advanceTable" },
     "henchmanAdvanceTable": { "$ref": "#/$defs/advanceTable" },
     "henchmanMaxIncreasePerStat": { "type": "integer", "minimum": 1 },
+    "leaderSuccession": {
+      "type": "object",
+      "required": ["source", "text", "tieRoll", "keepsSkillLists", "usesLeaderEquipmentList", "exceptions"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "tieRoll": { "const": "D6" },
+        "keepsSkillLists": { "type": "boolean" },
+        "usesLeaderEquipmentList": { "type": "boolean" },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["warband", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "warband": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+              "successor": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
     "ladsGotTalent": {
       "type": "object",
       "required": ["maxHeroes", "skillListsToChoose", "immediateHeroAdvance", "rerollIfMaxHeroes"],

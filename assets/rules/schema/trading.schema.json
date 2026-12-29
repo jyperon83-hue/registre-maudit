@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trading.schema.json",
+  "title": "Commerce et recrutement entre les parties",
+  "description": "assets/rules/common/trading.json (V2-2).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "source",
+    "rareItems",
+    "selling",
+    "newHenchmen",
+    "noSecondLeader",
+    "deadEquipmentLost"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rareItems": {
+      "type": "object",
+      "required": [
+        "roll",
+        "text",
+        "onePerHero",
+        "outOfActionCannotSearch",
+        "modifiers",
+        "variablePriceText"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "roll": {
+          "const": "2D6"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "onePerHero": {
+          "type": "boolean"
+        },
+        "outOfActionCannotSearch": {
+          "type": "boolean"
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "skill",
+              "value",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "skill": {
+                "$ref": "#/$defs/id"
+              },
+              "value": {
+                "type": "integer"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "variablePriceText": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "selling": {
+      "type": "object",
+      "required": [
+        "fraction",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fraction": {
+          "type": "object",
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "numerator": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "denominator": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "newHenchmen": {
+      "type": "object",
+      "required": [
+        "xpRoll",
+        "goldPerXp",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "xpRoll": {
+          "const": "2D6"
+        },
+        "goldPerXp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "noSecondLeader": {
+      "type": "boolean"
+    },
+    "deadEquipmentLost": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    }
+  }
+}

@@ -68,6 +68,9 @@ abstract class EquipmentItem with _$EquipmentItem {
     String? strength,
     String? save,
     @JsonKey(fromJson: Rarity.fromJson, toJson: Rarity.toJson) required Rarity rarity,
+
+    /// Exceptions de rareté ou de prix selon la bande (texte de la source).
+    String? rarityNote,
     required List<String> rules,
   }) = _EquipmentItem;
 

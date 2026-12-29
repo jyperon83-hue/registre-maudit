@@ -194,6 +194,32 @@
       "xp": 5
     }
   ],
+  "leaderSuccession": {
+    "source": "https://mordheimer.pages.dev/docs/campaigns#death-of-a-leader (consulté le 29 décembre 2026)",
+    "text": "Si le chef meurt, le Héros au meilleur Commandement prend la tête de la bande ; à égalité, celui qui a le plus d'XP ; s'il reste une égalité, un D6 départage. Il gagne la capacité Chef, garde ses propres listes de compétences et peut utiliser la liste d'équipement du chef. On ne peut pas recruter de nouveau chef.",
+    "tieRoll": "D6",
+    "keepsSkillLists": true,
+    "usesLeaderEquipmentList": true,
+    "exceptions": [
+      {
+        "warband": "morts_vivants",
+        "successor": "necromancer",
+        "text": "Le Nécromancien prend la tête de la bande ; sans Nécromancien, la bande s'effondre. Un Vampire acheté après la partie suivante reprend la tête, et le Nécromancien perd la capacité Chef."
+      },
+      {
+        "warband": "soeurs_de_sigmar",
+        "text": "Le nouveau chef peut apprendre la magie au lieu de lancer sur la table de progression la première fois qu'il y a droit."
+      },
+      {
+        "warband": "culte_des_possedes",
+        "text": "Le nouveau chef peut apprendre la magie au lieu de lancer sur la table de progression la première fois qu'il y a droit."
+      },
+      {
+        "warband": "carnaval_du_chaos",
+        "text": "Le nouveau chef peut apprendre la magie au lieu de lancer sur la table de progression la première fois qu'il y a droit."
+      }
+    ]
+  },
   "warbandRating": {
     "pointsPerWarrior": 5,
     "pointsPerLargeCreature": 20,

@@ -63,7 +63,9 @@ void main() {
   test('équipement : rareté, catégories, entrées de liste', () {
     expect(catalog.equipment['dagger']!.rarity, const Rarity.common());
     expect(catalog.equipment['pistol']!.rarity.level, 8);
-    expect(catalog.equipment['holy_relic']!.rarity.isUnknown, isTrue);
+    expect(catalog.equipment['holy_relic']!.rarity.level, 8); // Rare 8 (V2-2, Trading Post)
+    expect(catalog.equipment.values.where((i) => i.rarity.isUnknown), isEmpty);
+    expect(catalog.equipment['blessed_water']!.rarityNote, contains('Sœurs de Sigmar'));
     expect(catalog.equipment['sword']!.category, EquipmentCategory.melee);
     expect(Rarity.toJson(const Rarity.rare(9)), 9);
     expect(Rarity.toJson(const Rarity.common()), 'commun');

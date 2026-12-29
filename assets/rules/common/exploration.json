@@ -1,0 +1,1605 @@
+{
+  "schemaVersion": 1,
+  "source": "Mordheimer's Information Centre, livre de règles Mordheim : https://mordheimer.pages.dev/docs/campaigns/income et https://mordheimer.pages.dev/docs/campaigns (consulté le 29 décembre 2026)",
+  "note": "Le joueur lance ses dés et saisit chaque dé ; l'application additionne, trouve la malepierre et le lieu correspondant aux multiples. Les jets secondaires sont aussi saisis par le joueur.",
+  "dice": {
+    "perSurvivingHero": 1,
+    "winnerBonus": 1,
+    "max": 6,
+    "text": "Un D6 par Héros qui n'a pas été mis hors de combat, +1 dé si la bande a gagné, plus les dés de compétences ou d'équipement ; 6 dés au maximum sont gardés."
+  },
+  "shards": [
+    {
+      "min": 1,
+      "max": 5,
+      "shards": 1
+    },
+    {
+      "min": 6,
+      "max": 11,
+      "shards": 2
+    },
+    {
+      "min": 12,
+      "max": 17,
+      "shards": 3
+    },
+    {
+      "min": 18,
+      "max": 24,
+      "shards": 4
+    },
+    {
+      "min": 25,
+      "max": 30,
+      "shards": 5
+    },
+    {
+      "min": 31,
+      "max": 35,
+      "shards": 6
+    },
+    {
+      "min": 36,
+      "max": null,
+      "shards": 7
+    }
+  ],
+  "multiplesRule": "Si plusieurs dés ont la même valeur, consultez le lieu correspondant ; avec plusieurs séries, prenez la plus nombreuse ; à égalité, la plus haute. L'or et le butin vont au trésor ; la malepierre trouvée se vend normalement.",
+  "locations": [
+    {
+      "dice": [
+        1,
+        1
+      ],
+      "id": "puits",
+      "name": "Puits",
+      "effects": [
+        {
+          "type": "choice",
+          "options": [
+            {
+              "name": "Test réussi",
+              "effects": [
+                {
+                  "type": "shards",
+                  "roll": "1"
+                }
+              ],
+              "text": "Le Héros choisi lance un D6 inférieur ou égal à son Endurance : 1 fragment de malepierre."
+            },
+            {
+              "name": "Test raté",
+              "effects": [
+                {
+                  "type": "missGames",
+                  "games": "1"
+                }
+              ],
+              "text": "Il boit une eau souillée et manque la prochaine partie."
+            }
+          ]
+        }
+      ],
+      "text": "Choisissez un Héros et lancez un D6 : s'il fait son Endurance ou moins, il trouve un fragment de malepierre ; sinon il tombe malade et manque la prochaine partie."
+    },
+    {
+      "dice": [
+        2,
+        2
+      ],
+      "id": "echoppe",
+      "name": "Échoppe",
+      "effects": [
+        {
+          "type": "gold",
+          "roll": "D6"
+        },
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 1,
+              "name": "Porte-bonheur",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Porte-bonheur",
+                  "count": "1"
+                }
+              ]
+            },
+            {
+              "from": 2,
+              "to": 6,
+              "name": "Rien de plus",
+              "effects": []
+            }
+          ]
+        }
+      ],
+      "text": "Butin d'une valeur de D6 co ; sur un D6 de 1, vous trouvez aussi un porte-bonheur."
+    },
+    {
+      "dice": [
+        3,
+        3
+      ],
+      "id": "cadavre",
+      "name": "Cadavre",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 2,
+              "name": "Bourse",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "D6"
+                }
+              ]
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "name": "Dague",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Dague",
+                  "count": "1",
+                  "item": "dagger"
+                }
+              ]
+            },
+            {
+              "from": 4,
+              "to": 4,
+              "name": "Hache",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Hache",
+                  "count": "1",
+                  "item": "axe"
+                }
+              ]
+            },
+            {
+              "from": 5,
+              "to": 5,
+              "name": "Épée",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Épée",
+                  "count": "1",
+                  "item": "sword"
+                }
+              ]
+            },
+            {
+              "from": 6,
+              "to": 6,
+              "name": "Armure légère",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Armure légère",
+                  "count": "1",
+                  "item": "light_armour"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Lancez un D6 : 1-2 D6 co ; 3 dague ; 4 hache ; 5 épée ; 6 armure légère."
+    },
+    {
+      "dice": [
+        4,
+        4
+      ],
+      "id": "trainard",
+      "name": "Traînard",
+      "effects": [
+        {
+          "type": "choice",
+          "options": [
+            {
+              "name": "Vendu au Clan Eshin",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "2D6"
+                }
+              ],
+              "onlyFor": [
+                "skaven_eshin"
+              ]
+            },
+            {
+              "name": "Sacrifié",
+              "effects": [
+                {
+                  "type": "xp",
+                  "value": 1,
+                  "who": "leader"
+                }
+              ],
+              "text": "+1 XP au chef.",
+              "onlyFor": [
+                "culte_des_possedes"
+              ]
+            },
+            {
+              "name": "Tué",
+              "effects": [
+                {
+                  "type": "note"
+                }
+              ],
+              "text": "Un Zombie gratuit rejoint la bande.",
+              "onlyFor": [
+                "morts_vivants"
+              ]
+            },
+            {
+              "name": "Interrogé",
+              "effects": [
+                {
+                  "type": "explorationBonus",
+                  "dice": 1
+                }
+              ],
+              "text": "À la prochaine exploration, lancez un dé de plus et écartez-en un.",
+              "notFor": [
+                "skaven_eshin",
+                "culte_des_possedes",
+                "morts_vivants"
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Un survivant capturé : selon la bande, il est vendu, sacrifié, tué ou interrogé."
+    },
+    {
+      "dice": [
+        5,
+        5
+      ],
+      "id": "charrette_renversee",
+      "name": "Charrette renversée",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 2,
+              "name": "Carte de Mordheim",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Carte de Mordheim",
+                  "count": "1"
+                }
+              ]
+            },
+            {
+              "from": 3,
+              "to": 4,
+              "name": "Bourse",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "2D6"
+                }
+              ]
+            },
+            {
+              "from": 5,
+              "to": 6,
+              "name": "Épée et dague ornées",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Épée et dague ornées",
+                  "count": "1"
+                }
+              ],
+              "text": "À garder, ou à vendre au double du prix normal d'une épée et d'une dague."
+            }
+          ]
+        }
+      ],
+      "text": "Lancez un D6 : 1-2 carte de Mordheim ; 3-4 bourse de 2D6 co ; 5-6 épée et dague ornées."
+    },
+    {
+      "dice": [
+        6,
+        6
+      ],
+      "id": "masures_en_ruine",
+      "name": "Masures en ruine",
+      "effects": [
+        {
+          "type": "gold",
+          "roll": "D6"
+        }
+      ],
+      "text": "Butin d'une valeur de D6 co."
+    },
+    {
+      "dice": [
+        1,
+        1,
+        1
+      ],
+      "id": "taverne",
+      "name": "Taverne",
+      "effects": [
+        {
+          "type": "choice",
+          "options": [
+            {
+              "name": "Test de Cd réussi",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "4D6"
+                }
+              ],
+              "text": "Vins et bières vendus aussitôt : 4D6 co."
+            },
+            {
+              "name": "Test de Cd raté",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "D6"
+                }
+              ],
+              "text": "Il ne reste que D6 co d'alcool à l'arrivée au campement."
+            }
+          ]
+        }
+      ],
+      "text": "Le chef fait un test de Commandement (réussi d'office pour les Morts-vivants, Chasseurs de sorcières et Sœurs de Sigmar)."
+    },
+    {
+      "dice": [
+        2,
+        2,
+        2
+      ],
+      "id": "forge",
+      "name": "Forge",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 1,
+              "name": "Épée",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Épée",
+                  "count": "1",
+                  "item": "sword"
+                }
+              ]
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "name": "Arme à deux mains",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Arme à deux mains",
+                  "count": "1",
+                  "item": "double_handed"
+                }
+              ]
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "name": "Fléau",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Fléau",
+                  "count": "1",
+                  "item": "flail"
+                }
+              ]
+            },
+            {
+              "from": 4,
+              "to": 4,
+              "name": "Hallebardes",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Hallebarde",
+                  "count": "D3",
+                  "item": "halberd"
+                }
+              ]
+            },
+            {
+              "from": 5,
+              "to": 5,
+              "name": "Lance de cavalerie",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Lance de cavalerie",
+                  "count": "1"
+                }
+              ]
+            },
+            {
+              "from": 6,
+              "to": 6,
+              "name": "Métal",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "2D6"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Lancez un D6 : 1 épée ; 2 arme à deux mains ; 3 fléau ; 4 D3 hallebardes ; 5 lance de cavalerie ; 6 métal pour 2D6 co."
+    },
+    {
+      "dice": [
+        3,
+        3,
+        3
+      ],
+      "id": "prisonniers",
+      "name": "Prisonniers",
+      "effects": [
+        {
+          "type": "choice",
+          "options": [
+            {
+              "name": "Sacrifiés",
+              "effects": [
+                {
+                  "type": "xp",
+                  "value": "D3",
+                  "who": "heroes"
+                }
+              ],
+              "text": "D3 XP répartis entre les Héros.",
+              "onlyFor": [
+                "culte_des_possedes"
+              ]
+            },
+            {
+              "name": "Tués",
+              "effects": [
+                {
+                  "type": "note"
+                }
+              ],
+              "text": "D3 Zombies gratuits rejoignent la bande.",
+              "onlyFor": [
+                "morts_vivants"
+              ]
+            },
+            {
+              "name": "Vendus",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "3D6"
+                }
+              ],
+              "onlyFor": [
+                "skaven_eshin"
+              ]
+            },
+            {
+              "name": "Rançonnés",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "2D6"
+                }
+              ],
+              "text": "2D6 co ; un prisonnier peut rejoindre un groupe d'hommes de main humains si vous pouvez l'équiper.",
+              "notFor": [
+                "skaven_eshin",
+                "culte_des_possedes",
+                "morts_vivants"
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Des prisonniers : sacrifiés, tués, vendus ou rançonnés selon la bande."
+    },
+    {
+      "dice": [
+        4,
+        4,
+        4
+      ],
+      "id": "archerie",
+      "name": "Archerie",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 2,
+              "name": "Arcs courts",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Arc court",
+                  "count": "D3",
+                  "item": "short_bow"
+                }
+              ]
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "name": "Arcs",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Arc",
+                  "count": "D3",
+                  "item": "bow"
+                }
+              ]
+            },
+            {
+              "from": 4,
+              "to": 4,
+              "name": "Arcs longs",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Arc long",
+                  "count": "D3",
+                  "item": "long_bow"
+                }
+              ]
+            },
+            {
+              "from": 5,
+              "to": 5,
+              "name": "Flèches de chasse",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Flèches de chasse",
+                  "count": "1",
+                  "item": "hunting_arrows"
+                }
+              ]
+            },
+            {
+              "from": 6,
+              "to": 6,
+              "name": "Arbalètes",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Arbalète",
+                  "count": "D3",
+                  "item": "crossbow"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Lancez un D6 : 1-2 D3 arcs courts ; 3 D3 arcs ; 4 D3 arcs longs ; 5 carquois de flèches de chasse ; 6 D3 arbalètes."
+    },
+    {
+      "dice": [
+        5,
+        5,
+        5
+      ],
+      "id": "halle_du_marche",
+      "name": "Halle du marché",
+      "effects": [
+        {
+          "type": "gold",
+          "roll": "2D6"
+        }
+      ],
+      "text": "Divers objets d'une valeur totale de 2D6 co."
+    },
+    {
+      "dice": [
+        6,
+        6,
+        6
+      ],
+      "id": "service_rendu",
+      "name": "Service rendu",
+      "effects": [
+        {
+          "type": "note"
+        }
+      ],
+      "text": "La bande obtient gratuitement le Franc-tireur de son choix pour la prochaine partie ; il part ensuite, sauf si vous payez son entretien."
+    },
+    {
+      "dice": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "id": "armurier",
+      "name": "Armurier",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 1,
+              "name": "Tromblon",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Tromblon",
+                  "count": "1",
+                  "item": "blunderbuss"
+                }
+              ]
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "name": "Paire de pistolets",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Paire de pistolets",
+                  "count": "1",
+                  "item": "pistol",
+                  "pair": true
+                }
+              ]
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "name": "Paire de pistolets de duel",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Paire de pistolets de duel",
+                  "count": "1",
+                  "item": "duelling_pistol",
+                  "pair": true
+                }
+              ]
+            },
+            {
+              "from": 4,
+              "to": 4,
+              "name": "Arquebuses",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Arquebuse",
+                  "count": "D3",
+                  "item": "handgun"
+                }
+              ]
+            },
+            {
+              "from": 5,
+              "to": 5,
+              "name": "Poudre noire de qualité",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Flasque de poudre noire de qualité",
+                  "count": "D3"
+                }
+              ]
+            },
+            {
+              "from": 6,
+              "to": 6,
+              "name": "Long fusil d'Hochland",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Long fusil d'Hochland",
+                  "count": "1",
+                  "item": "hunting_rifle"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Lancez un D6 : 1 tromblon ; 2 paire de pistolets ; 3 paire de pistolets de duel ; 4 D3 arquebuses ; 5 D3 flasques de poudre noire de qualité ; 6 long fusil d'Hochland."
+    },
+    {
+      "dice": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "id": "sanctuaire",
+      "name": "Sanctuaire",
+      "effects": [
+        {
+          "type": "gold",
+          "roll": "3D6"
+        }
+      ],
+      "text": "N'importe quelle bande le pille pour 3D6 co. Les Sœurs de Sigmar et les Chasseurs de sorcières reçoivent en plus une bénédiction : une arme choisie blesse toujours les Morts-vivants et les Possédés sur 2+."
+    },
+    {
+      "dice": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "id": "maison_bourgeoise",
+      "name": "Maison bourgeoise",
+      "effects": [
+        {
+          "type": "gold",
+          "roll": "3D6"
+        }
+      ],
+      "text": "Butin de 3D6 co."
+    },
+    {
+      "dice": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "id": "fabricant_d_armures",
+      "name": "Fabricant d'armures",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 2,
+              "name": "Boucliers ou rondaches",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Bouclier ou rondache",
+                  "count": "D3"
+                }
+              ]
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "name": "Casques",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Casque",
+                  "count": "D3",
+                  "item": "helmet"
+                }
+              ]
+            },
+            {
+              "from": 4,
+              "to": 4,
+              "name": "Armures légères",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Armure légère",
+                  "count": "D3",
+                  "item": "light_armour"
+                }
+              ]
+            },
+            {
+              "from": 5,
+              "to": 5,
+              "name": "Armures lourdes",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Armure lourde",
+                  "count": "D3",
+                  "item": "heavy_armour"
+                }
+              ]
+            },
+            {
+              "from": 6,
+              "to": 6,
+              "name": "Armure en ithilmar",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Armure en ithilmar",
+                  "count": "1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Lancez un D6 : 1-2 D3 boucliers ou rondaches ; 3 D3 casques ; 4 D3 armures légères ; 5 D3 armures lourdes ; 6 armure en ithilmar."
+    },
+    {
+      "dice": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "id": "cimetiere",
+      "name": "Cimetière",
+      "effects": [
+        {
+          "type": "choice",
+          "options": [
+            {
+              "name": "Pillé",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "D6x10"
+                }
+              ],
+              "text": "D6x10 co ; la bande adverse vous haïra lors de votre prochaine partie contre des Sœurs de Sigmar ou des Chasseurs de sorcières.",
+              "notFor": [
+                "chasseurs_de_sorcieres",
+                "soeurs_de_sigmar"
+              ]
+            },
+            {
+              "name": "Tombes scellées",
+              "effects": [
+                {
+                  "type": "xp",
+                  "value": "D6",
+                  "who": "heroes"
+                }
+              ],
+              "text": "D6 XP répartis entre les Héros.",
+              "onlyFor": [
+                "chasseurs_de_sorcieres",
+                "soeurs_de_sigmar"
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Les tombes sont pillées, ou scellées par les Chasseurs de sorcières et les Sœurs de Sigmar."
+    },
+    {
+      "dice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "id": "catacombes",
+      "name": "Catacombes",
+      "effects": [
+        {
+          "type": "note"
+        }
+      ],
+      "text": "À la prochaine partie, jusqu'à trois guerriers (ni Rat-ogre ni Possédé) peuvent être placés au niveau du sol à la fin de votre premier tour, à plus de 8\" de l'ennemi."
+    },
+    {
+      "dice": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "id": "maison_du_preteur",
+      "name": "Maison du prêteur",
+      "effects": [
+        {
+          "type": "gold",
+          "roll": "D6x10"
+        }
+      ],
+      "text": "D6x10 co pour le trésor."
+    },
+    {
+      "dice": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "id": "laboratoire_d_alchimiste",
+      "name": "Laboratoire d'alchimiste",
+      "effects": [
+        {
+          "type": "gold",
+          "roll": "3D6"
+        },
+        {
+          "type": "note"
+        }
+      ],
+      "text": "Butin de 3D6 co et un vieux carnet : un Héros qui l'étudie peut choisir ses compétences dans la liste Érudition en plus de ses listes."
+    },
+    {
+      "dice": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "id": "joaillier",
+      "name": "Joaillier",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 2,
+              "name": "Quartz",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "D6x5"
+                }
+              ]
+            },
+            {
+              "from": 3,
+              "to": 4,
+              "name": "Améthyste",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "20"
+                }
+              ]
+            },
+            {
+              "from": 5,
+              "to": 5,
+              "name": "Collier",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "50"
+                }
+              ]
+            },
+            {
+              "from": 6,
+              "to": 6,
+              "name": "Rubis",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "D6x15"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Lancez un D6 : 1-2 quartz (D6x5 co) ; 3-4 améthyste (20 co) ; 5 collier (50 co) ; 6 rubis (D6x15 co). Non vendues, les pierres donnent +1 aux jets de rareté du Héros qui les garde."
+    },
+    {
+      "dice": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "id": "maison_de_marchand",
+      "name": "Maison de marchand",
+      "effects": [
+        {
+          "type": "gold",
+          "roll": "2D6x5"
+        }
+      ],
+      "text": "Objets de valeur vendus pour 2D6x5 co ; si ces dés font un double, vous trouvez à la place le symbole de l'Ordre des libres marchands : le Héros qui le porte gagne la compétence Marchandage."
+    },
+    {
+      "dice": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "id": "batiment_effondre",
+      "name": "Bâtiment effondré",
+      "effects": [
+        {
+          "type": "shards",
+          "roll": "D3"
+        },
+        {
+          "type": "note"
+        }
+      ],
+      "text": "D3 fragments de malepierre ; puis un test de Commandement du chef : réussi, un chien de guerre rejoint la bande."
+    },
+    {
+      "dice": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "id": "entree_des_catacombes",
+      "name": "Entrée des catacombes",
+      "effects": [
+        {
+          "type": "note"
+        }
+      ],
+      "text": "Désormais, vous pouvez relancer un dé lors de l'exploration (une seule fois, même avec plusieurs entrées)."
+    },
+    {
+      "dice": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "id": "la_fosse",
+      "name": "La fosse",
+      "effects": [
+        {
+          "type": "choice",
+          "options": [
+            {
+              "name": "Un Héros descend",
+              "effects": [
+                {
+                  "type": "roll",
+                  "roll": "D6",
+                  "results": [
+                    {
+                      "from": 1,
+                      "to": 1,
+                      "name": "Dévoré",
+                      "effects": [
+                        {
+                          "type": "dead"
+                        }
+                      ]
+                    },
+                    {
+                      "from": 2,
+                      "to": 6,
+                      "name": "Il remonte",
+                      "effects": [
+                        {
+                          "type": "shards",
+                          "roll": "D6+1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "text": "Lancez un D6 : 1, il est dévoré ; sinon il remonte avec D6+1 fragments de malepierre."
+            },
+            {
+              "name": "Personne ne descend",
+              "effects": []
+            }
+          ]
+        }
+      ],
+      "text": "Vous pouvez envoyer un Héros dans la fosse."
+    },
+    {
+      "dice": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "id": "tresor_cache",
+      "name": "Trésor caché",
+      "effects": [
+        {
+          "type": "shards",
+          "roll": "D3",
+          "minRoll": 4
+        },
+        {
+          "type": "gold",
+          "roll": "5D6x5"
+        },
+        {
+          "type": "item",
+          "name": "Relique sacrée",
+          "count": "1",
+          "item": "holy_relic",
+          "minRoll": 5
+        },
+        {
+          "type": "item",
+          "name": "Armure lourde",
+          "count": "1",
+          "item": "heavy_armour",
+          "minRoll": 5
+        },
+        {
+          "type": "item",
+          "name": "Gemme de 10 co",
+          "count": "D3",
+          "minRoll": 4
+        },
+        {
+          "type": "item",
+          "name": "Cape elfique",
+          "count": "1",
+          "minRoll": 5
+        },
+        {
+          "type": "item",
+          "name": "Livre saint",
+          "count": "1",
+          "item": "holy_tome",
+          "minRoll": 5
+        },
+        {
+          "type": "item",
+          "name": "Artefact magique",
+          "count": "1",
+          "minRoll": 5
+        }
+      ],
+      "text": "Lancez un D6 par objet : D3 fragments de malepierre (4+) ; 5D6x5 co (automatique) ; relique sacrée (5+) ; armure lourde (5+) ; D3 gemmes de 10 co (4+) ; cape elfique (5+) ; livre saint (5+) ; artefact magique (5+)."
+    },
+    {
+      "dice": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "id": "forge_naine",
+      "name": "Forge naine",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 1,
+              "name": "Haches à deux mains",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Hache à deux mains",
+                  "item": "double_handed",
+                  "count": "D3"
+                }
+              ]
+            },
+            {
+              "from": 2,
+              "to": 2,
+              "name": "Armures lourdes",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Armure lourde",
+                  "count": "D3",
+                  "item": "heavy_armour"
+                }
+              ]
+            },
+            {
+              "from": 3,
+              "to": 3,
+              "name": "Hache en gromril",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Hache en gromril",
+                  "count": "1"
+                }
+              ]
+            },
+            {
+              "from": 4,
+              "to": 4,
+              "name": "Marteau en gromril",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Marteau en gromril",
+                  "count": "1"
+                }
+              ]
+            },
+            {
+              "from": 5,
+              "to": 5,
+              "name": "Hache à deux mains en gromril",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Hache à deux mains en gromril",
+                  "count": "1"
+                }
+              ]
+            },
+            {
+              "from": 6,
+              "to": 6,
+              "name": "Armure en gromril",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Armure en gromril",
+                  "count": "1",
+                  "item": "gromril_armour"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Lancez un D6 : 1 D3 haches à deux mains ; 2 D3 armures lourdes ; 3 hache en gromril ; 4 marteau en gromril ; 5 hache à deux mains en gromril ; 6 armure en gromril."
+    },
+    {
+      "dice": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "id": "bande_massacree",
+      "name": "Bande massacrée",
+      "effects": [
+        {
+          "type": "gold",
+          "roll": "3D6x5"
+        },
+        {
+          "type": "item",
+          "name": "Armure légère",
+          "count": "D3",
+          "item": "light_armour",
+          "minRoll": 4
+        },
+        {
+          "type": "item",
+          "name": "Armure lourde",
+          "count": "1",
+          "item": "heavy_armour",
+          "minRoll": 5
+        },
+        {
+          "type": "item",
+          "name": "Dague",
+          "count": "D6",
+          "item": "dagger"
+        },
+        {
+          "type": "item",
+          "name": "Carte de Mordheim",
+          "count": "1",
+          "minRoll": 4
+        },
+        {
+          "type": "item",
+          "name": "Hallebarde",
+          "count": "D3",
+          "item": "halberd",
+          "minRoll": 5
+        },
+        {
+          "type": "item",
+          "name": "Épée",
+          "count": "D3",
+          "item": "sword",
+          "minRoll": 3
+        },
+        {
+          "type": "item",
+          "name": "Bouclier",
+          "count": "D3",
+          "item": "shield",
+          "minRoll": 2
+        },
+        {
+          "type": "item",
+          "name": "Arc",
+          "count": "D3",
+          "item": "bow",
+          "minRoll": 4
+        },
+        {
+          "type": "item",
+          "name": "Casque",
+          "count": "D3",
+          "item": "helmet",
+          "minRoll": 2
+        }
+      ],
+      "text": "Lancez un D6 par objet : 3D6x5 co et D6 dagues (automatiques) ; D3 armures légères (4+) ; armure lourde (5+) ; carte de Mordheim (4+) ; D3 hallebardes (5+) ; D3 épées (3+) ; D3 boucliers (2+) ; D3 arcs (4+) ; D3 casques (2+)."
+    },
+    {
+      "dice": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "id": "arene_de_combat",
+      "name": "Arène de combat",
+      "effects": [
+        {
+          "type": "choice",
+          "options": [
+            {
+              "name": "Manuel vendu",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "100"
+                }
+              ]
+            },
+            {
+              "name": "Manuel étudié",
+              "effects": [
+                {
+                  "type": "note"
+                }
+              ],
+              "text": "Le Héros peut choisir des compétences de Combat, et son maximum racial de CC augmente de 1."
+            }
+          ]
+        }
+      ],
+      "text": "Un manuel d'entraînement : vendu 100 co, ou étudié par un Héros."
+    },
+    {
+      "dice": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "id": "villa_d_un_noble",
+      "name": "Villa d'un noble",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 2,
+              "name": "Objets et argent",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "D6x10"
+                }
+              ]
+            },
+            {
+              "from": 3,
+              "to": 4,
+              "name": "Ombre pourpre",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Fiole d'Ombre pourpre",
+                  "count": "D6"
+                }
+              ]
+            },
+            {
+              "from": 5,
+              "to": 6,
+              "name": "Artefact magique",
+              "effects": [
+                {
+                  "type": "item",
+                  "name": "Artefact magique",
+                  "count": "1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Lancez un D6 : 1-2 D6x10 co ; 3-4 D6 fioles d'Ombre pourpre ; 5-6 un artefact magique."
+    }
+  ],
+  "wyrdstoneSale": {
+    "source": "https://mordheimer.pages.dev/docs/campaigns/income (table « Selling wyrdstone », image) ; une seule vente par séquence d'après-partie : https://mordheimer.pages.dev/docs/campaigns",
+    "oncePerPostBattle": true,
+    "text": "Le gain, en couronnes d'or, tient compte de l'entretien de la bande : plus elle compte de figurines, moins elle gagne. Vendre en petites quantités rapporte davantage ; la malepierre peut être gardée pour plus tard.",
+    "warriorBrackets": [
+      {
+        "min": 1,
+        "max": 3
+      },
+      {
+        "min": 4,
+        "max": 6
+      },
+      {
+        "min": 7,
+        "max": 9
+      },
+      {
+        "min": 10,
+        "max": 12
+      },
+      {
+        "min": 13,
+        "max": 15
+      },
+      {
+        "min": 16,
+        "max": null
+      }
+    ],
+    "rows": [
+      {
+        "shards": 1,
+        "gold": [
+          45,
+          40,
+          35,
+          30,
+          30,
+          25
+        ]
+      },
+      {
+        "shards": 2,
+        "gold": [
+          60,
+          55,
+          50,
+          45,
+          40,
+          35
+        ]
+      },
+      {
+        "shards": 3,
+        "gold": [
+          75,
+          70,
+          65,
+          60,
+          55,
+          50
+        ]
+      },
+      {
+        "shards": 4,
+        "gold": [
+          90,
+          80,
+          70,
+          65,
+          60,
+          55
+        ]
+      },
+      {
+        "shards": 5,
+        "gold": [
+          110,
+          100,
+          90,
+          80,
+          70,
+          65
+        ]
+      },
+      {
+        "shards": 6,
+        "gold": [
+          120,
+          110,
+          100,
+          90,
+          80,
+          70
+        ]
+      },
+      {
+        "shards": 7,
+        "gold": [
+          145,
+          130,
+          120,
+          110,
+          100,
+          90
+        ]
+      },
+      {
+        "shards": 8,
+        "orMore": true,
+        "gold": [
+          155,
+          140,
+          130,
+          120,
+          110,
+          100
+        ]
+      }
+    ]
+  }
+}

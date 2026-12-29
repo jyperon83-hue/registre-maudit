@@ -514,51 +514,52 @@
       "name": "Eau bénite",
       "category": "divers",
       "cost": 10,
-      "rarity": null,
-      "rules": [
-        "Rareté non renseignée dans la source"
-      ]
+      "rarity": 6,
+      "rules": [],
+      "rarityNote": "Commune pour les Prêtres-guerriers et les Sœurs de Sigmar ; interdite aux Morts-vivants. Prix au comptoir : 10 + 3D6 co."
     },
     {
       "id": "holy_relic",
       "name": "Relique sacrée",
       "category": "divers",
       "cost": 15,
-      "rarity": null,
-      "rules": [
-        "Rareté non renseignée dans la source"
-      ]
+      "rarity": 8,
+      "rules": [],
+      "rarityNote": "Rare 6 pour les Prêtres-guerriers et les Sœurs de Sigmar. Prix au comptoir : 15 + 3D6 co."
     },
     {
       "id": "hunting_arrows",
       "name": "Flèches de chasse",
       "category": "divers",
       "cost": 35,
-      "rarity": null,
+      "rarity": 8,
       "rules": [
-        "Bergjaeger uniquement",
-        "Rareté non renseignée dans la source"
-      ]
+        "Bergjaeger uniquement"
+      ],
+      "rarityNote": "Prix au comptoir : 25 + 1D6 co."
     },
     {
       "id": "squig_prodder",
       "name": "Aiguillon à squig",
       "category": "divers",
       "cost": 15,
-      "rarity": null,
+      "rarity": "commun",
       "rules": [
         "Gobelins uniquement"
-      ]
+      ],
+      "rarityNote": "Gobelins uniquement. 15 co."
     },
     {
       "id": "mad_cap_mushrooms",
       "name": "Champignons fous",
       "category": "divers",
       "cost": 25,
-      "rarity": null,
+      "rarity": 9,
       "rules": [
         "Gobelins uniquement"
-      ]
+      ],
+      "rarityNote": "Commun si la bande compte des Gobelins. Prix au comptoir : 30 + 3D6 co (25 co dans la liste de la Horde orque)."
     }
-  ]
+  ],
+  "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026)."
 }

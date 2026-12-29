@@ -13,7 +13,10 @@ assets/rules/
     equipment.json         # catalogue des objets
     skills.json            # 5 listes de compétences standard
     spells.json            # listes de sorts et prières (tables D6)
-    progression.json       # seuils d'XP, tables de progression, maximums raciaux, valeur de bande
+    progression.json       # seuils d'XP, tables de progression, maximums raciaux, valeur de bande, succession du chef
+    injuries.json          # blessures graves (V2-2)
+    exploration.json       # exploration et vente de malepierre (V2-2)
+    trading.json           # commerce et recrutement entre les parties (V2-2)
   warbands/
     <id>.json              # une bande par fichier
   schema/
@@ -151,7 +154,7 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 
 ## `common/equipment.json`
 
-`{schemaVersion, source, note?, items[]}`. Chaque objet :
+`{schemaVersion, source, note?, raritySource?, items[]}`. `raritySource` : source des raretés complétées en V2-2. Chaque objet :
 
 | Champ | Type | Obligatoire | Description |
 | --- | --- | --- | --- |
@@ -164,6 +167,7 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 | `strength` | texte | non | Ex. « Utilisateur +1 », « 4 ». |
 | `save` | texte ou `null` | non | Sauvegarde d'armure. |
 | `rarity` | `"commun"`, entier (Rare N) ou `null` | oui | `null` : non renseignée dans la source. |
+| `rarityNote` | texte | non | Exceptions de rareté ou prix selon la bande (ex. « Commune pour les Sœurs de Sigmar »). |
 | `rules[]` | texte | oui | Résumés des règles de l'objet. |
 
 ## `common/skills.json`
@@ -186,9 +190,57 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 | `ladsGotTalent` | `{maxHeroes, skillListsToChoose, immediateHeroAdvance, rerollIfMaxHeroes}`. |
 | `statCapRule` | Texte de la règle des maximums raciaux. |
 | `underdogBonus[]` | `{min, max, xp}` : tranches contiguës à partir de 0, seule la dernière a `max: null`. |
+| `leaderSuccession` | Succession du chef (V2-2) : `{source, text, tieRoll, keepsSkillLists, usesLeaderEquipmentList, exceptions[]}`. Exception : `{warband, successor?, text}` ; `successor` est le type de Héros imposé (ex. Morts-vivants). |
 | `warbandRating` | `{pointsPerWarrior, pointsPerLargeCreature, plusTotalXp}`. |
 | `characteristics` | Libellés français des 9 caractéristiques. |
 | `racialMaximums` | `{<race>: {name, M, WS, …, Ld}}`. |
+
+## Tables d'après-partie (V2-2)
+
+Le joueur lance ses dés ; l'application lit le résultat dans ces tables (SPEC §6.3). Chaque fichier a `schemaVersion` et `source`.
+
+### Résultat et effet (communs)
+
+Une ligne de table (`TableResult`) : `{from, to, id?, name, text?, effects[]}`. `from`-`to` est la plage du dé (D6 : 1 à 6 ; D66 : 11 à 66, dizaines et unités de 1 à 6).
+
+Un effet (`TableEffect`) a un `type` et des champs selon ce type :
+
+| `type` | Champs | Sens |
+| --- | --- | --- |
+| `dead` | | Le guerrier meurt. |
+| `multiple` | `roll`, `reroll[]` | Relancer `roll` fois sur la table, en relançant les résultats dont l'`id` est dans `reroll`. |
+| `stat` | `stat`, `value` | Modificateur d'une caractéristique (ex. `M`, `-1`). |
+| `missGames` | `games` | Parties manquées (`1`, `D3`). |
+| `loseEquipment`, `captured`, `note` | | Équipement perdu, capturé, effet seulement noté. |
+| `xp` | `value`, `who?` | XP gagnés ; `who` : `leader` ou `heroes`. |
+| `gold`, `shards` | `roll`, `minRoll?` | Couronnes ou fragments (`D6x10`, `D3`…). `minRoll` : seulement sur un D6 ≥ cette valeur. |
+| `item` | `name`, `item?`, `pair?`, `count?`, `minRoll?` | Objet trouvé ; `item` : id du catalogue, absent si l'objet n'y est pas. |
+| `roll` | `roll`, `results[]` | Jet secondaire et sa table. |
+| `choice` | `options[]` | Choix ou issue d'un test. Option : `{name, text?, effects[], onlyFor?, notFor?}` (ids de bandes). |
+| `explorationBonus` | `dice` | Dés d'exploration en plus. |
+
+### `common/injuries.json`
+
+`{henchmen: {roll, deadMax, text}, heroes[]}`. Un homme de main hors de combat meurt sur un D6 de 1 à `deadMax`. `heroes` : table D66 des blessures graves des Héros, chaque ligne avec un `id`.
+
+### `common/exploration.json`
+
+| Champ | Description |
+| --- | --- |
+| `dice` | `{perSurvivingHero, winnerBonus, max, text}` : dés d'exploration. |
+| `shards[]` | `{min, max, shards}` : fragments selon le total des dés ; tranches contiguës à partir de 1, la dernière avec `max: null`. |
+| `multiplesRule` | Texte de la règle des doubles, triples… |
+| `locations[]` | `{dice, id, name, text, effects[]}` : un lieu par multiple (`[3, 3]`, `[5, 5, 5]`…). |
+| `wyrdstoneSale` | `{oncePerPostBattle, text, warriorBrackets[], rows[]}`. Tranche d'effectif : `{min, max}` (la dernière `max: null`). Ligne : `{shards, orMore?, gold[]}`, une valeur d'or par tranche. |
+
+### `common/trading.json`
+
+| Champ | Description |
+| --- | --- |
+| `rareItems` | `{roll, text, onePerHero, outOfActionCannotSearch, modifiers[], variablePriceText}`. Modificateur : `{skill, value, text}`. |
+| `selling` | `{fraction: {numerator, denominator}, text}` : revente à moitié prix. |
+| `newHenchmen` | `{xpRoll, goldPerXp, text}` : recrues d'un groupe qui a de l'XP. |
+| `noSecondLeader`, `deadEquipmentLost` | Booléens de règle. |
 
 ## Contrôles de cohérence (étape 3)
 
@@ -198,11 +250,11 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 - Liste d'équipement : pas d'objet en double ; `cost` ou `costMultiplier` renseigné.
 - Contraintes : champs requis selon le `type`.
 - Sorts : la table D6 couvre 1 à 6 une seule fois ; identifiants uniques.
+- Après-partie : la table D66 des Héros et chaque jet secondaire couvrent toutes les valeurs du dé une seule fois ; champs requis selon le type d'effet ; `item` → catalogue (et `pair` seulement pour un objet vendu par paire) ; `reroll` → ids de la table ; `onlyFor`, `notFor`, `leaderSuccession.exceptions[].warband` → bandes de l'index ; `successor` → Héros de la bande ; un lieu par multiple de 2 à 6 dés ; tranches de malepierre et d'effectif contiguës ; une valeur d'or par tranche d'effectif.
 - Progression : seuils strictement croissants ; tables 2D6 et seconds jets D6 complets et sans chevauchement ; champ requis selon `result` ; tranches d'outsider contiguës.
 
 ## Points à confirmer
 
-- Rareté non renseignée (`rarity: null`) pour certains objets divers : `blessed_water`, `holy_relic`, `hunting_arrows`, `squig_prodder`, `mad_cap_mushrooms`.
 - Valeurs signalées comme incertaines par la source pour les Nains (voir `notes` dans `chasseurs_de_tresors_nains.json`).
 - Statut de grande créature du Char de la peste, non précisé par la source (voir `notes` du guerrier dans `carnaval_du_chaos.json`).
 

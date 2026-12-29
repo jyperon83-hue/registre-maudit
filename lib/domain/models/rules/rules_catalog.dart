@@ -1,6 +1,7 @@
 // Ensemble des données de règles chargées au démarrage.
 
 import 'equipment.dart';
+import 'post_battle_rules.dart';
 import 'progression_rules.dart';
 import 'skills.dart';
 import 'warband_def.dart';
@@ -17,6 +18,9 @@ class RulesCatalog {
     required this.skillLists,
     required this.spellLists,
     required this.progression,
+    required this.injuries,
+    required this.exploration,
+    required this.trading,
   }) : warbands = List.unmodifiable(warbands);
 
   /// Bandes activées dans `index.json`, dans l'ordre de l'index.
@@ -32,6 +36,12 @@ class RulesCatalog {
   final Map<String, SpellList> spellLists;
 
   final ProgressionRules progression;
+
+  /// Après-partie (V2-2) : blessures graves, exploration et vente de
+  /// malepierre, commerce entre les parties.
+  final InjuryRules injuries;
+  final ExplorationRules exploration;
+  final TradingRules trading;
 
   WarbandDef? warband(String id) => warbands.where((w) => w.id == id).firstOrNull;
 

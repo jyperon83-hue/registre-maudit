@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "exploration.schema.json",
+  "title": "Exploration et vente de malepierre",
+  "description": "assets/rules/common/exploration.json (V2-2). Le joueur saisit ses dés d'exploration ; l'application en déduit la malepierre, le lieu (multiples) et le revenu de la vente.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "source",
+    "dice",
+    "shards",
+    "multiplesRule",
+    "locations",
+    "wyrdstoneSale"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dice": {
+      "type": "object",
+      "required": [
+        "perSurvivingHero",
+        "winnerBonus",
+        "max",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "perSurvivingHero": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "winnerBonus": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "shards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "min",
+          "max",
+          "shards"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "min": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "shards": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "multiplesRule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/location"
+      }
+    },
+    "wyrdstoneSale": {
+      "type": "object",
+      "required": [
+        "source",
+        "oncePerPostBattle",
+        "text",
+        "warriorBrackets",
+        "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oncePerPostBattle": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "warriorBrackets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "min",
+              "max"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "min": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "shards",
+              "gold"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "shards": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "orMore": {
+                "type": "boolean"
+              },
+              "gold": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dice": {
+      "type": "string",
+      "pattern": "^([0-9]+|[0-9]*D(3|6)(x[0-9]+)?([+][0-9]+)?)$"
+    },
+    "warbandIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "effect": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "dead",
+            "multiple",
+            "stat",
+            "missGames",
+            "loseEquipment",
+            "captured",
+            "xp",
+            "gold",
+            "shards",
+            "item",
+            "roll",
+            "choice",
+            "note",
+            "explorationBonus"
+          ]
+        },
+        "stat": {
+          "enum": [
+            "M",
+            "WS",
+            "BS",
+            "S",
+            "T",
+            "W",
+            "I",
+            "A",
+            "Ld"
+          ]
+        },
+        "value": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "games": {
+          "$ref": "#/$defs/dice"
+        },
+        "roll": {
+          "type": "string",
+          "pattern": "^([0-9]+|[0-9]*D(3|6|66)(x[0-9]+)?([+][0-9]+)?)$"
+        },
+        "reroll": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "who": {
+          "enum": [
+            "leader",
+            "heroes"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "item": {
+          "$ref": "#/$defs/id"
+        },
+        "pair": {
+          "type": "boolean"
+        },
+        "count": {
+          "$ref": "#/$defs/dice"
+        },
+        "minRoll": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6
+        },
+        "dice": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "results": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/result"
+          }
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "name",
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 66
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 66
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      }
+    },
+    "option": {
+      "type": "object",
+      "required": [
+        "name",
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "onlyFor": {
+          "$ref": "#/$defs/warbandIds"
+        },
+        "notFor": {
+          "$ref": "#/$defs/warbandIds"
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "dice",
+        "id",
+        "name",
+        "effects",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dice": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          }
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      }
+    }
+  }
+}

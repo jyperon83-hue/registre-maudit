@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": "Mordheimer's Information Centre, livre de règles Mordheim : https://mordheimer.pages.dev/docs/campaigns/trading, https://mordheimer.pages.dev/docs/campaigns#death-of-a-leader (consulté le 29 décembre 2026)",
+  "rareItems": {
+    "roll": "2D6",
+    "text": "Pour acheter un objet rare (« Rare N »), un Héros lance 2D6 : l'objet est disponible si le résultat est supérieur ou égal à N. Un objet par jet réussi, un jet par Héros ; un Héros mis hors de combat lors de la dernière partie ne cherche pas. Les nouvelles recrues n'achètent que des objets communs.",
+    "onePerHero": true,
+    "outOfActionCannotSearch": true,
+    "modifiers": [
+      {
+        "skill": "streetwise",
+        "value": 2,
+        "text": "Compétence Connaissance de la rue : +2 au jet."
+      }
+    ],
+    "variablePriceText": "Le prix des objets rares varie : le joueur saisit le prix demandé."
+  },
+  "selling": {
+    "fraction": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "text": "Un guerrier vend automatiquement un équipement à la moitié de son prix ; pour un objet à prix variable, la moitié du prix de base seulement. L'équipement peut aussi être gardé en réserve ou passé à un autre guerrier de la bande."
+  },
+  "newHenchmen": {
+    "xpRoll": "2D6",
+    "goldPerXp": 2,
+    "text": "Entre deux parties, lancez 2D6 : c'est l'expérience totale des recrues disponibles pour rejoindre un groupe existant. Payez leurs armes et armures comme pour le groupe, plus 2 co par point d'XP apporté ; l'XP en trop est perdue."
+  },
+  "noSecondLeader": true,
+  "deadEquipmentLost": true
+}

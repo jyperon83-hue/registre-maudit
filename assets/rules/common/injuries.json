@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "source": "Mordheimer's Information Centre, livre de règles Mordheim : https://mordheimer.pages.dev/docs/campaigns#serious-injuries (consulté le 29 décembre 2026)",
+  "note": "Le joueur lance ses dés et saisit le résultat ; l'application applique l'effet. Les effets « note » sont seulement inscrits dans le journal du guerrier.",
+  "henchmen": {
+    "roll": "D6",
+    "deadMax": 2,
+    "text": "Un homme de main hors de combat à la fin de la partie est retiré définitivement sur 1-2 (blessé gravement, mort ou parti) ; sur 3-6, il joue normalement la partie suivante."
+  },
+  "heroes": [
+    {
+      "from": 11,
+      "to": 15,
+      "name": "Mort",
+      "effects": [
+        {
+          "type": "dead"
+        }
+      ],
+      "text": "Le guerrier est mort, son corps abandonné. Tout son équipement est perdu ; il est retiré de la feuille de bande.",
+      "id": "mort"
+    },
+    {
+      "from": 16,
+      "to": 21,
+      "name": "Blessures multiples",
+      "effects": [
+        {
+          "type": "multiple",
+          "roll": "D6",
+          "reroll": [
+            "mort",
+            "blessures_multiples",
+            "capture"
+          ]
+        }
+      ],
+      "text": "Lancez D6 fois sur cette table. Relancez les résultats « Mort », « Capturé » et « Blessures multiples ».",
+      "id": "blessures_multiples"
+    },
+    {
+      "from": 22,
+      "to": 22,
+      "name": "Blessure à la jambe",
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "M",
+          "value": -1
+        }
+      ],
+      "text": "-1 en Mouvement.",
+      "id": "blessure_a_la_jambe"
+    },
+    {
+      "from": 23,
+      "to": 23,
+      "name": "Blessure au bras",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 1,
+              "name": "Blessure grave au bras",
+              "effects": [
+                {
+                  "type": "note"
+                }
+              ],
+              "text": "Le bras est amputé : le guerrier ne peut plus utiliser qu'une seule arme à une main.",
+              "id": "blessure_grave_au_bras"
+            },
+            {
+              "from": 2,
+              "to": 6,
+              "name": "Blessure légère",
+              "effects": [
+                {
+                  "type": "missGames",
+                  "games": "1"
+                }
+              ],
+              "text": "Le guerrier manque la prochaine partie.",
+              "id": "blessure_legere"
+            }
+          ]
+        }
+      ],
+      "id": "blessure_au_bras"
+    },
+    {
+      "from": 24,
+      "to": 24,
+      "name": "Folie",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 3,
+              "name": "Stupidité",
+              "effects": [
+                {
+                  "type": "note"
+                }
+              ],
+              "text": "Le guerrier est sujet à la stupidité.",
+              "id": "stupidite"
+            },
+            {
+              "from": 4,
+              "to": 6,
+              "name": "Frénésie",
+              "effects": [
+                {
+                  "type": "note"
+                }
+              ],
+              "text": "Le guerrier est sujet à la frénésie.",
+              "id": "frenesie"
+            }
+          ]
+        }
+      ],
+      "id": "folie"
+    },
+    {
+      "from": 25,
+      "to": 25,
+      "name": "Jambe brisée",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 1,
+              "name": "Ne peut plus courir",
+              "effects": [
+                {
+                  "type": "note"
+                }
+              ],
+              "text": "Le guerrier ne peut plus courir, mais peut toujours charger.",
+              "id": "ne_peut_plus_courir"
+            },
+            {
+              "from": 2,
+              "to": 6,
+              "name": "Convalescence",
+              "effects": [
+                {
+                  "type": "missGames",
+                  "games": "1"
+                }
+              ],
+              "text": "Le guerrier manque la prochaine partie.",
+              "id": "convalescence"
+            }
+          ]
+        }
+      ],
+      "id": "jambe_brisee"
+    },
+    {
+      "from": 26,
+      "to": 26,
+      "name": "Blessure à la poitrine",
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "T",
+          "value": -1
+        }
+      ],
+      "text": "-1 en Endurance.",
+      "id": "blessure_a_la_poitrine"
+    },
+    {
+      "from": 31,
+      "to": 31,
+      "name": "Borgne",
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "BS",
+          "value": -1
+        }
+      ],
+      "text": "-1 en Capacité de tir. S'il perd aussi l'autre œil, le guerrier doit quitter la bande.",
+      "id": "borgne"
+    },
+    {
+      "from": 32,
+      "to": 32,
+      "name": "Vieille blessure",
+      "effects": [
+        {
+          "type": "note"
+        }
+      ],
+      "text": "Au début de chaque partie, lancez un D6 : sur 1, le guerrier ne peut pas combattre.",
+      "id": "vieille_blessure"
+    },
+    {
+      "from": 33,
+      "to": 33,
+      "name": "Troubles nerveux",
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "I",
+          "value": -1
+        }
+      ],
+      "text": "-1 en Initiative.",
+      "id": "troubles_nerveux"
+    },
+    {
+      "from": 34,
+      "to": 34,
+      "name": "Blessure à la main",
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "WS",
+          "value": -1
+        }
+      ],
+      "text": "-1 en Capacité de combat.",
+      "id": "blessure_a_la_main"
+    },
+    {
+      "from": 35,
+      "to": 35,
+      "name": "Blessure profonde",
+      "effects": [
+        {
+          "type": "missGames",
+          "games": "D3"
+        }
+      ],
+      "text": "Le guerrier manque les D3 prochaines parties et ne peut rien faire pendant sa convalescence.",
+      "id": "blessure_profonde"
+    },
+    {
+      "from": 36,
+      "to": 36,
+      "name": "Détroussé",
+      "effects": [
+        {
+          "type": "loseEquipment"
+        }
+      ],
+      "text": "Le guerrier s'échappe, mais perd toutes ses armes, armures et son équipement.",
+      "id": "detrousse"
+    },
+    {
+      "from": 41,
+      "to": 55,
+      "name": "Rétablissement complet",
+      "effects": [],
+      "text": "Assommé ou légèrement blessé : aucun effet.",
+      "id": "retablissement_complet"
+    },
+    {
+      "from": 56,
+      "to": 56,
+      "name": "Haine tenace",
+      "effects": [
+        {
+          "type": "roll",
+          "roll": "D6",
+          "results": [
+            {
+              "from": 1,
+              "to": 3,
+              "name": "Haine de son agresseur",
+              "effects": [
+                {
+                  "type": "note"
+                }
+              ],
+              "text": "Il hait le guerrier qui l'a blessé (son chef si c'était un homme de main).",
+              "id": "haine_de_son_agresseur"
+            },
+            {
+              "from": 4,
+              "to": 4,
+              "name": "Haine du chef adverse",
+              "effects": [
+                {
+                  "type": "note"
+                }
+              ],
+              "text": "Il hait le chef de la bande responsable.",
+              "id": "haine_du_chef_adverse"
+            },
+            {
+              "from": 5,
+              "to": 5,
+              "name": "Haine de la bande adverse",
+              "effects": [
+                {
+                  "type": "note"
+                }
+              ],
+              "text": "Il hait toute la bande responsable.",
+              "id": "haine_de_la_bande_adverse"
+            },
+            {
+              "from": 6,
+              "to": 6,
+              "name": "Haine de ce type de bande",
+              "effects": [
+                {
+                  "type": "note"
+                }
+              ],
+              "text": "Il hait toutes les bandes de ce type.",
+              "id": "haine_de_ce_type_de_bande"
+            }
+          ]
+        }
+      ],
+      "text": "Rétabli physiquement, mais il hait désormais une cible tirée au D6.",
+      "id": "haine_tenace"
+    },
+    {
+      "from": 61,
+      "to": 61,
+      "name": "Capturé",
+      "effects": [
+        {
+          "type": "captured"
+        }
+      ],
+      "text": "Le guerrier est détenu par la bande adverse : rançon fixée par elle, ou échange contre un de ses captifs. Les captifs peuvent aussi être vendus aux marchands d'esclaves (D6x5 co), tués par les Morts-vivants (un Zombie gratuit) ou sacrifiés par les Possédés (+1 XP au chef). Rançonné ou échangé, il garde son équipement ; sinon, son équipement revient à ses ravisseurs.",
+      "id": "capture"
+    },
+    {
+      "from": 62,
+      "to": 63,
+      "name": "Endurci",
+      "effects": [
+        {
+          "type": "note"
+        }
+      ],
+      "text": "Le guerrier est immunisé contre la peur.",
+      "id": "endurci"
+    },
+    {
+      "from": 64,
+      "to": 64,
+      "name": "Horribles cicatrices",
+      "effects": [
+        {
+          "type": "note"
+        }
+      ],
+      "text": "Le guerrier provoque la peur.",
+      "id": "horribles_cicatrices"
+    },
+    {
+      "from": 65,
+      "to": 65,
+      "name": "Vendu aux arènes",
+      "effects": [
+        {
+          "type": "choice",
+          "options": [
+            {
+              "name": "Il gagne le combat",
+              "effects": [
+                {
+                  "type": "gold",
+                  "roll": "50"
+                },
+                {
+                  "type": "xp",
+                  "value": 2
+                }
+              ],
+              "text": "Il gagne 50 co et +2 XP, et revient avec tout son équipement."
+            },
+            {
+              "name": "Il perd le combat",
+              "effects": [
+                {
+                  "type": "roll",
+                  "roll": "D66",
+                  "results": [
+                    {
+                      "from": 11,
+                      "to": 35,
+                      "name": "Mort",
+                      "effects": [
+                        {
+                          "type": "dead"
+                        }
+                      ],
+                      "id": "mort"
+                    },
+                    {
+                      "from": 36,
+                      "to": 66,
+                      "name": "Survit",
+                      "effects": [
+                        {
+                          "type": "loseEquipment"
+                        }
+                      ],
+                      "text": "Il est jeté dehors sans armes ni armure et peut rejoindre sa bande.",
+                      "id": "survit"
+                    }
+                  ]
+                }
+              ],
+              "text": "Lancez D66 : 11-35, il est mort ; sinon il survit, sans armes ni armure."
+            }
+          ]
+        }
+      ],
+      "text": "Il affronte un Combattant des arènes (combat joué normalement).",
+      "id": "vendu_aux_arenes"
+    },
+    {
+      "from": 66,
+      "to": 66,
+      "name": "Survit contre toute attente",
+      "effects": [
+        {
+          "type": "xp",
+          "value": 1
+        }
+      ],
+      "text": "Il rejoint la bande et gagne +1 XP.",
+      "id": "survit_contre_toute_attente"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordheim_app/data/rules/rules_loader.dart';
+import 'package:mordheim_app/domain/models/rules/post_battle_rules.dart';
 import 'package:mordheim_app/domain/models/rules/warband_def.dart';
 
 import '../../support/rules_sources.dart';
@@ -264,6 +265,68 @@ void main() {
         }
       });
       expect(await loadErrors(source), [contains('la contrainte « requires » exige le champ « unit »')]);
+    });
+  });
+
+  group('tables d\'après-partie (V2-2)', () {
+    test('blessures, exploration, vente et commerce chargés', () async {
+      final catalog = await RulesLoader(source).load();
+      final heroes = catalog.injuries.heroes;
+      expect(heroes.first.from, 11);
+      expect(heroes.last.to, 66);
+      expect(catalog.injuries.henchmen.deadMax, 2);
+      final leg = heroes.firstWhere((r) => r.id == 'blessure_a_la_jambe');
+      expect(leg.effects.single.type, EffectType.stat);
+      expect(leg.effects.single.value, '-1');
+      expect(catalog.exploration.locations, hasLength(30));
+      expect(catalog.exploration.shards.last.max, isNull);
+      final sale = catalog.exploration.wyrdstoneSale;
+      expect(sale.rows.first.gold, [45, 40, 35, 30, 30, 25]);
+      expect(sale.rows.last.orMore, isTrue);
+      expect(catalog.trading.selling.fraction.denominator, 2);
+      expect(catalog.progression.leaderSuccession.exceptions.map((e) => e.warband), contains('morts_vivants'));
+    });
+
+    test('table D66 avec un trou et un chevauchement', () async {
+      source.editJson('common/injuries.json', (j) {
+        final heroes = (j['heroes']! as List).cast<Map<String, Object?>>();
+        heroes[0]['to'] = 14; // 15 sans ligne
+        heroes[1]['to'] = 23; // 22-23 sur deux lignes
+      });
+      final errors = await loadErrors(source);
+      expect(errors, contains('common/injuries.json, heroes : résultats du D66 sans ligne : 15'));
+      expect(errors, contains('common/injuries.json, heroes : résultats du D66 sur plusieurs lignes : 22, 23'));
+    });
+
+    test('objet, bande et relance inconnus', () async {
+      source.editJson('common/exploration.json', (j) {
+        final loc = (j['locations']! as List).cast<Map<String, Object?>>();
+        final withItem = loc.expand((l) => (l['effects']! as List).cast<Map<String, Object?>>());
+        withItem.firstWhere((e) => e['item'] != null)['item'] = 'laser';
+      });
+      source.editJson('common/injuries.json', (j) {
+        final heroes = (j['heroes']! as List).cast<Map<String, Object?>>();
+        final multiple = heroes.firstWhere((h) => h['id'] == 'blessures_multiples');
+        ((multiple['effects']! as List).first as Map)['reroll'] = ['inconnu'];
+      });
+      source.editJson('common/progression.json', (j) {
+        (((j['leaderSuccession']! as Map)['exceptions']! as List).first as Map)['warband'] = 'elfes';
+      });
+      final errors = await loadErrors(source);
+      expect(errors, contains(contains('objet inconnu dans common/equipment.json : « laser »')));
+      expect(errors, contains(contains('résultat inconnu : « inconnu »')));
+      expect(errors, contains(contains('bande inconnue : « elfes »')));
+    });
+
+    test('vente de malepierre : une valeur par tranche d\'effectif', () async {
+      source.editJson('common/exploration.json', (j) {
+        final rows = ((j['wyrdstoneSale']! as Map)['rows']! as List).cast<Map<String, Object?>>();
+        (rows[2]['gold']! as List).removeLast();
+        ((j['shards']! as List).first as Map)['min'] = 2;
+      });
+      final errors = await loadErrors(source);
+      expect(errors, contains(contains('wyrdstoneSale.rows[2].gold : 6 valeurs attendues')));
+      expect(errors, contains(contains('shards[0].min : tranche attendue à partir de 1, reçu 2')));
     });
   });
 }
