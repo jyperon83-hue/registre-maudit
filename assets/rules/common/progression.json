@@ -222,6 +222,10 @@
         "warband": "orques_noirs",
         "successor": "black_orc",
         "text": "Un Orque noir prend toujours la tête de la bande avant tout autre type, quelle que soit l'expérience ; il gagne « Oi ! Tenez-vous ! »."
+      },
+      {
+        "warband": "nordiques",
+        "text": "Le Wulfen ne peut jamais devenir le chef de la bande."
       }
     ]
   },

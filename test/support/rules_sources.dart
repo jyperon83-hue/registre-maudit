@@ -70,8 +70,13 @@ const grade1bWarbands = {
   'chasseurs_cornus',
   'eclaireurs_imperiaux',
   'hommes_lezards',
+  'nordiques',
+  'hors_la_loi_stirwood',
+  'pirates',
+  'gladiateurs',
+  'guerriers_fantomes',
 };
 
 /// Lanceurs de sorts dont la source ne donne pas les sorts de départ (TODO
 /// listés dans docs/REMARQUES.md).
-const startingSpellsUnknown = {'priest_of_taal', 'sorceress', 'skink_priest'};
+const startingSpellsUnknown = {'priest_of_taal', 'sorceress', 'skink_priest', 'shadow_weaver'};

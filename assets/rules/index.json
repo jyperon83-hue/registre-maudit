@@ -198,10 +198,45 @@
       "enabled": true
     },
     {
+      "id": "nordiques",
+      "name": "Explorateurs nordiques",
+      "grade": "1b",
+      "file": "warbands/nordiques.json",
+      "enabled": true
+    },
+    {
+      "id": "hors_la_loi_stirwood",
+      "name": "Hors-la-loi de la forêt de Stirwood",
+      "grade": "1b",
+      "file": "warbands/hors_la_loi_stirwood.json",
+      "enabled": true
+    },
+    {
+      "id": "pirates",
+      "name": "Pirates",
+      "grade": "1b",
+      "file": "warbands/pirates.json",
+      "enabled": true
+    },
+    {
+      "id": "gladiateurs",
+      "name": "Gladiateurs",
+      "grade": "1b",
+      "file": "warbands/gladiateurs.json",
+      "enabled": true
+    },
+    {
       "id": "amazones_lustrie",
       "name": "Amazones (Lustrie)",
       "grade": "1b",
       "file": "warbands/amazones_lustrie.json",
+      "enabled": true
+    },
+    {
+      "id": "guerriers_fantomes",
+      "name": "Guerriers fantômes",
+      "grade": "1b",
+      "file": "warbands/guerriers_fantomes.json",
       "enabled": true
     }
   ]

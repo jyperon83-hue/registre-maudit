@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "id": "nordiques",
+  "name": "Explorateurs nordiques",
+  "nameEn": "Norse Explorers",
+  "grade": "1b",
+  "source": "Town Cryer 13, Border Town Burning — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/norse (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "specialRules": [
+    {
+      "id": "seafaring",
+      "name": "Marins",
+      "effect": "+2 en Force pour ramer (scénario « Le parchemin de Sigmar »)"
+    }
+  ],
+  "specialSkills": {
+    "id": "norse_special",
+    "name": "Compétences nordiques",
+    "skills": [
+      {
+        "id": "barbarian_courage",
+        "name": "Courage barbare",
+        "effect": "Jamais de test quand il est seul ; relance les tests de peur ratés",
+        "restriction": null
+      },
+      {
+        "id": "battle_tongue",
+        "name": "Langue de bataille",
+        "effect": "Son Cd sert à 12\" au lieu de 6\"",
+        "restriction": "Héros avec la capacité Chef seulement"
+      },
+      {
+        "id": "berserk_charge",
+        "name": "Charge berserk",
+        "effect": "Avec une hache ou une arme à deux mains, relance ses jets pour toucher ratés en charge",
+        "restriction": null
+      },
+      {
+        "id": "crushing_blow",
+        "name": "Coup écrasant",
+        "effect": "Ses attaques ne peuvent pas être parées",
+        "restriction": null
+      },
+      {
+        "id": "shield_master",
+        "name": "Maître du bouclier",
+        "effect": "Avec un bouclier, peut parer en plus de la sauvegarde de 6+",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "jarl",
+      "name": "Jarl",
+      "nameEn": "Jarl",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 2,
+        "Ld": 8
+      },
+      "equipmentList": "hero",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "norse_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "berserker",
+      "name": "Berserker",
+      "nameEn": "Berserker",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 11,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hero",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "strength",
+        "norse_special"
+      ],
+      "specialRules": [
+        {
+          "id": "frenzy",
+          "name": "Berserkers",
+          "effect": "Sujet à la frénésie ; jamais d'armure"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "wulfen",
+      "name": "Wulfen",
+      "nameEn": "Wulfen",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 90,
+      "startingXp": 11,
+      "race": "garou_nordique",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 4,
+        "W": 2,
+        "I": 4,
+        "A": 2,
+        "Ld": 7
+      },
+      "equipmentList": null,
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "norse_special"
+      ],
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "bestial",
+          "name": "Bestial",
+          "effect": "Immunisé à la psychologie ; jamais chef de la bande ; ni arme ni armure, sans malus à mains nues"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "PV 2 marqué comme corrigé sur le site."
+    },
+    {
+      "id": "bondsman",
+      "name": "Lige",
+      "nameEn": "Bondsman",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "hero",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "norse_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "marauder",
+      "name": "Maraudeur",
+      "nameEn": "Marauder",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hench",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "hunter",
+      "name": "Chasseur",
+      "nameEn": "Hunter",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hunters",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "wolf",
+      "name": "Loup",
+      "nameEn": "Wolf",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 9,
+        "WS": 3,
+        "BS": 0,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "pack_leader",
+          "name": "Chef de meute",
+          "effect": "Inutilisables sans Wulfen dans la bande"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "constraints": [
+        {
+          "type": "requires",
+          "unit": "wulfen",
+          "text": "Exige un Wulfen"
+        }
+      ]
+    }
+  ],
+  "equipmentLists": {
+    "hero": {
+      "name": "Équipement des Héros",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15,
+          "note": "« Haches de jet » (comme des couteaux de lancer)"
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    },
+    "hench": {
+      "name": "Équipement des hommes de main",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15,
+          "note": "« Haches de jet » (comme des couteaux de lancer)"
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    },
+    "hunters": {
+      "name": "Équipement des chasseurs",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "javelins",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

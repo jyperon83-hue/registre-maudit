@@ -756,6 +756,12 @@
       "cost": 5,
       "range": 8,
       "strength": "Utilisateur",
+      "warbands": [
+        "hommes_lezards",
+        "amazones_mordheim",
+        "nordiques",
+        "gladiateurs"
+      ],
       "rarityNote": "Commun pour les Hommes-lézards, les Amazones (Mordheim), les Explorateurs nordiques et les Gladiateurs seulement.",
       "rarity": "commun",
       "rules": [
@@ -1322,6 +1328,523 @@
         "Dure une bataille"
       ],
       "source": "Town Cryer 11 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "forest_cloak",
+      "name": "Cape forestière",
+      "category": "divers",
+      "cost": 50,
+      "warbands": [
+        "hors_la_loi_stirwood"
+      ],
+      "rarityNote": "Héros seulement.",
+      "rarity": 10,
+      "rules": [
+        "Près d'un arbre, d'un buisson ou d'une haie : -1 pour le toucher au tir, et un sort ne le cible que sur 4+"
+      ],
+      "source": "Town Cryer 29 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "boat_hook",
+      "name": "Gaffe",
+      "category": "corps_a_corps",
+      "cost": 8,
+      "strength": "Utilisateur -1",
+      "warbands": [
+        "pirates"
+      ],
+      "rarity": "commun",
+      "rules": [
+        "Frappe en premier au premier round",
+        "À deux mains : ni autre arme, ni bouclier, ni rondache"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "cat_o_nine_tails",
+      "name": "Chat à neuf queues",
+      "category": "corps_a_corps",
+      "cost": 8,
+      "strength": "Utilisateur",
+      "warbands": [
+        "pirates"
+      ],
+      "rarityNote": "Héros pirates seulement.",
+      "rarity": "commun",
+      "rules": [
+        "Ne peut pas être paré",
+        "L'ennemi gagne +1 à sa sauvegarde (6+ sans armure)",
+        "Claquement : +1 A en charge ; chargé, +1 A contre le chargeur, qui frappe en premier"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "belaying_pins",
+      "name": "Cabillots",
+      "category": "tir",
+      "cost": 3,
+      "range": 6,
+      "strength": "Utilisateur -1",
+      "warbands": [
+        "pirates"
+      ],
+      "rarity": "commun",
+      "rules": [
+        "Arme de jet maladroite : pas de malus de portée, -1 pour toucher après un mouvement",
+        "L'ennemi gagne +1 à sa sauvegarde (6+ sans armure)"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "swivel_gun",
+      "name": "Pierrier",
+      "category": "poudre_noire",
+      "cost": 65,
+      "warbands": [
+        "pirates"
+      ],
+      "rarityNote": "Canonniers pirates seulement, un par bande.",
+      "rarity": 8,
+      "rules": [
+        "Rechargement (un tour sur deux)",
+        "Tirer ou bouger",
+        "Un seul par bande",
+        "Encombrant : -1 en Initiative et en Mouvement ; jamais deux tirs par tour ni après un mouvement",
+        "Règles des armes à poudre toujours appliquées",
+        "Munitions spéciales achetées pour chaque partie"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "ball_shot",
+      "name": "Boulet (pierrier)",
+      "category": "divers",
+      "cost": 5,
+      "warbands": [
+        "pirates"
+      ],
+      "rarityNote": "Rareté non précisée par la source (munition de la liste des canonniers).",
+      "rarity": null,
+      "rules": [
+        "Pierrier : 36\", F5, sauvegarde -2",
+        "Commotion : sonne sur 2-4",
+        "Une partie"
+      ],
+      "source": "Town Cryer 9 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/pirates (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "chain_shot",
+      "name": "Boulet ramé (pierrier)",
+      "category": "divers",
+      "cost": 2,
+      "warbands": [
+        "pirates"
+      ],
+      "rarityNote": "Rareté non précisée par la source (munition de la liste des canonniers).",
+      "rarity": null,
+      "rules": [
+        "Pierrier : 24\", F4, sauvegarde -1",
+        "Une cible touchée non blessée est mise à terre sur 4+",
+        "Une partie"
+      ],
+      "source": "Town Cryer 9 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/pirates (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "grape_shot",
+      "name": "Mitraille (pierrier)",
+      "category": "divers",
+      "cost": 2,
+      "warbands": [
+        "pirates"
+      ],
+      "rarityNote": "Rareté non précisée par la source (munition de la liste des canonniers).",
+      "rarity": null,
+      "rules": [
+        "Pierrier : 24\", F3",
+        "Touche aussi D6 autres ennemis à 4\" de la cible, du plus proche au plus loin",
+        "Une partie"
+      ],
+      "source": "Town Cryer 9 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/pirates (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "compass",
+      "name": "Boussole",
+      "category": "divers",
+      "cost": 45,
+      "warbands": [
+        "pirates"
+      ],
+      "rarityNote": "Prix au comptoir : 45 + 2D6 co.",
+      "rarity": 9,
+      "rules": [
+        "Relance le jet de déploiement (une seule relance par camp)"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "hardtack_biscuits",
+      "name": "Biscuits de mer",
+      "category": "divers",
+      "cost": 5,
+      "warbands": [
+        "pirates"
+      ],
+      "rarity": "commun",
+      "rules": [
+        "+1 en Endurance pour ce tour et le tour ennemi suivant ; ensuite D6, sur 1 il rate la partie suivante"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "hook_hand",
+      "name": "Main crochet",
+      "category": "divers",
+      "cost": 4,
+      "warbands": [
+        "pirates"
+      ],
+      "rarity": "commun",
+      "rules": [
+        "Après une blessure à la main ou au bras : jamais d'arme à deux mains, compte comme une dague dans cette main",
+        "Ignore une nouvelle blessure à la main ou au bras sur 4+"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "jolly_roger",
+      "name": "Pavillon noir",
+      "category": "divers",
+      "cost": 40,
+      "warbands": [
+        "pirates"
+      ],
+      "rarityNote": "Prix au comptoir : 40 + 2D6 co.",
+      "rarity": 9,
+      "rules": [
+        "Les pirates à 12\" ne sont jamais seuls (pas les Mousses de pont)",
+        "Occupe une main : pas d'arme à deux mains"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "parrot",
+      "name": "Perroquet",
+      "category": "divers",
+      "cost": 15,
+      "warbands": [
+        "pirates"
+      ],
+      "rarityNote": "Capitaine et Seconds seulement.",
+      "rarity": 8,
+      "rules": [
+        "Les ennemis en contact ont -1 pour toucher au premier round, sauf test de Cd réussi"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "peg_leg",
+      "name": "Jambe de bois",
+      "category": "divers",
+      "cost": 8,
+      "warbands": [
+        "pirates"
+      ],
+      "rarityNote": "Une par figurine.",
+      "rarity": "commun",
+      "rules": [
+        "Après une blessure à la jambe : -1 en Mouvement (et à son maximum), sauvegarde spéciale de 6+"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "spy_glass",
+      "name": "Longue-vue",
+      "category": "divers",
+      "cost": 20,
+      "warbands": [
+        "pirates"
+      ],
+      "rarity": 8,
+      "rules": [
+        "Début de tour : repère un ennemi caché en vue sur 4+ ; ne peut alors ni courir ni charger"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "treasure_map",
+      "name": "Carte au trésor",
+      "category": "divers",
+      "cost": 75,
+      "warbands": [
+        "pirates"
+      ],
+      "rarityNote": "Prix au comptoir : 75 + 4D6 co.",
+      "rarity": 10,
+      "rules": [
+        "Au lieu de l'exploration : D6 sur la table de la carte (de la fausse carte au trésor de Black-Wyrd)"
+      ],
+      "source": "Town Cryer 9 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "rope_and_hook",
+      "name": "Corde et grappin",
+      "category": "divers",
+      "cost": 5,
+      "rarity": "commun",
+      "rules": [
+        "Relance les tests d'Initiative ratés pour escalader ou descendre"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "trident",
+      "name": "Trident",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur",
+      "warbands": [
+        "gladiateurs"
+      ],
+      "rarity": 7,
+      "rules": [
+        "Parade",
+        "Frappe en premier quand il est chargé"
+      ],
+      "source": "Town Cryer 21 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "spiked_gauntlet",
+      "name": "Gantelet à pointes",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur",
+      "warbands": [
+        "gladiateurs"
+      ],
+      "rarity": "commun",
+      "rules": [
+        "Compte comme une arme supplémentaire et une rondache",
+        "Pare le premier coup de chaque round ; avec une épée, relance la parade ratée"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "net",
+      "name": "Filet",
+      "category": "divers",
+      "cost": 5,
+      "rarity": "commun",
+      "rules": [
+        "Une fois par partie, lancé en phase de tir (8\", CT, sans malus) ; la cible touchée le déchire sur un D6 ≤ sa Force, sinon elle ne peut ni bouger, ni tirer, ni lancer de sort à son tour suivant"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "pit_style_orc",
+      "name": "Style orque",
+      "category": "divers",
+      "cost": 20,
+      "warbands": [
+        "gladiateurs"
+      ],
+      "rarityNote": "Style de la liste de départ, sans rareté propre.",
+      "rarity": null,
+      "rules": [
+        "Style de combat : casque, dague, hache, bouclier",
+        "Équipement complet d'un style ; les éléments s'achètent aussi séparément"
+      ],
+      "source": "Town Cryer 21 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/pit-fighters (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "pit_style_undead",
+      "name": "Style mort-vivant",
+      "category": "divers",
+      "cost": 35,
+      "warbands": [
+        "gladiateurs"
+      ],
+      "rarityNote": "Style de la liste de départ, sans rareté propre.",
+      "rarity": null,
+      "rules": [
+        "Style de combat : casque, dague, gantelet à pointes, épée",
+        "Équipement complet d'un style ; les éléments s'achètent aussi séparément"
+      ],
+      "source": "Town Cryer 21 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/pit-fighters (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "pit_style_empire",
+      "name": "Style impérial",
+      "category": "divers",
+      "cost": 45,
+      "warbands": [
+        "gladiateurs"
+      ],
+      "rarityNote": "Style de la liste de départ, sans rareté propre.",
+      "rarity": null,
+      "rules": [
+        "Style de combat : casque, dague, arme à deux mains, armure légère",
+        "Équipement complet d'un style ; les éléments s'achètent aussi séparément"
+      ],
+      "source": "Town Cryer 21 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/pit-fighters (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "pit_style_chaos",
+      "name": "Style du Chaos",
+      "category": "divers",
+      "cost": 50,
+      "warbands": [
+        "gladiateurs"
+      ],
+      "rarityNote": "Style de la liste de départ, sans rareté propre.",
+      "rarity": null,
+      "rules": [
+        "Style de combat : casque, dague, fléau, bouclier, armure légère",
+        "Équipement complet d'un style ; les éléments s'achètent aussi séparément"
+      ],
+      "source": "Town Cryer 21 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/pit-fighters (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "pit_style_skink",
+      "name": "Style skink",
+      "category": "divers",
+      "cost": 25,
+      "warbands": [
+        "gladiateurs"
+      ],
+      "rarityNote": "Style de la liste de départ, sans rareté propre.",
+      "rarity": null,
+      "rules": [
+        "Style de combat : casque, dague, trident ou javelots, filet ou rondache",
+        "Équipement complet d'un style ; les éléments s'achètent aussi séparément"
+      ],
+      "source": "Town Cryer 21 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/pit-fighters (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "pit_style_witch_elf",
+      "name": "Style elfe sorcière",
+      "category": "divers",
+      "cost": 30,
+      "warbands": [
+        "gladiateurs"
+      ],
+      "rarityNote": "Style de la liste de départ, sans rareté propre.",
+      "rarity": null,
+      "rules": [
+        "Style de combat : casque, dague, deux épées ou lance et filet",
+        "Équipement complet d'un style ; les éléments s'achètent aussi séparément"
+      ],
+      "source": "Town Cryer 21 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/pit-fighters (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "ithilmar_weapon",
+      "name": "Arme d'ithilmar",
+      "category": "corps_a_corps",
+      "cost": null,
+      "rarity": 9,
+      "rules": [
+        "+1 en Initiative au corps à corps",
+        "Trois fois le prix de l'arme normale"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "elf_bow",
+      "name": "Arc elfique",
+      "category": "tir",
+      "cost": 35,
+      "range": 36,
+      "strength": "3",
+      "rarityNote": "Prix au comptoir : 35 + 3D6 co.",
+      "rarity": 12,
+      "rules": [
+        "Modificateur de sauvegarde -1"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "elven_cloak",
+      "name": "Cape elfique",
+      "category": "divers",
+      "cost": 100,
+      "rarityNote": "Prix au comptoir : 100 + D6 x 10 co.",
+      "rarity": 12,
+      "rules": [
+        "-1 pour le toucher au tir"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "elven_wine",
+      "name": "Vin elfique",
+      "category": "divers",
+      "cost": 50,
+      "warbands": [
+        "guerriers_fantomes"
+      ],
+      "rarityNote": "Prix au comptoir : 50 + 3D6 co.",
+      "rarity": 10,
+      "rules": [
+        "Bu avant la bataille : la bande est immunisée à la peur pour toute la bataille"
+      ],
+      "source": "Town Cryer 10 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "elven_runestones",
+      "name": "Pierres runiques elfiques",
+      "category": "divers",
+      "cost": 50,
+      "warbands": [
+        "guerriers_fantomes"
+      ],
+      "rarityNote": "Tisseurs d'ombre seulement. Prix au comptoir : 50 + 2D6 co.",
+      "rarity": 11,
+      "rules": [
+        "Dissipe un sort lancé contre la bande en égalant sa difficulté (Sorcellerie n'aide pas)"
+      ],
+      "source": "Town Cryer 10 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "standard_of_nagarythe",
+      "name": "Étendard de Nagarythe",
+      "category": "divers",
+      "cost": 75,
+      "warbands": [
+        "guerriers_fantomes"
+      ],
+      "rarityNote": "Prix au comptoir : 75 + 3D6 co ; seulement à la création de la bande.",
+      "rarity": 9,
+      "rules": [
+        "Les membres de la bande à 12\" relancent leurs tests de Cd ratés",
+        "S'il est pris (porteur hors de combat), toute la bande est sujette à la haine pour la partie"
+      ],
+      "source": "Town Cryer 10 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "war_horn_of_nagarythe",
+      "name": "Cor de guerre de Nagarythe",
+      "category": "divers",
+      "cost": 25,
+      "warbands": [
+        "guerriers_fantomes"
+      ],
+      "rarityNote": "Prix au comptoir : 25 + 1D6 co.",
+      "rarity": 6,
+      "rules": [
+        "Une fois par bataille, en début de tour : +1 en Cd pour la bande jusqu'au tour suivant"
+      ],
+      "source": "Town Cryer 10 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "familiar",
+      "name": "Familier",
+      "category": "divers",
+      "cost": 20,
+      "rarityNote": "Prix : 20 + 1D6 co, payés même si le jet de rareté échoue ; lanceurs de sorts seulement.",
+      "rarity": 8,
+      "rules": [
+        "Le sorcier relance un jet de lancement de sort raté par tour (pas les prières)"
+      ],
+      "source": "Town Cryer 10 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
     }
   ],
   "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026)."

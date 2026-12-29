@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "id": "guerriers_fantomes",
+  "name": "Guerriers fantômes",
+  "nameEn": "Shadow Warriors",
+  "grade": "1b",
+  "source": "Town Cryer 10, Mordheim Annual 2002 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/shadow-warriors (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Prix réduits de la liste (*) à la création seulement, sans jet de rareté ; ensuite prix et rareté normaux."
+  ],
+  "specialRules": [
+    {
+      "id": "hate_dark_elves",
+      "name": "Haine des Elfes noirs",
+      "effect": "Haïssent les Elfes noirs (épées à louer exceptées)"
+    },
+    {
+      "id": "excellent_sight",
+      "name": "Vue excellente",
+      "effect": "Repèrent les ennemis cachés à deux fois leur Initiative en pas"
+    },
+    {
+      "id": "distaste_for_poison",
+      "name": "Dégoût du poison",
+      "effect": "N'utilisent aucun poison"
+    },
+    {
+      "id": "unforgiving",
+      "name": "Implacables",
+      "effect": "Jamais d'alliance avec une bande chaotique"
+    },
+    {
+      "id": "tolerant",
+      "name": "Tolérants",
+      "effect": "Épées à louer ni chaotiques ni maléfiques, et jamais d'Assassin"
+    }
+  ],
+  "specialSkills": {
+    "id": "shadow_warrior_special",
+    "name": "Compétences des Guerriers fantômes",
+    "skills": [
+      {
+        "id": "infiltration",
+        "name": "Infiltration",
+        "effect": "Se déploie après l'ennemi, n'importe où hors de vue et à plus de 12\" de tout ennemi",
+        "restriction": null
+      },
+      {
+        "id": "see_in_shadows",
+        "name": "Voir dans l'ombre",
+        "effect": "Peut toujours tenter de charger un ennemi qu'il ne voit pas, s'il a le mouvement pour l'atteindre",
+        "restriction": null
+      },
+      {
+        "id": "hide_in_shadows",
+        "name": "Caché dans l'ombre",
+        "effect": "Caché, l'ennemi divise son Initiative par deux pour le repérer",
+        "restriction": null
+      },
+      {
+        "id": "sniper",
+        "name": "Tireur embusqué",
+        "effect": "Caché, tire ou lance un sort sans se révéler ; une cible non mise hors de combat peut le repérer par un test d'Initiative",
+        "restriction": null
+      },
+      {
+        "id": "powerful_build",
+        "name": "Carrure puissante",
+        "effect": "Peut choisir des compétences de Force",
+        "restriction": "Jamais un Tisseur d'ombre ; au plus deux Elfes à la fois"
+      },
+      {
+        "id": "master_of_runes",
+        "name": "Maître des runes",
+        "effect": "+1 pour dissiper avec les Pierres runiques ; un guerrier relance une sauvegarde ou une parade ratée par bataille",
+        "restriction": "Tisseur d'ombre seulement"
+      }
+    ]
+  },
+  "spellLists": [
+    "shadow_warrior_magic"
+  ],
+  "heroes": [
+    {
+      "id": "shadow_master",
+      "name": "Maître des ombres",
+      "nameEn": "Shadow Master",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 5,
+        "BS": 5,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "sw",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed",
+        "shadow_warrior_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "shadow_walker",
+      "name": "Marcheur des ombres",
+      "nameEn": "Shadow Walker",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 12,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 5,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "sw",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "shadow_warrior_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "shadow_weaver",
+      "name": "Tisseur d'ombre",
+      "nameEn": "Shadow Weaver",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 55,
+      "startingXp": 12,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "sw",
+      "skillLists": [
+        "combat",
+        "academic",
+        "speed",
+        "shadow_warrior_special"
+      ],
+      "spellList": "shadow_warrior_magic",
+      "specialRules": [
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Utilise la Magie des Guerriers fantômes ; ne lance pas de sort en armure"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "TODO : la source ne donne pas le nombre de sorts de départ."
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "shadow_warrior",
+      "name": "Guerrier fantôme",
+      "nameEn": "Shadow Warrior",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "sw",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "shadow_novice",
+      "name": "Novice fantôme",
+      "nameEn": "Shadow Warrior Novice",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "sw",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "sw": {
+      "name": "Équipement des Guerriers fantômes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "ithilmar_weapon",
+          "cost": null,
+          "costMultiplier": 2,
+          "restrictedTo": [
+            "shadow_master",
+            "shadow_walker",
+            "shadow_weaver"
+          ],
+          "note": "2 fois le prix de l'arme, Héros seulement"
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "elf_bow",
+          "cost": 35
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "ithilmar_armour",
+          "cost": 60,
+          "restrictedTo": [
+            "shadow_master",
+            "shadow_walker",
+            "shadow_weaver"
+          ],
+          "note": "Héros seulement"
+        },
+        {
+          "item": "standard_of_nagarythe",
+          "cost": 75,
+          "restrictedTo": [
+            "shadow_master",
+            "shadow_walker",
+            "shadow_weaver"
+          ],
+          "note": "Héros seulement"
+        },
+        {
+          "item": "war_horn_of_nagarythe",
+          "cost": 25,
+          "restrictedTo": [
+            "shadow_master",
+            "shadow_walker",
+            "shadow_weaver"
+          ],
+          "note": "Héros seulement"
+        },
+        {
+          "item": "elven_cloak",
+          "cost": 75
+        },
+        {
+          "item": "elven_wine",
+          "cost": 50,
+          "restrictedTo": [
+            "shadow_master",
+            "shadow_walker",
+            "shadow_weaver"
+          ],
+          "note": "Héros seulement"
+        },
+        {
+          "item": "elven_runestones",
+          "cost": 50,
+          "restrictedTo": [
+            "shadow_master",
+            "shadow_walker",
+            "shadow_weaver"
+          ],
+          "note": "Héros seulement"
+        }
+      ]
+    }
+  }
+}
