@@ -9,7 +9,7 @@ void main() {
 
   test('les règles embarquées dans l\'application (pubspec assets) se chargent', () async {
     final catalog = await RulesLoader(AssetRulesSource()).load();
-    expect(catalog.warbands, hasLength(v1Warbands.length + grade1bWarbands.length));
+    expect(catalog.warbands, hasLength(v1Warbands.length + grade1bWarbands.length + extraWarbands.length));
   });
 
   test('un fichier absent du bundle lève RulesFileNotFound', () async {

@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "id": "fimirs",
+  "name": "Fimirs (Seigneurs du Marais)",
+  "nameEn": "Lords of the Marsh",
+  "grade": "2b",
+  "source": "Lords of the Marsh (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutinyinmarienburg/Lords%20Of%20The%20Marsh.pdf (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Draich : deux sorts, un des Rituels du Chaos et un des Rituels de Dhar (supplément « Bazaar of Books ») ; la liste de Dhar n'est pas saisie (TODO) : un seul sort de départ demandé.",
+    "Brume mystique : la source ne donne pas sa difficulté (TODO).",
+    "Guerrier fimir : compte pour 2 figurines dans l'effectif maximum (non contrôlé) ; « Monstrueux » : aux blessures des hommes de main, seul un 1 le tue (non appliqué par l'après-partie).",
+    "Une seule mutation par Héros : non contrôlé.",
+    "Épées à louer autorisées : Négrier, Bandit de grand chemin, Bretteur, Chasseur des marais, Baleinier (non saisies)."
+  ],
+  "specialRules": [
+    {
+      "id": "scaly_skin",
+      "name": "Peau écailleuse",
+      "effect": "Sauvegarde d'armure de 6+, jamais modifiée au-delà de 6 par la Force ; annulée par « pas de sauvegarde » des coups critiques ; l'armure s'y ajoute"
+    },
+    {
+      "id": "cyclopean",
+      "name": "Cyclopes",
+      "effect": "Un Héros relance le résultat « Borgne » des blessures graves ; s'il l'obtient de nouveau, il est aveugle pour de bon"
+    },
+    {
+      "id": "mutations",
+      "name": "Mutations",
+      "effect": "Chaque Héros peut commencer la campagne avec une mutation, à son prix"
+    },
+    {
+      "id": "from_the_mist",
+      "name": "Venus de la brume",
+      "effect": "Voient et se déplacent normalement dans tout brouillard, même magique"
+    },
+    {
+      "id": "mystic_mist",
+      "name": "Brume mystique (Talismans de bronze)",
+      "effect": "La bande commence la partie dans la brume : les tirs qui la visent ont -1 pour toucher ; le sort dure jusqu'à la phase de tir du tour suivant du joueur"
+    },
+    {
+      "id": "cold_blooded",
+      "name": "Sang-froid",
+      "effect": "Tests de Cd sur 3D6 en retirant le plus haut"
+    },
+    {
+      "id": "aquatic",
+      "name": "Amphibies",
+      "effect": "Traversent l'eau sans pénalité et y comptent comme à couvert"
+    },
+    {
+      "id": "swamp_striders",
+      "name": "Marcheurs des marais",
+      "effect": "Traversent les marais sans pénalité"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [
+    "chaos_rituals"
+  ],
+  "heroes": [
+    {
+      "id": "draich",
+      "name": "Draich",
+      "nameEn": "Draich",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 110,
+      "startingXp": 20,
+      "race": "fimir",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "heroes",
+      "skillLists": [
+        "combat",
+        "academic"
+      ],
+      "spellList": "chaos_rituals",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "scaly_skin",
+          "name": "Peau écailleuse",
+          "effect": "Sauvegarde d'armure de 6+, jamais modifiée au-delà de 6 par la Force ; annulée par « pas de sauvegarde » des coups critiques ; l'armure s'y ajoute"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Deux sorts : un des Rituels du Chaos, un des Rituels de Dhar"
+        },
+        {
+          "id": "mind_focus",
+          "name": "Concentration",
+          "effect": "Relance un dé du jet de difficulté d'un sort"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "craven",
+          "name": "Lâche",
+          "effect": "Sujet à la peur, sauf sous la Brume mystique"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "mutations",
+        "min": 0
+      }
+    },
+    {
+      "id": "daemon_fimm",
+      "name": "Démon-fimm",
+      "nameEn": "Daemon-Fimm",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 100,
+      "startingXp": 8,
+      "race": "fimir",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 4,
+        "W": 2,
+        "I": 4,
+        "A": 2,
+        "Ld": 7
+      },
+      "equipmentList": "heroes",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "corps_a_corps",
+          "tir",
+          "poudre_noire"
+        ],
+        "excludeItems": [
+          "wyrdstone_pendulum"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "scaly_skin",
+          "name": "Peau écailleuse",
+          "effect": "Sauvegarde d'armure de 6+, jamais modifiée au-delà de 6 par la Force ; annulée par « pas de sauvegarde » des coups critiques ; l'armure s'y ajoute"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "daemon_soul",
+          "name": "Âme démoniaque",
+          "effect": "Sauvegarde de 4+ contre les sorts et prières"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "mutations",
+        "min": 0
+      },
+      "notes": "Aucune arme ; armure seulement."
+    },
+    {
+      "id": "young_noble",
+      "name": "Jeune noble",
+      "nameEn": "Young Noble",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 30,
+      "startingXp": 4,
+      "race": "fimir",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 1,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "heroes",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "scaly_skin",
+          "name": "Peau écailleuse",
+          "effect": "Sauvegarde d'armure de 6+, jamais modifiée au-delà de 6 par la Force ; annulée par « pas de sauvegarde » des coups critiques ; l'armure s'y ajoute"
+        },
+        {
+          "id": "spiked_tail",
+          "name": "Queue à pointes",
+          "effect": "Une attaque de queue en plus à chaque phase de corps à corps, à la Force du Fimir +1"
+        },
+        {
+          "id": "craven",
+          "name": "Lâche",
+          "effect": "Sujet à la peur, sauf sous la Brume mystique"
+        },
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité, sauf sous la Brume mystique"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "mutations",
+        "min": 0
+      }
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "shearl",
+      "name": "Shearl",
+      "nameEn": "Shearl",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 55,
+      "startingXp": 0,
+      "race": "fimir",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 1,
+        "S": 4,
+        "T": 3,
+        "W": 2,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "hench",
+      "specialRules": [
+        {
+          "id": "scaly_skin",
+          "name": "Peau écailleuse",
+          "effect": "Sauvegarde d'armure de 6+, jamais modifiée au-delà de 6 par la Force ; annulée par « pas de sauvegarde » des coups critiques ; l'armure s'y ajoute"
+        },
+        {
+          "id": "craven",
+          "name": "Lâche",
+          "effect": "Sujet à la peur, sauf sous la Brume mystique"
+        },
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité, sauf sous la Brume mystique"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "fimir_warrior",
+      "name": "Guerrier fimir",
+      "nameEn": "Fimir Warrior",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 180,
+      "startingXp": 0,
+      "race": "fimir",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 2,
+        "S": 4,
+        "T": 5,
+        "W": 3,
+        "I": 2,
+        "A": 3,
+        "Ld": 7
+      },
+      "equipmentList": "hench",
+      "specialRules": [
+        {
+          "id": "iron_flesh",
+          "name": "Chair de fer",
+          "effect": "Sauvegarde d'armure naturelle de 5+ au lieu de 6+"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "spiked_tail",
+          "name": "Queue à pointes",
+          "effect": "Une attaque de queue en plus à chaque phase de corps à corps, à la Force du Fimir +1"
+        },
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité"
+        },
+        {
+          "id": "monstrous",
+          "name": "Monstrueux",
+          "effect": "Blessures des hommes de main : 1 tué, 2-6 indemne ; compte pour 2 figurines dans l'effectif maximum"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "heroes": {
+      "name": "Équipement des Héros fimirs",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3,
+          "note": "Masse ou bâton"
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "man_catcher",
+          "cost": 25
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "wyrdstone_pendulum",
+          "cost": 25
+        }
+      ]
+    },
+    "hench": {
+      "name": "Équipement des hommes de main fimirs",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        }
+      ]
+    }
+  },
+  "purchasableOptions": {
+    "mutations": {
+      "name": "Mutation",
+      "pricing": "flat",
+      "pricingNote": "Une seule mutation par Héros, au début de la campagne, au prix indiqué (liste du Culte des Possédés, livre de règles p. 76).",
+      "items": [
+        {
+          "id": "daemon_soul",
+          "name": "Âme démoniaque",
+          "cost": 20,
+          "effect": "Sauvegarde 4+ contre les sorts et prières"
+        },
+        {
+          "id": "blackblood",
+          "name": "Sang noir",
+          "cost": 30,
+          "effect": "Touche F3 les adversaires au contact quand il perd un PV au corps à corps"
+        },
+        {
+          "id": "cloven_hoofs",
+          "name": "Sabots fourchus",
+          "cost": 40,
+          "effect": "+1 M"
+        },
+        {
+          "id": "extra_arm",
+          "name": "Bras supplémentaire",
+          "cost": 40,
+          "effect": "+1 A avec une arme à une main, ou un bouclier"
+        },
+        {
+          "id": "great_claw",
+          "name": "Grande pince",
+          "cost": 50,
+          "effect": "+1 A à +1 F, pas d'arme dans ce bras"
+        },
+        {
+          "id": "hideous",
+          "name": "Hideux",
+          "cost": 40,
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "scorpion_tail",
+          "name": "Queue de scorpion",
+          "cost": 40,
+          "effect": "+1 A de F5 à chaque phase de corps à corps"
+        },
+        {
+          "id": "spines",
+          "name": "Épines",
+          "cost": 35,
+          "effect": "Touche automatique F1 sur chaque adversaire au contact"
+        },
+        {
+          "id": "tentacle",
+          "name": "Tentacule",
+          "cost": 35,
+          "effect": "-1 A à l'adversaire (minimum 1)"
+        }
+      ]
+    }
+  }
+}

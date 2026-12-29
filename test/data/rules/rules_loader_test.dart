@@ -29,10 +29,15 @@ void main() {
       final ids = catalog.warbands.map((w) => w.id).toSet();
       expect(ids, containsAll(v1Warbands));
       for (final w in catalog.warbands) {
-        final v1 = v1Warbands.contains(w.id);
-        expect(w.grade, v1 ? anyOf(Grade.core, Grade.g1a) : Grade.g1b, reason: w.id);
+        final expected = v1Warbands.contains(w.id)
+            ? anyOf(Grade.core, Grade.g1a)
+            : extraWarbands.contains(w.id)
+            ? Grade.g2b
+            : Grade.g1b;
+        expect(w.grade, expected, reason: w.id);
       }
-      expect(ids, hasLength(v1Warbands.length + grade1bWarbands.length));
+      expect(ids, hasLength(v1Warbands.length + grade1bWarbands.length + extraWarbands.length));
+      expect(ids, containsAll(extraWarbands));
       expect(ids, containsAll(grade1bWarbands));
     });
 
@@ -67,7 +72,7 @@ void main() {
       source.files.remove('warbands/mercenaires_reikland.json');
       final catalog = await RulesLoader(source).load();
       expect(catalog.warband('mercenaires_reikland'), isNull);
-      expect(catalog.warbands, hasLength(v1Warbands.length + grade1bWarbands.length - 1));
+      expect(catalog.warbands, hasLength(v1Warbands.length + grade1bWarbands.length + extraWarbands.length - 1));
     });
   });
 

@@ -24,7 +24,11 @@ enum Grade {
   @JsonValue('1c')
   g1c('1c'),
   @JsonValue('2a')
-  g2a('2a');
+  g2a('2a'),
+
+  /// Supplémentaire (Broheim), ex. les Fimirs (retours de test).
+  @JsonValue('2b')
+  g2b('2b');
 
   const Grade(this.label);
   final String label;

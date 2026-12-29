@@ -280,6 +280,13 @@
       "grade": "1b",
       "file": "warbands/tileens_trantiens.json",
       "enabled": true
+    },
+    {
+      "id": "fimirs",
+      "name": "Fimirs (Seigneurs du Marais)",
+      "grade": "2b",
+      "file": "warbands/fimirs.json",
+      "enabled": true
     }
   ]
 }

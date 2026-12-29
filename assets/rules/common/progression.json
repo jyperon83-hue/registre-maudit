@@ -511,6 +511,18 @@
       "I": 6,
       "A": 4,
       "Ld": 9
+    },
+    "fimir": {
+      "name": "Fimir",
+      "M": 6,
+      "WS": 6,
+      "BS": 3,
+      "S": 5,
+      "T": 6,
+      "W": 5,
+      "I": 6,
+      "A": 5,
+      "Ld": 9
     }
   },
   "racialMaximumsNote": "Maximums raciaux : https://mordheimer.pages.dev/docs/campaigns/experience (consulté le 29 décembre 2026). Saurus : la source indique « 4+1 » en Attaques ; 4 est retenu.",

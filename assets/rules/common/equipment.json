@@ -2089,6 +2089,32 @@
         "Hors de combat : 1-2 mort, 3-6 rétabli ; compte dans l'effectif maximum"
       ],
       "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/animal-bestiary (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "man_catcher",
+      "name": "Attrape-homme",
+      "category": "corps_a_corps",
+      "cost": 25,
+      "strength": "Utilisateur",
+      "rarity": 10,
+      "rules": [
+        "Deux mains",
+        "Capture : la victime mise hors de combat est capturée par un Moteur du Chaos ; sans Moteur, blessure grave normale",
+        "Les grandes créatures et les animaux ne peuvent pas être capturés"
+      ],
+      "source": "Border Town Burning ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "wyrdstone_pendulum",
+      "name": "Pendule de malepierre",
+      "category": "divers",
+      "cost": 25,
+      "rarityNote": "Prix au comptoir : 25 + 3D6 co.",
+      "rarity": 9,
+      "rules": [
+        "Si le Héros n'a pas été mis hors de combat, test de Cd après la partie : réussi, relance d'un dé d'exploration (une seule fois)"
+      ],
+      "source": "Opulent Goods, Mordheim Annual 2002 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
     }
   ],
   "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026)."

@@ -51,7 +51,7 @@ Seules les bandes `enabled: true` de l'index sont chargées. Une bande désactiv
 | `warbands[]` | liste | oui | Une entrée par bande. |
 | `warbands[].id` | id | oui | Doit être égal au champ `id` du fichier de la bande. |
 | `warbands[].name` | texte | oui | Nom affiché. |
-| `warbands[].grade` | `core`, `1a`, `1b`, `1c`, `2a` | oui | Grade Broheim. Doit être égal au `grade` du fichier. |
+| `warbands[].grade` | `core`, `1a`, `1b`, `1c`, `2a`, `2b` | oui | Grade Broheim (`2b` : supplémentaire, ex. les Fimirs). Doit être égal au `grade` du fichier. |
 | `warbands[].file` | `warbands/<id>.json` | oui | Chemin relatif à `assets/rules/`. |
 | `warbands[].enabled` | booléen | oui | `false` : la bande n'est ni chargée ni proposée. |
 

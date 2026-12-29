@@ -132,6 +132,14 @@ Sources : mordheimer.pages.dev (pages Campaigns et Trading Post), citées dans c
 - Gardiens des tombes : le Prêtre liche n'a pas de nombre de sorts de départ (TODO). Char squelette : 200 + 10D6 co, la part aléatoire s'ajoute en ajustement d'or. Squelettes et scorpions en race `animal` (pas de maximums publiés). Le dé d'exploration supplémentaire n'est pas automatique.
 - Ostermarkers : absents de mordheimer.pages.dev ; saisis depuis Fanatic Online 19 (PDF sur Broheim) : liste des Mercenaires du livre de règles sans règle de ville, plus relance des tests seul/déroute et chien de guerre du Capitaine (gratuité non précisée : prix de base 25 co, TODO).
 
+### Retours de test (29/12/2026)
+
+- **Après-partie à la clôture** : « Clôturer la partie » ouvre l'assistant d'après-partie (6 pages) pour chaque bande engagée, puis demande la confirmation. Quitter l'assistant sans « Terminer » annule la clôture. L'assistant reste accessible avant la clôture (écran de la partie, feuille de bande).
+- **« La vente de malepierre ne s'ajoute pas au trésor »** : non reproduit. Le trésor, la malepierre gardée et les objets trouvés étaient bien enregistrés (test de régression du parcours complet ajouté). La malepierre gardée n'était visible que dans l'après-partie et les objets trouvés seulement dans « Trésor et réserve » : ils sont maintenant sur la feuille de bande et dans le PDF, et le trésor sur l'écran de campagne. La valeur de bande ne compte pas l'or (livre de règles) : à confirmer avec l'utilisateur que c'était bien la cause.
+- **Hallebarde** : retour à préciser par l'utilisateur (« la hallebarde doit donner une option : laquelle ? »).
+- **Fimirs** (grade 2b, « Lords of the Marsh ») : saisis depuis le PDF de Broheim. Manquent : la liste des Rituels de Dhar (supplément « Bazaar of Books ») pour le second sort du Draich (un seul sort de départ demandé, TODO) et la difficulté de la Brume mystique (TODO). Non contrôlés : Guerrier fimir comptant pour 2 figurines, « Monstrueux » aux blessures, une mutation par Héros. Grande créature (valeur de bande) non précisée : non cochée.
+- **Tri des bandes** : ordre alphabétique sans accents, tous grades mêlés.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

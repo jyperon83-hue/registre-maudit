@@ -83,6 +83,9 @@ const grade1bWarbands = {
   'ostermarkers',
 };
 
+/// Bandes hors des grades prévus, ajoutées à la demande (retours de test).
+const extraWarbands = {'fimirs'};
+
 /// Lanceurs de sorts dont la source ne donne pas les sorts de départ (TODO
 /// listés dans docs/REMARQUES.md).
 const startingSpellsUnknown = {
