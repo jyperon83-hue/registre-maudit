@@ -55,11 +55,11 @@ L'application ne lance aucun dé.
 
 ### 2.4 Séquence post-bataille
 
-Hors périmètre V1, sauf l'attribution de l'expérience (étape 2), traitée en 2.3. Exploration, vente de malepierre, recrutement et achats entre les parties ne sont pas implémentés.
+Hors périmètre V1, sauf l'attribution de l'expérience (étape 2), traitée en 2.3. **V2 (décision du 29 décembre 2026)** : exploration, vente de malepierre (revenus), recrutement et achats entre les parties, succession du chef. Le joueur lance ses dés et saisit le résultat ; l'application applique la table correspondante (lot V2-4, §6.3).
 
 ### 2.5 Blessures graves
 
-Hors périmètre V1. Le joueur peut seulement marquer un guerrier comme retiré de la bande (mort ou renvoyé).
+En V1, le joueur peut seulement marquer un guerrier comme retiré de la bande (mort ou renvoyé). **V2** : table des blessures graves des Héros (D66) et des hommes de main (D6), appliquée à partir du jet saisi par le joueur (lot V2-4).
 
 ### 2.6 Valeur de bande
 
@@ -297,6 +297,18 @@ Le développement avance en 6 lots courts. Chaque lot se termine par une version
 
 Les fonctions hors périmètre (section 4) et les bandes des grades 1b à 2a feront l'objet de versions ultérieures.
 
+### 6.3 Lots V2 (décidés le 29 décembre 2026, avant la publication L6)
+
+Les données des nouvelles règles sont saisies depuis les sites cités dans ce document (Mordheimer's Information Centre, Broheim), avec leur source ; aucune valeur n'est inventée.
+
+| Lot | Contenu | Critères d'acceptation |
+| --- | --- | --- |
+| V2-1 — Petits ajouts | Partage de bande simplifié (bouton « Partager » : PDF ou fichier de bande) ; parties libres notées (date, adversaire, résultat, notes), sans effet sur la bande ; sorts de départ des lanceurs de sorts, choisis par le joueur après son jet de dé, demandés à la première partie du lanceur | Une partie libre enregistrée ne change ni la bande ni sa valeur, et survit à une sauvegarde puis un import ; un sorcier engagé dans sa première partie sans sort est signalé, et son sort de départ choisi n'a pas besoin d'XP |
+| V2-2 — Données des tables | Tables des blessures graves, d'exploration, de vente de malepierre, règles de rareté et de commerce, succession du chef, rareté manquante des objets | Les nouveaux fichiers se chargent et sont validés (schéma et cohérence) ; chaque valeur cite sa source |
+| V2-3 — Trésor et achats entre les parties | Journal d'or de la bande (revenus, ventes) ; trésor = budget + journal − dépenses ; vente à moitié prix une fois la bande commencée ; objets rares avec jet de rareté saisi | Tests : revenu ajouté au trésor ; objet revendu à moitié prix ; objet rare refusé si le jet est insuffisant ; aucun dé lancé |
+| V2-4 — Séquence d'après-partie | Assistant à la clôture d'une partie : blessures graves, XP, exploration, vente, achats, succession du chef | Tests : chaque résultat de la table D66 produit l'effet attendu ; homme de main mort sur 1-2 ; malepierre et revenus conformes aux tables ; nouveau chef désigné reconnu par la validation ; l'instantané de la partie reflète l'après-partie |
+| V2-5 — Bandes du grade 1b | Les 23 bandes de §3.2, filtre des bandes par grade à la création | Les 23 bandes se chargent ; une bande remplie au maximum de chaque liste tient sur une page A4 |
+
 ### 6.1 Livrables attendus de Claude Code
 
 - Code source dans un dépôt Git, un commit par étape logique, messages explicites.
@@ -321,7 +333,10 @@ Huit décisions sont prises ; les autres points restent à trancher avant ou pen
 
 | Sujet | Décision |
 | --- | --- |
-| Périmètre fonctionnel | Exclusivement la création de bande et la progression en expérience. Aucun lancer de dés virtuel, pas de vente de malepierre ni de séquence post-bataille complète. |
+| Périmètre fonctionnel | V1 : création de bande et progression en expérience. **V2 (29 décembre 2026)** : séquence d'après-partie (blessures graves, exploration, revenus, recrutement et achats, succession du chef), parties libres, sorts de départ, bandes 1b (§6.3). Toujours aucun lancer de dés virtuel. |
+| Tables d'après-partie | Décision du 29 décembre 2026 : le joueur lance ses dés et saisit le résultat ; l'application applique les tables des blessures graves, d'exploration et de vente de malepierre. La progression (seuils d'XP, table de progression) reste saisie à la main. |
+| Sorts de départ | Décision du 29 décembre 2026 : le joueur lance son dé et choisit le sort obtenu dans la liste ; l'application le demande à la première partie du lanceur de sorts. |
+| Parties libres | Décision du 29 décembre 2026 : une partie hors campagne est seulement notée (date, adversaire, résultat) ; elle ne modifie pas la bande. |
 | Progression | Saisie manuelle (2 décembre 2026) : le joueur suit les seuils d'XP et lance les dés ; il saisit le gain obtenu (caractéristique, compétence ou sort). L'application ne détecte pas les seuils et n'applique pas les tables de progression. |
 | Campagnes et historique | Les bandes et leur évolution sont sauvegardées dans le temps (un instantané par partie). Une campagne regroupe plusieurs bandes de départ. |
 | Périmètre des bandes | V1 limitée aux 13 bandes Core + 1a (15 listes avec les variantes de Mercenaires). Les autres bandes déjà saisies restent dans le dépôt mais ne sont pas activées en V1. |

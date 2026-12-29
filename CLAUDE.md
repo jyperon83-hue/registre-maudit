@@ -15,7 +15,7 @@
 ## Interdits
 - **Aucun lancer de dés virtuel** : le joueur saisit toujours le résultat de ses propres dés.
 - **Pas de calcul de progression** : l'application ne détecte pas les seuils d'XP et n'applique pas les tables de progression. Le joueur saisit lui-même le gain obtenu (ex. +1 A, une compétence, un sort) ; un dépassement de maximum racial donne un avertissement non bloquant.
-- Pas de séquence post-bataille complète : pas de blessures, d'exploration ni de vente de malepierre.
+- **Tables d'après-partie (V2, SPEC §6.3)** : pour les blessures graves, l'exploration et la vente de malepierre, le joueur saisit son jet et l'application applique la table (données JSON sourcées). Le jet vient toujours du joueur.
 - Ne jamais inventer une valeur de règle (coût, profil, limite, seuil) : si une donnée manque, la signaler et laisser un `TODO` explicite.
 - Aucun logo, illustration, police ou texte d'ambiance Games Workshop dans l'application.
 
@@ -53,7 +53,8 @@
 - Build Android : `flutter build appbundle --release` (APK de test : `flutter build apk --debug`)
 
 ## Méthode de travail
-- Travailler **lot par lot** (L0 à L6, voir la section 6 de `docs/SPEC.md`). Ne pas commencer le lot suivant sans validation.
+- Travailler **lot par lot** (L0 à L5 faits, puis V2-1 à V2-5 de `docs/SPEC.md` §6.3, puis L6). Ne pas commencer le lot suivant sans validation.
+- Dépôt GitHub privé `jyperon83-hue/registre-maudit` (remote `origin`) : pousser `main` après chaque lot ; APK de test sur la branche `apk` (une autre machine de l'utilisateur teste dans un émulateur).
 - `flutter analyze` et `flutter test` doivent passer avant de déclarer un lot terminé.
 - Un commit par étape logique, avec un message explicite.
 - Tests d'interface : écran de téléphone de 6 pouces (réglé dans `pumpApp`), base `AppDatabase(NativeDatabase.memory())` (ou un fichier temporaire pour tester la persistance) injectée via `databaseProvider`. Ne pas utiliser `tester.pageBack()` (infobulle anglaise) : taper `find.byType(BackButton)`. Les listes sont construites à la demande : `scrollTo` avant de chercher un élément bas dans la page. Toute action qui dépense de l'or ou retire un guerrier passe par une confirmation, et `runAction` propose « Annuler ».

@@ -70,6 +70,10 @@ Ce fichier liste les choix provisoires, les données à confirmer et les écarts
 - **Annulation** : limitée à la session (perdue à la fermeture de l'application).
 - **Ajouts non prévus** : supprimer une bande, renommer une bande ou un guerrier, historique des instantanés d'une bande, tableau des valeurs sous le graphique, écran des licences des logiciels (lot L5).
 
+## V2 (lots V2-1 à V2-5, décidés le 29 décembre 2026)
+
+- Retours de test de l'APK : à recevoir de l'utilisateur.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.
