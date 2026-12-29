@@ -7,6 +7,7 @@ import '../../data/ids.dart';
 import '../../data/rules/rules_providers.dart';
 import '../../domain/engine/creation_engine.dart';
 import '../../domain/models/rules/warband_def.dart';
+import '../../l10n/sort.dart';
 import '../../l10n/strings.dart';
 import '../../data/db/campaign_repository.dart';
 import '../../domain/models/campaign/campaign.dart';
@@ -81,10 +82,11 @@ class _CreateWarbandScreenState extends ConsumerState<CreateWarbandScreen> {
         if (c.campaign.status == CampaignStatus.ongoing) c.campaign,
     ];
     final grades = {for (final w in catalog.warbands) w.grade}.toList()..sort((a, b) => a.index - b.index);
+    // Retours de test : bandes par ordre alphabétique, tous grades mêlés.
     final shown = [
       for (final w in catalog.warbands)
         if (!_hiddenGrades.contains(w.grade)) w,
-    ];
+    ]..sort((a, b) => compareFr(a.name, b.name));
     return Scaffold(
       appBar: AppBar(title: const Text(Strings.newWarband)),
       body: Form(
