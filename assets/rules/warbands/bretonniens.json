@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 1,
+  "id": "bretonniens",
+  "name": "Bretonniens",
+  "nameEn": "Bretonnians",
+  "grade": "1b",
+  "source": "Town Cryer 8 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/bretonnian (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Un Chevalier errant ne peut monter un cheval de guerre que si le Chevalier de quête en monte un ; un Écuyer ne peut monter un cheval que si tous les chevaliers sont montés (non contrôlé).",
+    "La compétence spéciale des Écuyers est marquée comme corrigée sur le site, sans précision : ils n'ont pas accès aux Vertus ici."
+  ],
+  "specialRules": [
+    {
+      "id": "blessing_of_the_lady",
+      "name": "Bénédiction de la Dame",
+      "effect": "Avant la partie, test de Cd du chef : si réussi, l'ennemi doit obtenir 4+ sur un D6 pour tirer avec une arme à poudre, ou pour tirer sur un Chevalier de quête ou errant"
+    }
+  ],
+  "specialSkills": {
+    "id": "knight_virtues",
+    "name": "Vertus chevaleresques",
+    "skills": [
+      {
+        "id": "virtue_of_purity",
+        "name": "Vertu de pureté",
+        "effect": "Un sort lancé contre le chevalier est dissipé sur 4+",
+        "restriction": null
+      },
+      {
+        "id": "virtue_of_valour",
+        "name": "Vertu de bravoure",
+        "effect": "Relance ses jets pour toucher ratés au corps à corps contre un adversaire de Force supérieure",
+        "restriction": null
+      },
+      {
+        "id": "virtue_of_discipline",
+        "name": "Vertu de discipline",
+        "effect": "Une fois par partie, s'il n'est ni hors de combat, ni sonné, ni à terre : relance un test de déroute raté",
+        "restriction": null
+      },
+      {
+        "id": "virtue_of_noble_disdain",
+        "name": "Vertu de noble dédain",
+        "effect": "Hait tous les ennemis armés d'une arme de tir",
+        "restriction": null
+      },
+      {
+        "id": "virtue_of_impetuous",
+        "name": "Vertu d'impétuosité",
+        "effect": "+D3\" de mouvement en charge",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "questing_knight",
+      "name": "Chevalier de quête",
+      "nameEn": "Questing Knight",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 80,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "knight",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "knight_virtues"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "knights_virtue",
+          "name": "Vertu chevaleresque",
+          "effect": "Ne panique jamais : pas de test de Cd quand il est seul"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "knight_errant",
+      "name": "Chevalier errant",
+      "nameEn": "Knight Errant",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "knight",
+      "skillLists": [
+        "combat",
+        "speed",
+        "knight_virtues"
+      ],
+      "specialRules": [
+        {
+          "id": "knights_virtue",
+          "name": "Vertu chevaleresque",
+          "effect": "Ne panique jamais : pas de test de Cd quand il est seul"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "squire",
+      "name": "Écuyer",
+      "nameEn": "Squire",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "squire",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [],
+      "gainsXp": true,
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "units": [
+            "questing_knight",
+            "knight_errant"
+          ],
+          "text": "Pas plus d'Écuyers que de Chevaliers"
+        }
+      ]
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "man_at_arms",
+      "name": "Homme d'armes",
+      "nameEn": "Man-at-Arms",
+      "type": "henchman",
+      "min": 0,
+      "max": 8,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "men",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "bowman",
+      "name": "Archer",
+      "nameEn": "Bowman",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "bowmen",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "knight": {
+      "name": "Équipement des chevaliers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "lance",
+          "cost": 20
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "bretonnian_barding",
+          "cost": 30
+        },
+        {
+          "item": "warhorse",
+          "cost": 80
+        }
+      ]
+    },
+    "squire": {
+      "name": "Équipement des écuyers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "riding_horse",
+          "cost": 40
+        }
+      ]
+    },
+    "men": {
+      "name": "Équipement des hommes d'armes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    },
+    "bowmen": {
+      "name": "Équipement des archers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    }
+  }
+}

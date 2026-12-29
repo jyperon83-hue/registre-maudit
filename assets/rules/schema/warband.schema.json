@@ -511,6 +511,12 @@
         "options": {
           "$ref": "#/$defs/options"
         },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constraint"
+          }
+        },
         "notes": {
           "$ref": "#/$defs/text"
         }
@@ -721,6 +727,13 @@
         },
         "text": {
           "$ref": "#/$defs/text"
+        },
+        "units": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
         }
       }
     }

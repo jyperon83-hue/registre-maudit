@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "id": "rangers_nains",
+  "name": "Rangers nains",
+  "nameEn": "Dwarf Rangers",
+  "grade": "1b",
+  "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/dwarf-rangers (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Runes : avant chaque partie, le Forgeron inscrit sa rune sur un objet (2D6 ≥ difficulté ; sur un 2, l'objet est détruit). Les nains ne prennent jamais Savoir des arcanes."
+  ],
+  "specialRules": [
+    {
+      "id": "dont_trust_em",
+      "name": "Pas confiance",
+      "effect": "Jamais « amis » des autres bandes naines, sans être ennemis"
+    },
+    {
+      "id": "hard_to_kill",
+      "name": "Difficiles à tuer",
+      "effect": "Hors de combat seulement sur un 6 au jet de blessure"
+    },
+    {
+      "id": "hard_head",
+      "name": "Tête dure",
+      "effect": "Ignore les règles spéciales des masses, gourdins…"
+    },
+    {
+      "id": "armour",
+      "name": "Armure",
+      "effect": "Aucun malus de mouvement dû à l'armure"
+    },
+    {
+      "id": "hate_greenskins",
+      "name": "Haine des peaux-vertes",
+      "effect": "Hait les Orques et les Gobelins"
+    },
+    {
+      "id": "grudgebearers",
+      "name": "Rancuniers",
+      "effect": "Aucune épée à louer ni Dramatis Personae elfe"
+    },
+    {
+      "id": "incomparable_miners",
+      "name": "Mineurs incomparables",
+      "effect": "+1 fragment de malepierre après chaque partie"
+    },
+    {
+      "id": "jealousy_of_runes",
+      "name": "Jalousie des runes",
+      "effect": "Les bonus des runes ne se cumulent pas avec ceux des objets magiques"
+    }
+  ],
+  "specialSkills": {
+    "id": "dwarf_special",
+    "name": "Compétences naines",
+    "skills": [
+      {
+        "id": "combat_master",
+        "name": "Maître du combat",
+        "effect": "Pare en égalant ou battant le meilleur jet pour toucher ; avec deux armes de parade, pare deux attaques",
+        "restriction": null
+      },
+      {
+        "id": "extra_tough",
+        "name": "Très résistant",
+        "effect": "Peut relancer une fois son jet de blessure grave",
+        "restriction": null
+      },
+      {
+        "id": "resource_hunter",
+        "name": "Chercheur de ressources",
+        "effect": "Modifie un dé d'exploration de +1 ou -1",
+        "restriction": null
+      },
+      {
+        "id": "true_grit",
+        "name": "Cran",
+        "effect": "Table des blessures : 1-3 à terre, 4-5 sonné, 6 hors de combat",
+        "restriction": null
+      },
+      {
+        "id": "thick_skull",
+        "name": "Crâne épais",
+        "effect": "Sauvegarde de 3+ contre « sonné » (2+ avec un casque), qui devient « à terre »",
+        "restriction": null
+      }
+    ]
+  },
+  "extraSkillLists": {
+    "troll_slayer_special": {
+      "name": "Compétences de Tueur de trolls",
+      "skills": [
+        {
+          "id": "ferocious_charge",
+          "name": "Charge féroce",
+          "effect": "Double ses attaques en charge, -1 pour toucher",
+          "restriction": null
+        },
+        {
+          "id": "monster_slayer",
+          "name": "Tueur de monstres",
+          "effect": "Blesse toujours sur 4+, sauf si sa Force donne mieux",
+          "restriction": null
+        },
+        {
+          "id": "berserker",
+          "name": "Berserker",
+          "effect": "+1 pour toucher au tour où il charge",
+          "restriction": null
+        }
+      ]
+    }
+  },
+  "spellLists": [
+    "dwarf_minor_runes"
+  ],
+  "heroes": [
+    {
+      "id": "runesmith",
+      "name": "Forgeron des runes",
+      "nameEn": "Runesmith",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 85,
+      "startingXp": 20,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 5,
+        "BS": 4,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 10
+      },
+      "equipmentList": "warrior",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "dwarf_special"
+      ],
+      "spellList": "dwarf_minor_runes",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "inscribe_runes",
+          "name": "Inscription des runes",
+          "effect": "Connaît une rune mineure tirée au hasard ; en progression, peut apprendre une rune au lieu d'une compétence"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "apprentice_runesmith",
+      "name": "Apprenti forgeron des runes",
+      "nameEn": "Apprentice Runesmith",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "warrior",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "dwarf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "extra_set_of_hands",
+          "name": "Paire de mains en plus",
+          "effect": "Le Forgeron inscrit deux objets avant chaque partie au lieu d'un"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "troll_slayer",
+      "name": "Tueur de trolls",
+      "nameEn": "Troll Slayer",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 8,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "warrior",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir",
+          "poudre_noire",
+          "armure"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "strength",
+        "dwarf_special",
+        "troll_slayer_special"
+      ],
+      "specialRules": [
+        {
+          "id": "deathwish",
+          "name": "Vœu de mort",
+          "effect": "Immunisé à la psychologie, jamais de test quand il est seul"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "longbeard",
+      "name": "Longue-barbe",
+      "nameEn": "Dwarf Longbeard",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 50,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 5,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "warrior",
+      "specialRules": [
+        {
+          "id": "stubborn",
+          "name": "Têtu",
+          "effect": "Relance tout test de Cd raté"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "clansman",
+      "name": "Guerrier du clan",
+      "nameEn": "Dwarf Clansman",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "warrior",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "crossbowman",
+      "name": "Arbalétrier nain",
+      "nameEn": "Dwarf Crossbowman",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "xbow",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "beardling",
+      "name": "Barbe-courte",
+      "nameEn": "Beardling",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "warrior",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "warrior": {
+      "name": "Équipement des guerriers nains",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "dwarf_axe",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "gromril_weapon",
+          "cost": null,
+          "costMultiplier": 3,
+          "note": "3 fois le prix de l'arme, à la création seulement"
+        },
+        {
+          "item": "pistol",
+          "cost": 15
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "gromril_armour",
+          "cost": 75,
+          "note": "Prix de création seulement"
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "xbow": {
+      "name": "Équipement des arbalétriers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

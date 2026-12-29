@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "id": "ecole_artillerie_nuln",
+  "name": "École d'artillerie de Nuln",
+  "nameEn": "Gunnery School of Nuln",
+  "grade": "1b",
+  "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/gunnery-school-of-nuln (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Le bonus de rareté de +2 pour les armes à poudre n'est pas ajouté automatiquement : le compter dans le jet."
+  ],
+  "specialRules": [
+    {
+      "id": "impeccable_care",
+      "name": "Soin impeccable",
+      "effect": "Toujours les prix réduits de la liste de départ pour les armes à poudre ; +2 aux jets de rareté des armes à poudre"
+    },
+    {
+      "id": "properly_used",
+      "name": "Bon usage",
+      "effect": "Règles d'enrayage optionnelles : sur un 1, un second dé de 3+ évite l'explosion (le tir reste raté)"
+    },
+    {
+      "id": "proud_to_a_fault",
+      "name": "Fierté excessive",
+      "effect": "N'utilisent jamais d'arme de tir autre qu'à poudre (sauf épées à louer et personnages spéciaux)"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "senior_gunnery_officer",
+      "name": "Officier d'artillerie",
+      "nameEn": "Senior Gunnery Officer",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "school",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 12\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "hunter",
+          "name": "Chasseur",
+          "effect": "Compétence de Tir « Chasseur »"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "instructor",
+      "name": "Instructeur",
+      "nameEn": "Instructor",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "instructor",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir"
+        ]
+      },
+      "skillLists": [
+        "shooting",
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "expert_weaponsmith",
+          "name": "Armurier expert",
+          "effect": "Tant qu'il est dans la bande : +3\" de portée aux pistolets, +6\" aux autres armes à poudre"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "Liste de l'école ou des tireurs d'élite."
+    },
+    {
+      "id": "senior_student",
+      "name": "Étudiant avancé",
+      "nameEn": "Senior Student",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "school",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "underclassman",
+      "name": "Étudiant de première année",
+      "nameEn": "Underclassman",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "school",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "son_of_the_guns",
+      "name": "Fils des canons",
+      "nameEn": "Son of the Guns",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "school",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir"
+        ]
+      },
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "marksman",
+      "name": "Tireur d'élite",
+      "nameEn": "Marksman",
+      "type": "henchman",
+      "min": 0,
+      "max": 7,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "marksman",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir"
+        ]
+      },
+      "specialRules": [
+        {
+          "id": "quick_reload",
+          "name": "Rechargement rapide",
+          "effect": "Possède la compétence « Chasseur » (sans effet de plus s'il la reprend une fois Héros)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "pistolier",
+      "name": "Pistolier",
+      "nameEn": "Pistolier",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "school",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir"
+        ]
+      },
+      "specialRules": [
+        {
+          "id": "crack_shot",
+          "name": "Fine gâchette",
+          "effect": "Au premier round de corps à corps, relance ses jets pour toucher ratés au pistolet"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "school": {
+      "name": "Équipement de l'école",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3,
+          "note": "Masse ou marteau"
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "pistol",
+          "cost": 10,
+          "costBrace": 20
+        },
+        {
+          "item": "double_barrelled_pistol",
+          "cost": 20,
+          "costBrace": 35
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 20,
+          "costBrace": 35
+        },
+        {
+          "item": "double_barrelled_duelling_pistol",
+          "cost": 35,
+          "costBrace": 65
+        },
+        {
+          "item": "handgun",
+          "cost": 25
+        },
+        {
+          "item": "double_barrelled_handgun",
+          "cost": 45
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "superior_blackpowder",
+          "cost": 25
+        }
+      ]
+    },
+    "marksman": {
+      "name": "Équipement des tireurs d'élite",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3,
+          "note": "Masse ou marteau"
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "pistol",
+          "cost": 10,
+          "costBrace": 20
+        },
+        {
+          "item": "double_barrelled_pistol",
+          "cost": 20,
+          "costBrace": 35
+        },
+        {
+          "item": "repeater_pistol",
+          "cost": 25
+        },
+        {
+          "item": "blunderbuss",
+          "cost": 20
+        },
+        {
+          "item": "handgun",
+          "cost": 25
+        },
+        {
+          "item": "double_barrelled_handgun",
+          "cost": 45
+        },
+        {
+          "item": "hunting_rifle",
+          "cost": 100,
+          "note": "Long fusil d'Hochland"
+        },
+        {
+          "item": "repeater_handgun",
+          "cost": 50
+        },
+        {
+          "item": "hand_held_mortar",
+          "cost": 70
+        },
+        {
+          "item": "pigeon_bombs",
+          "cost": 25
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "superior_blackpowder",
+          "cost": 25
+        }
+      ]
+    },
+    "instructor": {
+      "name": "Équipement de l'instructeur (école ou tireurs d'élite)",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3,
+          "note": "Masse ou marteau"
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "pistol",
+          "cost": 10,
+          "costBrace": 20
+        },
+        {
+          "item": "double_barrelled_pistol",
+          "cost": 20,
+          "costBrace": 35
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 20,
+          "costBrace": 35
+        },
+        {
+          "item": "double_barrelled_duelling_pistol",
+          "cost": 35,
+          "costBrace": 65
+        },
+        {
+          "item": "handgun",
+          "cost": 25
+        },
+        {
+          "item": "double_barrelled_handgun",
+          "cost": 45
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "superior_blackpowder",
+          "cost": 25
+        },
+        {
+          "item": "repeater_pistol",
+          "cost": 25
+        },
+        {
+          "item": "blunderbuss",
+          "cost": 20
+        },
+        {
+          "item": "hunting_rifle",
+          "cost": 100,
+          "note": "Long fusil d'Hochland"
+        },
+        {
+          "item": "repeater_handgun",
+          "cost": 50
+        },
+        {
+          "item": "hand_held_mortar",
+          "cost": 70
+        },
+        {
+          "item": "pigeon_bombs",
+          "cost": 25
+        }
+      ]
+    }
+  }
+}

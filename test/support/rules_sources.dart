@@ -61,4 +61,13 @@ const grade1bWarbands = {
   'amazones_mordheim',
   'pilleurs_de_tombes_arabes',
   'orques_noirs',
+  'bretonniens',
+  'elfes_noirs',
+  'rangers_nains',
+  'gobelins_des_forets',
+  'ecole_artillerie_nuln',
 };
+
+/// Lanceurs de sorts dont la source ne donne pas les sorts de départ (TODO
+/// listés dans docs/REMARQUES.md).
+const startingSpellsUnknown = {'priest_of_taal', 'sorceress'};

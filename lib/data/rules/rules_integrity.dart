@@ -257,6 +257,11 @@ class _WarbandChecker {
 
     for (var i = 0; i < heroes.length; i++) {
       _checkWarrior('heroes[$i]', heroes[i]);
+      // Contraintes d'un type de Héros (V2-5, ex. Écuyers des Bretonniens).
+      final constraints = (heroes[i]['constraints'] as List? ?? const []).cast<JsonMap>();
+      for (var c = 0; c < constraints.length; c++) {
+        _checkConstraint('heroes[$i].constraints[$c]', constraints[c]);
+      }
     }
     for (var i = 0; i < henchmen.length; i++) {
       final h = henchmen[i];
@@ -342,7 +347,15 @@ class _WarbandChecker {
 
   void _checkConstraint(String path, JsonMap c) {
     final type = c['type'];
-    if ((type == 'requires' || type == 'maxNotMoreThan')) {
+    final units = (c['units'] as List?)?.cast<String>();
+    if (units != null) {
+      // Plusieurs types additionnés (V2-5, ex. Écuyers des Bretonniens).
+      if (type != 'maxNotMoreThan') error('$path.units', '« units » ne vaut que pour « maxNotMoreThan »');
+      if (c['unit'] != null) error(path, '« unit » et « units » ne vont pas ensemble');
+      for (var i = 0; i < units.length; i++) {
+        _warriorRef('$path.units[$i]', units[i]);
+      }
+    } else if ((type == 'requires' || type == 'maxNotMoreThan')) {
       if (c['unit'] == null) {
         error(path, 'la contrainte « $type » exige le champ « unit »');
       } else {

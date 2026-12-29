@@ -674,6 +674,48 @@
           "difficulty": 8
         }
       ]
+    },
+    "dwarf_minor_runes": {
+      "name": "Runes mineures naines",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "rune_of_stone",
+          "name": "Rune de pierre",
+          "difficulty": 8
+        },
+        {
+          "d6": 2,
+          "id": "rune_of_sharpness",
+          "name": "Rune de tranchant",
+          "difficulty": 6
+        },
+        {
+          "d6": 3,
+          "id": "rune_of_speed",
+          "name": "Rune de vitesse",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "rune_of_warding",
+          "name": "Rune de protection",
+          "difficulty": 8
+        },
+        {
+          "d6": 5,
+          "id": "rune_of_accuracy",
+          "name": "Rune de précision",
+          "difficulty": 9
+        },
+        {
+          "d6": 6,
+          "id": "rune_of_striding",
+          "name": "Rune de foulée",
+          "difficulty": 8
+        }
+      ]
     }
   }
 }

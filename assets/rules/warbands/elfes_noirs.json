@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "id": "elfes_noirs",
+  "name": "Elfes noirs",
+  "nameEn": "Dark Elves",
+  "grade": "1b",
+  "source": "Town Cryer 12 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/dark-elves (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "specialRules": [
+    {
+      "id": "kindred_hatred",
+      "name": "Haine fraternelle",
+      "effect": "Haïssent tous les Hauts Elfes, épées à louer comprises"
+    },
+    {
+      "id": "excellent_sight",
+      "name": "Vue excellente",
+      "effect": "Repèrent les ennemis cachés à deux fois leur Initiative en pas"
+    },
+    {
+      "id": "no_black_powder",
+      "name": "Pas de poudre noire",
+      "effect": "N'utilisent jamais d'arme à poudre"
+    }
+  ],
+  "specialSkills": {
+    "id": "dark_elf_special",
+    "name": "Compétences des Elfes noirs",
+    "skills": [
+      {
+        "id": "fury_of_khaine",
+        "name": "Furie de Khaine",
+        "effect": "Poursuite de 4\" s'il met tous ses adversaires hors de combat ; un nouveau contact engage un combat au tour suivant, en chargeant",
+        "restriction": null
+      },
+      {
+        "id": "powerful_build",
+        "name": "Carrure puissante",
+        "effect": "Peut choisir des compétences de Force",
+        "restriction": "Jamais la Sorcière ; au plus deux guerriers de la bande à la fois"
+      },
+      {
+        "id": "fey_quickness",
+        "name": "Vivacité féerique",
+        "effect": "Évite les attaques au corps à corps ou au tir sur 6 (4+ avec Pas de côté ou Esquive dans le domaine concerné)",
+        "restriction": null
+      },
+      {
+        "id": "infiltration",
+        "name": "Infiltration",
+        "effect": "Se déploie après l'ennemi, n'importe où hors de vue et à plus de 12\" de tout ennemi",
+        "restriction": null
+      },
+      {
+        "id": "master_of_poisons",
+        "name": "Maître des poisons",
+        "effect": "S'il ne cherche pas d'objet rare, prépare D3-1 doses de Venin noir, à utiliser à la bataille suivante, ni vendues ni échangées",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "dark_elf_magic"
+  ],
+  "heroes": [
+    {
+      "id": "high_born",
+      "name": "Noble",
+      "nameEn": "High Born",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 5,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "de",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "poudre_noire"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed",
+        "dark_elf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "beastmaster",
+      "name": "Maître des bêtes",
+      "nameEn": "Beastmaster",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "de",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "poudre_noire"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "speed",
+        "dark_elf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "beasthounds",
+          "name": "Molosses sang-froid",
+          "effect": "Peut être accompagné de jusqu'à deux Molosses sang-froid"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "fellblade",
+      "name": "Lame maudite",
+      "nameEn": "Fellblade",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 12,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 5,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "de",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir",
+          "poudre_noire"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "speed",
+        "dark_elf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "melee_specialists",
+          "name": "Spécialistes du corps à corps",
+          "effect": "N'utilisent aucune arme de tir"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "sorceress",
+      "name": "Sorcière elfe noire",
+      "nameEn": "Dark Elf Sorceress",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 55,
+      "startingXp": 12,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "de",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "poudre_noire"
+        ]
+      },
+      "skillLists": [
+        "academic",
+        "speed",
+        "dark_elf_special"
+      ],
+      "spellList": "dark_elf_magic",
+      "specialRules": [
+        {
+          "id": "wizard",
+          "name": "Sorcière",
+          "effect": "Utilise la Magie des Elfes noirs ; ne lance pas de sort en armure"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "TODO : la source ne donne pas le nombre de sorts de départ."
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "corsair",
+      "name": "Corsaire",
+      "nameEn": "Corsair",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "de",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "poudre_noire"
+        ]
+      },
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "notes": "Peut porter une Cape de dragon des mers bien que n'étant pas un Héros."
+    },
+    {
+      "id": "shade",
+      "name": "Ombre",
+      "nameEn": "Shade",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "shades",
+      "specialRules": [
+        {
+          "id": "natural_stealth",
+          "name": "Discrétion naturelle",
+          "effect": "Caché, il impose -1 à l'Initiative des ennemis pour le repérer"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "cold_one_beasthound",
+      "name": "Molosse sang-froid",
+      "nameEn": "Cold One Beasthound",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 0,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 1,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "beastmaster_bond",
+          "name": "Maître des bêtes",
+          "effect": "S'enfuit si le Maître des bêtes meurt ; ne joue pas s'il est absent"
+        },
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Peut utiliser le Cd de base du Maître des bêtes à 6\", jamais celui du chef"
+        },
+        {
+          "id": "scaly_skin",
+          "name": "Peau écailleuse",
+          "effect": "Sauvegarde d'armure de 6+ non modifiable"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "constraints": [
+        {
+          "type": "requires",
+          "unit": "beastmaster",
+          "text": "Exige un Maître des bêtes"
+        }
+      ]
+    }
+  ],
+  "equipmentLists": {
+    "de": {
+      "name": "Équipement des Elfes noirs",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "beastlash",
+          "cost": 10,
+          "restrictedTo": [
+            "beastmaster"
+          ],
+          "note": "Maître des bêtes seulement"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "dark_elf_blade",
+          "cost": 15,
+          "restrictedTo": [
+            "high_born",
+            "beastmaster",
+            "fellblade",
+            "sorceress"
+          ],
+          "note": "Amélioration d'une épée ou d'une dague, Héros seulement"
+        },
+        {
+          "item": "repeater_crossbow",
+          "cost": 35
+        },
+        {
+          "item": "crossbow_pistol",
+          "cost": 35
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "dark_venom",
+          "cost": 15,
+          "restrictedTo": [
+            "high_born",
+            "beastmaster",
+            "fellblade",
+            "sorceress"
+          ],
+          "note": "Héros seulement"
+        },
+        {
+          "item": "sea_dragon_cloak",
+          "cost": 50,
+          "restrictedTo": [
+            "high_born",
+            "beastmaster",
+            "fellblade",
+            "sorceress",
+            "corsair"
+          ],
+          "note": "Héros et Corsaires seulement"
+        }
+      ]
+    },
+    "shades": {
+      "name": "Équipement des Ombres",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "repeater_crossbow",
+          "cost": 35
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    }
+  }
+}

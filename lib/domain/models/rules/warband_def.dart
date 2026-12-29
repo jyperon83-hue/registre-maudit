@@ -174,7 +174,7 @@ enum ConstraintType {
   @JsonValue('maxPerUnits')
   maxPerUnits,
 
-  /// Jamais plus de ce type que de `unit`.
+  /// Jamais plus de ce type que de `unit` (ou que de `units` additionnés).
   @JsonValue('maxNotMoreThan')
   maxNotMoreThan,
 }
@@ -184,6 +184,10 @@ abstract class WarriorConstraint with _$WarriorConstraint {
   const factory WarriorConstraint({
     required ConstraintType type,
     String? unit,
+
+    /// Pour `maxNotMoreThan` : plusieurs types dont les effectifs s'additionnent
+    /// (V2-5, ex. « pas plus d'Écuyers que de Chevaliers », Bretonniens).
+    List<String>? units,
     int? ratio,
     List<String>? races,
 

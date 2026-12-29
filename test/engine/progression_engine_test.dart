@@ -496,7 +496,8 @@ void main() {
       ];
       // V1 : 9 lanceurs, dont le Prêtre de Taal sans donnée ; V2-5 : bandes du grade 1b.
       expect(casters.length, greaterThanOrEqualTo(9));
-      expect(casters.where((c) => c.$2 == null).map((c) => c.$1), ['priest_of_taal']);
+      // Sans donnée sourcée (TODO dans docs/REMARQUES.md).
+      expect(casters.where((c) => c.$2 == null).map((c) => c.$1).toSet(), startingSpellsUnknown);
     });
   });
 }

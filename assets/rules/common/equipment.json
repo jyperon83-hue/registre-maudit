@@ -838,6 +838,351 @@
         "-1 à la sauvegarde d'armure de la cible"
       ],
       "source": "Town Cryer 18 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "lance",
+      "name": "Lance de cavalerie",
+      "category": "corps_a_corps",
+      "cost": 40,
+      "strength": "Utilisateur +2 en charge à cheval",
+      "rarity": 8,
+      "rules": [
+        "Arme de cavalerie : exige un cheval de guerre, utilisable seulement monté"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "warhorse",
+      "name": "Cheval de guerre",
+      "category": "divers",
+      "cost": 80,
+      "rarityNote": "Humains seulement.",
+      "rarity": 11,
+      "rules": [
+        "Monture : M8 CC3 CT0 F3 E3 PV1 I3 A1 Cd5",
+        "Dressé au combat : le cavalier relance ses tests de perte de contrôle ratés"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/animal-bestiary (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "riding_horse",
+      "name": "Cheval de selle",
+      "category": "divers",
+      "cost": 40,
+      "rarityNote": "Humains seulement.",
+      "rarity": 8,
+      "rules": [
+        "Monture : M8 CC1 CT0 F3 E3 PV1 I3 A0 Cd5",
+        "N'attaque pas l'ennemi"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/animal-bestiary (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "bretonnian_barding",
+      "name": "Caparaçon bretonnien",
+      "category": "armure",
+      "cost": 30,
+      "save": null,
+      "warbands": [
+        "bretonniens"
+      ],
+      "rarity": 11,
+      "rules": [
+        "+1 à la sauvegarde (+2 au lieu de +1 pour une figurine montée)",
+        "La monture ne meurt que sur un 1 si le cavalier est mis hors de combat",
+        "Cheval de guerre seulement"
+      ],
+      "source": "Town Cryer 8 ; https://mordheimer.pages.dev/docs/weapons-armour/armour (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "repeater_crossbow",
+      "name": "Arbalète à répétition",
+      "category": "tir",
+      "cost": 40,
+      "range": 24,
+      "strength": "3",
+      "rarity": 8,
+      "rules": [
+        "Peut tirer deux fois par tour, avec un malus supplémentaire de -1 pour toucher sur les deux tirs"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "dark_venom",
+      "name": "Venin noir",
+      "category": "divers",
+      "cost": 30,
+      "rarityNote": "Prix au comptoir : 30 + 2D6 co. Interdit aux Chasseurs de sorcières, Prêtres-guerriers et Sœurs de Sigmar ; Rare 6 pour les Elfes noirs et les Hommes-lézards ; 20 co et commun pour les Héros skinks.",
+      "rarity": 8,
+      "rules": [
+        "Les touches de l'arme empoisonnée comptent +1 en Force (sauvegardes modifiées en conséquence)"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "beastlash",
+      "name": "Fouet de dompteur",
+      "category": "corps_a_corps",
+      "cost": 10,
+      "strength": "Utilisateur -1",
+      "warbands": [
+        "elfes_noirs"
+      ],
+      "rarityNote": "Maître des bêtes seulement. Prix au comptoir : 10 + 1D6 co.",
+      "rarity": 8,
+      "rules": [
+        "Provoque la peur chez les animaux",
+        "Ne peut pas être paré",
+        "Claquement : +1 A en charge ; chargé, +1 A contre le chargeur, qui frappe en premier"
+      ],
+      "source": "Town Cryer 12 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "dark_elf_blade",
+      "name": "Lame elfe noire",
+      "category": "corps_a_corps",
+      "cost": 20,
+      "strength": "Utilisateur",
+      "warbands": [
+        "elfes_noirs"
+      ],
+      "rarityNote": "Prix : + 20 co au comptoir, + 15 co dans la liste de départ (Héros seulement).",
+      "rarity": 9,
+      "rules": [
+        "Amélioration d'une épée ou d'une dague, qui garde ses propriétés",
+        "+1 au résultat sur la table des coups critiques",
+        "Sonne sur 2-4"
+      ],
+      "source": "Town Cryer 12 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "sea_dragon_cloak",
+      "name": "Cape de dragon des mers",
+      "category": "divers",
+      "cost": 50,
+      "warbands": [
+        "elfes_noirs"
+      ],
+      "rarityNote": "Prix au comptoir : 50 + 2D6 co.",
+      "rarity": 10,
+      "rules": [
+        "Sauvegarde d'armure de 5+ au corps à corps, 4+ contre les tirs",
+        "Cumul avec une armure jamais tranché par la source"
+      ],
+      "source": "Town Cryer 12 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "boss_pole",
+      "name": "Totem de chef",
+      "category": "corps_a_corps",
+      "cost": 20,
+      "strength": "Utilisateur",
+      "warbands": [
+        "gobelins_des_forets"
+      ],
+      "rarityNote": "Gobelins des forêts et de la nuit seulement.",
+      "rarity": "commun",
+      "rules": [
+        "Compte comme une lance (frappe en premier au premier tour, bouclier ou rondache seulement)",
+        "Héros et hommes de main à 6\" ou moins ignorent l'animosité"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "magic_gubbinz",
+      "name": "Bidules magiques",
+      "category": "divers",
+      "cost": 50,
+      "warbands": [
+        "gobelins_des_forets"
+      ],
+      "rarity": 9,
+      "rules": [
+        "Le Chaman relance un test de magie raté sur 4+"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "forest_goblin_poison",
+      "name": "Arme empoisonnée (araignée)",
+      "category": "divers",
+      "cost": 25,
+      "warbands": [
+        "gobelins_des_forets"
+      ],
+      "rarityNote": "Prix : + 25 co.",
+      "rarity": "commun",
+      "rules": [
+        "Amélioration permanente d'une arme : +1 aux jets de blessure",
+        "Ni échangée ni vendue"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "red_toof_jewellery",
+      "name": "Bijoux tribaux des Dents rouges",
+      "category": "divers",
+      "cost": 40,
+      "warbands": [
+        "gobelins_des_forets"
+      ],
+      "rarity": 9,
+      "rules": [
+        "Ne peut pas être retiré",
+        "Le porteur est sujet à la frénésie"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "giant_spider",
+      "name": "Araignée géante",
+      "category": "divers",
+      "cost": 100,
+      "rarityNote": "Gobelins seulement.",
+      "rarity": 11,
+      "rules": [
+        "Monture : M7 CC3 CT0 F3(4) E3 PV1 I4 A1 Cd4",
+        "Attaques empoisonnées de F4 (sans modifier les sauvegardes)",
+        "Marche sur les murs ; saut de 2\" au plus (test d'Initiative du cavalier)",
+        "Interdite dans une bande qui a déjà des Loups géants"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/animal-bestiary (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "double_barrelled_duelling_pistol",
+      "name": "Pistolet de duel à deux canons",
+      "category": "poudre_noire",
+      "cost": 45,
+      "costBrace": 80,
+      "range": 9,
+      "strength": "4",
+      "warbands": [
+        "ecole_artillerie_nuln"
+      ],
+      "rarityNote": "Rare 12 pour une paire. Prix au comptoir : 45 + 2D6 co (paire : 80 + 4D6 co).",
+      "rarity": 11,
+      "rules": [
+        "+1 pour toucher au tir et au corps à corps",
+        "Rechargement (un tour sur deux, chaque tour avec une paire)",
+        "Modificateur de sauvegarde -2",
+        "Utilisable au corps à corps",
+        "Deux canons : tire un ou deux canons (un jet pour toucher, deux pour blesser), recharge un canon par tour"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "double_barrelled_handgun",
+      "name": "Arquebuse à deux canons",
+      "category": "poudre_noire",
+      "cost": 60,
+      "range": 24,
+      "strength": "4",
+      "warbands": [
+        "ecole_artillerie_nuln"
+      ],
+      "rarityNote": "Prix au comptoir : 60 + 2D6 co.",
+      "rarity": 10,
+      "rules": [
+        "Rechargement (un tour sur deux)",
+        "Tirer ou bouger",
+        "Modificateur de sauvegarde -2",
+        "Deux canons : tire un ou deux canons (un jet pour toucher, deux pour blesser), recharge un canon par tour"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "repeater_pistol",
+      "name": "Pistolet à répétition",
+      "category": "poudre_noire",
+      "cost": 30,
+      "range": 6,
+      "strength": "4",
+      "warbands": [
+        "ecole_artillerie_nuln"
+      ],
+      "rarityNote": "Prix au comptoir : 30 + 2D6 co.",
+      "rarity": 9,
+      "rules": [
+        "Modificateur de sauvegarde -2",
+        "Tire jusqu'à trois fois (-1 pour toucher si plus d'un tir), cibles à 3\" l'une de l'autre",
+        "Expérimental : toujours soumis aux règles optionnelles des armes à poudre ; tout résultat autre que « BOUM ! » enraye",
+        "Rechargement rapide : toujours un tir ; après plusieurs tirs, une phase de tir sans tirer avant d'en refaire plusieurs",
+        "Pistolet normal au premier round de corps à corps seulement"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "repeater_handgun",
+      "name": "Arquebuse à répétition",
+      "category": "poudre_noire",
+      "cost": 60,
+      "range": 24,
+      "strength": "4",
+      "warbands": [
+        "ecole_artillerie_nuln"
+      ],
+      "rarityNote": "Prix au comptoir : 60 + 2D6 co.",
+      "rarity": 11,
+      "rules": [
+        "Modificateur de sauvegarde -2",
+        "Tirer ou bouger",
+        "Tire jusqu'à trois fois (-1 pour toucher si plus d'un tir), cibles à 3\" l'une de l'autre",
+        "Expérimental : toujours soumis aux règles optionnelles des armes à poudre ; tout résultat autre que « BOUM ! » enraye",
+        "Rechargement lent : un tour complet sans rien faire"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "hand_held_mortar",
+      "name": "Mortier à main",
+      "category": "poudre_noire",
+      "cost": 80,
+      "range": 24,
+      "strength": "4",
+      "warbands": [
+        "ecole_artillerie_nuln"
+      ],
+      "rarityNote": "Gunnery School of Nuln et Mangeurs d'hommes seulement. Prix au comptoir : 80 + 2D6 co.",
+      "rarity": 12,
+      "rules": [
+        "Rechargement (un tour sur deux)",
+        "Tirer ou bouger",
+        "Modificateur de sauvegarde -2",
+        "Raté : le tir dévie de 2D6\"",
+        "Expérimental : toujours soumis aux règles optionnelles des armes à poudre ; tout résultat autre que « BOUM ! » enraye",
+        "Explosion : la cible et toute figurine à 1,5\" subissent une touche de F4"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "pigeon_bombs",
+      "name": "Pigeons explosifs de Hersten-Wenkler",
+      "category": "poudre_noire",
+      "cost": 30,
+      "strength": "4",
+      "warbands": [
+        "ecole_artillerie_nuln"
+      ],
+      "rarityNote": "Prix au comptoir : 30 + 2D6 co.",
+      "rarity": 8,
+      "rules": [
+        "Portée illimitée",
+        "Tirer ou bouger",
+        "D6 au lieu de la CT : 5-6 touche (explosion de 1,5\"), 2-4 sans effet, 1 explose sur le lanceur et à 1,5\"",
+        "Réserve suffisante pour toute la partie, renouvelée à chaque partie"
+      ],
+      "source": "Nemesis Crown Supplement ; https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "superior_blackpowder",
+      "name": "Poudre noire supérieure",
+      "category": "divers",
+      "cost": 30,
+      "rarity": 11,
+      "rules": [
+        "+1 en Force à toutes les armes à poudre du porteur, pour une partie"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
     }
   ],
   "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026)."

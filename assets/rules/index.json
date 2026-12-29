@@ -140,6 +140,41 @@
       "grade": "1b",
       "file": "warbands/orques_noirs.json",
       "enabled": true
+    },
+    {
+      "id": "bretonniens",
+      "name": "Bretonniens",
+      "grade": "1b",
+      "file": "warbands/bretonniens.json",
+      "enabled": true
+    },
+    {
+      "id": "elfes_noirs",
+      "name": "Elfes noirs",
+      "grade": "1b",
+      "file": "warbands/elfes_noirs.json",
+      "enabled": true
+    },
+    {
+      "id": "rangers_nains",
+      "name": "Rangers nains",
+      "grade": "1b",
+      "file": "warbands/rangers_nains.json",
+      "enabled": true
+    },
+    {
+      "id": "gobelins_des_forets",
+      "name": "Gobelins des forêts",
+      "grade": "1b",
+      "file": "warbands/gobelins_des_forets.json",
+      "enabled": true
+    },
+    {
+      "id": "ecole_artillerie_nuln",
+      "name": "École d'artillerie de Nuln",
+      "grade": "1b",
+      "file": "warbands/ecole_artillerie_nuln.json",
+      "enabled": true
     }
   ]
 }

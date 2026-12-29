@@ -679,13 +679,17 @@ class CreationEngine {
   /// Contraintes propres aux bandes (`constraints` dans les données).
   List<RuleViolation> _constraintViolations(WarbandDef def, WarbandState state) {
     final out = <RuleViolation>[];
-    for (final type in def.henchmen) {
+    for (final type in [...def.heroes, ...def.henchmen]) {
       final count = _typeCount(state, type);
       if (count == 0) continue;
       for (final c in type.constraints) {
         final ok = switch (c.type) {
           ConstraintType.requires => _typeCount(state, def.warrior(c.unit!)!) > 0,
-          ConstraintType.maxNotMoreThan => count <= _typeCount(state, def.warrior(c.unit!)!),
+          ConstraintType.maxNotMoreThan =>
+            count <=
+                [
+                  for (final u in c.units ?? [c.unit!]) _typeCount(state, def.warrior(u)!),
+                ].fold(0, (a, b) => a + b),
           ConstraintType.maxPerUnits => count <= c.ratio! * _raceCount(def, state, c.races!),
         };
         if (!ok) out.add(RuleViolation(ViolationCode.constraint, '${type.name} : ${c.text}.', subject: type.id));
