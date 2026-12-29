@@ -1,6 +1,6 @@
 # APK de test : Le Registre maudit
 
-Version 1.0.0 (build 1), compilée le 29 décembre 2026 à partir du commit eb2ed54 de `main` (lot V2-3 : trésor et réserve, comptoir, jets de rareté, revente à moitié prix).
+Version 1.0.0 (build 1), compilée le 29 décembre 2026 à partir du commit 90f3914 de `main` (lot V2-4 : écran « Après la partie » : blessures graves, exploration, vente de malepierre, succession du chef).
 Signée avec la clé de debug : pour tester, pas pour le Play Store.
 
 - `registre-maudit-emulateur-x86_64.apk` : émulateur Android sur PC.
