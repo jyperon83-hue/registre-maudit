@@ -72,6 +72,13 @@ abstract class EquipmentItem with _$EquipmentItem {
     /// Exceptions de rareté ou de prix selon la bande (texte de la source).
     String? rarityNote,
     required List<String> rules,
+
+    /// Source d'un objet propre à une bande (V2-5).
+    String? source,
+
+    /// Bandes qui peuvent l'acheter au comptoir (vide : toutes). Ex. la
+    /// Lame-étoile, « Amazons (Lustria) only » (V2-5).
+    @Default([]) List<String> warbands,
   }) = _EquipmentItem;
 
   factory EquipmentItem.fromJson(Map<String, Object?> json) => _$EquipmentItemFromJson(json);

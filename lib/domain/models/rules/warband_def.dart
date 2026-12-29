@@ -206,6 +206,10 @@ enum OptionPricing {
   /// La première au prix indiqué, chaque suivante au double.
   @JsonValue('first_normal_then_double')
   firstNormalThenDouble,
+
+  /// Chaque option à son prix (améliorations des bandes du grade 1b, V2-5).
+  @JsonValue('flat')
+  flat,
 }
 
 @freezed

@@ -488,14 +488,15 @@ void main() {
       expect(engine.missingStartingSpells(s, s.warrior('p')!), 0);
     });
 
-    test('les 8 autres lanceurs commencent avec un sort (données)', () {
+    test('tous les autres lanceurs ont leurs sorts de départ (données)', () {
       final casters = [
         for (final band in catalog.warbands)
           for (final h in band.heroes)
             if (h.spellList != null) (h.id, h.startingSpells),
       ];
-      expect(casters, hasLength(9));
-      expect(casters.where((c) => c.$2 == 1), hasLength(8));
+      // V1 : 9 lanceurs, dont le Prêtre de Taal sans donnée ; V2-5 : bandes du grade 1b.
+      expect(casters.length, greaterThanOrEqualTo(9));
+      expect(casters.where((c) => c.$2 == null).map((c) => c.$1), ['priest_of_taal']);
     });
   });
 }

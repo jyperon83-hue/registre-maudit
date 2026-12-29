@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "id": "pilleurs_de_tombes_arabes",
+  "name": "Pilleurs de tombes arabes",
+  "nameEn": "Arabian Tomb Raiders",
+  "grade": "1b",
+  "source": "Town Cryer 20 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/arabian-tomb-raiders (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "specialRules": [
+    {
+      "id": "hate_undead",
+      "name": "Haine des Morts-vivants",
+      "effect": "Les Héros haïssent tous les Morts-vivants"
+    }
+  ],
+  "specialSkills": {
+    "id": "arabian_special",
+    "name": "Compétences arabes",
+    "skills": [
+      {
+        "id": "sand_worm",
+        "name": "Ver des sables",
+        "effect": "Peut se cacher à découvert (pas dans un bâtiment)",
+        "restriction": null
+      },
+      {
+        "id": "hit_and_run",
+        "name": "Frapper et fuir",
+        "effect": "Peut courir et tirer, à -2 pour toucher au lieu de -1",
+        "restriction": null
+      },
+      {
+        "id": "weather_tolerant",
+        "name": "Endurci au climat",
+        "effect": "Ignore les effets du climat (chaleur…)",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "arabian_elemental_magic"
+  ],
+  "heroes": [
+    {
+      "id": "sheikh",
+      "name": "Cheikh",
+      "nameEn": "Sheikh",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "warrior",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed",
+        "arabian_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "hate_undead",
+          "name": "Haine des Morts-vivants",
+          "effect": "Hait tous les Morts-vivants"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "champion",
+      "name": "Champion",
+      "nameEn": "Champion",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "warrior",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "arabian_special"
+      ],
+      "specialRules": [
+        {
+          "id": "hate_undead",
+          "name": "Haine des Morts-vivants",
+          "effect": "Hait tous les Morts-vivants"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "mystic",
+      "name": "Mystique",
+      "nameEn": "Mystic",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "warrior",
+      "skillLists": [
+        "academic",
+        "speed",
+        "arabian_special"
+      ],
+      "spellList": "arabian_elemental_magic",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "hate_undead",
+          "name": "Haine des Morts-vivants",
+          "effect": "Hait tous les Morts-vivants"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Magie élémentaire ; commence avec un sort tiré au hasard"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "bedouin",
+      "name": "Bédouin",
+      "nameEn": "Bedouin",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "warrior",
+      "specialRules": [
+        {
+          "id": "desert_trader",
+          "name": "Marchand du désert",
+          "effect": "+1 à la recherche d'objets rares (une seule fois même avec deux Bédouins)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "nomad_warrior",
+      "name": "Guerrier nomade",
+      "nameEn": "Nomad Warrior",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "warrior",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "slave",
+      "name": "Esclave",
+      "nameEn": "Slave",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "slave",
+      "specialRules": [
+        {
+          "id": "life_of_slavery",
+          "name": "Vie d'esclave",
+          "effect": "Sur « Le gars a du talent », l'esclave est exécuté et retiré ; le groupe relance sa progression"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "warrior": {
+      "name": "Équipement des guerriers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true,
+          "note": "Jambiya"
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Cimeterre"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "tufenk",
+          "cost": 15
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    },
+    "slave": {
+      "name": "Équipement des esclaves",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true,
+          "note": "Jambiya"
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "katar",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Cimeterre"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        }
+      ]
+    }
+  }
+}

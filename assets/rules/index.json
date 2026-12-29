@@ -105,6 +105,41 @@
       "grade": "1a",
       "file": "warbands/ostlanders.json",
       "enabled": true
+    },
+    {
+      "id": "mootlanders",
+      "name": "Mootlanders",
+      "grade": "1b",
+      "file": "warbands/mootlanders.json",
+      "enabled": true
+    },
+    {
+      "id": "amazones_lustrie",
+      "name": "Amazones (Lustrie)",
+      "grade": "1b",
+      "file": "warbands/amazones_lustrie.json",
+      "enabled": true
+    },
+    {
+      "id": "pilleurs_de_tombes_arabes",
+      "name": "Pilleurs de tombes arabes",
+      "grade": "1b",
+      "file": "warbands/pilleurs_de_tombes_arabes.json",
+      "enabled": true
+    },
+    {
+      "id": "amazones_mordheim",
+      "name": "Amazones (Mordheim)",
+      "grade": "1b",
+      "file": "warbands/amazones_mordheim.json",
+      "enabled": true
+    },
+    {
+      "id": "orques_noirs",
+      "name": "Orques noirs",
+      "grade": "1b",
+      "file": "warbands/orques_noirs.json",
+      "enabled": true
     }
   ]
 }

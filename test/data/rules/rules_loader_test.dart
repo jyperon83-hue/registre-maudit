@@ -7,23 +7,6 @@ import '../../support/rules_sources.dart';
 
 /// Les 15 listes de la V1 : 13 bandes Core + 1a, dont 3 variantes de
 /// Mercenaires (SPEC §3.1).
-const v1Warbands = {
-  'mercenaires_reikland',
-  'mercenaires_middenheim',
-  'mercenaires_marienburg',
-  'culte_des_possedes',
-  'soeurs_de_sigmar',
-  'skaven_eshin',
-  'morts_vivants',
-  'chasseurs_de_sorcieres',
-  'averlanders',
-  'hommes_betes_pillards',
-  'carnaval_du_chaos',
-  'chasseurs_de_tresors_nains',
-  'kislevites',
-  'horde_orque',
-  'ostlanders',
-};
 
 /// Charge [source] et renvoie les messages d'erreur (échoue si le chargement
 /// réussit).
@@ -41,11 +24,16 @@ void main() {
   setUp(() => source = MemoryRulesSource.real());
 
   group('données réelles', () {
-    test('les 15 listes V1 (13 bandes Core + 1a) se chargent sans erreur', () async {
+    test('les 15 listes V1 (Core + 1a) et les bandes du grade 1b (V2-5) se chargent sans erreur', () async {
       final catalog = await RulesLoader(source).load();
-      expect(catalog.warbands.map((w) => w.id).toSet(), v1Warbands);
-      expect(catalog.warbands.every((w) => w.grade == Grade.core || w.grade == Grade.g1a), isTrue);
-      expect(catalog.warbands.map((w) => w.family).whereType<String>().toSet(), {'mercenaires'});
+      final ids = catalog.warbands.map((w) => w.id).toSet();
+      expect(ids, containsAll(v1Warbands));
+      for (final w in catalog.warbands) {
+        final v1 = v1Warbands.contains(w.id);
+        expect(w.grade, v1 ? anyOf(Grade.core, Grade.g1a) : Grade.g1b, reason: w.id);
+      }
+      expect(ids, hasLength(v1Warbands.length + grade1bWarbands.length));
+      expect(ids, containsAll(grade1bWarbands));
     });
 
     test('catalogues communs chargés et références résolues', () async {
@@ -61,7 +49,12 @@ void main() {
       expect(catalog.skillList(eshin, 'inconnue'), isNull);
       for (final warband in catalog.warbands) {
         for (final w in warband.allWarriors) {
-          expect(catalog.progression.racialMaximums, contains(w.race), reason: '${warband.id}/${w.id}');
+          // Animaux et créatures sans maximums publiés : `racesWithoutMaximums` (V2-5).
+          expect(
+            {...catalog.progression.racialMaximums.keys, ...catalog.progression.racesWithoutMaximums.keys},
+            contains(w.race),
+            reason: '${warband.id}/${w.id}',
+          );
           for (final list in w.skillLists) {
             expect(catalog.skillList(warband, list), isNotNull, reason: '${warband.id}/${w.id}/$list');
           }
@@ -74,7 +67,7 @@ void main() {
       source.files.remove('warbands/mercenaires_reikland.json');
       final catalog = await RulesLoader(source).load();
       expect(catalog.warband('mercenaires_reikland'), isNull);
-      expect(catalog.warbands, hasLength(14));
+      expect(catalog.warbands, hasLength(v1Warbands.length + grade1bWarbands.length - 1));
     });
   });
 

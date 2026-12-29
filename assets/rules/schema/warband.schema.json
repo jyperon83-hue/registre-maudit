@@ -185,7 +185,8 @@
           },
           "pricing": {
             "enum": [
-              "first_normal_then_double"
+              "first_normal_then_double",
+              "flat"
             ]
           },
           "pricingNote": {

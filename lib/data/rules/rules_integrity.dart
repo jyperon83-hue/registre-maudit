@@ -25,7 +25,11 @@ List<RulesError> checkRulesIntegrity({
   final itemIds = _ids(equipment['items']! as List, RulesLoader.equipmentFile, 'items', errors);
   final skillListIds = (skills['lists']! as JsonMap).keys.toSet();
   final spellLists = (spells['lists']! as JsonMap).cast<String, JsonMap>();
-  final races = (progression['racialMaximums']! as JsonMap).keys.toSet();
+  final races = {
+    ...(progression['racialMaximums']! as JsonMap).keys,
+    // Races sans maximums publiés (V2-5) : aucun avertissement de maximum.
+    ...((progression['racesWithoutMaximums'] as JsonMap?) ?? const {}).keys,
+  };
 
   _checkIndex(index, warbands, errors);
   _checkSkills(skills, errors);
@@ -39,6 +43,18 @@ List<RulesError> checkRulesIntegrity({
   _checkInjuries(injuries, _TableChecker(RulesLoader.injuriesFile, errors, items, warbandIds));
   _checkExploration(exploration, _TableChecker(RulesLoader.explorationFile, errors, items, warbandIds));
   _checkSuccession(progression, warbands, warbandIds, errors);
+  // Objets réservés à certaines bandes (V2-5) : chaque bande doit exister.
+  final catalogItems = (equipment['items']! as List).cast<JsonMap>();
+  for (var i = 0; i < catalogItems.length; i++) {
+    final reserved = (catalogItems[i]['warbands'] as List?)?.cast<String>() ?? const [];
+    for (var j = 0; j < reserved.length; j++) {
+      if (!warbandIds.contains(reserved[j])) {
+        errors.add(
+          RulesError(RulesLoader.equipmentFile, 'bande inconnue : « ${reserved[j]} »', path: 'items[$i].warbands[$j]'),
+        );
+      }
+    }
+  }
   warbands.forEach((file, json) {
     _WarbandChecker(
       file,
@@ -297,7 +313,10 @@ class _WarbandChecker {
     final max = w['max'] as int?;
     if (max != null && min > max) error(path, 'min ($min) supérieur à max ($max)');
     if (!races.contains(w['race'])) {
-      error('$path.race', 'race inconnue dans common/progression.json (racialMaximums) : ${_q(w['race'])}');
+      error(
+        '$path.race',
+        'race inconnue dans common/progression.json (racialMaximums ou racesWithoutMaximums) : ${_q(w['race'])}',
+      );
     }
     final eqList = w['equipmentList'] as String?;
     if (eqList != null && !equipmentLists.containsKey(eqList)) {

@@ -236,6 +236,8 @@ class TradingPostScreen extends ConsumerWidget {
     final engine = ref.watch(creationEngineProvider);
     final byCategory = <EquipmentCategory, List<EquipmentItem>>{};
     for (final item in catalog.equipment.values) {
+      // Objet réservé à certaines bandes (source : disponibilité « … only »).
+      if (item.warbands.isNotEmpty && !item.warbands.contains(state.typeId)) continue;
       byCategory.putIfAbsent(item.category, () => []).add(item);
     }
 

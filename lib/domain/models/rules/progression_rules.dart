@@ -35,6 +35,9 @@ abstract class ProgressionRules with _$ProgressionRules {
     required Map<String, String> characteristics,
     @JsonKey(fromJson: _racialMaximumsFromJson, toJson: _racialMaximumsToJson)
     required Map<String, RacialMaximum> racialMaximums,
+
+    /// Races sans maximums publiés (V2-5, ex. animaux) : id → libellé.
+    @Default({}) Map<String, String> racesWithoutMaximums,
   }) = _ProgressionRules;
 
   factory ProgressionRules.fromJson(Map<String, Object?> json) => _$ProgressionRulesFromJson(json);

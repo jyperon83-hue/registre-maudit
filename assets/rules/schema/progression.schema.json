@@ -87,6 +87,11 @@
         "I": { "type": "string" }, "A": { "type": "string" }, "Ld": { "type": "string" }
       }
     },
+    "racialMaximumsNote": { "type": "string" },
+    "racesWithoutMaximums": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
     "racialMaximums": {
       "type": "object",
       "additionalProperties": {

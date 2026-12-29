@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "id": "amazones_lustrie",
+  "name": "Amazones (Lustrie)",
+  "nameEn": "Amazons (Lustria)",
+  "grade": "1b",
+  "source": "Town Cryer 15 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons-lustria (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "specialRules": [
+    {
+      "id": "isolationists",
+      "name": "Isolationnistes",
+      "effect": "Relancent les jets pour toucher ratés au premier round contre les Hommes-lézards et les Nordiques"
+    },
+    {
+      "id": "sacrifice",
+      "name": "Sacrifice",
+      "effect": "Captifs : règles des Possédés ; un Homme-lézard sacrifié rapporte en plus des Peaux enchantées"
+    },
+    {
+      "id": "norse_enmity",
+      "name": "Inimitié nordique",
+      "effect": "Contre des Nordiques : relancent leur premier test de déroute raté, pas de déroute volontaire tant que la cheffe est en jeu"
+    },
+    {
+      "id": "not_one_of_us",
+      "name": "Pas des nôtres",
+      "effect": "Aucune épée à louer ni personnage spécial, sauf amazone"
+    }
+  ],
+  "specialSkills": {
+    "id": "amazon_special",
+    "name": "Compétences amazones",
+    "skills": [
+      {
+        "id": "skink_hunter",
+        "name": "Chasseuse de Skinks",
+        "effect": "Frappe toujours en premier au premier round contre les Skinks",
+        "restriction": null
+      },
+      {
+        "id": "elixir_of_life",
+        "name": "Élixir de vie",
+        "effect": "Peut relancer une fois son jet de blessure grave après la bataille",
+        "restriction": null
+      },
+      {
+        "id": "mesmerising_dance",
+        "name": "Danse envoûtante",
+        "effect": "Les ennemis en contact font un test de Cd en début de tour ou ne peuvent pas attaquer ; sans effet contre les Hommes-lézards et les Morts-vivants",
+        "restriction": null
+      },
+      {
+        "id": "savage_fury",
+        "name": "Furie sauvage",
+        "effect": "+1 A en charge, immunisée aux charmes et à la peur",
+        "restriction": null
+      },
+      {
+        "id": "concealment",
+        "name": "Camouflage",
+        "effect": "Cachée en jungle : l'ennemi divise par deux sa distance de repérage",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "amazon_rituals"
+  ],
+  "heroes": [
+    {
+      "id": "serpent_priestess",
+      "name": "Prêtresse du Serpent",
+      "nameEn": "Serpent Priestess",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "heroines",
+      "skillLists": [
+        "combat",
+        "academic",
+        "speed",
+        "amazon_special"
+      ],
+      "spellList": "amazon_rituals",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcière",
+          "effect": "Utilise les Rituels amazones ; commence avec un rituel tiré au hasard"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "eagle_warrior",
+      "name": "Guerrière aigle",
+      "nameEn": "Eagle Warrior",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "heroines",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "amazon_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "piranha_warrior",
+      "name": "Guerrière piranha",
+      "nameEn": "Piranha Warrior",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 30,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "heroines",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "amazon_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true,
+      "notes": "Seule à pouvoir acheter la Conque (équipement spécial, au comptoir)."
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "amazon_warrior",
+      "name": "Guerrière amazone",
+      "nameEn": "Amazon Warrior",
+      "type": "henchman",
+      "min": 1,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "women",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "jaguar_warrior",
+      "name": "Guerrière jaguar",
+      "nameEn": "Jaguar Warrior",
+      "type": "henchman",
+      "min": 0,
+      "max": 3,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "jaguar",
+      "specialRules": [
+        {
+          "id": "one_with_the_jungle",
+          "name": "Une avec la jungle",
+          "effect": "Se déplace en jungle sans pénalité"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "heroines": {
+      "name": "Équipement des héroïnes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "starblade",
+          "cost": 15
+        },
+        {
+          "item": "starsword",
+          "cost": 30
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "sunstaff",
+          "cost": 35
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "enchanted_skins",
+          "cost": 20
+        },
+        {
+          "item": "amulet_of_the_moon",
+          "cost": 50
+        },
+        {
+          "item": "healing_herbs",
+          "cost": 35
+        }
+      ]
+    },
+    "women": {
+      "name": "Équipement des guerrières",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sling",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "sunstaff",
+          "cost": 35
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "enchanted_skins",
+          "cost": 20
+        }
+      ]
+    },
+    "jaguar": {
+      "name": "Équipement des guerrières jaguars",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sling",
+          "cost": 5
+        },
+        {
+          "item": "bolas",
+          "cost": 5
+        },
+        {
+          "item": "javelins",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "sunstaff",
+          "cost": 35
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "enchanted_skins",
+          "cost": 20
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "source": "Mordheimer's Information Centre (mordheimer.pages.dev) — livre de règles Mordheim, Town Cryer, Empire in Flames",
+  "source": "Mordheimer's Information Centre (mordheimer.pages.dev) — livre de règles Mordheim, Town Cryer, Empire in Flames ; listes V2-5 : https://mordheimer.pages.dev/docs/magic (une page par liste, consulté le 29 décembre 2026)",
   "note": "Table D6 : le joueur lance son dé et saisit le résultat. difficulty null = automatique.",
   "lists": {
     "chaos_rituals": {
@@ -294,6 +294,384 @@
           "id": "summon_squirrels",
           "name": "Appel des écureuils",
           "difficulty": 7
+        }
+      ]
+    },
+    "amazon_rituals": {
+      "name": "Rituels amazones",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "singing_wind",
+          "name": "Vent chantant",
+          "difficulty": 8
+        },
+        {
+          "d6": 2,
+          "id": "serpents_strength",
+          "name": "Force du serpent",
+          "difficulty": 9
+        },
+        {
+          "d6": 3,
+          "id": "wendalas_maelstrom",
+          "name": "Maelström de Wendala",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "shield_of_thorns",
+          "name": "Bouclier d'épines",
+          "difficulty": 7
+        },
+        {
+          "d6": 5,
+          "id": "the_living_jungle",
+          "name": "La jungle vivante",
+          "difficulty": 6
+        },
+        {
+          "d6": 6,
+          "id": "sirens_dreams",
+          "name": "Rêves de la sirène",
+          "difficulty": 7
+        }
+      ]
+    },
+    "arabian_elemental_magic": {
+      "name": "Magie élémentaire arabienne",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "riding_the_wind",
+          "name": "Chevaucher le vent",
+          "difficulty": 6
+        },
+        {
+          "d6": 2,
+          "id": "skin_of_stone",
+          "name": "Peau de pierre",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "burning_hand",
+          "name": "Main ardente",
+          "difficulty": 8
+        },
+        {
+          "d6": 4,
+          "id": "quicksand",
+          "name": "Sables mouvants",
+          "difficulty": 6
+        },
+        {
+          "d6": 5,
+          "id": "storm_of_magic",
+          "name": "Tempête de magie",
+          "difficulty": 9
+        },
+        {
+          "d6": 6,
+          "id": "blessing_of_the_elements",
+          "name": "Bénédiction des éléments",
+          "difficulty": 6
+        }
+      ]
+    },
+    "dark_elf_magic": {
+      "name": "Magie des Elfes noirs",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "doombolt",
+          "name": "Trait fatal",
+          "difficulty": 9
+        },
+        {
+          "d6": 2,
+          "id": "word_of_pain",
+          "name": "Mot de douleur",
+          "difficulty": 8
+        },
+        {
+          "d6": 3,
+          "id": "soul_stealer",
+          "name": "Voleur d'âme",
+          "difficulty": 9
+        },
+        {
+          "d6": 4,
+          "id": "flamesword",
+          "name": "Épée de flammes",
+          "difficulty": 8
+        },
+        {
+          "d6": 5,
+          "id": "deathspasm",
+          "name": "Spasme mortel",
+          "difficulty": 10
+        },
+        {
+          "d6": 6,
+          "id": "witch_flight",
+          "name": "Vol de la sorcière",
+          "difficulty": 7
+        }
+      ]
+    },
+    "forest_goblin_magic": {
+      "name": "Magie des Gobelins des forêts",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "wind_of_gork",
+          "name": "Vent de Gork",
+          "difficulty": 6
+        },
+        {
+          "d6": 2,
+          "id": "gaze_of_mork",
+          "name": "Regard de Mork",
+          "difficulty": 8
+        },
+        {
+          "d6": 3,
+          "id": "eadbanger",
+          "name": "Kass'tête",
+          "difficulty": 8
+        },
+        {
+          "d6": 4,
+          "id": "leap_of_waaagh",
+          "name": "Bond du Waaagh !",
+          "difficulty": 7
+        },
+        {
+          "d6": 5,
+          "id": "idol_of_gork",
+          "name": "Idole de Gork",
+          "difficulty": 8
+        },
+        {
+          "d6": 6,
+          "id": "ere_we_go",
+          "name": "On y va !",
+          "difficulty": 8
+        }
+      ]
+    },
+    "lizardmen_magic": {
+      "name": "Magie des Hommes-lézards",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "chotecs_wrath",
+          "name": "Colère de Chotec",
+          "difficulty": 8
+        },
+        {
+          "d6": 2,
+          "id": "sotecs_blessing",
+          "name": "Bénédiction de Sotec",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "huanchis_stealth",
+          "name": "Discrétion de Huanchi",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "old_ones_protection",
+          "name": "Protection des Anciens",
+          "difficulty": 6
+        },
+        {
+          "d6": 5,
+          "id": "tincis_rage",
+          "name": "Rage de Tinci",
+          "difficulty": 8
+        },
+        {
+          "d6": 6,
+          "id": "itzls_speed",
+          "name": "Vitesse d'Itzl",
+          "difficulty": 7
+        }
+      ]
+    },
+    "mortuary_cult_scrolls": {
+      "name": "Parchemins du culte mortuaire",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "scroll_of_urgency",
+          "name": "Parchemin d'urgence de Menkare",
+          "difficulty": 6
+        },
+        {
+          "d6": 2,
+          "id": "curse_of_the_mummy",
+          "name": "Malédiction de la momie de Horrebe",
+          "difficulty": 8
+        },
+        {
+          "d6": 3,
+          "id": "scroll_of_tomb_dust",
+          "name": "Parchemin de poussière tombale de Tawosret",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "scroll_of_quaking_horror",
+          "name": "Parchemin d'horreur tremblante de Neferre",
+          "difficulty": 7
+        },
+        {
+          "d6": 5,
+          "id": "scroll_of_the_scarab_song",
+          "name": "Parchemin du chant du scarabée de Merneptah",
+          "difficulty": 7
+        },
+        {
+          "d6": 6,
+          "id": "vengeful_dead",
+          "name": "Invocation des morts vengeurs de Djedre",
+          "difficulty": 5
+        }
+      ]
+    },
+    "norse_runes": {
+      "name": "Runes nordiques",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "howl_of_the_north",
+          "name": "Hurlement du Nord",
+          "difficulty": 9
+        },
+        {
+          "d6": 2,
+          "id": "angvars_fury",
+          "name": "Fureur d'Angvar",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "elveks_cold_spear",
+          "name": "Lance glacée d'Elvek",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "gift_of_the_fates",
+          "name": "Don des Parques",
+          "difficulty": 7
+        },
+        {
+          "d6": 5,
+          "id": "kiss_of_frost",
+          "name": "Baiser du givre",
+          "difficulty": 6
+        },
+        {
+          "d6": 6,
+          "id": "bears_might",
+          "name": "Puissance de l'ours",
+          "difficulty": 9
+        }
+      ]
+    },
+    "shadow_warrior_magic": {
+      "name": "Magie des Guerriers fantômes",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "pool_of_shadow",
+          "name": "Flaque d'ombre",
+          "difficulty": 7
+        },
+        {
+          "d6": 2,
+          "id": "the_living_shadows",
+          "name": "Les ombres vivantes",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "wings_of_night",
+          "name": "Ailes de la nuit",
+          "difficulty": 6
+        },
+        {
+          "d6": 4,
+          "id": "cloak_of_darkness",
+          "name": "Manteau de ténèbres",
+          "difficulty": 7
+        },
+        {
+          "d6": 5,
+          "id": "shadowbind",
+          "name": "Entrave d'ombre",
+          "difficulty": 9
+        },
+        {
+          "d6": 6,
+          "id": "shield_of_shadow",
+          "name": "Bouclier d'ombre",
+          "difficulty": 7
+        }
+      ]
+    },
+    "lesser_magic": {
+      "name": "Magie mineure",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "fires_of_uzhul",
+          "name": "Feux d'U'Zhul",
+          "difficulty": 7
+        },
+        {
+          "d6": 2,
+          "id": "flight_of_zimmeran",
+          "name": "Vol de Zimmeran",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "dread_of_aramar",
+          "name": "Effroi d'Aramar",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "silver_arrows_of_arha",
+          "name": "Flèches d'argent d'Arha",
+          "difficulty": 7
+        },
+        {
+          "d6": 5,
+          "id": "luck_of_shemtek",
+          "name": "Chance de Shemtek",
+          "difficulty": 6
+        },
+        {
+          "d6": 6,
+          "id": "sword_of_rezhebel",
+          "name": "Épée de Rezhebel",
+          "difficulty": 8
         }
       ]
     }

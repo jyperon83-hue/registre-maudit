@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "id": "orques_noirs",
+  "name": "Orques noirs",
+  "nameEn": "Black Orcs",
+  "grade": "1b",
+  "source": "Nemesis Crown — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/black-orcs (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "specialRules": [
+    {
+      "id": "let_the_goons",
+      "name": "Laisser les larbins bosser",
+      "effect": "Les Orques noirs ne montent jamais ; seuls les Orques normaux peuvent avoir une monture"
+    },
+    {
+      "id": "da_boss_is_dead",
+      "name": "L'Boss est mort !",
+      "effect": "Un Orque noir prend toujours la tête de la bande, et gagne « Oi ! Tenez-vous ! »"
+    },
+    {
+      "id": "animosity",
+      "name": "Animosité",
+      "effect": "Au début du tour, D6 par homme de main orque ou gobelin non engagé : sur 1, table d'animosité (1 : il attaque ou tire sur un allié ; 2-5 : insultes, ne fait rien ; 6 : doit charger l'ennemi le plus proche, mouvement en plus)"
+    }
+  ],
+  "specialSkills": {
+    "id": "black_orc_special",
+    "name": "Compétences des Orques noirs",
+    "skills": [
+      {
+        "id": "proven_warrior",
+        "name": "Guerrier éprouvé",
+        "effect": "Le Jeunot devient un Orque noir à part entière : règles, liste d'équipement et compétences des Orques noirs",
+        "restriction": "Jeunot au Sang d'Orque noir ayant 25 points d'expérience"
+      },
+      {
+        "id": "ard_ead",
+        "name": "Tête dure",
+        "effect": "Sauvegarde spéciale de 3+ contre « sonné » (2+ avec un casque), qui devient « à terre »",
+        "restriction": null
+      },
+      {
+        "id": "waaagh",
+        "name": "Waaagh !",
+        "effect": "+D3\" à la distance de charge",
+        "restriction": null
+      },
+      {
+        "id": "ere_we_go",
+        "name": "On y va !",
+        "effect": "Ignore les tests de peur en charge",
+        "restriction": null
+      },
+      {
+        "id": "da_cunnin_plan",
+        "name": "L'plan ruzé",
+        "effect": "La bande relance ses tests de déroute ratés tant que le Boss n'est pas hors de combat",
+        "restriction": "Boss seulement"
+      },
+      {
+        "id": "eadbasher",
+        "name": "Cogneur d'tête",
+        "effect": "Ses résultats « à terre » au corps à corps deviennent « sonné »",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "black_orc_boss",
+      "name": "Boss orque noir",
+      "nameEn": "Black Orc Boss",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 90,
+      "startingXp": 20,
+      "race": "orque_noir",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "black",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "black_orc_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "black_orc",
+          "name": "Orque noir",
+          "effect": "Sauvegarde d'armure naturelle de 6+, cumulable avec l'équipement"
+        },
+        {
+          "id": "oi_behave",
+          "name": "Oi ! Tenez-vous !",
+          "effect": "Un homme de main qui rate son animosité à 6\" peut recevoir une baffe de la force choisie ; s'il reste debout, il ajoute cette force à son jet d'animosité"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "black_orc",
+      "name": "Orque noir",
+      "nameEn": "Black Orc",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 60,
+      "startingXp": 8,
+      "race": "orque_noir",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "black",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "black_orc_special"
+      ],
+      "specialRules": [
+        {
+          "id": "black_orc",
+          "name": "Orque noir",
+          "effect": "Sauvegarde d'armure naturelle de 6+, cumulable avec l'équipement"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "young_un",
+      "name": "Jeunot",
+      "nameEn": "Young'un",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "orque",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "hench",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "black_orc_special"
+      ],
+      "specialRules": [
+        {
+          "id": "black_orc_blood",
+          "name": "Sang d'Orque noir",
+          "effect": "Un seul Jeunot peut être amélioré pour 10 co ; il peut alors prendre « Guerrier éprouvé »"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "black_orc_blood",
+        "min": 0
+      },
+      "notes": "Un seul Jeunot de la bande peut prendre le Sang d'Orque noir : limite non contrôlée par l'application."
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "orc_boy",
+      "name": "Boy orque",
+      "nameEn": "Orc Boy",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "orque",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "hench",
+      "specialRules": [
+        {
+          "id": "animosity",
+          "name": "Animosité",
+          "effect": "Test d'animosité au début de chaque tour (table D6 de la bande)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "orc_shoota",
+      "name": "Shoota orque",
+      "nameEn": "Orc Shoota",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "orque",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "hench",
+      "specialRules": [
+        {
+          "id": "animosity",
+          "name": "Animosité",
+          "effect": "Test d'animosité au début de chaque tour (table D6 de la bande)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "unit": "orc_boy",
+          "text": "Pas plus de Shootaz que de Boyz"
+        }
+      ]
+    },
+    {
+      "id": "orc_nutta",
+      "name": "Nutta orque",
+      "nameEn": "Orc Nutta",
+      "type": "henchman",
+      "min": 0,
+      "max": 4,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "orque",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "hench",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure",
+          "tir",
+          "poudre_noire"
+        ]
+      },
+      "specialRules": [
+        {
+          "id": "unstable",
+          "name": "Instable",
+          "effect": "Pas d'animosité"
+        },
+        {
+          "id": "crazy",
+          "name": "Cinglé",
+          "effect": "Réussit tous les tests de Cd ; ne peut jamais apprendre de compétence Académique"
+        },
+        {
+          "id": "savage",
+          "name": "Sauvage",
+          "effect": "Court ou charge au maximum vers l'ennemi visible le plus proche ; +1 A en combat (hors profil) ; ni armure ni arme de tir ; jamais Chef, son Cd ne sert pas aux tests de déroute"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "ladsGotTalentSkillLists": {
+        "exclude": [
+          "academic"
+        ]
+      },
+      "notes": "Cd 5* dans la source (réussit tous les tests de Cd)."
+    },
+    {
+      "id": "troll",
+      "name": "Troll",
+      "nameEn": "Troll",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 200,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 1,
+        "S": 5,
+        "T": 4,
+        "W": 3,
+        "I": 1,
+        "A": 3,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité"
+        },
+        {
+          "id": "regeneration",
+          "name": "Régénération",
+          "effect": "Ignore une blessure sur 4+, sauf le feu ; pas de jet de blessure grave sauf s'il a été mis hors de combat par le feu"
+        },
+        {
+          "id": "dumb_monster",
+          "name": "Monstre stupide",
+          "effect": "Ne gagne pas d'expérience ; jamais d'arme ni d'armure"
+        },
+        {
+          "id": "always_hungry",
+          "name": "Toujours affamé",
+          "effect": "Entretien de 20 co après chaque partie"
+        },
+        {
+          "id": "vomit_attack",
+          "name": "Vomi",
+          "effect": "Au lieu de ses attaques : une touche automatique de F5 sans sauvegarde d'armure"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "black": {
+      "name": "Équipement des Orques noirs",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 10,
+          "note": "Kikoup (compte comme une morgenstern)"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        }
+      ]
+    },
+    "hench": {
+      "name": "Équipement des hommes de main",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 10,
+          "note": "Kikoup (compte comme une morgenstern)"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15,
+          "restrictedTo": [
+            "orc_boy",
+            "orc_nutta"
+          ],
+          "note": "Boyz et Nuttaz seulement"
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25,
+          "restrictedTo": [
+            "orc_shoota"
+          ],
+          "note": "Shootaz seulement"
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    }
+  },
+  "purchasableOptions": {
+    "black_orc_blood": {
+      "name": "Sang d'Orque noir",
+      "pricing": "flat",
+      "items": [
+        {
+          "id": "black_orc_blood",
+          "name": "Sang d'Orque noir",
+          "cost": 10,
+          "effect": "Peut prendre la compétence « Guerrier éprouvé »"
+        }
+      ]
+    }
+  }
+}

@@ -868,6 +868,8 @@ class CreationEngine {
       if (option == null) continue;
       total += switch (list.pricing) {
         OptionPricing.firstNormalThenDouble => first ? option.cost : option.cost * 2,
+        // Amélioration à prix fixe (ex. Sang d'Orque noir, Orques noirs, Nemesis Crown).
+        OptionPricing.flat => option.cost,
       };
       first = false;
     }

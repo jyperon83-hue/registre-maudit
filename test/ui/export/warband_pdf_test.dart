@@ -90,7 +90,7 @@ void main() {
   });
 
   test('chaque bande remplie au maximum tient sur une page A4', () async {
-    expect(catalog.warbands, hasLength(15));
+    expect(catalog.warbands, hasLength(v1Warbands.length + grade1bWarbands.length));
     for (final def in catalog.warbands) {
       final sheet = WarbandSheet(state: fullWarband(def), date: day, campaignName: 'Campagne d\'hiver');
       expect(await pageCount(sheet), 1, reason: def.id);

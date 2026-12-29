@@ -34,3 +34,31 @@ class MemoryRulesSource implements RulesSource {
     files[path] = const JsonEncoder.withIndent('  ').convert(value);
   }
 }
+
+/// Les 15 listes V1 : 13 bandes Core + 1a (variantes de Mercenaires comprises).
+const v1Warbands = {
+  'mercenaires_reikland',
+  'mercenaires_middenheim',
+  'mercenaires_marienburg',
+  'culte_des_possedes',
+  'soeurs_de_sigmar',
+  'skaven_eshin',
+  'morts_vivants',
+  'chasseurs_de_sorcieres',
+  'averlanders',
+  'hommes_betes_pillards',
+  'carnaval_du_chaos',
+  'chasseurs_de_tresors_nains',
+  'kislevites',
+  'horde_orque',
+  'ostlanders',
+};
+
+/// Bandes du grade 1b saisies au lot V2-5 (SPEC §3.2).
+const grade1bWarbands = {
+  'mootlanders',
+  'amazones_lustrie',
+  'amazones_mordheim',
+  'pilleurs_de_tombes_arabes',
+  'orques_noirs',
+};

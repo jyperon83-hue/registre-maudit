@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "mootlanders",
+  "name": "Mootlanders",
+  "nameEn": "Mootlanders",
+  "grade": "1b",
+  "source": "Citadel Journal 36 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/mootlanders (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 20,
+  "specialRules": [
+    {
+      "id": "puny",
+      "name": "Chétifs",
+      "effect": "Sur la table des blessures, un 2 donne « sonné »"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "moot_elder",
+      "name": "Ancien du Moot",
+      "nameEn": "Moot Elder",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 55,
+      "startingXp": 20,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 5,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "halfling",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "master_chef",
+      "name": "Maître-queux",
+      "nameEn": "Master Chef",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 2,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "master_chef",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "inspired_cooking",
+          "name": "Cuisine inspirée",
+          "effect": "Les Halflings à 6\" ou moins relancent leurs jets pour toucher ratés au corps à corps (une fois par tour)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "halfling_thief",
+      "name": "Voleur halfling",
+      "nameEn": "Halfling Thief",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "halfling",
+      "skillLists": [
+        "shooting",
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "sneaky",
+          "name": "Furtif",
+          "effect": "-1 pour être touché au tir, cumulable"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "La source imprimée indique 0-2 dans la fiche mais « trois » dans le choix des guerriers ; le site retient 0-3."
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "halfling_warrior",
+      "name": "Guerrier halfling",
+      "nameEn": "Warrior",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "halfling",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "halfling_scout",
+      "name": "Éclaireur halfling",
+      "nameEn": "Scout",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "halfling",
+      "specialRules": [
+        {
+          "id": "keen_eyesight",
+          "name": "Vue perçante",
+          "effect": "Repère les ennemis cachés à deux fois son Initiative en pas"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "halfling": {
+      "name": "Équipement des Mootlanders",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "cooking_pot_helmet",
+          "cost": 8
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "restrictedTo": [
+            "moot_elder"
+          ],
+          "note": "Héritage de famille : Ancien du Moot seulement"
+        }
+      ]
+    },
+    "master_chef": {
+      "name": "Ustensiles du Maître-queux",
+      "items": [
+        {
+          "item": "kitchen_knife",
+          "cost": 2
+        },
+        {
+          "item": "cleaver",
+          "cost": 3
+        },
+        {
+          "item": "ladle",
+          "cost": 2
+        },
+        {
+          "item": "tenderiser",
+          "cost": 3
+        }
+      ]
+    }
+  }
+}

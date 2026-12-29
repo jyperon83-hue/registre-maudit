@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "id": "amazones_mordheim",
+  "name": "Amazones (Mordheim)",
+  "nameEn": "Amazons (Mordheim)",
+  "grade": "1b",
+  "source": "Town Cryer 23 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Maximums raciaux humains (texte de la source)."
+  ],
+  "specialRules": [
+    {
+      "id": "sacrifice",
+      "name": "Sacrifice",
+      "effect": "Captifs : règles des Possédés"
+    },
+    {
+      "id": "not_one_of_us",
+      "name": "Pas des nôtres",
+      "effect": "Aucune épée à louer ni personnage spécial, sauf amazone"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [
+    "amazon_rituals"
+  ],
+  "heroes": [
+    {
+      "id": "priestess",
+      "name": "Prêtresse",
+      "nameEn": "Priestess",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "heroines",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "spellList": "amazon_rituals",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcière",
+          "effect": "Utilise les Rituels amazones ; commence avec un rituel tiré au hasard"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "champion",
+      "name": "Championne",
+      "nameEn": "Champion",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "heroines",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "totem_warrior",
+      "name": "Guerrière totem",
+      "nameEn": "Totem Warrior",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 30,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "heroines",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "frenzy",
+          "name": "Frénésie",
+          "effect": "Sujette à la frénésie"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "amazon_warrior",
+      "name": "Guerrière amazone",
+      "nameEn": "Amazon Warrior",
+      "type": "henchman",
+      "min": 1,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "women",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "scout",
+      "name": "Éclaireuse",
+      "nameEn": "Scout",
+      "type": "henchman",
+      "min": 0,
+      "max": 3,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "scout",
+      "specialRules": [
+        {
+          "id": "stealthy",
+          "name": "Furtive",
+          "effect": "Se déploie à deux fois la distance normale et peut commencer cachée"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "heroines": {
+      "name": "Équipement des héroïnes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "claw_of_the_old_ones",
+          "cost": 30
+        },
+        {
+          "item": "sunstaff_mordheim",
+          "cost": 50
+        },
+        {
+          "item": "sun_gauntlet",
+          "cost": 40
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "amulet_of_the_moon",
+          "cost": 50
+        },
+        {
+          "item": "healing_herbs",
+          "cost": 35
+        }
+      ]
+    },
+    "women": {
+      "name": "Équipement des guerrières",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sling",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "scout": {
+      "name": "Équipement des éclaireuses",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sling",
+          "cost": 5
+        },
+        {
+          "item": "javelins",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

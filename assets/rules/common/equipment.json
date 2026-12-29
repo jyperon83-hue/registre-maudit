@@ -559,6 +559,285 @@
         "Gobelins uniquement"
       ],
       "rarityNote": "Commun si la bande compte des Gobelins. Prix au comptoir : 30 + 3D6 co (25 co dans la liste de la Horde orque)."
+    },
+    {
+      "id": "kitchen_knife",
+      "name": "Couteau de cuisine",
+      "category": "corps_a_corps",
+      "cost": 2,
+      "strength": "Utilisateur",
+      "rarity": "commun",
+      "rules": [
+        "L'ennemi blessé gagne +1 à sa sauvegarde d'armure (6+ s'il n'en a pas)"
+      ],
+      "source": "Mootlanders, Citadel Journal 36 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/mootlanders (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "cleaver",
+      "name": "Couperet",
+      "category": "corps_a_corps",
+      "cost": 3,
+      "strength": "Utilisateur",
+      "rarity": "commun",
+      "rules": [
+        "-1 à la sauvegarde d'armure"
+      ],
+      "source": "Mootlanders, Citadel Journal 36 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/mootlanders (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "ladle",
+      "name": "Louche",
+      "category": "corps_a_corps",
+      "cost": 2,
+      "strength": "Utilisateur -1",
+      "rarity": "commun",
+      "rules": [
+        "Seules les sauvegardes de bouclier ou de compétence sont permises",
+        "Sur un 6 pour toucher, l'ennemi lâche son arme"
+      ],
+      "source": "Mootlanders, Citadel Journal 36 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/mootlanders (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "tenderiser",
+      "name": "Attendrisseur",
+      "category": "corps_a_corps",
+      "cost": 3,
+      "strength": "Utilisateur",
+      "rarity": "commun",
+      "rules": [
+        "Sonne sur 2-4"
+      ],
+      "source": "Mootlanders, Citadel Journal 36 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/mootlanders (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "cooking_pot_helmet",
+      "name": "Casque-marmite",
+      "category": "armure",
+      "cost": 8,
+      "save": null,
+      "rarity": "commun",
+      "rules": [
+        "Sauvegarde spéciale de 5+ contre le résultat sonné, jamais modifiée"
+      ],
+      "source": "Mootlanders, Citadel Journal 36 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/mootlanders (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "starblade",
+      "name": "Lame-étoile",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur",
+      "warbands": [
+        "amazones_lustrie"
+      ],
+      "rarity": 7,
+      "rules": [
+        "L'ennemi gagne +1 à sa sauvegarde d'armure",
+        "Pare le premier coup réussi de chaque combat sur 4+"
+      ],
+      "source": "Amazons (Lustria), Town Cryer 15 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons-lustria ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "starsword",
+      "name": "Épée-étoile",
+      "category": "corps_a_corps",
+      "cost": 30,
+      "strength": "Utilisateur +1",
+      "warbands": [
+        "amazones_lustrie"
+      ],
+      "rarity": 10,
+      "rules": [
+        "Parade",
+        "Ignore les sauvegardes d'armure (pas les sauvegardes invulnérables ni d'esquive)"
+      ],
+      "source": "Amazons (Lustria), Town Cryer 15 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons-lustria ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "bolas",
+      "name": "Bolas",
+      "category": "tir",
+      "cost": 5,
+      "range": 16,
+      "strength": "Spéciale",
+      "warbands": [
+        "amazones_lustrie"
+      ],
+      "rarityNote": "Commun pour les Hommes-lézards et les Amazones (Lustrie) seulement.",
+      "rarity": "commun",
+      "rules": [
+        "Dangereux : sur un 1 pour toucher, le lanceur subit une touche de F3",
+        "Entrave : la cible ne peut plus bouger et subit -2 CC au corps à corps ; libérée sur 4+ en phase de ralliement",
+        "Une fois par bataille, récupéré après la bataille"
+      ],
+      "source": "Amazons (Lustria), Town Cryer 15 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons-lustria ; https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "sunstaff",
+      "name": "Bâton solaire",
+      "category": "corps_a_corps",
+      "cost": 35,
+      "range": 12,
+      "strength": "Utilisateur",
+      "warbands": [
+        "amazones_lustrie"
+      ],
+      "rarity": 10,
+      "rules": [
+        "Rayon solaire en phase de tir : 12\", F4, ignore les sauvegardes d'armure et le malus de longue portée"
+      ],
+      "source": "Amazons (Lustria), Town Cryer 15 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons-lustria ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "enchanted_skins",
+      "name": "Peaux enchantées",
+      "category": "armure",
+      "cost": 20,
+      "save": null,
+      "warbands": [
+        "amazones_lustrie"
+      ],
+      "rarity": 6,
+      "rules": [
+        "Sauvegarde spéciale de 6+ contre toute blessure",
+        "Non affecté par la magie ennemie sur 5+"
+      ],
+      "source": "Amazons (Lustria), Town Cryer 15 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons-lustria ; https://mordheimer.pages.dev/docs/weapons-armour/armour (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "amulet_of_the_moon",
+      "name": "Amulette de la Lune",
+      "category": "divers",
+      "cost": 50,
+      "warbands": [
+        "amazones_lustrie",
+        "amazones_mordheim"
+      ],
+      "rarityNote": "Rare 12 pour les autres Amazones, Rare 11 pour les Amazones (Lustrie).",
+      "rarity": 12,
+      "rules": [
+        "-1 pour toucher au tir contre le porteur",
+        "Sauvegarde spéciale de 5+ contre les tirs"
+      ],
+      "source": "Amazons (Lustria), Town Cryer 15 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons-lustria ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "conch_shell_horn",
+      "name": "Conque",
+      "category": "divers",
+      "cost": 25,
+      "warbands": [
+        "amazones_lustrie"
+      ],
+      "rarityNote": "Guerrières piranhas seulement.",
+      "rarity": 8,
+      "rules": [
+        "En début de partie, relance le jet de déploiement ou de premier tour (une seule relance)"
+      ],
+      "source": "Amazons (Lustria), Town Cryer 15 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons-lustria ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "healing_herbs",
+      "name": "Herbes de soin",
+      "category": "divers",
+      "cost": 20,
+      "rarityNote": "Commun pour les Amazones (Lustrie). Prix au comptoir : 20 + 2D6 co.",
+      "rarity": 8,
+      "rules": [
+        "Un Héros non engagé les utilise au début de sa phase de ralliement : récupère toutes ses blessures perdues"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "javelins",
+      "name": "Javelots",
+      "category": "tir",
+      "cost": 5,
+      "range": 8,
+      "strength": "Utilisateur",
+      "rarityNote": "Commun pour les Hommes-lézards, les Amazones (Mordheim), les Explorateurs nordiques et les Gladiateurs seulement.",
+      "rarity": "commun",
+      "rules": [
+        "Arme de jet : ni malus de portée ni de mouvement"
+      ],
+      "source": "Town Cryer 23 ; https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "claw_of_the_old_ones",
+      "name": "Griffe des Anciens",
+      "category": "corps_a_corps",
+      "cost": 30,
+      "strength": "Utilisateur +1",
+      "warbands": [
+        "amazones_mordheim"
+      ],
+      "rarity": 12,
+      "rules": [
+        "Aucune sauvegarde d'armure",
+        "Parade"
+      ],
+      "source": "Amazons (Mordheim), Town Cryer 23 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "sun_gauntlet",
+      "name": "Gantelet solaire",
+      "category": "tir",
+      "cost": 40,
+      "range": 12,
+      "strength": "4",
+      "warbands": [
+        "amazones_mordheim"
+      ],
+      "rarity": 12,
+      "rules": [
+        "Précis : pas de malus de longue portée",
+        "Aucune sauvegarde d'armure",
+        "Au corps à corps, avec une autre arme : attaque supplémentaire de F4 sans sauvegarde, à chaque tour"
+      ],
+      "source": "Amazons (Mordheim), Town Cryer 23 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons ; https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "sunstaff_mordheim",
+      "name": "Bâton solaire (Mordheim)",
+      "category": "tir",
+      "cost": 50,
+      "range": 24,
+      "strength": "4",
+      "warbands": [
+        "amazones_mordheim"
+      ],
+      "rarity": 12,
+      "rules": [
+        "Précis : pas de malus de longue portée",
+        "Aucune sauvegarde d'armure"
+      ],
+      "source": "Amazons (Mordheim), Town Cryer 23 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons ; https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "tufenk",
+      "name": "Tufenk",
+      "category": "tir",
+      "cost": 15,
+      "range": 8,
+      "strength": "2",
+      "rarity": 10,
+      "rules": [
+        "Feu : sur 4+ après une touche, la cible prend feu (touche de F4 à chaque ralliement sauf sur 4+)",
+        "Préparation : ne tire qu'un tour sur deux"
+      ],
+      "source": "Town Cryer 17 ; https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "katar",
+      "name": "Katar",
+      "category": "corps_a_corps",
+      "cost": 5,
+      "strength": "Utilisateur",
+      "rarity": 4,
+      "rules": [
+        "-1 à la sauvegarde d'armure de la cible"
+      ],
+      "source": "Town Cryer 18 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
     }
   ],
   "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026)."

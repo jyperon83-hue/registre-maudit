@@ -217,6 +217,11 @@
       {
         "warband": "carnaval_du_chaos",
         "text": "Le nouveau chef peut apprendre la magie au lieu de lancer sur la table de progression la première fois qu'il y a droit."
+      },
+      {
+        "warband": "orques_noirs",
+        "successor": "black_orc",
+        "text": "Un Orque noir prend toujours la tête de la bande avant tout autre type, quelle que soit l'expérience ; il gagne « Oi ! Tenez-vous ! »."
       }
     ]
   },
@@ -418,6 +423,94 @@
       "I": 6,
       "A": 4,
       "Ld": 9
+    },
+    "skaven_pestilens": {
+      "name": "Skaven (Clan Pestilens)",
+      "M": 5,
+      "WS": 6,
+      "BS": 6,
+      "S": 4,
+      "T": 5,
+      "W": 3,
+      "I": 7,
+      "A": 4,
+      "Ld": 7
+    },
+    "saurus": {
+      "name": "Saurus",
+      "M": 4,
+      "WS": 6,
+      "BS": 0,
+      "S": 5,
+      "T": 5,
+      "W": 3,
+      "I": 4,
+      "A": 4,
+      "Ld": 10
+    },
+    "skink": {
+      "name": "Skink",
+      "M": 6,
+      "WS": 5,
+      "BS": 6,
+      "S": 4,
+      "T": 3,
+      "W": 3,
+      "I": 7,
+      "A": 4,
+      "Ld": 8
+    },
+    "orque_noir": {
+      "name": "Orque noir",
+      "M": 4,
+      "WS": 7,
+      "BS": 6,
+      "S": 5,
+      "T": 6,
+      "W": 3,
+      "I": 5,
+      "A": 4,
+      "Ld": 9
+    },
+    "garou_nordique": {
+      "name": "Garou (Norse)",
+      "M": 8,
+      "WS": 6,
+      "BS": 0,
+      "S": 6,
+      "T": 5,
+      "W": 4,
+      "I": 7,
+      "A": 4,
+      "Ld": 9
+    },
+    "roi_des_tombes": {
+      "name": "Roi des tombes",
+      "M": 4,
+      "WS": 6,
+      "BS": 6,
+      "S": 5,
+      "T": 5,
+      "W": 5,
+      "I": 5,
+      "A": 4,
+      "Ld": 9
+    },
+    "pretre_liche": {
+      "name": "Prêtre liche et acolyte",
+      "M": 4,
+      "WS": 6,
+      "BS": 6,
+      "S": 4,
+      "T": 4,
+      "W": 3,
+      "I": 6,
+      "A": 4,
+      "Ld": 9
     }
+  },
+  "racialMaximumsNote": "Maximums raciaux : https://mordheimer.pages.dev/docs/campaigns/experience (consulté le 29 décembre 2026). Saurus : la source indique « 4+1 » en Attaques ; 4 est retenu.",
+  "racesWithoutMaximums": {
+    "animal": "Animal ou créature sans maximums publiés"
   }
 }
