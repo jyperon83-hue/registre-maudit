@@ -11,6 +11,7 @@
 import '../models/rules/equipment.dart';
 import '../models/rules/rules_catalog.dart';
 import '../models/rules/warband_def.dart';
+import '../models/warband/advance.dart';
 import '../models/warband/warband_state.dart';
 import 'creation_actions.dart';
 import 'rule_violation.dart';
@@ -84,8 +85,8 @@ class CreationEngine {
     if (candidate is Rejected) return candidate;
     final next = (candidate as Accepted).state;
 
-    final before = _limitViolations(def, state).map((v) => v.key).toSet();
-    final introduced = _limitViolations(def, next)
+    final before = limitViolations(state).map((v) => v.key).toSet();
+    final introduced = limitViolations(next)
         .where((v) => !before.contains(v.key))
         // Retirer quelque chose reste toujours possible, même si une
         // contrainte de la bande est alors enfreinte (ex. renvoyer le
@@ -140,10 +141,33 @@ class CreationEngine {
         // Un homme de main promu Héros (« Le gars a du talent ») n'est plus un
         // groupe : il est rangé parmi les Héros.
         if (state.isHero(w.id)) return _wrongKind(def.warrior(w.typeId)!, expectedHero: false);
+        // Les membres retirés restent achetés : on ne peut rendre que l'or
+        // des membres encore actifs.
+        if (size < w.retiredCount) {
+          return Rejected([
+            RuleViolation(
+              ViolationCode.warriorRetired,
+              '${_label(w, def.warrior(w.typeId)!)} : ${w.retiredCount} membre(s) retiré(s), leur or ne peut pas être rendu.',
+              subject: w.id,
+            ),
+          ]);
+        }
         return Accepted(_replace(state, w.copyWith(size: size)));
 
       case RemoveWarrior(:final warriorId):
-        if (state.warrior(warriorId) == null) return _unknownWarrior(warriorId);
+        final w = state.warrior(warriorId);
+        if (w == null) return _unknownWarrior(warriorId);
+        // L'or des figurines mortes ou renvoyées est perdu (SPEC §2.5).
+        if (w.retiredCount > 0) {
+          return Rejected([
+            RuleViolation(
+              ViolationCode.warriorRetired,
+              '${_label(w, def.warrior(w.typeId)!)} a des figurines retirées de la bande : son recrutement ne peut '
+              'plus être annulé. Réintégrez-les d\'abord s\'il s\'agit d\'une erreur.',
+              subject: w.id,
+            ),
+          ]);
+        }
         return Accepted(
           state.copyWith(
             heroes: state.heroes.where((w) => w.id != warriorId).toList(),
@@ -151,14 +175,33 @@ class CreationEngine {
           ),
         );
 
+      case ReinstateWarrior(:final warriorId):
+        final w = state.warrior(warriorId);
+        if (w == null) return _unknownWarrior(warriorId);
+        final last = w.advances.lastIndexWhere((a) => a is Retirement);
+        if (last < 0) {
+          return Rejected([
+            RuleViolation(
+              ViolationCode.notRetired,
+              '${_label(w, def.warrior(w.typeId)!)} n\'a aucune figurine retirée.',
+              subject: w.id,
+            ),
+          ]);
+        }
+        return Accepted(_replace(state, w.copyWith(advances: [...w.advances]..removeAt(last))));
+
       case AddEquipment(:final warriorId, :final item):
         final w = state.warrior(warriorId);
         if (w == null) return _unknownWarrior(warriorId);
+        if (_retired(def, w) case final r?) return r;
         return Accepted(_replace(state, w.copyWith(equipment: [...w.equipment, item])));
 
       case RemoveEquipment(:final warriorId, :final index):
         final w = state.warrior(warriorId);
         if (w == null) return _unknownWarrior(warriorId);
+        // L'équipement d'un guerrier retiré est perdu avec lui : le retirer
+        // rendrait son or.
+        if (_retired(def, w) case final r?) return r;
         if (index < 0 || index >= w.equipment.length) {
           return Rejected([
             RuleViolation(ViolationCode.noSuchItem, 'Objet introuvable dans l\'équipement.', subject: w.id),
@@ -169,11 +212,13 @@ class CreationEngine {
       case AddOption(:final warriorId, :final optionId):
         final w = state.warrior(warriorId);
         if (w == null) return _unknownWarrior(warriorId);
+        if (_retired(def, w) case final r?) return r;
         return Accepted(_replace(state, w.copyWith(options: [...w.options, optionId])));
 
       case RemoveOption(:final warriorId, :final optionId):
         final w = state.warrior(warriorId);
         if (w == null) return _unknownWarrior(warriorId);
+        if (_retired(def, w) case final r?) return r;
         return Accepted(_replace(state, w.copyWith(options: w.options.where((o) => o != optionId).toList())));
     }
   }
@@ -186,12 +231,23 @@ class CreationEngine {
   /// chacune. Liste vide : la bande est jouable.
   List<RuleViolation> validate(WarbandState state) {
     final def = _def(state);
-    final out = _limitViolations(def, state);
+    final out = limitViolations(state);
 
     // Livre de règles : une bande a exactement un chef.
     final leader = def.heroes.firstWhere((h) => h.isLeader);
-    if (!state.heroes.any((h) => h.typeId == leader.id)) {
-      out.add(RuleViolation(ViolationCode.missingLeader, 'La bande doit avoir un chef : ${leader.name}.'));
+    if (!state.activeHeroes.any((h) => h.typeId == leader.id)) {
+      if (state.heroes.any((h) => h.typeId == leader.id)) {
+        // Chef mort ou renvoyé : la succession n'est pas gérée par
+        // l'application (hors périmètre V1, SPEC §2.5).
+        out.add(
+          RuleViolation(
+            ViolationCode.leaderRetired,
+            'Le chef de la bande (${leader.name}) est retiré : la bande n\'a plus de chef.',
+          ),
+        );
+      } else {
+        out.add(RuleViolation(ViolationCode.missingLeader, 'La bande doit avoir un chef : ${leader.name}.'));
+      }
     }
 
     // Livre de règles : 3 figurines au minimum.
@@ -220,7 +276,7 @@ class CreationEngine {
     }
 
     // Options obligatoires (ex. un Mutant a au moins une mutation).
-    for (final w in state.allWarriors) {
+    for (final w in state.activeWarriors) {
       final type = def.warrior(w.typeId)!;
       final opts = type.options;
       if (opts != null && w.options.length < opts.min) {
@@ -237,17 +293,17 @@ class CreationEngine {
   }
 
   /// Règles qu'une action ne doit jamais faire enfreindre : limites,
-  /// contraintes, budget et équipement.
-  List<RuleViolation> _limitViolations(WarbandDef def, WarbandState state) {
+  /// contraintes, budget et équipement. Les figurines retirées (mortes ou
+  /// renvoyées) ne comptent dans aucune limite ; leur coût reste dépensé.
+  List<RuleViolation> limitViolations(WarbandState state) {
+    final def = _def(state);
     final out = <RuleViolation>[];
 
     // Livre de règles : 6 Héros au maximum, chef compris.
-    if (state.heroes.length > maxHeroes) {
+    final heroes = state.activeHeroes.length;
+    if (heroes > maxHeroes) {
       out.add(
-        RuleViolation(
-          ViolationCode.tooManyHeroes,
-          '$maxHeroes Héros au maximum, chef compris (actuellement ${state.heroes.length}).',
-        ),
+        RuleViolation(ViolationCode.tooManyHeroes, '$maxHeroes Héros au maximum, chef compris (actuellement $heroes).'),
       );
     }
 
@@ -278,16 +334,18 @@ class CreationEngine {
       }
     }
 
-    for (final w in state.henchmen) {
+    for (final w in state.henchmen.where((w) => !w.isRetired)) {
       final type = def.warrior(w.typeId)!;
-      // Livre de règles : groupes de 1 à 5 (bornes propres à chaque type).
+      // Livre de règles : groupes de 1 à 5 (bornes propres à chaque type),
+      // membres actifs seulement.
       final gMax = type.groupMax;
-      if (w.size < type.groupMin || (gMax != null && w.size > gMax)) {
+      final size = w.activeSize;
+      if (size < type.groupMin || (gMax != null && size > gMax)) {
         final range = gMax == null ? 'au moins ${type.groupMin}' : 'de ${type.groupMin} à $gMax';
         out.add(
           RuleViolation(
             ViolationCode.groupSize,
-            '${_label(w, type)} : un groupe compte $range figurine(s) (demandé : ${w.size}).',
+            '${_label(w, type)} : un groupe compte $range figurine(s) (demandé : $size).',
             subject: w.id,
           ),
         );
@@ -296,7 +354,8 @@ class CreationEngine {
 
     out.addAll(_constraintViolations(def, state));
 
-    for (final w in state.allWarriors) {
+    // L'équipement d'un guerrier retiré ne compte plus.
+    for (final w in state.activeWarriors) {
       out.addAll(_equipmentViolations(def, w));
       out.addAll(_optionViolations(def, w));
     }
@@ -507,7 +566,8 @@ class CreationEngine {
     return total;
   }
 
-  /// Coût d'un Héros, ou d'un groupe entier (coût d'une figurine × taille).
+  /// Coût d'un Héros, ou d'un groupe entier (coût d'une figurine × taille),
+  /// figurines retirées comprises : leur or reste dépensé (SPEC §2.5).
   int warriorCost(WarbandState state, WarriorState w) => modelCost(_def(state), w) * w.size;
 
   /// Total dépensé pour la bande.
@@ -516,22 +576,24 @@ class CreationEngine {
   /// Or restant : l'or non dépensé est versé au trésor (Livre de règles).
   int treasury(WarbandState state) => state.startingGold - totalCost(state);
 
-  /// Nombre de figurines (Héros + membres des groupes).
-  int modelCount(WarbandState state) => state.heroes.length + state.henchmen.fold(0, (sum, g) => sum + g.size);
+  /// Nombre de figurines actives (Héros + membres des groupes), sans les
+  /// morts ni les renvoyés.
+  int modelCount(WarbandState state) => state.allWarriors.fold(0, (sum, w) => sum + w.activeSize);
 
   /// Effectif maximum, augmenté par `maxWarriorsModifiers` (ex. +2 avec un
   /// Char de la peste).
   int maxWarriors(WarbandState state) {
     final def = _def(state);
     return def.maxWarriorsModifiers.fold(def.maxWarriors, (max, m) {
-      final has = state.allWarriors.any((w) => w.typeId == m.ifHas);
+      final has = state.activeWarriors.any((w) => w.typeId == m.ifHas);
       return has ? max + m.add : max;
     });
   }
 
   /// Valeur de bande (F12, Livre de règles) : 5 points par guerrier, 20 par
-  /// grande créature, plus le total des XP. Chaque membre d'un groupe compte,
-  /// avec l'expérience du groupe.
+  /// grande créature, plus le total des XP. Chaque membre actif d'un groupe
+  /// compte, avec l'expérience du groupe ; les morts et les renvoyés ne
+  /// comptent plus.
   int rating(WarbandState state) {
     final def = _def(state);
     final r = rules.progression.warbandRating;
@@ -539,7 +601,7 @@ class CreationEngine {
       final type = def.warrior(w.typeId)!;
       final perModel =
           (type.largeCreature ? r.pointsPerLargeCreature : r.pointsPerWarrior) + (r.plusTotalXp ? w.totalXp : 0);
-      return sum + perModel * w.size;
+      return sum + perModel * w.activeSize;
     });
   }
 
@@ -552,12 +614,24 @@ class CreationEngine {
 
   /// Nombre de figurines du type. Un homme de main promu Héros (« Le gars a
   /// du talent ») reste une figurine de son type : la promotion ne change
-  /// donc aucune limite par type.
+  /// donc aucune limite par type. Seules les figurines actives comptent.
   int _typeCount(WarbandState state, WarriorDef type) =>
-      state.allWarriors.where((w) => w.typeId == type.id).fold(0, (s, w) => s + w.size);
+      state.allWarriors.where((w) => w.typeId == type.id).fold(0, (s, w) => s + w.activeSize);
 
   int _raceCount(WarbandDef def, WarbandState state, List<String> races) =>
-      state.allWarriors.where((w) => races.contains(def.warrior(w.typeId)!.race)).fold(0, (s, w) => s + w.size);
+      state.allWarriors.where((w) => races.contains(def.warrior(w.typeId)!.race)).fold(0, (s, w) => s + w.activeSize);
+
+  /// Refus pour un guerrier entièrement retiré : son équipement et ses options
+  /// ne se modifient plus.
+  static Rejected? _retired(WarbandDef def, WarriorState w) => w.isRetired
+      ? Rejected([
+          RuleViolation(
+            ViolationCode.warriorRetired,
+            '${_label(w, def.warrior(w.typeId)!)} est retiré de la bande.',
+            subject: w.id,
+          ),
+        ])
+      : null;
 
   static String _label(WarriorState w, WarriorDef type) => w.name.isEmpty ? type.name : '${w.name} (${type.name})';
 

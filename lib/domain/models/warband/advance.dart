@@ -41,5 +41,25 @@ sealed class Advance with _$Advance {
   const factory Advance.promotion({required DateTime date, String? gameId, required List<String> skillLists}) =
       Promotion;
 
+  /// Retrait de la bande (F07, SPEC §2.5) : [count] figurines mortes ou
+  /// renvoyées (1 pour un Héros). L'or dépensé pour elles n'est pas rendu.
+  /// Les blessures graves restent hors périmètre : le joueur lance ses dés et
+  /// ne saisit ici que le résultat « retiré ».
+  const factory Advance.retirement({
+    required DateTime date,
+    String? gameId,
+    @Default(1) int count,
+    required RetirementReason reason,
+  }) = Retirement;
+
   factory Advance.fromJson(Map<String, Object?> json) => _$AdvanceFromJson(json);
+}
+
+/// Motif d'un retrait de la bande (SPEC §2.5).
+enum RetirementReason {
+  dead('Mort'),
+  dismissed('Renvoyé');
+
+  const RetirementReason(this.label);
+  final String label;
 }

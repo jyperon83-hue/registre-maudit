@@ -29,8 +29,9 @@ final class SetGroupSize extends CreationAction {
   final int size;
 }
 
-/// Renvoyer un guerrier ou un groupe pendant la création : son coût est
-/// rendu au trésor.
+/// Annuler le recrutement d'un guerrier ou d'un groupe : son coût est rendu au
+/// trésor. Refusé s'il a déjà des figurines retirées (mortes ou renvoyées) :
+/// leur or est perdu.
 final class RemoveWarrior extends CreationAction {
   const RemoveWarrior(this.warriorId);
   final String warriorId;
@@ -61,4 +62,13 @@ final class RemoveOption extends CreationAction {
   const RemoveOption({required this.warriorId, required this.optionId});
   final String warriorId;
   final String optionId;
+}
+
+/// Réintégrer dans la bande la dernière figurine retirée (correction d'une
+/// saisie, F07) : l'entrée de retrait la plus récente du journal est effacée.
+/// Refusé si la bande dépasse alors une limite (ex. un autre Héros a pris sa
+/// place).
+final class ReinstateWarrior extends CreationAction {
+  const ReinstateWarrior(this.warriorId);
+  final String warriorId;
 }

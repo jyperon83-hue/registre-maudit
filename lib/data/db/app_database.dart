@@ -156,7 +156,9 @@ class WarriorOptions extends Table {
 /// - `stat` : [stat] (clé JSON, ex. `A`) et [gain] ;
 /// - `skill` : [refId] (compétence) et [lists] (sa liste) ;
 /// - `spell` : [refId] (sort) ;
-/// - `promotion` : [lists] (listes choisies, séparées par des virgules).
+/// - `promotion` : [lists] (listes choisies, séparées par des virgules) ;
+/// - `retirement` : [gain] (nombre de figurines retirées) et [refId] (motif :
+///   `dead` ou `dismissed`). Ajout sans changement de schéma.
 @DataClassName('AdvanceRow')
 class Advances extends Table {
   TextColumn get warriorId => text().references(Warriors, #id, onDelete: KeyAction.cascade)();

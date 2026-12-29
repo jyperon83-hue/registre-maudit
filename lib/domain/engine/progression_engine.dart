@@ -46,8 +46,41 @@ class ProgressionEngine {
       AddSkill() => _addSkill(def, state, action),
       AddSpell() => _addSpell(def, state, action),
       PromoteHenchman() => _promote(def, state, action),
+      RetireWarrior() => _retire(def, state, action),
     };
   }
+
+  // ---------------------------------------------------------------------------
+  // F07 : statut (SPEC §2.5, mort ou renvoyé)
+  // ---------------------------------------------------------------------------
+
+  EngineResult _retire(WarbandDef def, WarbandState state, RetireWarrior action) {
+    final w = state.warrior(action.warriorId);
+    if (w == null) return _unknownWarrior(action.warriorId);
+    final type = def.warrior(w.typeId)!;
+    if (w.isRetired) return Rejected([_error(ViolationCode.warriorRetired, w, type, 'est déjà retiré de la bande.')]);
+    if (action.count < 1 || action.count > w.activeSize || (state.isHero(w.id) && action.count != 1)) {
+      return Rejected([
+        _error(
+          ViolationCode.invalidRetirement,
+          w,
+          type,
+          'on ne peut retirer que 1 à ${w.activeSize} figurine(s) (demandé : ${action.count}).',
+        ),
+      ]);
+    }
+    final entry = Advance.retirement(
+      date: action.date,
+      gameId: action.gameId,
+      count: action.count,
+      reason: action.reason,
+    );
+    return Accepted(_append(state, w.id, entry));
+  }
+
+  /// Refus d'une saisie de progression pour un guerrier retiré.
+  static Rejected? _retired(WarriorState w, WarriorDef type) =>
+      w.isRetired ? Rejected([_error(ViolationCode.warriorRetired, w, type, 'est retiré de la bande.')]) : null;
 
   // ---------------------------------------------------------------------------
   // F08 : expérience
@@ -61,7 +94,9 @@ class ProgressionEngine {
       final w = state.warrior(id);
       if (w == null) return _unknownWarrior(id);
       final type = def.warrior(w.typeId)!;
-      if (xp < 0) {
+      if (w.isRetired) {
+        errors.add(_error(ViolationCode.warriorRetired, w, type, 'est retiré de la bande.'));
+      } else if (xp < 0) {
         errors.add(_error(ViolationCode.invalidValue, w, type, 'les XP gagnés ne peuvent pas être négatifs.'));
       } else if (!type.gainsXp) {
         // Données de bande (`gainsXp: false`) : animaux, créatures…
@@ -85,6 +120,7 @@ class ProgressionEngine {
     final w = state.warrior(action.warriorId);
     if (w == null) return _unknownWarrior(action.warriorId);
     final type = def.warrior(w.typeId)!;
+    if (_retired(w, type) case final r?) return r;
     if (action.value <= 0) {
       return Rejected([_error(ViolationCode.invalidValue, w, type, 'un gain de caractéristique est d\'au moins +1.')]);
     }
@@ -169,6 +205,7 @@ class ProgressionEngine {
     final w = state.warrior(action.warriorId);
     if (w == null) return _unknownWarrior(action.warriorId);
     final type = def.warrior(w.typeId)!;
+    if (_retired(w, type) case final r?) return r;
     if (!state.isHero(w.id)) {
       return Rejected([_error(ViolationCode.notAHero, w, type, 'seuls les Héros apprennent des compétences.')]);
     }
@@ -219,6 +256,7 @@ class ProgressionEngine {
     final w = state.warrior(action.warriorId);
     if (w == null) return _unknownWarrior(action.warriorId);
     final type = def.warrior(w.typeId)!;
+    if (_retired(w, type) case final r?) return r;
     final list = spellList(state, w);
     if (list == null) {
       return Rejected([_error(ViolationCode.noSpells, w, type, 'ne lance ni sort ni prière.')]);
@@ -259,8 +297,10 @@ class ProgressionEngine {
     if (state.isHero(group.id)) return '${type.name} est déjà un Héros.';
     // Données de bande : `canBecomeHero`.
     if (!type.canBecomeHero || !type.gainsXp) return '${type.name} ne peut pas devenir un Héros.';
-    // Livre de règles : 6 Héros au maximum ; le joueur relance son jet.
-    if (state.heroes.length >= maxHeroes) return 'La bande compte déjà $maxHeroes Héros.';
+    if (group.isRetired) return 'Le groupe n\'a plus de membre dans la bande.';
+    // Livre de règles : 6 Héros au maximum ; le joueur relance son jet. Les
+    // Héros morts ou renvoyés ne comptent plus.
+    if (state.activeHeroes.length >= maxHeroes) return 'La bande compte déjà $maxHeroes Héros.';
     return null;
   }
 
@@ -298,13 +338,15 @@ class ProgressionEngine {
     }
 
     // Le nouveau Héros garde l'équipement, l'expérience et l'historique du
-    // groupe ; le groupe perd un membre (et disparaît s'il était seul).
+    // groupe, sauf les retraits de ses autres membres ; le groupe perd un
+    // membre (et disparaît s'il était seul). Les membres retirés restent dans
+    // le groupe, avec leur coût.
     final hero = group.copyWith(
       id: action.newId,
       name: action.name,
       size: 1,
       advances: [
-        ...group.advances,
+        ...group.advances.where((a) => a is! Retirement),
         Advance.promotion(date: action.date, gameId: action.gameId, skillLists: chosen),
       ],
     );

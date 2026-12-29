@@ -72,7 +72,9 @@ class BackupFile {
   static const formatId = 'feuille-de-bande/sauvegarde';
 
   /// Version du format. Un fichier d'une version plus récente est refusé.
-  static const version = 1;
+  /// Version 2 : entrées de retrait (`retirement`) dans le journal ; un
+  /// fichier de version 1 se lit sans changement.
+  static const version = 2;
 
   final BackupKind kind;
   final DateTime exportedAt;
@@ -274,6 +276,7 @@ class BackupFile {
       SkillGain() => a.copyWith(gameId: idOrNull(a.gameId)),
       SpellGain() => a.copyWith(gameId: idOrNull(a.gameId)),
       Promotion() => a.copyWith(gameId: idOrNull(a.gameId)),
+      Retirement() => a.copyWith(gameId: idOrNull(a.gameId)),
     };
     WarriorState warrior(WarriorState w) =>
         w.copyWith(id: id(w.id), advances: [for (final a in w.advances) advance(a)]);

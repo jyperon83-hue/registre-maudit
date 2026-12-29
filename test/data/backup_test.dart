@@ -103,13 +103,23 @@ void main() {
       );
       expect(result.violations, isEmpty);
       final game = (await phone.campaign(campaignId)).games.last;
-      for (final w in engaged) {
+      // Le chef de « c » meurt à la partie 3 : il ne gagne plus d'XP ensuite.
+      for (final w in engaged.where((w) => !(w == 'c' && n == 4))) {
         expect(
           await editor(w).progress(RecordExperience(gains: {'$w-chef': n}, date: game.date, gameId: game.id), 'XP'),
           isEmpty,
         );
       }
       await editor('b').progress(AddStatGain(warriorId: 'b-chef', stat: Stat.a, date: game.date, gameId: game.id), 'A');
+      if (n == 3) {
+        final death = RetireWarrior(
+          warriorId: 'c-chef',
+          reason: RetirementReason.dead,
+          date: game.date,
+          gameId: game.id,
+        );
+        expect(await editor('c').progress(death, 'Mort'), isEmpty);
+      }
       if (n < 4) expect(await actions.closeGame(game), isEmpty);
       if (n == 1) expect(await actions.withdraw(await phone.campaign(campaignId), 'e'), isEmpty);
     }
@@ -158,6 +168,9 @@ void main() {
       expect(t.campaignId, w.campaignId);
     }
     expect(theirs.singleWhere((w) => w.id == 'e').campaignId, isNull);
+    // Le retrait du chef de « c » est conservé, rattaché à la partie 3.
+    final death = theirs.singleWhere((w) => w.id == 'c').state.warrior('c-chef')!.advances.whereType<Retirement>();
+    expect(death.single.gameId, after.games[2].id);
     // La partie en cours continue sur l'autre téléphone : les saisies de la
     // bande y sont rattachées.
     expect(other.container.read(campaignEngineProvider).openGameFor('a', after.games)?.number, 4);
@@ -170,6 +183,19 @@ void main() {
     expect(json['version'], BackupFile.version);
     expect(json['kind'], 'campaign');
     expect(utf8.decode(file.bytes), contains('Bande « a »'));
+  });
+
+  test('un fichier de version 1 (sans retrait) reste lisible', () async {
+    await phone.export.exportWarband('a');
+    final json = jsonDecode(utf8.decode(phone.files.shared.single.bytes)) as Map<String, Object?>;
+    json['version'] = 1;
+    final other = Phone();
+    addTearDown(other.dispose);
+    await other.container.read(rulesCatalogProvider.future);
+    other.files.toPick = Uint8List.fromList(utf8.encode(jsonEncode(json)));
+    final preview = (await other.export.pickImport())!;
+    await other.export.import(preview);
+    expect((await other.warband('a'))!.state, (await phone.warband('a'))!.state);
   });
 
   test('import sur le même téléphone : copie à part, original intact', () async {

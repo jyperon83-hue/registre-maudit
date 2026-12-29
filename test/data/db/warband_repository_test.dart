@@ -73,7 +73,14 @@ void main() {
           advances: [
             Advance.stat(date: day, stat: Stat.ld, value: 1),
             Advance.promotion(date: day, skillLists: const ['combat', 'strength']),
+            Advance.retirement(date: day, gameId: 'g2', reason: RetirementReason.dead),
           ],
+        ),
+        WarriorState(
+          id: 'groupe',
+          typeId: 'clansman',
+          size: 4,
+          advances: [Advance.retirement(date: day, count: 2, reason: RetirementReason.dismissed)],
         ),
       ],
     );

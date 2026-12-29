@@ -50,6 +50,12 @@ enum ViolationCode {
   promotionNotAllowed,
   invalidSkillListChoice,
 
+  // Statut des guerriers (F07, SPEC §2.5 : mort ou renvoyé).
+  warriorRetired,
+  invalidRetirement,
+  notRetired,
+  leaderRetired,
+
   // Campagnes (F14 à F16).
   campaignFinished,
   gameInProgress,

@@ -309,4 +309,148 @@ void main() {
     final json = jsonDecode(jsonEncode(s.toJson())) as Map<String, Object?>;
     expect(WarbandState.fromJson(json), s);
   });
+
+  group('statut : mort ou renvoyé (F07, SPEC §2.5)', () {
+    RetireWarrior retire(String id, {int count = 1, RetirementReason reason = RetirementReason.dead}) =>
+        RetireWarrior(warriorId: id, count: count, reason: reason, date: day, gameId: 'partie');
+
+    WarbandState apply(WarbandState s, CreationAction action) {
+      final result = creation.apply(s, action);
+      if (result is Rejected) fail('Action refusée : ${result.violations}');
+      return (result as Accepted).state;
+    }
+
+    List<ViolationCode> applyRefused(WarbandState s, CreationAction action) {
+      final result = creation.apply(s, action);
+      if (result is Accepted) fail('Action acceptée à tort');
+      return (result as Rejected).violations.map((v) => v.code).toList();
+    }
+
+    test('un Héros mort sort de l\'effectif et de la valeur de bande ; son or reste dépensé', () {
+      final s = skaven();
+      final after = ok(s, retire('noir'));
+      final noir = after.warrior('noir')!;
+      expect(noir.isRetired, isTrue);
+      expect(noir.advances.last, Retirement(date: day, gameId: 'partie', reason: RetirementReason.dead));
+      expect(creation.treasury(after), creation.treasury(s));
+      expect(creation.modelCount(after), creation.modelCount(s) - 1);
+      // Vermineux noir : 5 points + 8 XP de départ.
+      expect(creation.rating(after), creation.rating(s) - 13);
+      expect(after.activeHeroes.map((w) => w.id), ['chef', 'sorcier']);
+      expect(after.totalXp, s.totalXp - 8);
+    });
+
+    test('un groupe perd des membres sans rendre d\'or ; le groupe entier peut être retiré', () {
+      final s = skaven();
+      var after = ok(s, retire('v', count: 2, reason: RetirementReason.dismissed));
+      final v = after.warrior('v')!;
+      expect((v.size, v.retiredCount, v.activeSize, v.isRetired), (3, 2, 1, false));
+      expect(creation.treasury(after), creation.treasury(s));
+      expect(creation.modelCount(after), creation.modelCount(s) - 2);
+      expect(creation.rating(after), creation.rating(s) - 10);
+      // Plus de membres que ceux encore actifs : refusé.
+      expect(refused(after, retire('v', count: 2)), [ViolationCode.invalidRetirement]);
+      after = ok(after, retire('v'));
+      expect(after.warrior('v')!.isRetired, isTrue);
+      expect(refused(after, retire('v')), [ViolationCode.warriorRetired]);
+    });
+
+    test('refus : nombre invalide, plusieurs figurines pour un Héros, guerrier inconnu', () {
+      final s = skaven();
+      expect(refused(s, retire('v', count: 0)), [ViolationCode.invalidRetirement]);
+      expect(refused(s, retire('v', count: 4)), [ViolationCode.invalidRetirement]);
+      expect(refused(s, retire('noir', count: 2)), [ViolationCode.invalidRetirement]);
+      expect(refused(s, retire('inconnu')), [ViolationCode.unknownWarrior]);
+    });
+
+    test('un guerrier retiré ne progresse plus et son équipement ne se modifie plus', () {
+      final s = ok(ok(skaven(), retire('noir')), retire('v', count: 3));
+      expect(refused(s, RecordExperience(gains: const {'noir': 1}, date: day)), [ViolationCode.warriorRetired]);
+      expect(refused(s, RecordExperience(gains: const {'v': 1}, date: day)), [ViolationCode.warriorRetired]);
+      expect(refused(s, gain('noir', Stat.a)), [ViolationCode.warriorRetired]);
+      expect(refused(s, AddSkill(warriorId: 'noir', listId: 'combat', skillId: skillIn('combat'), date: day)), [
+        ViolationCode.warriorRetired,
+      ]);
+      expect(engine.promotionBlocker(s, s.warrior('v')!), isNotNull);
+      // Rendre son équipement rembourserait son or : refusé.
+      expect(applyRefused(s, const RemoveEquipment(warriorId: 'v', index: 0)), [ViolationCode.warriorRetired]);
+      expect(
+        applyRefused(
+          s,
+          const AddEquipment(
+            warriorId: 'noir',
+            item: OwnedItem(item: 'dagger'),
+          ),
+        ),
+        [ViolationCode.warriorRetired],
+      );
+      // Annuler le recrutement non plus.
+      expect(applyRefused(s, const RemoveWarrior('noir')), [ViolationCode.warriorRetired]);
+      // Les autres saisies restent possibles.
+      ok(s, RecordExperience(gains: const {'chef': 1}, date: day));
+    });
+
+    test('un groupe réduit ne rend que l\'or de ses membres actifs', () {
+      final s = ok(skaven(), retire('v', count: 2));
+      // 3 achetés dont 2 morts : on peut rendre le seul vivant, pas les morts.
+      expect(applyRefused(s, const SetGroupSize(warriorId: 'v', size: 1)), [ViolationCode.warriorRetired]);
+      // Ajouter un membre : il compte parmi les actifs.
+      final grown = apply(s, const SetGroupSize(warriorId: 'v', size: 4));
+      expect(grown.warrior('v')!.activeSize, 2);
+    });
+
+    test('les places libérées comptent pour les limites : recruter un nouveau Héros', () {
+      var s = ok(skaven(), retire('noir'));
+      s = apply(s, const RecruitHero(id: 'noir2', typeId: 'black_skaven'));
+      s = apply(s, const RecruitHero(id: 'noir3', typeId: 'black_skaven'));
+      expect(creation.validate(s), isEmpty);
+      // Réintégrer le premier dépasserait la limite de 2 Vermineux noirs.
+      expect(applyRefused(s, const ReinstateWarrior('noir')), [ViolationCode.typeMaximum]);
+    });
+
+    test('réintégrer efface le dernier retrait', () {
+      final s = skaven();
+      var after = ok(ok(s, retire('v')), retire('v', reason: RetirementReason.dismissed));
+      after = apply(after, const ReinstateWarrior('v'));
+      expect(after.warrior('v')!.advances.whereType<Retirement>().single.reason, RetirementReason.dead);
+      after = apply(after, const ReinstateWarrior('v'));
+      expect(after, s);
+      expect(applyRefused(after, const ReinstateWarrior('v')), [ViolationCode.notRetired]);
+    });
+
+    test('chef mort : la validation signale qu\'il n\'y a plus de chef', () {
+      final s = ok(skaven(), retire('chef'));
+      expect(creation.validate(s).map((v) => v.code), [ViolationCode.leaderRetired]);
+    });
+
+    test('« Le gars a du talent » : le promu ne reprend pas les retraits du groupe', () {
+      var s = ok(skaven(), retire('v'));
+      s = ok(s, PromoteHenchman(groupId: 'v', newId: 'p', skillLists: const ['combat', 'speed'], date: day));
+      expect(s.warrior('p')!.retiredCount, 0);
+      final v = s.warrior('v')!;
+      expect((v.size, v.activeSize), (2, 1));
+      // Le dernier membre promu : le groupe ne garde que son mort, et son coût.
+      final before = creation.treasury(s);
+      s = ok(s, PromoteHenchman(groupId: 'v', newId: 'p2', skillLists: const ['combat', 'speed'], date: day));
+      expect(s.warrior('v')!.isRetired, isTrue);
+      expect(creation.treasury(s), before);
+    });
+
+    test('un Héros mort libère une place parmi les 6 Héros pour une promotion', () {
+      var s = skaven();
+      for (final id in ['h4', 'h5']) {
+        s = apply(s, RecruitHero(id: id, typeId: id == 'h4' ? 'black_skaven' : 'night_runner'));
+      }
+      s = apply(s, const RecruitHero(id: 'h6', typeId: 'night_runner'));
+      expect(engine.promotionBlocker(s, s.warrior('v')!), isNotNull);
+      s = ok(s, retire('h6'));
+      expect(engine.promotionBlocker(s, s.warrior('v')!), isNull);
+    });
+
+    test('le retrait passe en JSON', () {
+      final s = ok(skaven(), retire('v', count: 2, reason: RetirementReason.dismissed));
+      final json = jsonDecode(jsonEncode(s.toJson())) as Map<String, Object?>;
+      expect(WarbandState.fromJson(json), s);
+    });
+  });
 }

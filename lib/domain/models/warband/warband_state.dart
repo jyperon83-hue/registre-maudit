@@ -42,9 +42,15 @@ abstract class WarbandState with _$WarbandState {
   /// gars a du talent » (son type reste celui d'un homme de main).
   bool isHero(String id) => heroes.any((w) => w.id == id);
 
-  /// XP totaux de la bande : l'expérience de chaque figurine (celle du groupe
-  /// pour chaque membre), comme dans la valeur de bande (F17).
-  int get totalXp => allWarriors.fold(0, (sum, w) => sum + w.totalXp * w.size);
+  /// Héros encore dans la bande (ni morts ni renvoyés, SPEC §2.5).
+  List<WarriorState> get activeHeroes => heroes.where((w) => !w.isRetired).toList();
+
+  /// Guerriers et groupes qui ont encore au moins une figurine active.
+  List<WarriorState> get activeWarriors => allWarriors.where((w) => !w.isRetired).toList();
+
+  /// XP totaux de la bande : l'expérience de chaque figurine active (celle du
+  /// groupe pour chaque membre), comme dans la valeur de bande (F17).
+  int get totalXp => allWarriors.fold(0, (sum, w) => sum + w.totalXp * w.activeSize);
 }
 
 /// Un Héros, ou un groupe d'hommes de main ([size] figurines au même
@@ -61,7 +67,9 @@ abstract class WarriorState with _$WarriorState {
     /// Nom donné par le joueur (peut être vide).
     @Default('') String name,
 
-    /// Nombre de figurines : 1 pour un Héros, taille du groupe sinon.
+    /// Nombre de figurines achetées : 1 pour un Héros, taille du groupe sinon.
+    /// Les figurines mortes ou renvoyées y restent (leur coût reste dépensé) ;
+    /// celles encore dans la bande sont [activeSize].
     @Default(1) int size,
 
     /// Expérience à l'entrée dans la bande (XP de départ du type). L'XP
@@ -104,6 +112,18 @@ abstract class WarriorState with _$WarriorState {
 
   /// Promotion par « Le gars a du talent », s'il y en a eu une.
   Promotion? get promotion => advances.whereType<Promotion>().firstOrNull;
+
+  /// Figurines retirées de la bande (mortes ou renvoyées, SPEC §2.5).
+  int get retiredCount => advances.whereType<Retirement>().fold(0, (sum, a) => sum + a.count);
+
+  /// Figurines encore dans la bande : elles seules comptent dans l'effectif,
+  /// les limites et la valeur de bande.
+  int get activeSize => size - retiredCount;
+
+  /// Vrai si le Héros, ou tout le groupe, a quitté la bande (F07 : statut
+  /// « retiré »). Un groupe vide sans retrait (saisie invalide) n'est pas
+  /// retiré : la validation le signale.
+  bool get isRetired => retiredCount > 0 && activeSize <= 0;
 }
 
 /// Un objet acheté.

@@ -1,4 +1,5 @@
 import '../models/rules/stat.dart';
+import '../models/warband/advance.dart';
 
 /// Saisie du joueur après une partie (F08 à F11).
 ///
@@ -65,4 +66,21 @@ final class PromoteHenchman extends ProgressionAction {
   final String newId;
   final String name;
   final List<String> skillLists;
+}
+
+/// Retirer de la bande un Héros, ou [count] membres d'un groupe (F07, SPEC
+/// §2.5) : morts ou renvoyés. Le joueur a lancé lui-même ses dés de blessures
+/// graves ; l'application n'enregistre que le résultat. L'or dépensé n'est
+/// pas rendu.
+final class RetireWarrior extends ProgressionAction {
+  const RetireWarrior({
+    required this.warriorId,
+    this.count = 1,
+    required this.reason,
+    required super.date,
+    super.gameId,
+  });
+  final String warriorId;
+  final int count;
+  final RetirementReason reason;
 }

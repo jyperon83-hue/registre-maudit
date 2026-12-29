@@ -174,6 +174,7 @@ class WarbandRepository {
         SkillGain() => 'skill',
         SpellGain() => 'spell',
         Promotion() => 'promotion',
+        Retirement() => 'retirement',
       },
       date: a.date,
       gameId: Value(a.gameId),
@@ -184,6 +185,7 @@ class WarbandRepository {
       SkillGain(:final skillId, :final listId) => row.copyWith(refId: Value(skillId), lists: Value(listId)),
       SpellGain(:final spellId) => row.copyWith(refId: Value(spellId)),
       Promotion(:final skillLists) => row.copyWith(lists: Value(skillLists.join(','))),
+      Retirement(:final count, :final reason) => row.copyWith(gain: Value(count), refId: Value(reason.name)),
     };
   }
 
@@ -193,6 +195,12 @@ class WarbandRepository {
     'skill' => Advance.skill(date: r.date, gameId: r.gameId, skillId: r.refId!, listId: r.lists!),
     'spell' => Advance.spell(date: r.date, gameId: r.gameId, spellId: r.refId!),
     'promotion' => Advance.promotion(date: r.date, gameId: r.gameId, skillLists: r.lists!.split(',')),
+    'retirement' => Advance.retirement(
+      date: r.date,
+      gameId: r.gameId,
+      count: r.gain!,
+      reason: RetirementReason.values.byName(r.refId!),
+    ),
     _ => throw StateError('Entrée de journal inconnue : ${r.kind}'),
   };
 }
