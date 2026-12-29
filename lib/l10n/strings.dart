@@ -1,7 +1,7 @@
 /// Textes de l'interface. L'application est en français uniquement (SPEC §4).
 abstract final class Strings {
   /// Nom provisoire : le nom public est un point ouvert (SPEC §7).
-  static const appTitle = 'City of damned';
+  static const appTitle = 'Le Registre maudit';
 
   /// Mention obligatoire (SPEC §7, stratégie B).
   static const disclaimer = 'Application non officielle, non affiliée à Games Workshop.';

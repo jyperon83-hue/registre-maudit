@@ -73,4 +73,4 @@ Ce fichier liste les choix provisoires, les données à confirmer et les écarts
 ## Publication (L6)
 
 - **Identifiant de l'application** : `com.example.mordheim_app`, refusé par le Play Store. Choisir un nom de domaine.
-- **Nom affiché** : « City of damned » (SPEC §7, décidé). Risque lié à la marque signalé ; à revoir si le Play Store refuse la fiche. L'identifiant du format de sauvegarde (`feuille-de-bande/sauvegarde`) n'a pas changé, pour que les fichiers déjà exportés restent lisibles.
+- **Nom affiché** : « Le Registre maudit » (SPEC §7, décidé). Vérifier avant publication qu'il n'est pris ni sur le Play Store ni à l'INPI. L'identifiant du format de sauvegarde (`feuille-de-bande/sauvegarde`) n'a pas changé, pour que les fichiers déjà exportés restent lisibles.
