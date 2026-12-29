@@ -9,7 +9,7 @@ Le code est dans `lib/data/backup/backup_file.dart` (lecture, écriture, contrô
 | Champ | Type | Contenu |
 | --- | --- | --- |
 | `format` | texte | Toujours `feuille-de-bande/sauvegarde`. Tout autre fichier est refusé. |
-| `version` | entier | Version du format, actuellement `3` (la version 2 ajoute les retraits au journal, la version 3 les parties libres et les sorts de départ ; les fichiers des versions précédentes restent lisibles). Un fichier d'une version plus récente que l'application est refusé, avec une invitation à mettre l'application à jour. |
+| `version` | entier | Version du format, actuellement `4` (la version 2 ajoute les retraits au journal, la version 3 les parties libres et les sorts de départ, la version 4 le journal d'or et la réserve ; les fichiers des versions précédentes restent lisibles). Un fichier d'une version plus récente que l'application est refusé, avec une invitation à mettre l'application à jour. |
 | `kind` | texte | `warband` (une bande) ou `campaign` (une campagne complète). |
 | `exportedAt` | date | Date et heure de l'export. |
 | `campaign` | objet | Campagne, présente seulement pour `campaign`. |
@@ -41,6 +41,13 @@ Les dates sont au format ISO 8601, en heure locale et sans fuseau (ex. `2026-12-
 - son journal de progression (`advances`, dont la clé `kind` vaut `experience`, `stat`, `skill`, `spell`, `promotion` ou `retirement`, avec la partie de rattachement `gameId`).
 
 Une entrée `spell` porte `starting: true` pour un sort de départ (version 3).
+
+Depuis la version 4, `state` contient aussi :
+
+- `gold` : le journal d'or, dans l'ordre de saisie. Chaque ligne a `date`, `gameId` (partie de rattachement ou `null`), `kind` (`start`, `income`, `sale`, `purchase`, `recruitment` ou `adjustment`), `amount` (en couronnes, négatif pour une dépense) et `label`. Une bande dont le journal contient une ligne `start` est commencée : son trésor est la somme de `amount`.
+- `stash` : la réserve, chaque objet avec `item` (même format que l'équipement) et `baseCost` (prix de base, dont la revente rend la moitié).
+
+Les deux sont absents, donc vides, dans les fichiers plus anciens.
 
 Une entrée `retirement` (version 2) marque des figurines mortes ou renvoyées : `count` (1 pour un Héros, nombre de membres pour un groupe) et `reason` (`dead` ou `dismissed`). La taille du groupe (`size`) compte toujours les figurines achetées ; les figurines encore dans la bande sont `size` moins la somme des `count`.
 

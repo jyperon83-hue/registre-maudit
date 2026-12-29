@@ -35,6 +35,9 @@ final class Rejected extends EngineResult {
   final List<RuleViolation> violations;
 }
 
+/// Date et partie de campagne d'une saisie.
+typedef _At = ({DateTime date, String? gameId});
+
 class CreationEngine {
   CreationEngine(this.rules);
 
@@ -79,9 +82,16 @@ class CreationEngine {
   /// pas déjà (limite, budget, équipement…). Les manques encore admis pendant
   /// la création (pas de chef, trop peu de figurines) ne bloquent pas : ils
   /// sont signalés par [validate].
-  EngineResult apply(WarbandState state, CreationAction action) {
+  ///
+  /// Une fois la bande commencée ([WarbandState.started]), chaque dépense ou
+  /// vente s'inscrit dans le journal d'or, daté de [date] (maintenant par
+  /// défaut) et rattaché à la partie [gameId] (V2-3).
+  EngineResult apply(WarbandState state, CreationAction action, {DateTime? date, String? gameId}) {
     final def = _def(state);
-    final candidate = _build(def, state, action);
+    final at = (date: date ?? DateTime.now(), gameId: gameId);
+    var candidate = _build(def, state, action, at);
+    if (candidate is Rejected) return candidate;
+    if (state.started) candidate = _settle(def, state, (candidate as Accepted).state, action, at);
     if (candidate is Rejected) return candidate;
     final next = (candidate as Accepted).state;
 
@@ -98,15 +108,113 @@ class CreationEngine {
 
   /// Action qui retire des figurines, des objets ou des options.
   static bool _isReduction(WarbandState state, CreationAction action) => switch (action) {
-    RemoveWarrior() || RemoveEquipment() || RemoveOption() => true,
+    RemoveWarrior() || RemoveEquipment() || RemoveOption() || SellFromStash() => true,
     SetGroupSize(:final warriorId, :final size) => size < (state.warrior(warriorId)?.size ?? 0),
     _ => false,
   };
 
   /// Construit l'état résultant de l'action, après les contrôles de structure
   /// (ids, types). Les règles de jeu sont contrôlées ensuite, sur l'état obtenu.
-  EngineResult _build(WarbandDef def, WarbandState state, CreationAction action) {
+  EngineResult _build(WarbandDef def, WarbandState state, CreationAction action, _At at) {
+    GoldEntry entry(GoldKind kind, int amount, String label) =>
+        GoldEntry(date: at.date, gameId: at.gameId, kind: kind, amount: amount, label: label);
     switch (action) {
+      case StartWarband():
+        if (state.started) return _rejectStarted('La campagne de la bande a déjà commencé.');
+        // Le trésor restant ouvre le journal d'or (les revenus déjà saisis y
+        // sont déjà inscrits).
+        final rest = state.startingGold - totalCost(state);
+        return Accepted(state.copyWith(gold: [...state.gold, entry(GoldKind.start, rest, '')]));
+
+      case AddGold(:final kind, :final amount, :final label):
+        if (amount == 0 || !(kind == GoldKind.income || kind == GoldKind.adjustment)) {
+          return const Rejected([RuleViolation(ViolationCode.invalidGold, 'Montant ou motif invalide.')]);
+        }
+        return Accepted(state.copyWith(gold: [...state.gold, entry(kind, amount, label)]));
+
+      case BuyToStash(:final item, :final count, :final rarity, :final price):
+        if (!state.started) return _notStarted;
+        final cat = rules.equipment[item.item];
+        if (cat == null || count < 1) {
+          return Rejected([RuleViolation(ViolationCode.noSuchItem, 'Objet ou quantité invalide : « ${item.item} ».')]);
+        }
+        if (_rarityProblem(state, cat, rarity) case final r?) return r;
+        // Comptoir commercial : prix de référence (la paire pour des
+        // pistolets) ; un objet sans prix fixe demande le prix payé.
+        final listed = item.pair ? cat.costBrace : cat.cost;
+        if (listed == null && price == null) {
+          return Rejected([
+            RuleViolation(
+              ViolationCode.priceRequired,
+              '« ${cat.name} » n\'a pas de prix fixe : saisissez le prix payé.',
+            ),
+          ]);
+        }
+        final base = listed ?? price!;
+        return Accepted(
+          state.copyWith(
+            stash: [
+              ...state.stash,
+              for (var i = 0; i < count; i++) StashedItem(item: item, baseCost: base),
+            ],
+            gold: [
+              ...state.gold,
+              entry(
+                GoldKind.purchase,
+                -(price ?? base) * count,
+                '${count > 1 ? '$count × ' : ''}${cat.name} (réserve)',
+              ),
+            ],
+          ),
+        );
+
+      case SellFromStash(:final index):
+        if (!state.started) return _notStarted;
+        if (index < 0 || index >= state.stash.length) return _noStashItem;
+        final s = state.stash[index];
+        return Accepted(
+          state.copyWith(
+            stash: [...state.stash]..removeAt(index),
+            gold: [...state.gold, entry(GoldKind.sale, _half(s.baseCost), '${_itemName(s.item)} (réserve)')],
+          ),
+        );
+
+      case EquipFromStash(:final warriorId, :final index):
+        if (!state.started) return _notStarted;
+        final w = state.warrior(warriorId);
+        if (w == null) return _unknownWarrior(warriorId);
+        if (_retired(def, w) case final r?) return r;
+        if (index < 0 || index >= state.stash.length) return _noStashItem;
+        // Les nouveaux membres d'un groupe sont équipés comme les autres
+        // (Livre de règles) : un exemplaire par figurine active.
+        final wanted = state.stash[index].item;
+        final matching = [
+          index,
+          for (var i = 0; i < state.stash.length; i++)
+            if (i != index && state.stash[i].item == wanted) i,
+        ].take(w.activeSize).toSet();
+        if (matching.length < w.activeSize) {
+          return Rejected([
+            RuleViolation(
+              ViolationCode.notEnoughStashItems,
+              '${_label(w, def.warrior(w.typeId)!)} : il faut ${w.activeSize} « ${_itemName(wanted)} » dans la '
+              'réserve (un par figurine), il y en a ${matching.length}.',
+              subject: w.id,
+            ),
+          ]);
+        }
+        return Accepted(
+          _replace(
+            state.copyWith(
+              stash: [
+                for (final (i, s) in state.stash.indexed)
+                  if (!matching.contains(i)) s,
+              ],
+            ),
+            w.copyWith(equipment: [...w.equipment, wanted]),
+          ),
+        );
+
       case RecruitHero(:final id, :final typeId, :final name):
         final type = def.warrior(typeId);
         if (type == null) return _unknownType(typeId);
@@ -222,6 +330,198 @@ class CreationEngine {
         return Accepted(_replace(state, w.copyWith(options: w.options.where((o) => o != optionId).toList())));
     }
   }
+
+  // ---------------------------------------------------------------------------
+  // Bande commencée : journal d'or (V2-3)
+  // ---------------------------------------------------------------------------
+
+  /// Inscrit dans le journal d'or le prix d'une action de création appliquée
+  /// à une bande commencée, ou la refuse si elle n'est plus possible.
+  /// Sources : Livre de règles, « Trading » (rareté, vente à moitié prix) et
+  /// « New recruits and existing Henchmen groups » ; voir common/trading.json.
+  EngineResult _settle(WarbandDef def, WarbandState before, WarbandState next, CreationAction action, _At at) {
+    Accepted pay(GoldKind kind, int amount, String label) => Accepted(
+      next.copyWith(
+        gold: [
+          ...next.gold,
+          GoldEntry(date: at.date, gameId: at.gameId, kind: kind, amount: amount, label: label),
+        ],
+      ),
+    );
+    String label(WarriorState w) => _label(w, def.warrior(w.typeId)!);
+
+    switch (action) {
+      case RecruitHero(:final id) || RecruitHenchmen(:final id):
+        final w = next.warrior(id)!;
+        return pay(GoldKind.recruitment, -warriorCost(next, w), label(w));
+
+      case SetGroupSize(:final warriorId, :final size, :final recruitRoll):
+        final old = before.warrior(warriorId)!;
+        final added = size - old.size;
+        if (added < 0) {
+          return _rejectStarted(
+            '${label(old)} : la campagne a commencé, l\'or des membres n\'est plus rendu. Retirez-les de la bande '
+            '(mort ou renvoyé).',
+          );
+        }
+        if (added == 0) return Accepted(next);
+        // Livre de règles : 2D6 = expérience totale des recrues disponibles ;
+        // chacune a l'expérience du groupe et coûte 2 co de plus par point.
+        final xp = old.totalXp;
+        if (xp > 0) {
+          if (recruitRoll == null) {
+            return Rejected([
+              RuleViolation(
+                ViolationCode.recruitRollMissing,
+                '${label(old)} a $xp XP : saisissez le jet de 2D6 des recrues disponibles.',
+                subject: old.id,
+              ),
+            ]);
+          }
+          if (added * xp > recruitRoll) {
+            return Rejected([
+              RuleViolation(
+                ViolationCode.recruitRollTooLow,
+                'Jet de $recruitRoll : ${added * xp} XP de recrues demandés ($added × $xp XP).',
+                subject: old.id,
+              ),
+            ]);
+          }
+        }
+        final perModel = modelCost(def, old) + rules.trading.newHenchmen.goldPerXp * xp;
+        return pay(GoldKind.recruitment, -perModel * added, '${label(old)} : $added recrue(s)');
+
+      case RemoveWarrior(:final warriorId):
+        return _rejectStarted(
+          '${label(before.warrior(warriorId)!)} : la campagne a commencé, son or n\'est plus rendu. Retirez-le de la '
+          'bande (mort ou renvoyé).',
+        );
+
+      case AddEquipment(:final warriorId, :final item, :final rarity, :final price):
+        final old = before.warrior(warriorId)!;
+        final cat = rules.equipment[item.item];
+        if (cat != null) {
+          if (_rarityProblem(before, cat, rarity) case final r?) return r;
+        }
+        final w = next.warrior(warriorId)!;
+        // Livre de règles : un groupe achète l'objet pour chacun de ses
+        // membres (actifs).
+        final perModel = price ?? (modelCost(def, w) - modelCost(def, old));
+        return pay(GoldKind.purchase, -perModel * w.activeSize, '${_itemName(item)} — ${label(w)}');
+
+      case RemoveEquipment(:final warriorId, :final index, :final toStash):
+        final old = before.warrior(warriorId)!;
+        final removed = old.equipment[index];
+        final basic = modelCost(def, old) - modelCost(def, next.warrior(warriorId)!);
+        if (toStash) {
+          // Livre de règles : l'équipement peut être gardé en réserve.
+          return Accepted(
+            next.copyWith(
+              stash: [
+                ...next.stash,
+                for (var i = 0; i < old.activeSize; i++) StashedItem(item: removed, baseCost: basic),
+              ],
+            ),
+          );
+        }
+        return pay(GoldKind.sale, _half(basic) * old.activeSize, '${_itemName(removed)} — ${label(old)}');
+
+      case AddOption(:final warriorId, :final optionId):
+        final old = before.warrior(warriorId)!;
+        final w = next.warrior(warriorId)!;
+        final perModel = modelCost(def, w) - modelCost(def, old);
+        final name = def.purchasableOptions.values.expand((l) => l.items).where((o) => o.id == optionId).firstOrNull;
+        return pay(GoldKind.purchase, -perModel * w.activeSize, '${name?.name ?? optionId} — ${label(w)}');
+
+      case RemoveOption(:final warriorId):
+        return _rejectStarted(
+          '${label(before.warrior(warriorId)!)} : la campagne a commencé, une option achetée ne se rend plus.',
+        );
+
+      case ReinstateWarrior() || StartWarband() || AddGold() || BuyToStash() || SellFromStash() || EquipFromStash():
+        return Accepted(next);
+    }
+  }
+
+  /// Jet de rareté d'un objet rare (Livre de règles, « Availability ») :
+  /// 2D6 ≥ N, modifié par les compétences du Héros qui cherche
+  /// (common/trading.json, `rareItems.modifiers`). Les objets communs, ou de
+  /// rareté non renseignée, s'achètent librement.
+  Rejected? _rarityProblem(WarbandState state, EquipmentItem item, RarityRoll? rarity) {
+    final level = item.rarity.level;
+    if (level == null || (rarity?.exempt ?? false)) return null;
+    if (rarity == null) {
+      return Rejected([
+        RuleViolation(
+          ViolationCode.rarityRollMissing,
+          '« ${item.name} » est Rare $level : saisissez le jet de rareté (2D6).',
+          subject: item.id,
+        ),
+      ]);
+    }
+    var total = rarity.roll!;
+    if (rarity.heroId case final id?) {
+      if (!state.activeHeroes.any((h) => h.id == id)) return _unknownWarrior(id);
+      final hero = state.warrior(id)!;
+      for (final m in rules.trading.rareItems.modifiers) {
+        if (hero.skills.any((s) => s.skillId == m.skill)) total += m.value;
+      }
+    }
+    if (total < level) {
+      return Rejected([
+        RuleViolation(
+          ViolationCode.rarityRollTooLow,
+          '« ${item.name} » (Rare $level) : jet de $total, insuffisant.',
+          subject: item.id,
+        ),
+      ]);
+    }
+    return null;
+  }
+
+  /// Jet de rareté total (2D6 + modificateurs du Héros), pour l'affichage.
+  int rarityTotal(WarbandState state, int roll, String? heroId) {
+    final hero = heroId == null ? null : state.warrior(heroId);
+    return rules.trading.rareItems.modifiers.fold(
+      roll,
+      (t, m) => hero != null && hero.skills.any((s) => s.skillId == m.skill) ? t + m.value : t,
+    );
+  }
+
+  /// Prix de revente (Livre de règles : moitié du prix de base, arrondie à
+  /// l'inférieur, voir docs/REMARQUES.md).
+  int _half(int cost) {
+    final f = rules.trading.selling.fraction;
+    return cost * f.numerator ~/ f.denominator;
+  }
+
+  /// Prix de revente d'un objet de prix de base [cost].
+  int salePrice(int cost) => _half(cost);
+
+  /// Prix de base, par figurine, de l'objet à la position [index] de
+  /// l'équipement de [w] (ce que la revente rapporte à moitié).
+  int itemBaseCost(WarbandState state, WarriorState w, int index) {
+    final def = _def(state);
+    return modelCost(def, w) - modelCost(def, w.copyWith(equipment: [...w.equipment]..removeAt(index)));
+  }
+
+  String _itemName(OwnedItem item) {
+    final name = rules.equipment[item.item]?.name ?? item.item;
+    return item.pair ? 'Paire de ${name.toLowerCase()}' : name;
+  }
+
+  static Rejected _rejectStarted(String message) => Rejected([RuleViolation(ViolationCode.warbandStarted, message)]);
+
+  static const _notStarted = Rejected([
+    RuleViolation(
+      ViolationCode.warbandNotStarted,
+      'La réserve et le comptoir s\'utilisent une fois la campagne de la bande commencée.',
+    ),
+  ]);
+
+  static const _noStashItem = Rejected([
+    RuleViolation(ViolationCode.noSuchStashItem, 'Objet introuvable dans la réserve.'),
+  ]);
 
   // ---------------------------------------------------------------------------
   // Validation (F06)
@@ -574,7 +874,12 @@ class CreationEngine {
   int totalCost(WarbandState state) => state.allWarriors.fold(0, (sum, w) => sum + warriorCost(state, w));
 
   /// Or restant : l'or non dépensé est versé au trésor (Livre de règles).
-  int treasury(WarbandState state) => state.startingGold - totalCost(state);
+  /// Bande commencée : somme du journal d'or, qui s'ouvre sur le trésor
+  /// restant au début de la campagne (V2-3).
+  int treasury(WarbandState state) {
+    final journal = state.gold.fold(0, (sum, e) => sum + e.amount);
+    return state.started ? journal : state.startingGold - totalCost(state) + journal;
+  }
 
   /// Nombre de figurines actives (Héros + membres des groupes), sans les
   /// morts ni les renvoyés.

@@ -52,6 +52,8 @@ class WarbandRepository {
     if (updated != 1) throw StateError('Bande introuvable : $id');
     // Objets, options et journal sont supprimés en cascade avec les guerriers.
     await (db.delete(db.warriors)..where((w) => w.warbandId.equals(id))).go();
+    await (db.delete(db.warbandGold)..where((g) => g.warbandId.equals(id))).go();
+    await (db.delete(db.warbandStash)..where((s) => s.warbandId.equals(id))).go();
     await _writeWarriors(id, state);
   });
 
@@ -95,6 +97,17 @@ class WarbandRepository {
               ..orderBy([(a) => OrderingTerm.asc(a.position)]))
             .get();
 
+    final gold =
+        await (db.select(db.warbandGold)
+              ..where((g) => g.warbandId.equals(row.id))
+              ..orderBy([(g) => OrderingTerm.asc(g.position)]))
+            .get();
+    final stash =
+        await (db.select(db.warbandStash)
+              ..where((s) => s.warbandId.equals(row.id))
+              ..orderBy([(s) => OrderingTerm.asc(s.position)]))
+            .get();
+
     WarriorState toState(WarriorRow w) => WarriorState(
       id: w.id,
       typeId: w.typeId,
@@ -119,11 +132,57 @@ class WarbandRepository {
         startingGold: row.startingGold,
         heroes: [for (final w in warriors.where((w) => w.isHero)) toState(w)],
         henchmen: [for (final w in warriors.where((w) => !w.isHero)) toState(w)],
+        gold: [
+          for (final g in gold)
+            GoldEntry(
+              date: g.date,
+              gameId: g.gameId,
+              kind: GoldKind.values.byName(g.kind),
+              amount: g.amount,
+              label: g.label,
+            ),
+        ],
+        stash: [
+          for (final s in stash)
+            StashedItem(
+              item: OwnedItem(item: s.item, pair: s.pair, baseItem: s.baseItem),
+              baseCost: s.baseCost,
+            ),
+        ],
       ),
     );
   }
 
   Future<void> _writeWarriors(String warbandId, WarbandState state) async {
+    for (final (i, g) in state.gold.indexed) {
+      await db
+          .into(db.warbandGold)
+          .insert(
+            WarbandGoldCompanion.insert(
+              warbandId: warbandId,
+              position: i,
+              date: g.date,
+              gameId: Value(g.gameId),
+              kind: g.kind.name,
+              amount: g.amount,
+              label: Value(g.label),
+            ),
+          );
+    }
+    for (final (i, s) in state.stash.indexed) {
+      await db
+          .into(db.warbandStash)
+          .insert(
+            WarbandStashCompanion.insert(
+              warbandId: warbandId,
+              position: i,
+              item: s.item.item,
+              pair: Value(s.item.pair),
+              baseItem: Value(s.item.baseItem),
+              baseCost: s.baseCost,
+            ),
+          );
+    }
     var position = 0;
     for (final (w, isHero) in [for (final h in state.heroes) (h, true), for (final h in state.henchmen) (h, false)]) {
       await db

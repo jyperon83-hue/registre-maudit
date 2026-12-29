@@ -48,6 +48,17 @@ enum ViolationCode {
   spellNotInList,
   duplicateSpell,
   noStartingSpellLeft,
+  // Trésor et achats entre les parties (V2-3).
+  warbandStarted,
+  warbandNotStarted,
+  rarityRollMissing,
+  rarityRollTooLow,
+  recruitRollMissing,
+  recruitRollTooLow,
+  priceRequired,
+  invalidGold,
+  noSuchStashItem,
+  notEnoughStashItems,
   promotionNotAllowed,
   invalidSkillListChoice,
 

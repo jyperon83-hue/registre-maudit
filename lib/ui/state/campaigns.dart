@@ -12,6 +12,8 @@ import '../../data/db/campaign_repository.dart';
 import '../../data/db/db_providers.dart';
 import '../../data/ids.dart';
 import '../../domain/engine/campaign_engine.dart';
+import '../../domain/engine/creation_actions.dart';
+import '../../domain/engine/creation_engine.dart';
 import '../../domain/engine/rule_violation.dart';
 import '../../domain/models/campaign/campaign.dart';
 import 'warband_editor.dart';
@@ -81,7 +83,8 @@ class CampaignActions {
   }
 
   /// Enregistre une partie (F15). Les bandes qui jouent leur première partie
-  /// de la campagne reçoivent leur instantané « création » (F16). Renvoie
+  /// de la campagne reçoivent leur instantané « création » (F16) ; celles qui
+  /// n'avaient jamais joué commencent leur campagne (journal d'or, V2-3). Renvoie
   /// l'id de la partie, ou les règles enfreintes.
   Future<({String? gameId, List<RuleViolation> violations})> recordGame(
     CampaignData data, {
@@ -108,7 +111,26 @@ class CampaignActions {
     final ids = _engine.needCreationSnapshot(warbandIds, data.snapshots);
     final snapshots = [for (final id in ids) await _snapshot(id, data.campaign.id, date: date, gameNumber: 0)];
     await _repo.recordGame(game, snapshots);
-    _resetUndo(ids);
+    // Première partie d'une bande : sa campagne commence, le trésor restant
+    // ouvre son journal d'or (V2-3). L'instantané « création » ci-dessus
+    // garde l'état d'avant.
+    final warbands = ref.read(warbandRepositoryProvider);
+    final started = <String>[];
+    for (final id in warbandIds) {
+      final state = (await warbands.load(id))!.state;
+      if (state.started) continue;
+      final result = ref.read(creationEngineProvider).apply(state, const StartWarband(), date: date, gameId: game.id);
+      if (result case Accepted(state: final next)) {
+        await warbands.save(id, next);
+        started.add(id);
+      }
+    }
+    _resetUndo({...ids, ...started});
+    // L'éditeur relit la bande commencée avant toute autre saisie, sinon il
+    // réécrirait l'état d'avant le début de campagne.
+    for (final id in started) {
+      await ref.read(warbandEditorProvider(id).future);
+    }
     return (gameId: game.id, violations: const <RuleViolation>[]);
   }
 

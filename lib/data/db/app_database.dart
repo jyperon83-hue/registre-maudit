@@ -194,6 +194,37 @@ class FreeGames extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Ligne du journal d'or d'une bande (V2-3), dans l'ordre de saisie.
+/// [kind] : nom d'un `GoldKind` (`start`, `income`, `sale`, `purchase`,
+/// `recruitment`, `adjustment`).
+@DataClassName('GoldEntryRow')
+class WarbandGold extends Table {
+  TextColumn get warbandId => text().references(Warbands, #id, onDelete: KeyAction.cascade)();
+  IntColumn get position => integer()();
+  DateTimeColumn get date => dateTime()();
+  TextColumn get gameId => text().nullable()();
+  TextColumn get kind => text()();
+  IntColumn get amount => integer()();
+  TextColumn get label => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {warbandId, position};
+}
+
+/// Objet de la réserve d'une bande (V2-3) et son prix de base.
+@DataClassName('StashItemRow')
+class WarbandStash extends Table {
+  TextColumn get warbandId => text().references(Warbands, #id, onDelete: KeyAction.cascade)();
+  IntColumn get position => integer()();
+  TextColumn get item => text()();
+  BoolColumn get pair => boolean().withDefault(const Constant(false))();
+  TextColumn get baseItem => text().nullable()();
+  IntColumn get baseCost => integer()();
+
+  @override
+  Set<Column> get primaryKey => {warbandId, position};
+}
+
 @DriftDatabase(
   tables: [
     Warbands,
@@ -206,6 +237,8 @@ class FreeGames extends Table {
     CampaignGameWarbands,
     WarbandSnapshots,
     FreeGames,
+    WarbandGold,
+    WarbandStash,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -213,7 +246,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'bandes'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -235,6 +268,12 @@ class AppDatabase extends _$AppDatabase {
       }
       // v3 → v4 (lot V2-1) : parties libres.
       if (from < 4 && to >= 4) await m.createTable(freeGames);
+      // v4 → v5 (lot V2-3) : journal d'or et réserve. Les bandes existantes
+      // ne sont pas commencées : leur trésor reste budget − dépenses.
+      if (from < 5 && to >= 5) {
+        await m.createTable(warbandGold);
+        await m.createTable(warbandStash);
+      }
     },
     beforeOpen: (details) async {
       // SQLite n'applique les clés étrangères (et la suppression en

@@ -241,6 +241,9 @@ void main() {
     expect(b.state.heroes.single.id, isNot('b-chef'));
     final journal = b.state.heroes.single.advances.whereType<ExperienceGain>();
     expect([for (final a in journal) a.gameId], [for (final g in imported.games) g.id]);
+    // Le journal d'or (V2-3) s'ouvre à la première partie, nouvel id compris.
+    expect(b.state.gold.first.kind, GoldKind.start);
+    expect(b.state.gold.first.gameId, imported.games.first.id);
     // Instantanés identiques à l'original, ids mis à part.
     final snap = imported.snapshot(b.id, 2)!;
     final original = before.snapshot('b', 2)!;

@@ -27,6 +27,14 @@ abstract class WarbandState with _$WarbandState {
 
     /// Groupes d'hommes de main.
     @Default([]) List<WarriorState> henchmen,
+
+    /// Journal d'or (V2-3) : à partir du début de la campagne ([started]),
+    /// chaque achat, vente, revenu ou ajustement y est une ligne.
+    @Default([]) List<GoldEntry> gold,
+
+    /// Réserve de la bande (V2-3) : équipement gardé pour plus tard
+    /// (Livre de règles, « Selling » : « hoarded for future use »).
+    @Default([]) List<StashedItem> stash,
   }) = _WarbandState;
 
   const WarbandState._();
@@ -47,6 +55,12 @@ abstract class WarbandState with _$WarbandState {
 
   /// Guerriers et groupes qui ont encore au moins une figurine active.
   List<WarriorState> get activeWarriors => allWarriors.where((w) => !w.isRetired).toList();
+
+  /// Vrai une fois la campagne de la bande commencée (première partie) : le
+  /// trésor se lit alors dans le journal d'or ([gold]), les achats s'y
+  /// inscrivent et l'équipement retiré est vendu à moitié prix ou mis en
+  /// réserve (SPEC §6.3, V2-3).
+  bool get started => gold.any((e) => e.kind == GoldKind.start);
 
   /// XP totaux de la bande : l'expérience de chaque figurine active (celle du
   /// groupe pour chaque membre), comme dans la valeur de bande (F17).
@@ -142,4 +156,56 @@ abstract class OwnedItem with _$OwnedItem {
   }) = _OwnedItem;
 
   factory OwnedItem.fromJson(Map<String, Object?> json) => _$OwnedItemFromJson(json);
+}
+
+/// Nature d'une ligne du journal d'or.
+enum GoldKind {
+  /// Trésor restant au début de la campagne (budget de départ − dépenses).
+  start('Début de campagne'),
+
+  /// Revenus d'après-partie (vente de malepierre, trouvailles).
+  income('Revenus'),
+
+  /// Revente d'équipement.
+  sale('Vente'),
+
+  /// Achat d'équipement ou d'option.
+  purchase('Achat'),
+
+  /// Recrutement de Héros ou d'hommes de main.
+  recruitment('Recrutement'),
+
+  /// Correction saisie par le joueur.
+  adjustment('Ajustement');
+
+  const GoldKind(this.label);
+  final String label;
+}
+
+/// Ligne du journal d'or : [amount] couronnes (positif : gain, négatif :
+/// dépense).
+@freezed
+abstract class GoldEntry with _$GoldEntry {
+  const factory GoldEntry({
+    required DateTime date,
+
+    /// Partie de campagne en cours lors de la saisie, s'il y en a une.
+    String? gameId,
+    required GoldKind kind,
+    required int amount,
+
+    /// Description (ex. « Épée — Hans »).
+    @Default('') String label,
+  }) = _GoldEntry;
+
+  factory GoldEntry.fromJson(Map<String, Object?> json) => _$GoldEntryFromJson(json);
+}
+
+/// Objet de la réserve, avec son prix de base ([baseCost]) : la revente en
+/// rapporte la moitié (Livre de règles : « half of the basic cost only »).
+@freezed
+abstract class StashedItem with _$StashedItem {
+  const factory StashedItem({required OwnedItem item, required int baseCost}) = _StashedItem;
+
+  factory StashedItem.fromJson(Map<String, Object?> json) => _$StashedItemFromJson(json);
 }

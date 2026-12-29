@@ -9,11 +9,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordheim_app/data/db/app_database.dart';
 import 'package:mordheim_app/data/db/warband_repository.dart';
 import 'package:mordheim_app/domain/models/warband/advance.dart';
+import 'package:mordheim_app/domain/models/warband/warband_state.dart';
 
 import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1db;
 import 'generated/schema_v2.dart' as v2db;
 import 'generated/schema_v3.dart' as v3db;
+import 'generated/schema_v4.dart' as v4db;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -27,7 +29,7 @@ void main() {
     await db.close();
   });
 
-  for (final (from, to) in [(1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]) {
+  for (final (from, to) in [(1, 3), (2, 3), (1, 4), (2, 4), (3, 4), (1, 5), (3, 5), (4, 5)]) {
     test('v$from → v$to : le schéma migré est celui d\'une base neuve', () async {
       final connection = await verifier.startAt(from);
       final db = AppDatabase(connection);
@@ -75,6 +77,32 @@ void main() {
     final db = AppDatabase(schema.newConnection());
     expect((await WarbandRepository(db).load('b'))!.state.heroes.single.name, 'Skrikk');
     expect(await db.select(db.freeGames).get(), isEmpty);
+    await db.close();
+  });
+
+  test('v4 → v5 : bande intacte, pas commencée ; journal d\'or et réserve ensuite enregistrés', () async {
+    final schema = await verifier.schemaAt(4);
+    final v4 = v4db.DatabaseAtV4(schema.newConnection());
+    for (final sql in [
+      "INSERT INTO warbands (id, type_id, name, starting_gold, created_at, status) "
+          "VALUES ('b', 'skaven_eshin', 'Les Griffes', 500, 1764806400, 'active')",
+      "INSERT INTO warriors VALUES ('chef', 'b', 'assassin_adept', 'Skrikk', 1, 1, 20, 0)",
+    ]) {
+      await v4.customStatement(sql);
+    }
+    await v4.close();
+
+    final db = AppDatabase(schema.newConnection());
+    final repo = WarbandRepository(db);
+    final stored = (await repo.load('b'))!;
+    expect(stored.state.started, isFalse);
+    expect(stored.state.gold, isEmpty);
+    final next = stored.state.copyWith(
+      gold: [GoldEntry(date: DateTime(2026, 12, 29), kind: GoldKind.start, amount: 440)],
+      stash: [const StashedItem(item: OwnedItem(item: 'sword'), baseCost: 10)],
+    );
+    await repo.save('b', next);
+    expect((await repo.load('b'))!.state, next);
     await db.close();
   });
 

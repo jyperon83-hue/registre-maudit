@@ -78,7 +78,10 @@ class BackupFile {
   /// Version 3 : parties libres (`freeGames`) et sorts de départ
   /// (`starting`). Les fichiers des versions précédentes se lisent sans
   /// changement.
-  static const version = 3;
+  /// Version 4 : journal d'or (`gold`) et réserve (`stash`) de la bande
+  /// (V2-3) ; une application plus ancienne refuse le fichier plutôt que de
+  /// perdre le trésor.
+  static const version = 4;
 
   final BackupKind kind;
   final DateTime exportedAt;
@@ -231,6 +234,11 @@ class BackupFile {
       bool knownSkill(String listId, String id) =>
           catalog.skillList(def, listId)?.skills.any((s) => s.id == id) ?? false;
       bool knownSpell(String id) => catalog.spellLists.values.any((l) => l.spells.any((s) => s.id == id));
+      for (final s in state.stash) {
+        for (final id in [s.item.item, ?s.item.baseItem]) {
+          if (!catalog.equipment.containsKey(id)) unknown('objet inconnu', id);
+        }
+      }
       for (final w in state.allWarriors) {
         final type = def.warrior(w.typeId);
         if (type == null) {
@@ -298,8 +306,11 @@ class BackupFile {
     };
     WarriorState warrior(WarriorState w) =>
         w.copyWith(id: id(w.id), advances: [for (final a in w.advances) advance(a)]);
-    WarbandState state(WarbandState s) =>
-        s.copyWith(heroes: [for (final w in s.heroes) warrior(w)], henchmen: [for (final w in s.henchmen) warrior(w)]);
+    WarbandState state(WarbandState s) => s.copyWith(
+      heroes: [for (final w in s.heroes) warrior(w)],
+      henchmen: [for (final w in s.henchmen) warrior(w)],
+      gold: [for (final g in s.gold) g.copyWith(gameId: idOrNull(g.gameId))],
+    );
 
     return BackupFile(
       kind: kind,

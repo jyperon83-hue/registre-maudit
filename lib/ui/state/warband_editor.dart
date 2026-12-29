@@ -12,6 +12,7 @@ import '../../domain/engine/progression_actions.dart';
 import '../../domain/engine/progression_engine.dart';
 import '../../domain/engine/rule_violation.dart';
 import '../../domain/models/warband/warband_state.dart';
+import 'campaigns.dart';
 
 /// Moteur de création. À n'utiliser qu'une fois les règles chargées (l'écran
 /// d'accueil attend leur chargement).
@@ -61,8 +62,15 @@ class WarbandEditor extends AsyncNotifier<EditorState> {
 
   /// Applique [action] ; renvoie les règles enfreintes si elle est refusée
   /// (rien n'est alors modifié).
-  Future<List<RuleViolation>> apply(CreationAction action, String label) =>
-      _run((s) => ref.read(creationEngineProvider).apply(s, action), label);
+  ///
+  /// Bande commencée : la ligne du journal d'or est rattachée à la partie en
+  /// cours, s'il y en a une.
+  Future<List<RuleViolation>> apply(CreationAction action, String label) => _run(
+    (s) => ref
+        .read(creationEngineProvider)
+        .apply(s, action, date: DateTime.now(), gameId: ref.read(openGameProvider(warbandId))?.id),
+    label,
+  );
 
   /// Enregistre une saisie de progression (F08 à F11), annulable comme toute
   /// opération. Les avertissements non bloquants sont à montrer avant.
@@ -70,7 +78,7 @@ class WarbandEditor extends AsyncNotifier<EditorState> {
       _run((s) => ref.read(progressionEngineProvider).apply(s, action), label);
 
   Future<List<RuleViolation>> _run(EngineResult Function(WarbandState) step, String label) async {
-    final current = state.requireValue;
+    final current = await _current();
     switch (step(current.state)) {
       case Rejected(:final violations):
         return violations;
@@ -82,16 +90,20 @@ class WarbandEditor extends AsyncNotifier<EditorState> {
 
   /// Modification sans règle de jeu (ex. renommer).
   Future<void> edit(WarbandState Function(WarbandState) change, String label) async {
-    final current = state.requireValue;
+    final current = await _current();
     await _commit(change(current.state), [...current.history, (before: current.state, label: label)]);
   }
 
   /// Annule la dernière opération.
   Future<void> undo() async {
-    final current = state.requireValue;
+    final current = await _current();
     if (current.history.isEmpty) return;
     await _commit(current.history.last.before, current.history.sublist(0, current.history.length - 1));
   }
+
+  /// État courant ; pendant un rechargement (après une partie enregistrée
+  /// ou clôturée), attendre l'état relu plutôt que d'écrire l'ancien.
+  Future<EditorState> _current() async => state.isLoading ? await future : state.requireValue;
 
   Future<void> _commit(WarbandState next, List<UndoEntry> history) async {
     // Enregistrer d'abord : l'écran ne montre que ce qui est sauvegardé.

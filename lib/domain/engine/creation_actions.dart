@@ -24,9 +24,14 @@ final class RecruitHenchmen extends CreationAction {
 
 /// Ajouter ou retirer des membres d'un groupe d'hommes de main (F04).
 final class SetGroupSize extends CreationAction {
-  const SetGroupSize({required this.warriorId, required this.size});
+  const SetGroupSize({required this.warriorId, required this.size, this.recruitRoll});
   final String warriorId;
   final int size;
+
+  /// Bande commencée, groupe avec de l'expérience : résultat du 2D6 des
+  /// recrues disponibles (Livre de règles, « New recruits and existing
+  /// Henchmen groups »).
+  final int? recruitRoll;
 }
 
 /// Annuler le recrutement d'un guerrier ou d'un groupe : son coût est rendu au
@@ -39,14 +44,74 @@ final class RemoveWarrior extends CreationAction {
 
 /// Acheter un objet pour un Héros ou pour chaque membre d'un groupe (F05).
 final class AddEquipment extends CreationAction {
-  const AddEquipment({required this.warriorId, required this.item});
+  const AddEquipment({required this.warriorId, required this.item, this.rarity, this.price});
   final String warriorId;
   final OwnedItem item;
+
+  /// Bande commencée, objet rare : jet de rareté saisi.
+  final RarityRoll? rarity;
+
+  /// Prix payé par figurine, s'il diffère du prix de la liste (objet rare à
+  /// prix variable).
+  final int? price;
 }
 
-/// Retirer l'objet à la position [index] de l'équipement.
+/// Retirer l'objet à la position [index] de l'équipement. Bande commencée :
+/// il est vendu à moitié prix, ou mis en réserve si [toStash].
 final class RemoveEquipment extends CreationAction {
-  const RemoveEquipment({required this.warriorId, required this.index});
+  const RemoveEquipment({required this.warriorId, required this.index, this.toStash = false});
+  final String warriorId;
+  final int index;
+  final bool toStash;
+}
+
+/// Jet de rareté d'un objet rare (Livre de règles, « Availability ») :
+/// [roll] est le 2D6 lancé par le joueur, [heroId] le Héros qui cherche
+/// (ses compétences peuvent modifier le jet). [exempt] : l'objet est commun
+/// pour cette bande (exception écrite dans ses règles).
+final class RarityRoll {
+  const RarityRoll({required int this.roll, this.heroId}) : exempt = false;
+  const RarityRoll.exempt() : roll = null, heroId = null, exempt = true;
+  final int? roll;
+  final String? heroId;
+  final bool exempt;
+}
+
+/// Début de la campagne de la bande (sa première partie) : le trésor restant
+/// ouvre le journal d'or.
+final class StartWarband extends CreationAction {
+  const StartWarband();
+}
+
+/// Revenu ou ajustement saisi par le joueur ([amount] négatif : dépense).
+final class AddGold extends CreationAction {
+  const AddGold({required this.kind, required this.amount, this.label = ''});
+  final GoldKind kind;
+  final int amount;
+  final String label;
+}
+
+/// Achat d'un objet du comptoir pour la réserve ([count] exemplaires).
+final class BuyToStash extends CreationAction {
+  const BuyToStash({required this.item, this.count = 1, this.rarity, this.price});
+  final OwnedItem item;
+  final int count;
+  final RarityRoll? rarity;
+
+  /// Prix payé par exemplaire, s'il diffère du prix du comptoir.
+  final int? price;
+}
+
+/// Vend un objet de la réserve à moitié de son prix de base.
+final class SellFromStash extends CreationAction {
+  const SellFromStash(this.index);
+  final int index;
+}
+
+/// Donne un objet de la réserve à un guerrier : un exemplaire par figurine
+/// active du groupe.
+final class EquipFromStash extends CreationAction {
+  const EquipFromStash({required this.warriorId, required this.index});
   final String warriorId;
   final int index;
 }
