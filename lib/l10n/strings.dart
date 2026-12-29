@@ -25,6 +25,7 @@ abstract final class Strings {
 
   // Création (F02)
   static const warbandType = 'Type de bande';
+  static const allowedGrades = 'Grades proposés';
   static const warbandName = 'Nom de la bande';
   static const startingGold = 'Budget de départ (co)';
   static const create = 'Créer';

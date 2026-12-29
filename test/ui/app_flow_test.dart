@@ -170,6 +170,35 @@ void main() {
     await closeApp(tester);
   });
 
+  testWidgets('filtre par grade à la création (V2-5)', (tester) async {
+    await pumpApp(tester, AppDatabase(NativeDatabase.memory()));
+    await tapText(tester, Strings.newWarband);
+    // Choisir une bande Core, puis décocher Core : le choix est oublié.
+    await tester.tap(find.text(Strings.warbandType));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Skaven du Clan Eshin  ·  Grade Core');
+    await tapText(tester, Strings.grade('Core'));
+    await tapText(tester, Strings.grade('1a'));
+    expect(find.text('Skaven du Clan Eshin  ·  Grade Core'), findsNothing);
+    expect(
+      tester
+          .widget<FilledButton>(
+            find.ancestor(of: find.text(Strings.create), matching: find.byWidgetPredicate((w) => w is FilledButton)),
+          )
+          .onPressed,
+      isNull,
+    );
+    // Seules les bandes du grade 1b restent proposées.
+    await tester.tap(find.text(Strings.warbandType));
+    await tester.pumpAndSettle();
+    expect(find.text('Skaven du Clan Eshin  ·  Grade Core'), findsNothing);
+    await tapText(tester, 'Amazones (Lustrie)  ·  Grade 1b');
+    await tester.enterText(find.widgetWithText(TextFormField, Strings.warbandName), 'Les Filles du Soleil');
+    await tapText(tester, Strings.create);
+    expect(find.text('Les Filles du Soleil'), findsOneWidget);
+    await closeApp(tester);
+  });
+
   testWidgets('type grisé quand la limite est atteinte ; renvoi confirmé', (tester) async {
     await pumpApp(tester, AppDatabase(NativeDatabase.memory()));
     await tapText(tester, Strings.newWarband);

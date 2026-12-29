@@ -28,6 +28,10 @@ class _CreateWarbandScreenState extends ConsumerState<CreateWarbandScreen> {
   final _name = TextEditingController();
   final _gold = TextEditingController();
   WarbandDef? _type;
+
+  /// Grades décochés dans le filtre (SPEC §3 : « bandes autorisées »). Par
+  /// défaut, tous les grades sont proposés.
+  final Set<Grade> _hiddenGrades = {};
   String? _campaignId;
   bool _saving = false;
 
@@ -43,6 +47,14 @@ class _CreateWarbandScreenState extends ConsumerState<CreateWarbandScreen> {
       _type = type;
       // Budget proposé selon la bande (ex. 600 co pour Marienburg).
       _gold.text = '${type.startingGold}';
+    });
+  }
+
+  void _toggleGrade(Grade grade, bool shown) {
+    setState(() {
+      shown ? _hiddenGrades.remove(grade) : _hiddenGrades.add(grade);
+      // Le type choisi n'est plus proposé : on l'oublie.
+      if (_type != null && _hiddenGrades.contains(_type!.grade)) _type = null;
     });
   }
 
@@ -68,6 +80,11 @@ class _CreateWarbandScreenState extends ConsumerState<CreateWarbandScreen> {
       for (final c in ref.watch(campaignListProvider).value ?? const <CampaignSummary>[])
         if (c.campaign.status == CampaignStatus.ongoing) c.campaign,
     ];
+    final grades = {for (final w in catalog.warbands) w.grade}.toList()..sort((a, b) => a.index - b.index);
+    final shown = [
+      for (final w in catalog.warbands)
+        if (!_hiddenGrades.contains(w.grade)) w,
+    ];
     return Scaffold(
       appBar: AppBar(title: const Text(Strings.newWarband)),
       body: Form(
@@ -75,12 +92,30 @@ class _CreateWarbandScreenState extends ConsumerState<CreateWarbandScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            if (grades.length > 1) ...[
+              Text(Strings.allowedGrades, style: Theme.of(context).textTheme.labelLarge),
+              const SizedBox(height: 4),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final g in grades)
+                    FilterChip(
+                      label: Text(Strings.grade(g.label)),
+                      selected: !_hiddenGrades.contains(g),
+                      onSelected: (on) => _toggleGrade(g, on),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+            ],
             DropdownButtonFormField<WarbandDef>(
+              // La clé change avec le filtre pour vider le choix retiré.
+              key: ValueKey(_hiddenGrades.join()),
               initialValue: _type,
               isExpanded: true,
               decoration: const InputDecoration(labelText: Strings.warbandType),
               items: [
-                for (final w in catalog.warbands)
+                for (final w in shown)
                   DropdownMenuItem(value: w, child: Text('${w.name}  ·  ${Strings.grade(w.grade.label)}')),
               ],
               onChanged: (type) {
