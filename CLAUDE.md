@@ -34,6 +34,7 @@
 - `lib/ui/state/warband_editor.dart` : contrôleur d'édition (Riverpod) : applique les actions de création (`apply`) et de progression (`progress`), enregistre, garde l'historique d'annulation (le temps de la session).
 - `lib/ui/` : écrans et widgets Flutter, état géré avec Riverpod.
 - Le profil courant d'un guerrier est **calculé** (profil de base + progressions), jamais stocké en dur.
+- Statut d'un guerrier (F07) : un mort ou renvoyé est une entrée `Advance.retirement` du journal (`count` figurines, motif). `size` reste le nombre de figurines achetées (leur or reste dépensé) ; effectif, limites, valeur de bande et XP totaux utilisent `activeSize`, `activeHeroes`, `activeWarriors`. Tester le statut avec `WarriorState.isRetired`. Retirer : `RetireWarrior` (moteur de progression) ; réintégrer : `ReinstateWarrior` (moteur de création, refusé s'il fait dépasser une limite).
 - Un instantané de bande (`warband_snapshots`) n'est **jamais modifié** après son enregistrement. Il se consulte en lecture seule avec `WarbandScreen(snapshot:)` et `WarriorScreen(frozen:)`.
 - Export et sauvegarde (lot L5) :
   - Feuille de bande en PDF (F18) : `lib/ui/export/warband_pdf.dart`, une page A4, police Roboto embarquée (`assets/fonts/`, les polices standard du PDF n'ont pas « œ » ni « ’ »). Le test `test/ui/export/warband_pdf_test.dart` vérifie qu'une bande remplie au maximum de chaque liste tient sur une page : le relancer après tout changement de mise en page (`PDF_OUT=dossier` écrit les PDF pour les relire).

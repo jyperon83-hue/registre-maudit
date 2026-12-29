@@ -9,7 +9,7 @@ Le code est dans `lib/data/backup/backup_file.dart` (lecture, écriture, contrô
 | Champ | Type | Contenu |
 | --- | --- | --- |
 | `format` | texte | Toujours `feuille-de-bande/sauvegarde`. Tout autre fichier est refusé. |
-| `version` | entier | Version du format, actuellement `1`. Un fichier d'une version plus récente que l'application est refusé, avec une invitation à mettre l'application à jour. |
+| `version` | entier | Version du format, actuellement `2` (la version 2 ajoute les retraits au journal ; un fichier de version 1 reste lisible). Un fichier d'une version plus récente que l'application est refusé, avec une invitation à mettre l'application à jour. |
 | `kind` | texte | `warband` (une bande) ou `campaign` (une campagne complète). |
 | `exportedAt` | date | Date et heure de l'export. |
 | `campaign` | objet | Campagne, présente seulement pour `campaign`. |
@@ -37,7 +37,9 @@ Les dates sont au format ISO 8601, en heure locale et sans fuseau (ex. `2026-12-
 - son XP de départ ;
 - son équipement ;
 - ses options ;
-- son journal de progression (`advances`, dont la clé `kind` vaut `experience`, `stat`, `skill`, `spell` ou `promotion`, avec la partie de rattachement `gameId`).
+- son journal de progression (`advances`, dont la clé `kind` vaut `experience`, `stat`, `skill`, `spell`, `promotion` ou `retirement`, avec la partie de rattachement `gameId`).
+
+Une entrée `retirement` (version 2) marque des figurines mortes ou renvoyées : `count` (1 pour un Héros, nombre de membres pour un groupe) et `reason` (`dead` ou `dismissed`). La taille du groupe (`size`) compte toujours les figurines achetées ; les figurines encore dans la bande sont `size` moins la somme des `count`.
 
 Une campagne exporte deux sortes de bandes :
 

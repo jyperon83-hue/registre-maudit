@@ -53,11 +53,21 @@ Ce fichier liste les choix provisoires, les données à confirmer et les écarts
 - **Sauvegarde automatique Android** : seule la base locale est sauvegardée (cloud Google et transfert vers un nouveau téléphone), comme le prévoit le système ; elle n'a pas été testée sur un appareil réel.
 - **Relecture visuelle du PDF** : le test vérifie qu'une bande remplie au maximum de chacune des 15 listes tient sur une page A4. Le rendu n'a pas été relu à l'œil (pas de lecteur PDF disponible dans l'environnement de développement) : à vérifier sur téléphone.
 
+## Choix d'interprétation (statut des guerriers, F07, SPEC §2.5)
+
+- **Un retrait est une entrée datée du journal** (`retirement`) : motif « Mort » ou « Renvoyé », nombre de figurines (1 pour un Héros, 1 ou plus pour un groupe), rattachée à la partie en cours. Pas de colonne `statut` dans `warriors` (écart avec SPEC §5.3) : le statut se déduit du journal, comme l'XP. Pas de changement de schéma de la base ; le format de sauvegarde passe en version 2 (un fichier de version 1 reste lisible).
+- **L'or n'est jamais rendu** : la taille d'un groupe compte toujours les figurines achetées, et le coût des retirés reste dans les dépenses. Annuler le recrutement (bouton renommé « Annuler le recrutement », ex-« Renvoyer ») est refusé dès qu'une figurine est retirée. Réduire un groupe ne rend que l'or des membres encore actifs.
+- **Un retiré ne compte plus** dans l'effectif, la limite de 6 Héros, les limites par type, les ratios (ex. Gobelins par Orque), la valeur de bande ni les XP totaux. Sa place est donc libre pour un nouveau recrutement ou une promotion.
+- **Un retiré est figé** : plus de saisie d'XP, de gain, de compétence, de sort ni de promotion. Son équipement et ses options ne se modifient plus (son équipement est perdu avec lui : le retirer rendrait son or). Il n'apparaît plus dans la saisie d'expérience ni sur la feuille PDF ; sa fiche reste consultable dans la section « Retirés de la bande ».
+- **Réintégrer** efface le dernier retrait (correction d'une erreur de saisie, en plus de « Annuler » pendant la session). Refusé si la bande dépasse alors une limite (ex. un autre Héros a pris la place).
+- **Chef mort ou renvoyé** : la validation l'indique (« la bande n'a plus de chef »), sans désigner de successeur. La succession du chef n'est pas gérée (hors périmètre V1) : à décider si l'on veut permettre de désigner le nouveau chef.
+- **« Le gars a du talent » dans un groupe qui a des morts** : le promu ne reprend pas les retraits du groupe ; les morts restent dans le groupe, avec leur coût. Un groupe dont le dernier vivant est promu reste affiché parmi les retirés.
+- **Feuille PDF** : les retirés n'y figurent pas, même pas leur nom.
+
 ## Écarts avec la spécification
 
 - **Tables** : pas de `transactions` (le trésor est toujours recalculé) ni de `warrior_skills` (compétences et sorts se déduisent du journal `advances`). Table `warrior_options` ajoutée pour les mutations et bénédictions ; table `campaign_game_warbands` pour les bandes engagées.
 - **Annulation** : limitée à la session (perdue à la fermeture de l'application).
-- **Statut d'un guerrier (actif ou retiré, F07, §2.5)** : pas encore fait. Il demande de décider comment un mort compte : il sort de la valeur de bande et de l'effectif, mais son coût reste dépensé, et pour un groupe il faut retirer un membre sans rendre d'or. À trancher.
 - **Ajouts non prévus** : supprimer une bande, renommer une bande ou un guerrier, historique des instantanés d'une bande, tableau des valeurs sous le graphique, écran des licences des logiciels (lot L5).
 
 ## Publication (L6)
