@@ -838,4 +838,34 @@ void main() {
     expect(snapshot, stored);
     await closeApp(tester);
   });
+
+  testWidgets('retours de test : effet d\'une compétence au « ? » de la liste des guerriers', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 29);
+    await WarbandRepository(db).create(
+      'b',
+      WarbandState(
+        typeId: 'skaven_eshin',
+        name: 'Les Griffes',
+        startingGold: 500,
+        heroes: [
+          WarriorState(
+            id: 'chef',
+            typeId: 'assassin_adept',
+            name: 'Skrikk',
+            advances: [Advance.skill(date: day, listId: 'combat', skillId: 'strike_to_injure')],
+          ),
+        ],
+      ),
+      createdAt: day,
+    );
+    await pumpApp(tester, db);
+    await tapText(tester, 'Les Griffes');
+    expect(find.text('Coup précis'), findsOneWidget);
+    await tester.tap(find.descendant(of: find.byType(Tooltip), matching: find.byIcon(Icons.help_outline)));
+    await tester.pumpAndSettle();
+    expect(find.text('+1 aux jets de blessure causés au corps à corps'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 9)); // fin de l'infobulle
+    await closeApp(tester);
+  });
 }

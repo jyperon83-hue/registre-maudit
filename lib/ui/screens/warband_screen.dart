@@ -11,6 +11,7 @@ import '../../l10n/strings.dart';
 import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
+import '../widgets/skill_hint.dart';
 import 'experience_screen.dart';
 import 'free_games_screen.dart';
 import 'post_battle_screen.dart';
@@ -478,7 +479,22 @@ class _Section extends ConsumerWidget {
               ].join(' · ');
               return ListTile(
                 title: Text(w.name.isEmpty ? type.name : w.name),
-                subtitle: Text([if (kind.isNotEmpty) kind, if (items.isNotEmpty) items].join('\n')),
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text([if (kind.isNotEmpty) kind, if (items.isNotEmpty) items].join('\n')),
+                    // Compétences, avec leur effet au « ? » (retours de test).
+                    if (w.skills.isNotEmpty)
+                      Wrap(
+                        spacing: 12,
+                        children: [
+                          for (final skill in w.skills)
+                            if (findSkill(catalog, def, skill.listId, skill.skillId) case final known?)
+                              SkillHint(name: known.name, effect: [known.effect, ?known.restriction].join('\n')),
+                        ],
+                      ),
+                  ],
+                ),
                 trailing: Text(Strings.co(engine.warriorCost(data.state, w))),
                 onTap: () => Navigator.push(
                   context,
