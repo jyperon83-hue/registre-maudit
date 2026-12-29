@@ -549,48 +549,6 @@
         }
       ]
     },
-    "norse_runes": {
-      "name": "Runes nordiques",
-      "isPrayer": false,
-      "spells": [
-        {
-          "d6": 1,
-          "id": "howl_of_the_north",
-          "name": "Hurlement du Nord",
-          "difficulty": 9
-        },
-        {
-          "d6": 2,
-          "id": "angvars_fury",
-          "name": "Fureur d'Angvar",
-          "difficulty": 7
-        },
-        {
-          "d6": 3,
-          "id": "elveks_cold_spear",
-          "name": "Lance glacée d'Elvek",
-          "difficulty": 7
-        },
-        {
-          "d6": 4,
-          "id": "gift_of_the_fates",
-          "name": "Don des Parques",
-          "difficulty": 7
-        },
-        {
-          "d6": 5,
-          "id": "kiss_of_frost",
-          "name": "Baiser du givre",
-          "difficulty": 6
-        },
-        {
-          "d6": 6,
-          "id": "bears_might",
-          "name": "Puissance de l'ours",
-          "difficulty": 9
-        }
-      ]
-    },
     "shadow_warrior_magic": {
       "name": "Magie des Guerriers fantômes",
       "isPrayer": false,
@@ -630,48 +588,6 @@
           "id": "shield_of_shadow",
           "name": "Bouclier d'ombre",
           "difficulty": 7
-        }
-      ]
-    },
-    "lesser_magic": {
-      "name": "Magie mineure",
-      "isPrayer": false,
-      "spells": [
-        {
-          "d6": 1,
-          "id": "fires_of_uzhul",
-          "name": "Feux d'U'Zhul",
-          "difficulty": 7
-        },
-        {
-          "d6": 2,
-          "id": "flight_of_zimmeran",
-          "name": "Vol de Zimmeran",
-          "difficulty": 7
-        },
-        {
-          "d6": 3,
-          "id": "dread_of_aramar",
-          "name": "Effroi d'Aramar",
-          "difficulty": 7
-        },
-        {
-          "d6": 4,
-          "id": "silver_arrows_of_arha",
-          "name": "Flèches d'argent d'Arha",
-          "difficulty": 7
-        },
-        {
-          "d6": 5,
-          "id": "luck_of_shemtek",
-          "name": "Chance de Shemtek",
-          "difficulty": 6
-        },
-        {
-          "d6": 6,
-          "id": "sword_of_rezhebel",
-          "name": "Épée de Rezhebel",
-          "difficulty": 8
         }
       ]
     },

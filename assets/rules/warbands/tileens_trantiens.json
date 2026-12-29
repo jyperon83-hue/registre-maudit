@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "id": "tileens_trantiens",
+  "name": "Tiléens (Trantio)",
+  "nameEn": "Tileans (Trantios)",
+  "family": "tileens",
+  "grade": "1b",
+  "source": "Town Cryer 14 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/tileans (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Maximums raciaux des Mercenaires humains.",
+    "Le bonus d'or de départ de Trantio (+100 co en partie unique, +20 % en Lustrie) n'est pas appliqué : budget de 500 co."
+  ],
+  "specialRules": [
+    {
+      "id": "best_equipped",
+      "name": "Les mieux équipés",
+      "effect": "Partie unique : +100 co ; campagne en Lustrie : +20 % d'or de départ"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "captain",
+      "name": "Capitaine",
+      "nameEn": "Captain",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 2,
+        "Ld": 8
+      },
+      "equipmentList": "tilean",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "champion",
+      "name": "Champion",
+      "nameEn": "Champion",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "tilean",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "youngblood",
+      "name": "Jeune sang",
+      "nameEn": "Youngblood",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "tilean",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "warrior",
+      "name": "Guerrier",
+      "nameEn": "Warrior",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "tilean",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "marksman",
+      "name": "Tireur d'élite",
+      "nameEn": "Marksman",
+      "type": "henchman",
+      "min": 0,
+      "max": 7,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "marks",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "notes": "Initiative 3 marquée comme corrigée sur le site."
+    },
+    {
+      "id": "duelist",
+      "name": "Duelliste",
+      "nameEn": "Duelist",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "tilean",
+      "specialRules": [
+        {
+          "id": "cloak_and_dagger",
+          "name": "Cape et dague",
+          "effect": "Compte comme équipé d'une rondache au corps à corps"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "tilean": {
+      "name": "Équipement des Tiléens",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "pike_tilean",
+          "cost": 12
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "rapier",
+          "cost": 15
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 25,
+          "costBrace": 50
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "marks": {
+      "name": "Équipement des tireurs d'élite",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 25,
+          "costBrace": 50
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "hunting_rifle",
+          "cost": 200,
+          "note": "« Hunting Rifle » dans la source"
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

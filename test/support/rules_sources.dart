@@ -75,8 +75,21 @@ const grade1bWarbands = {
   'pirates',
   'gladiateurs',
   'guerriers_fantomes',
+  'skaven_pestilens',
+  'tileens_miragliens',
+  'tileens_remasiens',
+  'tileens_trantiens',
+  'gardiens_des_tombes',
+  'ostermarkers',
 };
 
 /// Lanceurs de sorts dont la source ne donne pas les sorts de départ (TODO
 /// listés dans docs/REMARQUES.md).
-const startingSpellsUnknown = {'priest_of_taal', 'sorceress', 'skink_priest', 'shadow_weaver'};
+const startingSpellsUnknown = {
+  'priest_of_taal',
+  'sorceress',
+  'skink_priest',
+  'shadow_weaver',
+  'pestilens_sorcerer',
+  'liche_priest',
+};

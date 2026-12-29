@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "id": "skaven_pestilens",
+  "name": "Skaven du Clan Pestilens",
+  "nameEn": "Skaven of Clan Pestilens",
+  "grade": "1b",
+  "source": "Town Cryer 29 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/skaven-pestilens (consulté le 29 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "specialRules": [],
+  "specialSkills": {
+    "id": "pestilens_special",
+    "name": "Compétences du Clan Pestilens",
+    "skills": [
+      {
+        "id": "black_hunger",
+        "name": "Faim noire",
+        "effect": "En début de tour : +1 A et +D3\" de mouvement pour son tour, puis D3 touches de F3 sans sauvegarde",
+        "restriction": null
+      },
+      {
+        "id": "censer_bearer",
+        "name": "Porte-encensoir",
+        "effect": "Frénésie ; au corps à corps, n'utilise qu'un encensoir",
+        "restriction": "Exige Faim noire"
+      },
+      {
+        "id": "rotten_body",
+        "name": "Corps pourri",
+        "effect": "Immunisé au poison et aux maladies ; mis hors de combat par son propre encensoir, pas de jet de blessure",
+        "restriction": null
+      },
+      {
+        "id": "contagious",
+        "name": "Contagieux",
+        "effect": "Qui le met hors de combat au corps à corps fait un test d'Endurance (D6 > E : une blessure ; 6 toujours) ; ni Morts-vivants ni Possédés",
+        "restriction": "Exige Corps pourri"
+      },
+      {
+        "id": "ignore_pain",
+        "name": "Insensible à la douleur",
+        "effect": "« Sonné » devient « à terre »",
+        "restriction": "Exige la compétence de Force Résistant"
+      }
+    ]
+  },
+  "spellLists": [
+    "horned_rat"
+  ],
+  "heroes": [
+    {
+      "id": "plague_priest",
+      "name": "Prêtre de la peste",
+      "nameEn": "Plague Priest",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 85,
+      "startingXp": 20,
+      "race": "skaven_pestilens",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hero",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed",
+        "pestilens_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "pestilens_sorcerer",
+      "name": "Sorcier pestilent",
+      "nameEn": "Pestilens Sorcerer",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "skaven_pestilens",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "hero",
+      "skillLists": [
+        "academic",
+        "speed",
+        "pestilens_special"
+      ],
+      "spellList": "horned_rat",
+      "specialRules": [
+        {
+          "id": "spellcaster",
+          "name": "Lanceur de sorts",
+          "effect": "Sorts du Rat cornu"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "TODO : la source ne donne pas le nombre de sorts de départ."
+    },
+    {
+      "id": "plague_monk",
+      "name": "Moine de la peste",
+      "nameEn": "Plague Monk",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "skaven_pestilens",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "hero",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "pestilens_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "monk_initiate",
+      "name": "Moine initié",
+      "nameEn": "Monk Initiate",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "skaven_pestilens",
+      "profile": {
+        "M": 5,
+        "WS": 2,
+        "BS": 3,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": "hero",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "pestilens_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "plague_novice",
+      "name": "Novice de la peste",
+      "nameEn": "Plague Novice",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "skaven_pestilens",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "hench",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "giant_rat",
+      "name": "Rat géant",
+      "nameEn": "Giant Rat",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 2,
+        "BS": 0,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "rat_ogre",
+      "name": "Rat-ogre",
+      "nameEn": "Rat Ogre",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 210,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 3,
+        "S": 5,
+        "T": 5,
+        "W": 3,
+        "I": 4,
+        "A": 3,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité sauf avec un Héros skaven à 6\""
+        },
+        {
+          "id": "no_xp",
+          "name": "Expérience",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "hero": {
+      "name": "Équipement des Héros",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "disease_dagger",
+          "cost": 15
+        },
+        {
+          "item": "censer",
+          "cost": 40
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    },
+    "hench": {
+      "name": "Équipement des hommes de main",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

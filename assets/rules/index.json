@@ -107,17 +107,10 @@
       "enabled": true
     },
     {
-      "id": "mootlanders",
-      "name": "Mootlanders",
+      "id": "amazones_lustrie",
+      "name": "Amazones (Lustrie)",
       "grade": "1b",
-      "file": "warbands/mootlanders.json",
-      "enabled": true
-    },
-    {
-      "id": "pilleurs_de_tombes_arabes",
-      "name": "Pilleurs de tombes arabes",
-      "grade": "1b",
-      "file": "warbands/pilleurs_de_tombes_arabes.json",
+      "file": "warbands/amazones_lustrie.json",
       "enabled": true
     },
     {
@@ -125,48 +118,6 @@
       "name": "Amazones (Mordheim)",
       "grade": "1b",
       "file": "warbands/amazones_mordheim.json",
-      "enabled": true
-    },
-    {
-      "id": "orques_noirs",
-      "name": "Orques noirs",
-      "grade": "1b",
-      "file": "warbands/orques_noirs.json",
-      "enabled": true
-    },
-    {
-      "id": "bretonniens",
-      "name": "Bretonniens",
-      "grade": "1b",
-      "file": "warbands/bretonniens.json",
-      "enabled": true
-    },
-    {
-      "id": "elfes_noirs",
-      "name": "Elfes noirs",
-      "grade": "1b",
-      "file": "warbands/elfes_noirs.json",
-      "enabled": true
-    },
-    {
-      "id": "rangers_nains",
-      "name": "Rangers nains",
-      "grade": "1b",
-      "file": "warbands/rangers_nains.json",
-      "enabled": true
-    },
-    {
-      "id": "gobelins_des_forets",
-      "name": "Gobelins des forêts",
-      "grade": "1b",
-      "file": "warbands/gobelins_des_forets.json",
-      "enabled": true
-    },
-    {
-      "id": "ecole_artillerie_nuln",
-      "name": "École d'artillerie de Nuln",
-      "grade": "1b",
-      "file": "warbands/ecole_artillerie_nuln.json",
       "enabled": true
     },
     {
@@ -184,6 +135,13 @@
       "enabled": true
     },
     {
+      "id": "bretonniens",
+      "name": "Chevaliers bretonniens",
+      "grade": "1b",
+      "file": "warbands/bretonniens.json",
+      "enabled": true
+    },
+    {
       "id": "eclaireurs_imperiaux",
       "name": "Éclaireurs impériaux",
       "grade": "1b",
@@ -191,10 +149,17 @@
       "enabled": true
     },
     {
-      "id": "hommes_lezards",
-      "name": "Hommes-lézards",
+      "id": "ecole_artillerie_nuln",
+      "name": "École d'artillerie de Nuln",
       "grade": "1b",
-      "file": "warbands/hommes_lezards.json",
+      "file": "warbands/ecole_artillerie_nuln.json",
+      "enabled": true
+    },
+    {
+      "id": "elfes_noirs",
+      "name": "Elfes noirs",
+      "grade": "1b",
+      "file": "warbands/elfes_noirs.json",
       "enabled": true
     },
     {
@@ -205,17 +170,10 @@
       "enabled": true
     },
     {
-      "id": "hors_la_loi_stirwood",
-      "name": "Hors-la-loi de la forêt de Stirwood",
+      "id": "gardiens_des_tombes",
+      "name": "Gardiens des tombes",
       "grade": "1b",
-      "file": "warbands/hors_la_loi_stirwood.json",
-      "enabled": true
-    },
-    {
-      "id": "pirates",
-      "name": "Pirates",
-      "grade": "1b",
-      "file": "warbands/pirates.json",
+      "file": "warbands/gardiens_des_tombes.json",
       "enabled": true
     },
     {
@@ -226,10 +184,10 @@
       "enabled": true
     },
     {
-      "id": "amazones_lustrie",
-      "name": "Amazones (Lustrie)",
+      "id": "gobelins_des_forets",
+      "name": "Gobelins des forêts",
       "grade": "1b",
-      "file": "warbands/amazones_lustrie.json",
+      "file": "warbands/gobelins_des_forets.json",
       "enabled": true
     },
     {
@@ -237,6 +195,90 @@
       "name": "Guerriers fantômes",
       "grade": "1b",
       "file": "warbands/guerriers_fantomes.json",
+      "enabled": true
+    },
+    {
+      "id": "hommes_lezards",
+      "name": "Hommes-lézards",
+      "grade": "1b",
+      "file": "warbands/hommes_lezards.json",
+      "enabled": true
+    },
+    {
+      "id": "hors_la_loi_stirwood",
+      "name": "Hors-la-loi de la forêt de Stirwood",
+      "grade": "1b",
+      "file": "warbands/hors_la_loi_stirwood.json",
+      "enabled": true
+    },
+    {
+      "id": "mootlanders",
+      "name": "Mootlanders",
+      "grade": "1b",
+      "file": "warbands/mootlanders.json",
+      "enabled": true
+    },
+    {
+      "id": "orques_noirs",
+      "name": "Orques noirs",
+      "grade": "1b",
+      "file": "warbands/orques_noirs.json",
+      "enabled": true
+    },
+    {
+      "id": "ostermarkers",
+      "name": "Ostermarkers",
+      "grade": "1b",
+      "file": "warbands/ostermarkers.json",
+      "enabled": true
+    },
+    {
+      "id": "pilleurs_de_tombes_arabes",
+      "name": "Pilleurs de tombes arabiens",
+      "grade": "1b",
+      "file": "warbands/pilleurs_de_tombes_arabes.json",
+      "enabled": true
+    },
+    {
+      "id": "pirates",
+      "name": "Pirates",
+      "grade": "1b",
+      "file": "warbands/pirates.json",
+      "enabled": true
+    },
+    {
+      "id": "rangers_nains",
+      "name": "Rôdeurs nains",
+      "grade": "1b",
+      "file": "warbands/rangers_nains.json",
+      "enabled": true
+    },
+    {
+      "id": "skaven_pestilens",
+      "name": "Skaven du Clan Pestilens",
+      "grade": "1b",
+      "file": "warbands/skaven_pestilens.json",
+      "enabled": true
+    },
+    {
+      "id": "tileens_miragliens",
+      "name": "Tiléens (Miragliano)",
+      "grade": "1b",
+      "file": "warbands/tileens_miragliens.json",
+      "enabled": true
+    },
+    {
+      "id": "tileens_remasiens",
+      "name": "Tiléens (Remas)",
+      "grade": "1b",
+      "file": "warbands/tileens_remasiens.json",
+      "enabled": true
+    },
+    {
+      "id": "tileens_trantiens",
+      "name": "Tiléens (Trantio)",
+      "grade": "1b",
+      "file": "warbands/tileens_trantiens.json",
       "enabled": true
     }
   ]

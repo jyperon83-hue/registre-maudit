@@ -1845,6 +1845,250 @@
         "Le sorcier relance un jet de lancement de sort raté par tour (pas les prières)"
       ],
       "source": "Town Cryer 10 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "censer",
+      "name": "Encensoir",
+      "category": "corps_a_corps",
+      "cost": 40,
+      "strength": "Utilisateur +2",
+      "warbands": [
+        "skaven_pestilens"
+      ],
+      "rarity": 9,
+      "rules": [
+        "Lourd : +2 en Force au premier tour seulement",
+        "À deux mains",
+        "Brouillard de mort : la cible touchée fait un test d'Endurance (D6 > E : une blessure de plus ; 6 toujours) ; le porteur aussi, blessé sur un 6 ; Morts-vivants et Possédés immunisés"
+      ],
+      "source": "Town Cryer 29 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "disease_dagger",
+      "name": "Dague infectée",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur",
+      "warbands": [
+        "skaven_pestilens"
+      ],
+      "rarity": 8,
+      "rules": [
+        "L'ennemi gagne +1 à sa sauvegarde (6+ sans armure)",
+        "Infection : sur un 6 naturel pour toucher, test d'Endurance de la cible (D6 > E : une blessure de plus) ; Morts-vivants et Possédés immunisés"
+      ],
+      "source": "Town Cryer 29 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "pestilens_banner",
+      "name": "Bannière du Clan Pestilens",
+      "category": "divers",
+      "cost": 10,
+      "warbands": [
+        "skaven_pestilens"
+      ],
+      "rarityNote": "Pour le Clan Pestilens, remplace la bannière normale.",
+      "rarity": 5,
+      "rules": [
+        "Les figurines à 12\" du porteur relancent une fois leurs tests « seul contre tous » ratés",
+        "La hampe compte comme une arme à deux mains",
+        "Une seule par bande"
+      ],
+      "source": "Town Cryer 29 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "fog_warpstone_shards",
+      "name": "Éclats de malepierre à brouillard",
+      "category": "divers",
+      "cost": 100,
+      "warbands": [
+        "skaven_pestilens"
+      ],
+      "rarityNote": "Prix au comptoir : 100 + D6 x 10 co. Pour le Clan Pestilens, remplace la cape elfique.",
+      "rarity": 9,
+      "rules": [
+        "Dans un encensoir : -1 pour toucher au tir contre le porteur"
+      ],
+      "source": "Town Cryer 29 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "liber_bubonicus",
+      "name": "Liber Bubonicus",
+      "category": "divers",
+      "cost": 200,
+      "warbands": [
+        "skaven_pestilens"
+      ],
+      "rarityNote": "Prix au comptoir : 200 + D6 x 25 co. Pour le Clan Pestilens, remplace le tome de magie.",
+      "rarity": 12,
+      "rules": [
+        "Le Sorcier apprend un sort de plus tiré au hasard (Rat cornu) ; le Prêtre de la peste avec Aptitude magique devient lanceur de sorts"
+      ],
+      "source": "Town Cryer 29 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "liturgicus_infecticus",
+      "name": "Liturgicus Infecticus",
+      "category": "divers",
+      "cost": 30,
+      "warbands": [
+        "skaven_pestilens"
+      ],
+      "rarityNote": "Prix au comptoir : 30 + 2D6 co. Pour le Clan Pestilens, remplace le cor de guerre.",
+      "rarity": 8,
+      "rules": [
+        "En début de tour ou avant un test de déroute : +1 en Cd pour la bande jusqu'à la fin du tour"
+      ],
+      "source": "Town Cryer 29 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "vial_of_pestilens",
+      "name": "Fiole de Pestilens",
+      "category": "divers",
+      "cost": 25,
+      "warbands": [
+        "skaven_pestilens"
+      ],
+      "rarityNote": "Prix au comptoir : 25 + 2D6 co.",
+      "rarity": 9,
+      "rules": [
+        "Une fois : l'adversaire en contact qui vient de mettre le Skaven hors de combat fait un jet ≤ E, sinon il est hors de combat sans sauvegarde et le Skaven n'est que sonné"
+      ],
+      "source": "Town Cryer 29 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "scroll_of_the_rat_familiar",
+      "name": "Parchemin du rat familier",
+      "category": "divers",
+      "cost": 25,
+      "warbands": [
+        "skaven_pestilens"
+      ],
+      "rarityNote": "Prix au comptoir : 25 + 1D6 co.",
+      "rarity": 8,
+      "rules": [
+        "Le Sorcier transforme un Rat géant en Rat familier (M6 CC2 CT0 F3 E3 PV1 I4 A1 Cd4) : à 6\", une relance du jet de difficulté par partie",
+        "Le Rat familier gagne de l'expérience ; 10-12 en progression : +1 pour lancer les sorts à 6\" (cumulable)"
+      ],
+      "source": "Town Cryer 29 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "warpstone_amulet",
+      "name": "Amulette de malepierre",
+      "category": "divers",
+      "cost": 10,
+      "warbands": [
+        "skaven_pestilens"
+      ],
+      "rarityNote": "Pour le Clan Pestilens, remplace la patte de lapin.",
+      "rarity": 5,
+      "rules": [
+        "Relance un dé pendant la bataille, ou un dé d'exploration s'il n'est pas hors de combat"
+      ],
+      "source": "Town Cryer 29 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "pike_tilean",
+      "name": "Pique (Tiléens)",
+      "category": "corps_a_corps",
+      "cost": 12,
+      "strength": "Utilisateur",
+      "warbands": [
+        "tileens_miragliens",
+        "tileens_remasiens",
+        "tileens_trantiens"
+      ],
+      "rarity": 7,
+      "rules": [
+        "Frappe en premier au premier round, même contre une lance",
+        "Attaque à 3\" sans être engagé",
+        "À deux mains : une seule attaque, ni bouclier ni rondache",
+        "Interdite aux petites créatures (Skavens, Skinks, Halflings…)"
+      ],
+      "source": "Town Cryer 14 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "serpent_staff",
+      "name": "Bâton-serpent",
+      "category": "corps_a_corps",
+      "cost": 30,
+      "strength": "Utilisateur",
+      "warbands": [
+        "gardiens_des_tombes"
+      ],
+      "rarityNote": "Prêtres liches seulement.",
+      "rarity": "commun",
+      "rules": [
+        "À deux mains",
+        "Parade",
+        "Au lieu de ses attaques et parades : le serpent frappe en premier, une attaque CC4 F4"
+      ],
+      "source": "Town Cryer 18 ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "nehekharan_javelins",
+      "name": "Javelots néhékharéens",
+      "category": "tir",
+      "cost": 10,
+      "range": 8,
+      "strength": "Utilisateur",
+      "warbands": [
+        "gardiens_des_tombes"
+      ],
+      "rarity": "commun",
+      "rules": [
+        "+1 pour toucher",
+        "Le site suggère de leur appliquer aussi la règle des armes de jet des javelots"
+      ],
+      "source": "Town Cryer 18 ; https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "asp_arrows",
+      "name": "Flèches d'aspic",
+      "category": "divers",
+      "cost": 10,
+      "warbands": [
+        "gardiens_des_tombes"
+      ],
+      "rarityNote": "Rareté non donnée par la source.",
+      "rarity": "commun",
+      "rules": [
+        "+1 pour toucher (flèches spéciales pour un arc)"
+      ],
+      "source": "Town Cryer 18 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "skeleton_chariot",
+      "name": "Char squelette",
+      "category": "divers",
+      "cost": 200,
+      "warbands": [
+        "gardiens_des_tombes"
+      ],
+      "rarityNote": "0-1 par bande ; prix : 200 + 10D6 co.",
+      "rarity": null,
+      "rules": [
+        "Char F4 E4 PV3, deux destriers squelettes M8 CC2 CT2 F3 E3 PV1 I2 A1 Cd5",
+        "Se déplace de 8\", ne court pas, double son mouvement en charge",
+        "Touches d'impact en charge (F4, sauvegarde -2) ; terrain difficile : D3 touches de F4 (2D3 de F6 en charge)",
+        "Grande cible (+1 pour toucher) ; tir : 1-2 destrier, 3-4 char, 5-6 conducteur",
+        "Sans « Conduite de char », le conducteur ne peut pas charger"
+      ],
+      "source": "Town Cryer 18 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/tomb-guardians (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "wardog",
+      "name": "Chien de guerre",
+      "category": "divers",
+      "cost": 25,
+      "rarityNote": "Prix au comptoir : 25 + 2D6 co. Interdit aux Skavens.",
+      "rarity": 10,
+      "rules": [
+        "Combat comme un membre de la bande, mais compte comme équipement du Héros qui l'achète",
+        "Profil : M6 CC4 CT0 F4 E3 PV1 I4 A1 Cd5 ; ne gagne jamais d'expérience",
+        "Hors de combat : 1-2 mort, 3-6 rétabli ; compte dans l'effectif maximum"
+      ],
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/animal-bestiary (consulté le 29 décembre 2026)"
     }
   ],
   "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026)."
