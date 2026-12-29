@@ -118,7 +118,8 @@
         }
       ],
       "gainsXp": true,
-      "spellList": "chaos_rituals"
+      "spellList": "chaos_rituals",
+      "startingSpells": 1
     },
     {
       "id": "possessed",

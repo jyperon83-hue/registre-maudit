@@ -51,6 +51,15 @@ final class AddSpell extends ProgressionAction {
   final String spellId;
 }
 
+/// Sort de départ d'un lanceur de sorts (V2-1, SPEC §6.3) : le joueur a lancé
+/// son dé sur la table de sa liste et saisit le sort obtenu. Ce n'est pas une
+/// progression : aucune XP n'est demandée.
+final class AddStartingSpell extends ProgressionAction {
+  const AddStartingSpell({required this.warriorId, required this.spellId, required super.date, super.gameId});
+  final String warriorId;
+  final String spellId;
+}
+
 /// « Le gars a du talent » (F10) : un membre du groupe [groupId] devient un
 /// Héros, d'id [newId], avec les listes de compétences choisies.
 final class PromoteHenchman extends ProgressionAction {

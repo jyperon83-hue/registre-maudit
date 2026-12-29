@@ -136,6 +136,7 @@
       ],
       "gainsXp": true,
       "spellList": "chaos_rituals",
+      "startingSpells": 1,
       "equipmentRestriction": {
         "excludeCategories": [
           "armure"

@@ -92,7 +92,8 @@
         }
       ],
       "gainsXp": true,
-      "spellList": "prayers_of_sigmar"
+      "spellList": "prayers_of_sigmar",
+      "startingSpells": 1
     },
     {
       "id": "sister_superior",

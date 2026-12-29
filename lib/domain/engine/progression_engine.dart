@@ -45,6 +45,7 @@ class ProgressionEngine {
       AddStatGain() => _addStatGain(def, state, action),
       AddSkill() => _addSkill(def, state, action),
       AddSpell() => _addSpell(def, state, action),
+      AddStartingSpell() => _addStartingSpell(def, state, action),
       PromoteHenchman() => _promote(def, state, action),
       RetireWarrior() => _retire(def, state, action),
     };
@@ -271,6 +272,47 @@ class ProgressionEngine {
       return Rejected([_error(ViolationCode.duplicateSpell, w, type, 'connaît déjà « ${spell.name} ».')]);
     }
     return Accepted(_append(state, w.id, Advance.spell(date: action.date, gameId: action.gameId, spellId: spell.id)));
+  }
+
+  /// Sorts de départ encore à choisir (V2-1) : `startingSpells` du type moins
+  /// ceux déjà saisis. 0 si le type n'en a pas, ou si la donnée manque.
+  int missingStartingSpells(WarbandState state, WarriorState w) {
+    if (w.isRetired || spellList(state, w) == null) return 0;
+    final count = _def(state).warrior(w.typeId)!.startingSpells ?? 0;
+    final chosen = w.spells.where((s) => s.starting).length;
+    return count > chosen ? count - chosen : 0;
+  }
+
+  EngineResult _addStartingSpell(WarbandDef def, WarbandState state, AddStartingSpell action) {
+    final w = state.warrior(action.warriorId);
+    if (w == null) return _unknownWarrior(action.warriorId);
+    final type = def.warrior(w.typeId)!;
+    if (_retired(w, type) case final r?) return r;
+    final list = spellList(state, w);
+    if (list == null) return Rejected([_error(ViolationCode.noSpells, w, type, 'ne lance ni sort ni prière.')]);
+    // Données de bande : `startingSpells` (règle générale de la Magie : un
+    // sort de départ tiré au hasard, Livre de règles).
+    if (missingStartingSpells(state, w) == 0) {
+      return Rejected([
+        _error(
+          ViolationCode.noStartingSpellLeft,
+          w,
+          type,
+          'a déjà tous ses sorts de départ (${type.startingSpells ?? 0}).',
+        ),
+      ]);
+    }
+    final spell = list.spells.where((s) => s.id == action.spellId).firstOrNull;
+    if (spell == null) {
+      return Rejected([
+        _error(ViolationCode.spellNotInList, w, type, 'ce sort n\'est pas dans sa liste (${list.name}).'),
+      ]);
+    }
+    if (w.spells.any((s) => s.spellId == spell.id)) {
+      return Rejected([_error(ViolationCode.duplicateSpell, w, type, 'connaît déjà « ${spell.name} ».')]);
+    }
+    final entry = Advance.spell(date: action.date, gameId: action.gameId, spellId: spell.id, starting: true);
+    return Accepted(_append(state, w.id, entry));
   }
 
   // ---------------------------------------------------------------------------

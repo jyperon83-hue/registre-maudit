@@ -12,6 +12,8 @@ import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import 'experience_screen.dart';
+import 'free_games_screen.dart';
+import 'progression_dialogs.dart';
 import 'recruit_screen.dart';
 import '../export/warband_pdf.dart';
 import '../state/campaigns.dart';
@@ -134,26 +136,52 @@ class _WarbandView extends ConsumerWidget {
               },
             ),
           ],
-          // Export (F18, F19). Un instantané s'exporte en PDF seulement : la
-          // sauvegarde d'une bande porte sur son état courant.
-          PopupMenuButton<String>(
-            onSelected: (choice) => runExport(context, () async {
-              final export = ref.read(exportActionsProvider);
-              if (choice == 'backup') return export.exportWarband(warbandId);
-              await export.sharePdf(
-                WarbandSheet(
-                  state: state,
-                  date: snapshot?.date ?? DateTime.now(),
-                  rating: snapshot?.rating,
-                  gameNumber: snapshot?.gameNumber,
-                  campaignName: _campaignName(ref, snapshot),
+          // Partage (F18, F19, simplifié en V2-1) : un bouton, deux choix. Un
+          // instantané se partage en PDF seulement : le fichier de bande porte
+          // sur son état courant.
+          IconButton(
+            tooltip: Strings.share,
+            icon: const Icon(Icons.share),
+            onPressed: () async {
+              final choice = await showModalBottomSheet<String>(
+                context: context,
+                builder: (context) => SafeArea(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ListTile(title: Text(Strings.shareTitle, style: Theme.of(context).textTheme.titleMedium)),
+                      ListTile(
+                        leading: const Icon(Icons.picture_as_pdf_outlined),
+                        title: const Text(Strings.exportPdf),
+                        subtitle: const Text(Strings.exportPdfHint),
+                        onTap: () => Navigator.pop(context, 'pdf'),
+                      ),
+                      if (!readOnly)
+                        ListTile(
+                          leading: const Icon(Icons.file_present_outlined),
+                          title: const Text(Strings.exportWarband),
+                          subtitle: const Text(Strings.exportWarbandHint),
+                          onTap: () => Navigator.pop(context, 'backup'),
+                        ),
+                    ],
+                  ),
                 ),
               );
-            }),
-            itemBuilder: (_) => [
-              const PopupMenuItem(value: 'pdf', child: Text(Strings.exportPdf)),
-              if (!readOnly) const PopupMenuItem(value: 'backup', child: Text(Strings.exportWarband)),
-            ],
+              if (choice == null || !context.mounted) return;
+              await runExport(context, () async {
+                final export = ref.read(exportActionsProvider);
+                if (choice == 'backup') return export.exportWarband(warbandId);
+                await export.sharePdf(
+                  WarbandSheet(
+                    state: state,
+                    date: snapshot?.date ?? DateTime.now(),
+                    rating: snapshot?.rating,
+                    gameNumber: snapshot?.gameNumber,
+                    campaignName: _campaignName(ref, snapshot),
+                  ),
+                );
+              });
+            },
           ),
         ],
       ),
@@ -180,6 +208,33 @@ class _WarbandView extends ConsumerWidget {
                 subtitle: Text(Strings.linkedToGame(game.number)),
               ),
             ),
+          // Sorts de départ à tirer avant la première partie du lanceur
+          // (V2-1, SPEC §6.3).
+          if (game != null)
+            for (final w in state.activeHeroes)
+              if (ref.watch(progressionEngineProvider).missingStartingSpells(state, w) case final n when n > 0)
+                Card(
+                  margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                  color: theme.colorScheme.secondaryContainer,
+                  child: ListTile(
+                    leading: const Icon(Icons.auto_awesome),
+                    title: Text(
+                      Strings.startingSpellsToChoose(w.name.isEmpty ? def.warrior(w.typeId)!.name : w.name, n),
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => chooseStartingSpell(
+                      context,
+                      ref,
+                      warbandId: warbandId,
+                      engine: ref.read(progressionEngineProvider),
+                      catalog: ref.read(rulesCatalogProvider).requireValue,
+                      state: state,
+                      warrior: w,
+                      type: def.warrior(w.typeId)!,
+                      game: game,
+                    ),
+                  ),
+                ),
           // Résumé chiffré.
           Card(
             margin: const EdgeInsets.all(12),
@@ -244,6 +299,21 @@ class _WarbandView extends ConsumerWidget {
                         context,
                         MaterialPageRoute<void>(builder: (_) => ExperienceScreen(warbandId: warbandId)),
                       ),
+              ),
+            ),
+          // Parties libres (V2-1) : notées, sans effet sur la bande.
+          if (!readOnly)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.sports_esports_outlined),
+                label: Text(Strings.freeGamesCount(ref.watch(freeGamesProvider(warbandId)).value?.length ?? 0)),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => FreeGamesScreen(warbandId: warbandId, warbandName: state.name),
+                  ),
+                ),
               ),
             ),
           _Section(

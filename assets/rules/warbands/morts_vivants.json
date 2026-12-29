@@ -107,7 +107,8 @@
         }
       ],
       "gainsXp": true,
-      "spellList": "necromancy"
+      "spellList": "necromancy",
+      "startingSpells": 1
     },
     {
       "id": "dreg",

@@ -279,7 +279,11 @@ void main() {
           typeId: 'skaven_eshin',
           name: name,
           startingGold: 500,
-          heroes: [WarriorState(id: '$id-chef', typeId: 'assassin_adept', startingXp: 20)],
+          heroes: [
+            WarriorState(id: '$id-chef', typeId: 'assassin_adept', startingXp: 20),
+            // Un Sorcier sans sort de départ (V2-1) dans « Les Griffes ».
+            if (id == 'a') const WarriorState(id: 'a-sorcier', typeId: 'eshin_sorcerer', startingXp: 8),
+          ],
         ),
         createdAt: DateTime(2026, 12, id == 'a' ? 1 : 2),
       );
@@ -302,6 +306,17 @@ void main() {
     expect(find.text('${Strings.newGame} : ${Strings.gameNumber(1)}'), findsOneWidget);
     await tapText(tester, Strings.save);
     expect(find.text(Strings.gameNumber(1)), findsOneWidget); // écran de la partie
+    expect(find.text(Strings.xpNotEntered), findsOneWidget);
+    // Première partie du Sorcier : ses sorts de départ sont rappelés, puis
+    // choisis depuis la feuille de bande (V2-1).
+    expect(find.text('${Strings.xpNotEntered}\n${Strings.startingSpellsPending}'), findsOneWidget);
+    await tester.tap(find.text('Les Griffes'));
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.startingSpellsToChoose('Sorcier Eshin', 1));
+    await tapText(tester, 'Furie noire');
+    expect(find.text(Strings.startingSpellsToChoose('Sorcier Eshin', 1)), findsNothing);
+    await goBack(tester);
+    await tester.pumpAndSettle();
     expect(find.text(Strings.xpNotEntered), findsNWidgets(2));
 
     // F08 : saisie d'XP rattachée à la partie en cours.
@@ -335,11 +350,13 @@ void main() {
     // F17 : tableau de campagne, graphique et tableau des valeurs.
     expect(find.byType(CustomPaint), findsWidgets);
     await scrollTo(tester, find.text('C'));
-    // Création : 5 + 20 XP = 25 pour chacune ; après la partie 1 : 27 pour
-    // Les Griffes (+2 XP), 25 pour Les Ombres (aucune XP saisie).
+    // Création : Les Griffes 38 (chef 5 + 20 XP, Sorcier 5 + 8 XP), Les
+    // Ombres 25. Après la partie 1 : Les Griffes 41 (chef +2 XP, Sorcier +1),
+    // Les Ombres 25 (aucune XP saisie).
     Finder cell(String text) => find.descendant(of: find.byType(DataTable), matching: find.text(text));
-    expect(cell('25'), findsNWidgets(3));
-    expect(cell('27'), findsOneWidget);
+    expect(cell('25'), findsNWidgets(2));
+    expect(cell('38'), findsOneWidget);
+    expect(cell('41'), findsOneWidget);
     await closeApp(tester);
   });
 
@@ -359,7 +376,7 @@ void main() {
 
     // F18 : la feuille de bande en PDF, partagée.
     await tapText(tester, 'Les Griffes');
-    await tester.tap(find.byType(PopupMenuButton<String>));
+    await tester.tap(find.byTooltip(Strings.share));
     await tester.pumpAndSettle();
     await tester.runAsync(() async {
       await tester.tap(find.text(Strings.exportPdf));
@@ -375,7 +392,7 @@ void main() {
     expect(ascii.decode(pdf.bytes.sublist(0, 5)), '%PDF-');
 
     // F19 : sauvegarde de la bande.
-    await tester.tap(find.byType(PopupMenuButton<String>));
+    await tester.tap(find.byTooltip(Strings.share));
     await tester.pumpAndSettle();
     await tapText(tester, Strings.exportWarband);
     expect(files.shared.last.name, 'bande-les-griffes.json');
@@ -484,6 +501,56 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(Strings.retiredSection), findsNothing);
     expect(find.text('1 / 6'), findsOneWidget);
+    await closeApp(tester);
+  });
+
+  testWidgets('V2-1 : sort de départ, parties libres et bouton Partager', (tester) async {
+    await pumpApp(tester, AppDatabase(NativeDatabase.memory()));
+    await tapText(tester, Strings.newWarband);
+    await tester.tap(find.text(Strings.warbandType));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Skaven du Clan Eshin  ·  Grade Core');
+    await tester.enterText(find.widgetWithText(TextFormField, Strings.warbandName), 'Les Griffes');
+    await tapText(tester, Strings.create);
+    await tapText(tester, Strings.recruitHero);
+    await tapText(tester, 'Sorcier Eshin');
+    await tapText(tester, Strings.recruit);
+
+    // Sort de départ : le joueur lance son D6 et choisit le sort obtenu.
+    await tapText(tester, 'Sorcier Eshin');
+    await scrollTo(tester, find.text('${Strings.chooseStartingSpell} (1)'));
+    await tapText(tester, '${Strings.chooseStartingSpell} (1)');
+    expect(find.textContaining(Strings.startingSpell), findsWidgets);
+    await tapText(tester, 'Feu de malepierre');
+    await scrollTo(tester, find.textContaining('· ${Strings.startingSpell}'));
+    expect(find.textContaining('· ${Strings.startingSpell}'), findsOneWidget);
+    expect(find.textContaining(Strings.chooseStartingSpell), findsNothing);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+
+    // Partie libre : notée, sans effet sur la bande.
+    final rating = find.text('13'); // 5 + 8 XP de départ du Sorcier
+    expect(rating, findsOneWidget);
+    await tapText(tester, Strings.freeGames);
+    expect(find.text(Strings.noFreeGame), findsOneWidget);
+    await tapText(tester, Strings.addFreeGame);
+    await tester.enterText(find.widgetWithText(TextField, Strings.opponent), 'Paul');
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Victoire'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, Strings.save));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('contre Paul'), findsOneWidget);
+    expect(find.text('Victoire'), findsOneWidget);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.freeGamesCount(1)), findsOneWidget);
+    expect(find.text('13'), findsOneWidget);
+
+    // Bouton Partager : deux choix.
+    await tester.tap(find.byTooltip(Strings.share));
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.exportPdf), findsOneWidget);
+    expect(find.text(Strings.exportWarband), findsOneWidget);
     await closeApp(tester);
   });
 }

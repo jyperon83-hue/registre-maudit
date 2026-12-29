@@ -95,6 +95,7 @@ Schéma : `schema/warband.schema.json`.
 | `equipmentRestriction` | `{excludeCategories[], excludeItems[]}` | non | Catégories ou objets interdits malgré la liste. |
 | `skillLists[]` | id | oui | Listes de compétences accessibles : standard, `specialSkills.id` ou clé de `extraSkillLists`. |
 | `spellList` | id | non | Lanceur de sorts : liste utilisée. Doit figurer dans `spellLists` de la bande. |
+| `startingSpells` | entier ≥ 1 | non | Sorts ou prières de départ, tirés par le joueur avant la première partie du lanceur (V2-1). Exige `spellList`. Absent : non renseigné (le joueur n'est pas invité à les choisir). |
 | `specialRules[]` | règle spéciale | oui | |
 | `gainsXp` | booléen | oui | |
 | `options` | `{list, min}` | non | Options payantes : clé de `purchasableOptions` et nombre minimum à prendre. |
@@ -102,7 +103,7 @@ Schéma : `schema/warband.schema.json`.
 
 ### Homme de main (`henchmen[]`)
 
-Mêmes champs que le Héros, sauf `isLeader`, `skillLists` et `spellList`. En plus :
+Mêmes champs que le Héros, sauf `isLeader`, `skillLists`, `spellList` et `startingSpells`. En plus :
 
 | Champ | Type | Obligatoire | Description |
 | --- | --- | --- | --- |

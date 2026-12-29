@@ -237,9 +237,20 @@ class _EngagedWarband extends ConsumerWidget {
     final state = data.warbands.where((w) => w.id == warbandId).firstOrNull?.state;
     final entered =
         state?.allWarriors.any((w) => w.advances.any((a) => a is ExperienceGain && a.gameId == game.id)) ?? false;
+    // Sorts de départ à tirer avant la première partie (V2-1) : rappel ;
+    // la saisie se fait depuis la feuille de bande.
+    final progression = ref.watch(progressionEngineProvider);
+    final spellsToChoose = state == null
+        ? 0
+        : state.activeHeroes.fold(0, (sum, w) => sum + progression.missingStartingSpells(state, w));
     return ListTile(
       title: Text('$name$winner'),
-      subtitle: Text(entered ? Strings.xpEntered : Strings.xpNotEntered),
+      subtitle: Text(
+        [
+          entered ? Strings.xpEntered : Strings.xpNotEntered,
+          if (spellsToChoose > 0) Strings.startingSpellsPending,
+        ].join('\n'),
+      ),
       onTap: () =>
           Navigator.push(context, MaterialPageRoute<void>(builder: (_) => WarbandScreen(warbandId: warbandId))),
       trailing: TextButton(

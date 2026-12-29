@@ -313,11 +313,37 @@ class WarriorScreen extends ConsumerWidget {
             if (spellList != null) ...[
               header('${Strings.spells} : ${spellList.name}'),
               if (w.spells.isEmpty) const ListTile(title: Text(Strings.noSpell)),
+              // Sorts de départ (V2-1) : demandés à la première partie, mais
+              // saisissables dès le recrutement.
+              if (editable && progression.missingStartingSpells(state, w) > 0)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: FilledButton.tonalIcon(
+                    icon: const Icon(Icons.auto_awesome),
+                    label: Text('${Strings.chooseStartingSpell} (${progression.missingStartingSpells(state, w)})'),
+                    onPressed: () => chooseStartingSpell(
+                      context,
+                      ref,
+                      warbandId: warbandId,
+                      engine: progression,
+                      catalog: catalog,
+                      state: state,
+                      warrior: w,
+                      type: type,
+                      game: game,
+                    ),
+                  ),
+                ),
               for (final spell in w.spells)
                 if (spellList.spells.where((s) => s.id == spell.spellId).firstOrNull case final known?)
                   ListTile(
                     title: Text(known.name),
-                    subtitle: Text(known.difficulty == null ? 'Automatique' : 'Difficulté ${known.difficulty}'),
+                    subtitle: Text(
+                      [
+                        known.difficulty == null ? 'Automatique' : 'Difficulté ${known.difficulty}',
+                        if (spell.starting) Strings.startingSpell,
+                      ].join(' · '),
+                    ),
                   ),
             ],
           ],

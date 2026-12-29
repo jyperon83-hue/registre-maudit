@@ -124,7 +124,8 @@
         }
       ],
       "gainsXp": true,
-      "spellList": "nurgle_rituals"
+      "spellList": "nurgle_rituals",
+      "startingSpells": 1
     },
     {
       "id": "brute",

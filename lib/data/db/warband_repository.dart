@@ -183,7 +183,11 @@ class WarbandRepository {
       ExperienceGain(:final xp) => row.copyWith(xp: Value(xp)),
       StatGain(:final stat, :final value) => row.copyWith(stat: Value(stat.key), gain: Value(value)),
       SkillGain(:final skillId, :final listId) => row.copyWith(refId: Value(skillId), lists: Value(listId)),
-      SpellGain(:final spellId) => row.copyWith(refId: Value(spellId)),
+      // Sort de départ (V2-1) : `gain` vaut 1.
+      SpellGain(:final spellId, :final starting) => row.copyWith(
+        refId: Value(spellId),
+        gain: Value(starting ? 1 : null),
+      ),
       Promotion(:final skillLists) => row.copyWith(lists: Value(skillLists.join(','))),
       Retirement(:final count, :final reason) => row.copyWith(gain: Value(count), refId: Value(reason.name)),
     };
@@ -193,7 +197,7 @@ class WarbandRepository {
     'experience' => Advance.experience(date: r.date, gameId: r.gameId, xp: r.xp!),
     'stat' => Advance.stat(date: r.date, gameId: r.gameId, stat: Stat.fromKey(r.stat!)!, value: r.gain!),
     'skill' => Advance.skill(date: r.date, gameId: r.gameId, skillId: r.refId!, listId: r.lists!),
-    'spell' => Advance.spell(date: r.date, gameId: r.gameId, spellId: r.refId!),
+    'spell' => Advance.spell(date: r.date, gameId: r.gameId, spellId: r.refId!, starting: r.gain == 1),
     'promotion' => Advance.promotion(date: r.date, gameId: r.gameId, skillLists: r.lists!.split(',')),
     'retirement' => Advance.retirement(
       date: r.date,

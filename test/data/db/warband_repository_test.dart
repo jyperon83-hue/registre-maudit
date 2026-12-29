@@ -65,6 +65,7 @@ void main() {
             Advance.stat(date: day, stat: Stat.a, value: 1),
             Advance.skill(date: day, skillId: 'resilient', listId: 'strength'),
             Advance.experience(date: day, xp: 1),
+            Advance.spell(date: day, gameId: 'g1', spellId: 'warpfire', starting: true),
           ],
         ),
         WarriorState(

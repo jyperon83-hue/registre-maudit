@@ -96,6 +96,23 @@ abstract final class Strings {
   static const statGain = 'Caractéristique';
   static const addSkill = 'Compétence';
   static const addSpell = 'Sort';
+  static const startingSpell = 'Sort de départ';
+
+  // Parties libres (V2-1)
+  static const freeGames = 'Parties libres';
+  static const freeGamesIntro =
+      'Parties jouées hors campagne : elles sont seulement notées et ne modifient pas la bande.';
+  static const noFreeGame = 'Aucune partie libre.';
+  static const addFreeGame = 'Noter une partie';
+  static const opponent = 'Adversaire';
+  static const result = 'Résultat';
+  static const deleteFreeGame = 'Supprimer cette partie ?';
+  static const delete = 'Supprimer';
+  static String freeGamesCount(int n) => n == 0 ? freeGames : '$freeGames ($n)';
+  static const chooseStartingSpell = 'Choisir un sort de départ';
+  static const startingSpellsPending = 'Sorts de départ à tirer : ouvrez la feuille de bande';
+  static String startingSpellsToChoose(String name, int n) =>
+      '$name : ${n > 1 ? '$n sorts de départ' : 'sort de départ'} à tirer (lancez votre D6 et choisissez le sort).';
   static const ladsGotTalent = 'Le gars a du talent';
   static const promote = 'Promouvoir';
   static const history = 'Historique';
@@ -171,7 +188,11 @@ abstract final class Strings {
 
   // Export et sauvegarde (F18, F19)
   static const exportPdf = 'Feuille de bande (PDF)';
-  static const exportWarband = 'Sauvegarder la bande (fichier)';
+  static const exportWarband = 'Fichier de bande (à importer)';
+  static const share = 'Partager';
+  static const shareTitle = 'Partager la bande';
+  static const exportPdfHint = 'À lire ou imprimer';
+  static const exportWarbandHint = 'Un autre joueur l\'importe dans l\'application, ou vous la gardez en sauvegarde';
   static const exportCampaign = 'Sauvegarder la campagne (fichier)';
   static const importFile = 'Importer une sauvegarde';
   static const importAction = 'Importer';

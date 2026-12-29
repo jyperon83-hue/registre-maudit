@@ -155,7 +155,7 @@ class WarriorOptions extends Table {
 /// - `experience` : [xp] ;
 /// - `stat` : [stat] (clé JSON, ex. `A`) et [gain] ;
 /// - `skill` : [refId] (compétence) et [lists] (sa liste) ;
-/// - `spell` : [refId] (sort) ;
+/// - `spell` : [refId] (sort), [gain] = 1 pour un sort de départ (V2-1) ;
 /// - `promotion` : [lists] (listes choisies, séparées par des virgules) ;
 /// - `retirement` : [gain] (nombre de figurines retirées) et [refId] (motif :
 ///   `dead` ou `dismissed`). Ajout sans changement de schéma.
@@ -178,6 +178,22 @@ class Advances extends Table {
   Set<Column> get primaryKey => {warriorId, position};
 }
 
+/// Partie libre (V2-1) : notée seulement, sans effet sur la bande.
+@DataClassName('FreeGameRow')
+class FreeGames extends Table {
+  TextColumn get id => text()();
+  TextColumn get warbandId => text().references(Warbands, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get date => dateTime()();
+  TextColumn get opponent => text().withDefault(const Constant(''))();
+
+  /// `win`, `loss`, `draw` ou `null`.
+  TextColumn get result => text().nullable()();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     Warbands,
@@ -189,6 +205,7 @@ class Advances extends Table {
     CampaignGames,
     CampaignGameWarbands,
     WarbandSnapshots,
+    FreeGames,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -196,7 +213,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'bandes'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -216,6 +233,8 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(warbandSnapshots);
         await m.addColumn(warbands, warbands.campaignId);
       }
+      // v3 → v4 (lot V2-1) : parties libres.
+      if (from < 4 && to >= 4) await m.createTable(freeGames);
     },
     beforeOpen: (details) async {
       // SQLite n'applique les clés étrangères (et la suppression en

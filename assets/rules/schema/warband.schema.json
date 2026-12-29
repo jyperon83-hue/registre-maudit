@@ -497,6 +497,10 @@
         "spellList": {
           "$ref": "#/$defs/id"
         },
+        "startingSpells": {
+          "type": "integer",
+          "minimum": 1
+        },
         "specialRules": {
           "$ref": "#/$defs/specialRules"
         },

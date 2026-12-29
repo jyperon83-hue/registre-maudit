@@ -163,7 +163,8 @@
         }
       ],
       "gainsXp": true,
-      "spellList": "horned_rat"
+      "spellList": "horned_rat",
+      "startingSpells": 1
     },
     {
       "id": "night_runner",

@@ -101,6 +101,11 @@ abstract class WarriorDef with _$WarriorDef {
     EquipmentRestriction? equipmentRestriction,
     @Default([]) List<String> skillLists,
     String? spellList,
+
+    /// Sorts ou prières de départ du lanceur de sorts, tirés par le joueur
+    /// avant sa première partie (SPEC §6.3, V2-1). `null` : non renseigné
+    /// dans les données (TODO, voir docs/REMARQUES.md).
+    int? startingSpells,
     required List<SpecialRule> specialRules,
     required bool gainsXp,
 

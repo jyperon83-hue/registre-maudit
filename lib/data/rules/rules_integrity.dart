@@ -302,6 +302,9 @@ class _WarbandChecker {
     if (spellList != null && !bandSpellLists.contains(spellList)) {
       error('$path.spellList', 'liste de sorts « $spellList » absente de « spellLists » de la bande');
     }
+    if (w['startingSpells'] != null && spellList == null) {
+      error('$path.startingSpells', 'sorts de départ sans liste de sorts (« spellList »)');
+    }
     if (w['options'] case final JsonMap o when !options.contains(o['list'])) {
       error('$path.options.list', 'options inconnues dans purchasableOptions : ${_q(o['list'])}');
     }

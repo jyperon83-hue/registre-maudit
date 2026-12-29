@@ -13,6 +13,8 @@ import 'package:mordheim_app/data/backup/backup_file.dart';
 import 'package:mordheim_app/data/db/app_database.dart';
 import 'package:mordheim_app/data/db/campaign_repository.dart';
 import 'package:mordheim_app/data/db/db_providers.dart';
+import 'package:mordheim_app/data/db/free_game_repository.dart';
+import 'package:mordheim_app/domain/models/campaign/free_game.dart';
 import 'package:mordheim_app/data/db/warband_repository.dart';
 import 'package:mordheim_app/data/rules/rules_providers.dart';
 import 'package:mordheim_app/domain/engine/creation_actions.dart';
@@ -46,6 +48,7 @@ class Phone {
   ExportActions get export => container.read(exportActionsProvider);
   Future<CampaignData> campaign(String id) async => (await CampaignRepository(db).load(id))!;
   Future<StoredWarband?> warband(String id) => WarbandRepository(db).load(id);
+  Future<List<FreeGame>> freeGames(String warbandId) => FreeGameRepository(db).listFor(warbandId);
   Future<List<StoredWarband>> allWarbands() async => [
     for (final row in await db.select(db.warbands).get()) (await warband(row.id))!,
   ];
@@ -87,6 +90,10 @@ void main() {
       await c.read(warbandEditorProvider(id).future);
       expect(await editor(id).apply(RecruitHero(id: '$id-chef', typeId: leader), 'Recrutement'), isEmpty);
     }
+    // Partie libre de « a » (V2-1), notée hors campagne.
+    await FreeGameRepository(phone.db).insert(
+      FreeGame(id: 'libre', warbandId: 'a', date: day, opponent: 'Paul', result: FreeGameResult.win, notes: 'Ruines'),
+    );
     final actions = c.read(campaignActionsProvider);
     campaignId = await actions.create(
       name: 'Campagne d\'hiver',
@@ -168,6 +175,9 @@ void main() {
       expect(t.campaignId, w.campaignId);
     }
     expect(theirs.singleWhere((w) => w.id == 'e').campaignId, isNull);
+    // La partie libre de « a » est importée telle quelle.
+    expect(await other.freeGames('a'), await phone.freeGames('a'));
+    expect(await other.freeGames('a'), hasLength(1));
     // Le retrait du chef de « c » est conservé, rattaché à la partie 3.
     final death = theirs.singleWhere((w) => w.id == 'c').state.warrior('c-chef')!.advances.whereType<Retirement>();
     expect(death.single.gameId, after.games[2].id);
@@ -222,6 +232,11 @@ void main() {
     final originalIds = {for (final w in before.warbands) w.id, for (final g in before.games) g.id};
     expect(imported.warbands.map((w) => w.id).toSet().intersection(originalIds), isEmpty);
     expect(imported.games.map((g) => g.id).toSet().intersection(originalIds), isEmpty);
+    // La partie libre suit la copie de sa bande, avec un nouvel id.
+    final a = imported.warbands.singleWhere((w) => w.state.name == 'Bande « a » (copie)');
+    final freeCopy = (await phone.freeGames(a.id)).single;
+    expect(freeCopy.id, isNot('libre'));
+    expect(freeCopy.copyWith(id: 'libre', warbandId: 'a'), (await phone.freeGames('a')).single);
     final b = imported.warbands.singleWhere((w) => w.state.name == 'Bande « b » (copie)');
     expect(b.state.heroes.single.id, isNot('b-chef'));
     final journal = b.state.heroes.single.advances.whereType<ExperienceGain>();

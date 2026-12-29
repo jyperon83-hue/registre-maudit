@@ -453,4 +453,49 @@ void main() {
       expect(WarbandState.fromJson(json), s);
     });
   });
+
+  group('sorts de départ (V2-1)', () {
+    AddStartingSpell start(String id, String spellId) => AddStartingSpell(warriorId: id, spellId: spellId, date: day);
+    String spell(int d6) => catalog.spellLists['horned_rat']!.spells.firstWhere((s) => s.d6 == d6).id;
+
+    test('le Sorcier skaven tire un sort de départ, sans XP', () {
+      final s = skaven();
+      expect(engine.missingStartingSpells(s, s.warrior('sorcier')!), 1);
+      final after = ok(s, start('sorcier', spell(3)));
+      final w = after.warrior('sorcier')!;
+      expect(w.spells.single, SpellGain(date: day, spellId: spell(3), starting: true));
+      expect(w.totalXp, s.warrior('sorcier')!.totalXp);
+      expect(engine.missingStartingSpells(after, w), 0);
+      // Les sorts appris ensuite ne comptent pas comme sorts de départ.
+      expect(refused(after, start('sorcier', spell(4))), [ViolationCode.noStartingSpellLeft]);
+      ok(after, AddSpell(warriorId: 'sorcier', spellId: spell(4), date: day));
+    });
+
+    test('refus : hors liste, non-lanceur, guerrier retiré', () {
+      final s = skaven();
+      expect(refused(s, start('sorcier', 'inexistant')), [ViolationCode.spellNotInList]);
+      expect(refused(s, start('noir', spell(1))), [ViolationCode.noSpells]);
+      expect(engine.missingStartingSpells(s, s.warrior('noir')!), 0);
+      final dead = ok(s, RetireWarrior(warriorId: 'sorcier', reason: RetirementReason.dead, date: day));
+      expect(refused(dead, start('sorcier', spell(1))), [ViolationCode.warriorRetired]);
+      expect(engine.missingStartingSpells(dead, dead.warrior('sorcier')!), 0);
+    });
+
+    test('donnée absente (Prêtre de Taal) : rien à tirer', () {
+      var s = (creation.createWarband(typeId: 'ostlanders', name: 'Test') as Accepted).state;
+      s = (creation.apply(s, const RecruitHero(id: 'p', typeId: 'priest_of_taal')) as Accepted).state;
+      expect(catalog.warband('ostlanders')!.warrior('priest_of_taal')!.startingSpells, isNull);
+      expect(engine.missingStartingSpells(s, s.warrior('p')!), 0);
+    });
+
+    test('les 8 autres lanceurs commencent avec un sort (données)', () {
+      final casters = [
+        for (final band in catalog.warbands)
+          for (final h in band.heroes)
+            if (h.spellList != null) (h.id, h.startingSpells),
+      ];
+      expect(casters, hasLength(9));
+      expect(casters.where((c) => c.$2 == 1), hasLength(8));
+    });
+  });
 }

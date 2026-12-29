@@ -34,7 +34,14 @@ sealed class Advance with _$Advance {
   }) = SkillGain;
 
   /// Nouveau sort ou nouvelle prière, de la liste du guerrier (F11).
-  const factory Advance.spell({required DateTime date, String? gameId, required String spellId}) = SpellGain;
+  /// [starting] : sort de départ, tiré par le joueur avant la première partie
+  /// du lanceur (V2-1), sans progression.
+  const factory Advance.spell({
+    required DateTime date,
+    String? gameId,
+    required String spellId,
+    @Default(false) bool starting,
+  }) = SpellGain;
 
   /// « Le gars a du talent » (F10) : cet homme de main est devenu Héros et a
   /// choisi ces listes de compétences.

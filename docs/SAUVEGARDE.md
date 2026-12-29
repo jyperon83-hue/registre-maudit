@@ -9,13 +9,14 @@ Le code est dans `lib/data/backup/backup_file.dart` (lecture, écriture, contrô
 | Champ | Type | Contenu |
 | --- | --- | --- |
 | `format` | texte | Toujours `feuille-de-bande/sauvegarde`. Tout autre fichier est refusé. |
-| `version` | entier | Version du format, actuellement `2` (la version 2 ajoute les retraits au journal ; un fichier de version 1 reste lisible). Un fichier d'une version plus récente que l'application est refusé, avec une invitation à mettre l'application à jour. |
+| `version` | entier | Version du format, actuellement `3` (la version 2 ajoute les retraits au journal, la version 3 les parties libres et les sorts de départ ; les fichiers des versions précédentes restent lisibles). Un fichier d'une version plus récente que l'application est refusé, avec une invitation à mettre l'application à jour. |
 | `kind` | texte | `warband` (une bande) ou `campaign` (une campagne complète). |
 | `exportedAt` | date | Date et heure de l'export. |
 | `campaign` | objet | Campagne, présente seulement pour `campaign`. |
 | `warbands` | liste | Bandes (voir ci-dessous). Une seule pour `warband`. |
 | `games` | liste | Parties de la campagne, vide pour `warband`. |
 | `snapshots` | liste | Instantanés de la campagne, vide pour `warband`. |
+| `freeGames` | liste | Parties libres des bandes du fichier (version 3) : `id`, `warbandId`, `date`, `opponent`, `result` (`win`, `loss`, `draw` ou `null`), `notes`. Absent dans les versions 1 et 2. |
 
 Les dates sont au format ISO 8601, en heure locale et sans fuseau (ex. `2026-12-04T00:00:00.000`), comme dans l'état sérialisé des instantanés. Elles sont relues telles quelles, sans conversion de fuseau.
 
@@ -38,6 +39,8 @@ Les dates sont au format ISO 8601, en heure locale et sans fuseau (ex. `2026-12-
 - son équipement ;
 - ses options ;
 - son journal de progression (`advances`, dont la clé `kind` vaut `experience`, `stat`, `skill`, `spell`, `promotion` ou `retirement`, avec la partie de rattachement `gameId`).
+
+Une entrée `spell` porte `starting: true` pour un sort de départ (version 3).
 
 Une entrée `retirement` (version 2) marque des figurines mortes ou renvoyées : `count` (1 pour un Héros, nombre de membres pour un groupe) et `reason` (`dead` ou `dismissed`). La taille du groupe (`size`) compte toujours les figurines achetées ; les figurines encore dans la bande sont `size` moins la somme des `count`.
 

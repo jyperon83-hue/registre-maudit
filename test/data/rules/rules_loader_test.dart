@@ -116,6 +116,16 @@ void main() {
       expect(errors, contains(startsWith('common/equipment.json, items[0].category : valeur « magie » non autorisée')));
     });
 
+    test('sorts de départ sans liste de sorts', () async {
+      source.editJson('warbands/skaven_eshin.json', (j) {
+        final heroes = (j['heroes']! as List).cast<Map<String, Object?>>();
+        heroes[0]['startingSpells'] = 1;
+      });
+      expect(await loadErrors(source), [
+        'warbands/skaven_eshin.json, heroes[0].startingSpells : sorts de départ sans liste de sorts (« spellList »)',
+      ]);
+    });
+
     test('objet d\'équipement inconnu', () async {
       source.editJson('warbands/skaven_eshin.json', (j) {
         final list = (j['equipmentLists']! as Map)['heros_eshin'] as Map;

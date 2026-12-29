@@ -7,6 +7,7 @@
 import 'dart:convert';
 
 import '../../domain/models/campaign/campaign.dart';
+import '../../domain/models/campaign/free_game.dart';
 import '../../domain/models/rules/rules_catalog.dart';
 import '../../domain/models/warband/advance.dart';
 import '../../domain/models/warband/warband_state.dart';
@@ -66,15 +67,18 @@ class BackupFile {
     this.campaign,
     this.games = const [],
     this.snapshots = const [],
+    this.freeGames = const [],
   });
 
   /// Identifie un fichier de cette application.
   static const formatId = 'feuille-de-bande/sauvegarde';
 
   /// Version du format. Un fichier d'une version plus récente est refusé.
-  /// Version 2 : entrées de retrait (`retirement`) dans le journal ; un
-  /// fichier de version 1 se lit sans changement.
-  static const version = 2;
+  /// Version 2 : entrées de retrait (`retirement`) dans le journal.
+  /// Version 3 : parties libres (`freeGames`) et sorts de départ
+  /// (`starting`). Les fichiers des versions précédentes se lisent sans
+  /// changement.
+  static const version = 3;
 
   final BackupKind kind;
   final DateTime exportedAt;
@@ -89,6 +93,9 @@ class BackupFile {
   final List<CampaignGame> games;
   final List<WarbandSnapshot> snapshots;
 
+  /// Parties libres des bandes du fichier (version 3, V2-1).
+  final List<FreeGame> freeGames;
+
   /// Nom affiché : celui de la campagne ou de la bande.
   String get title => campaign?.name ?? warbands.first.state.name;
 
@@ -101,6 +108,7 @@ class BackupFile {
     'warbands': [for (final w in warbands) w.toJson()],
     'games': [for (final g in games) g.toJson()],
     'snapshots': [for (final s in snapshots) s.toJson()],
+    'freeGames': [for (final g in freeGames) g.toJson()],
   };
 
   /// Texte du fichier, indenté pour rester lisible.
@@ -139,6 +147,9 @@ class BackupFile {
         snapshots: [
           for (final s in (json['snapshots'] ?? const []) as List) WarbandSnapshot.fromJson(s as Map<String, Object?>),
         ],
+        freeGames: [
+          for (final g in (json['freeGames'] ?? const []) as List) FreeGame.fromJson(g as Map<String, Object?>),
+        ],
       );
     } catch (_) {
       // Champ manquant, mal typé ou valeur inconnue.
@@ -155,6 +166,11 @@ class BackupFile {
     final problems = <String>[];
     final warbandIds = {for (final w in warbands) w.id};
     if (warbandIds.length != warbands.length) problems.add('Une bande apparaît deux fois.');
+    final freeGameIds = <String>{};
+    for (final g in freeGames) {
+      if (!warbandIds.contains(g.warbandId)) problems.add('Partie libre du ${g.date} : sa bande est absente.');
+      if (!freeGameIds.add(g.id)) problems.add('Partie libre du ${g.date} : elle apparaît deux fois.');
+    }
     switch (kind) {
       case BackupKind.warband:
         if (warbands.length != 1 || campaign != null || games.isNotEmpty || snapshots.isNotEmpty) {
@@ -250,10 +266,12 @@ class BackupFile {
 
   /// Ids de bandes, de campagne, de parties et de guerriers du fichier, pour
   /// détecter ce qui existe déjà sur le téléphone.
-  ({Set<String> campaigns, Set<String> warbands, Set<String> games, Set<String> warriors}) get ids => (
+  ({Set<String> campaigns, Set<String> warbands, Set<String> games, Set<String> warriors, Set<String> freeGames})
+  get ids => (
     campaigns: {?campaign?.id},
     warbands: {for (final w in warbands) w.id},
     games: {for (final g in games) g.id},
+    freeGames: {for (final g in freeGames) g.id},
     warriors: {
       for (final w in warbands) ...w.state.allWarriors.map((x) => x.id),
       for (final s in snapshots) ...s.state.allWarriors.map((x) => x.id),
@@ -314,6 +332,7 @@ class BackupFile {
             state: state(s.state),
           ),
       ],
+      freeGames: [for (final g in freeGames) g.copyWith(id: id(g.id), warbandId: id(g.warbandId))],
     );
   }
 }

@@ -13,6 +13,7 @@ import 'package:mordheim_app/domain/models/warband/advance.dart';
 import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1db;
 import 'generated/schema_v2.dart' as v2db;
+import 'generated/schema_v3.dart' as v3db;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -26,7 +27,7 @@ void main() {
     await db.close();
   });
 
-  for (final (from, to) in [(1, 3), (2, 3)]) {
+  for (final (from, to) in [(1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]) {
     test('v$from → v$to : le schéma migré est celui d\'une base neuve', () async {
       final connection = await verifier.startAt(from);
       final db = AppDatabase(connection);
@@ -56,6 +57,24 @@ void main() {
     expect(stored.state.heroes.single.totalXp, 23);
     expect(stored.state.heroes.single.advances, hasLength(2));
     expect(await db.select(db.campaigns).get(), isEmpty);
+    await db.close();
+  });
+
+  test('v3 → v4 : bande retrouvée intacte, sans partie libre', () async {
+    final schema = await verifier.schemaAt(3);
+    final v3 = v3db.DatabaseAtV3(schema.newConnection());
+    for (final sql in [
+      "INSERT INTO warbands (id, type_id, name, starting_gold, created_at, status) "
+          "VALUES ('b', 'skaven_eshin', 'Les Griffes', 500, 1764806400, 'active')",
+      "INSERT INTO warriors VALUES ('chef', 'b', 'assassin_adept', 'Skrikk', 1, 1, 20, 0)",
+    ]) {
+      await v3.customStatement(sql);
+    }
+    await v3.close();
+
+    final db = AppDatabase(schema.newConnection());
+    expect((await WarbandRepository(db).load('b'))!.state.heroes.single.name, 'Skrikk');
+    expect(await db.select(db.freeGames).get(), isEmpty);
     await db.close();
   });
 

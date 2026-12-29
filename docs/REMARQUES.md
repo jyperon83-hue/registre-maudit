@@ -74,6 +74,14 @@ Ce fichier liste les choix provisoires, les données à confirmer et les écarts
 
 - Retours de test de l'APK : à recevoir de l'utilisateur.
 
+### V2-1 (petits ajouts)
+
+- **Sorts de départ** : 1 pour les 8 lanceurs dont la règle le dit ou qui sont des sorciers (page Magie du livre de règles : « Each wizard starts with one randomly determined spell », mordheimer.pages.dev/docs/magic). **Prêtre de Taal (Ostlanders) : non renseigné** (`startingSpells` absent, TODO) : ni sa fiche ni la page Magie ne le précisent pour les prières ; l'appli ne propose donc rien pour lui. À confirmer.
+- **Moment du choix** : le rappel apparaît quand la bande est engagée dans une partie en cours (feuille de bande et écran de la partie). Le bouton « Choisir un sort de départ » reste aussi disponible sur la fiche du lanceur, dès le recrutement.
+- **Sort de départ** : entrée `spell` du journal marquée `starting`, sans XP ; rattachée à la partie en cours s'il y en a une. Les sorts suivants restent des progressions (F11).
+- **Parties libres** : table à part (`free_games`, base v4), pas dans l'état de la bande : elles n'entrent ni dans les instantanés ni dans l'annulation. Supprimer une bande supprime ses parties libres. Elles voyagent avec la sauvegarde de la bande ou de la campagne (format v3).
+- **Partage** : le menu d'export de la feuille de bande est remplacé par un bouton « Partager » (PDF ou fichier de bande). L'export de la campagne reste dans le menu de la campagne.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

@@ -47,6 +47,7 @@ enum ViolationCode {
   noSpells,
   spellNotInList,
   duplicateSpell,
+  noStartingSpellLeft,
   promotionNotAllowed,
   invalidSkillListChoice,
 

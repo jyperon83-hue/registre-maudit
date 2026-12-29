@@ -4,6 +4,7 @@
 // rien et ne proposent aucun résultat de table (SPEC §2.3).
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/engine/creation_engine.dart';
 import '../../domain/engine/progression_actions.dart';
@@ -11,8 +12,11 @@ import '../../domain/engine/progression_engine.dart';
 import '../../domain/models/rules/rules_catalog.dart';
 import '../../domain/models/rules/stat.dart';
 import '../../domain/models/rules/warband_def.dart';
+import '../../domain/models/campaign/campaign.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
+import '../widgets/advance_text.dart';
+import '../widgets/editor_actions.dart';
 
 /// Sélecteur de nombre (− valeur +).
 class _Stepper extends StatelessWidget {
@@ -209,12 +213,13 @@ Future<String?> pickSpell(
   required ProgressionEngine engine,
   required WarbandState state,
   required WarriorState warrior,
+  String? title,
 }) {
   final list = engine.spellList(state, warrior)!;
   return showDialog<String>(
     context: context,
     builder: (context) => SimpleDialog(
-      title: Text(list.name),
+      title: Text(title == null ? list.name : '$title : ${list.name}'),
       children: [
         const Padding(padding: EdgeInsets.symmetric(horizontal: 24), child: Text(Strings.spellRollHint)),
         for (final spell in list.spells)
@@ -335,4 +340,34 @@ class _PromotionDialogState extends State<_PromotionDialog> {
       ],
     );
   }
+}
+
+/// Sort de départ (V2-1) : le joueur lance son D6 et choisit le sort obtenu.
+/// Enregistré sans XP, rattaché à la partie en cours s'il y en a une.
+Future<void> chooseStartingSpell(
+  BuildContext context,
+  WidgetRef ref, {
+  required String warbandId,
+  required ProgressionEngine engine,
+  required RulesCatalog catalog,
+  required WarbandState state,
+  required WarriorState warrior,
+  required WarriorDef type,
+  CampaignGame? game,
+}) async {
+  final spellId = await pickSpell(
+    context,
+    engine: engine,
+    state: state,
+    warrior: warrior,
+    title: Strings.startingSpell,
+  );
+  if (spellId == null || !context.mounted) return;
+  await runProgression(
+    context,
+    ref,
+    warbandId,
+    AddStartingSpell(warriorId: warrior.id, spellId: spellId, date: game?.date ?? DateTime.now(), gameId: game?.id),
+    '${Strings.startingSpell} : ${spellName(catalog, type, spellId)}',
+  );
 }
