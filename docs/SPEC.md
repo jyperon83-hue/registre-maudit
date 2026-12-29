@@ -353,5 +353,5 @@ Ces mesures réduisent le risque sans l'éliminer. Je ne suis pas juriste ; les 
 
 - [ ] Campagne sur un seul téléphone (l'organisateur gère toutes les bandes) ou bandes réparties sur les téléphones des joueurs ? La V1 propose le premier cas, plus l'échange de bandes par fichier JSON (F19) ; le second cas exige une synchronisation.
 - [ ] Synchronisation entre téléphones (version ultérieure) : faut-il un back-end (Firebase, Supabase) ou un simple partage de fichiers JSON suffit-il ?
-- [ ] Nom de l'application sur le Play Store : avec ou sans le mot « Mordheim » (marque GW, plus visible lors d'une recherche mais plus exposé) ?
+- [x] Nom de l'application : **« City of damned »** (décision du 29 décembre 2026). Proche du sous-titre officiel du jeu et du titre du jeu vidéo de 2015 : risque signalé (refus ou retrait par le Play Store, réclamation d'un ayant droit), choix maintenu. La mention « application non officielle, non affiliée à Games Workshop » reste obligatoire.
 - [ ] Règles des variantes de Mercenaires : confirmer contre le livre de règles.

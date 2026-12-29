@@ -1,4 +1,4 @@
-# Feuille de bande — gestion de bandes Mordheim
+# City of damned — gestion de bandes Mordheim
 
 Application mobile (Flutter, Android en V1) qui remplace la feuille de bande papier de Mordheim : créer une bande conforme aux règles, puis la faire progresser partie après partie pendant une campagne. Elle fonctionne entièrement hors ligne et ne lance jamais de dés : le joueur saisit les résultats de ses propres dés.
 
