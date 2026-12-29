@@ -887,6 +887,12 @@ class CreationEngine {
   /// Total dépensé pour la bande.
   int totalCost(WarbandState state) => state.allWarriors.fold(0, (sum, w) => sum + warriorCost(state, w));
 
+  /// Objets proposés au comptoir à cette bande : tout le catalogue (livre de
+  /// règles : « The chart lists all the equipment available »), sauf les
+  /// objets réservés à d'autres bandes (disponibilité « … only », V2-5).
+  Iterable<EquipmentItem> tradingPostItems(WarbandState state) =>
+      rules.equipment.values.where((item) => item.warbands.isEmpty || item.warbands.contains(state.typeId));
+
   /// Or restant : l'or non dépensé est versé au trésor (Livre de règles).
   /// Bande commencée : somme du journal d'or, qui s'ouvre sur le trésor
   /// restant au début de la campagne (V2-3).

@@ -120,6 +120,44 @@ void main() {
       ]);
     });
 
+    test('objet réservé à une bande inconnue (V2-5)', () async {
+      source.editJson('common/equipment.json', (j) {
+        final item = (j['items']! as List).cast<Map<String, Object?>>().firstWhere((i) => i['id'] == 'starblade');
+        item['warbands'] = ['amazones_lustrie', 'atlantes'];
+      });
+      final errors = await loadErrors(source);
+      expect(errors, hasLength(1));
+      expect(errors.single, startsWith('common/equipment.json, items['));
+      expect(errors.single, endsWith('].warbands[1] : bande inconnue : « atlantes »'));
+    });
+
+    test('contrainte sur plusieurs types : guerrier inconnu, mauvais type, « unit » en trop (V2-5)', () async {
+      source.editJson('warbands/bretonniens.json', (j) {
+        final squire = (j['heroes']! as List).cast<Map<String, Object?>>().firstWhere((h) => h['id'] == 'squire');
+        squire['constraints'] = [
+          {
+            'type': 'maxNotMoreThan',
+            'units': ['questing_knight', 'dragon'],
+            'text': 'a',
+          },
+          {
+            'type': 'requires',
+            'units': ['questing_knight', 'knight_errant'],
+            'unit': 'knight_errant',
+            'text': 'b',
+          },
+        ];
+      });
+      expect(
+        await loadErrors(source),
+        unorderedEquals([
+          'warbands/bretonniens.json, heroes[2].constraints[0].units[1] : guerrier inconnu dans cette bande : « dragon »',
+          'warbands/bretonniens.json, heroes[2].constraints[1].units : « units » ne vaut que pour « maxNotMoreThan »',
+          'warbands/bretonniens.json, heroes[2].constraints[1] : « unit » et « units » ne vont pas ensemble',
+        ]),
+      );
+    });
+
     test('objet d\'équipement inconnu', () async {
       source.editJson('warbands/skaven_eshin.json', (j) {
         final list = (j['equipmentLists']! as Map)['heros_eshin'] as Map;

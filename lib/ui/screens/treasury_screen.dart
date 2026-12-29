@@ -232,12 +232,9 @@ class TradingPostScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(warbandEditorProvider(warbandId)).requireValue.state;
-    final catalog = ref.watch(rulesCatalogProvider).requireValue;
     final engine = ref.watch(creationEngineProvider);
     final byCategory = <EquipmentCategory, List<EquipmentItem>>{};
-    for (final item in catalog.equipment.values) {
-      // Objet réservé à certaines bandes (source : disponibilité « … only »).
-      if (item.warbands.isNotEmpty && !item.warbands.contains(state.typeId)) continue;
+    for (final item in engine.tradingPostItems(state)) {
       byCategory.putIfAbsent(item.category, () => []).add(item);
     }
 

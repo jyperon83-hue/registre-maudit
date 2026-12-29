@@ -245,4 +245,18 @@ void main() {
       expect(refused(s, const SetGroupSize(warriorId: 'v', size: 2)), [ViolationCode.warbandStarted]);
     });
   });
+
+  group('comptoir', () {
+    WarbandState band(String type) =>
+        (engine.createWarband(typeId: type, name: 'T', startingGold: 500) as Accepted).state;
+    Set<String> ids(WarbandState s) => {for (final i in engine.tradingPostItems(s)) i.id};
+
+    test('objet réservé proposé à sa seule bande (V2-5)', () {
+      // Lame-étoile : « Amazons (Lustria) only ».
+      expect(ids(band('amazones_lustrie')), containsAll(['starblade', 'sword']));
+      expect(ids(band('skaven_eshin')), contains('sword'));
+      expect(ids(band('skaven_eshin')), isNot(contains('starblade')));
+      expect(ids(band('amazones_mordheim')), isNot(contains('starblade')));
+    });
+  });
 }

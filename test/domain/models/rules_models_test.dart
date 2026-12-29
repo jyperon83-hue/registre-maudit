@@ -64,7 +64,22 @@ void main() {
     expect(catalog.equipment['dagger']!.rarity, const Rarity.common());
     expect(catalog.equipment['pistol']!.rarity.level, 8);
     expect(catalog.equipment['holy_relic']!.rarity.level, 8); // Rare 8 (V2-2, Trading Post)
-    expect(catalog.equipment.values.where((i) => i.rarity.isUnknown), isEmpty);
+    // Rareté inconnue : seulement les objets des bandes du grade 1b dont la
+    // source ne donne pas la rareté (docs/REMARQUES.md), chacun expliqué.
+    final unknown = catalog.equipment.values.where((i) => i.rarity.isUnknown);
+    expect(
+      {for (final i in unknown) i.id},
+      {
+        'throwing_axe', // Bandits du Hochland : TODO
+        'ball_shot', 'chain_shot', 'grape_shot', // munitions des Pirates
+        for (final s in ['orc', 'undead', 'empire', 'chaos', 'skink', 'witch_elf']) 'pit_style_$s', // Gladiateurs
+        'skeleton_chariot', // Gardiens des tombes : 0-1 par bande
+      },
+    );
+    for (final i in unknown) {
+      expect(i.source, isNotNull, reason: i.id);
+      expect(i.rarityNote ?? i.rules.join(), isNotEmpty, reason: i.id);
+    }
     expect(catalog.equipment['blessed_water']!.rarityNote, contains('Sœurs de Sigmar'));
     expect(catalog.equipment['sword']!.category, EquipmentCategory.melee);
     expect(Rarity.toJson(const Rarity.rare(9)), 9);

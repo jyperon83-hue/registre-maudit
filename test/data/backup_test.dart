@@ -340,8 +340,8 @@ void main() {
 
     test('type de bande inconnu des règles installées', () async {
       final json = await exported();
-      (((json['warbands']! as List).first as Map)['state'] as Map)['typeId'] = 'ostermarkers';
-      expect(await refusal(jsonEncode(json)), contains('type de bande inconnu (ostermarkers)'));
+      (((json['warbands']! as List).first as Map)['state'] as Map)['typeId'] = 'nains_du_chaos';
+      expect(await refusal(jsonEncode(json)), contains('type de bande inconnu (nains_du_chaos)'));
     });
   });
 

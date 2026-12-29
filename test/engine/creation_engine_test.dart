@@ -339,6 +339,14 @@ void main() {
       expect(engine.treasury(s), 500 - 25 - 35);
     });
 
+    test('tarif « flat » : chaque option à son propre prix, sans doublement (V2-5)', () {
+      // Town Cryer 23 (Hommes-lézards) : marques sacrées à prix fixe.
+      var s = ok(newBand('hommes_lezards'), [hero('p', 'skink_priest')]);
+      s = ok(s, [const AddOption(warriorId: 'p', optionId: 'poison_glands')]); // 40
+      s = ok(s, [const AddOption(warriorId: 'p', optionId: 'mark_of_the_old_ones')]); // 50
+      expect(engine.treasury(s), 500 - 60 - 40 - 50);
+    });
+
     test('option obligatoire : un Mutant a au moins une mutation', () {
       final s = ok(newBand('culte_des_possedes'), [
         hero('chef', 'magister'),
@@ -434,5 +442,19 @@ void main() {
     expect(a.hashCode, const RuleViolation(ViolationCode.groupSize, 'm', subject: 'x').hashCode);
     expect(a == const RuleViolation(ViolationCode.groupSize, 'autre', subject: 'x'), isFalse);
     expect(a.key, (ViolationCode.groupSize, 'x'));
+  });
+
+  group('contraintes sur plusieurs types (V2-5)', () {
+    test('Écuyers : pas plus que de Chevaliers (errants et de quête additionnés)', () {
+      // Chevaliers bretonniens : la contrainte « units » porte sur un Héros.
+      var s = ok(newBand('bretonniens'), [hero('q', 'questing_knight'), hero('e1', 'squire')]);
+      expect(refused(s, hero('e2', 'squire')), [ViolationCode.constraint]);
+      s = ok(s, [hero('k', 'knight_errant'), hero('e2', 'squire')]);
+      expect(refused(s, hero('e3', 'squire')), [ViolationCode.constraint]);
+      expect(codes(s), isEmpty);
+      // Retirer un Chevalier reste possible ; la bande signale alors la contrainte.
+      s = ok(s, [const RemoveWarrior('k')]);
+      expect(codes(s), [ViolationCode.constraint]);
+    });
   });
 }
