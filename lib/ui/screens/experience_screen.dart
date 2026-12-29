@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/rules/rules_providers.dart';
 import '../../domain/engine/progression_actions.dart';
+import '../../domain/models/warband/advance.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
 import '../state/campaigns.dart';
@@ -17,9 +18,14 @@ import '../widgets/editor_actions.dart';
 /// engagée dans une partie de campagne en cours, la saisie y est rattachée,
 /// à la date de la partie (F08, F15).
 class ExperienceScreen extends ConsumerStatefulWidget {
-  const ExperienceScreen({super.key, required this.warbandId});
+  const ExperienceScreen({super.key, required this.warbandId, this.embedded = false, this.onSaved});
 
   final String warbandId;
+
+  /// Dans une page de l'assistant d'après-partie : sans barre de titre, le
+  /// bouton d'enregistrement en bas de la liste, [onSaved] au lieu de fermer.
+  final bool embedded;
+  final VoidCallback? onSaved;
 
   @override
   ConsumerState<ExperienceScreen> createState() => _ExperienceScreenState();
@@ -34,6 +40,7 @@ class _ExperienceScreenState extends ConsumerState<ExperienceScreen> {
   Widget build(BuildContext context) {
     final editor = ref.watch(warbandEditorProvider(widget.warbandId));
     if (!editor.hasValue || !ref.watch(allGamesProvider).hasValue) {
+      if (widget.embedded) return const Center(child: CircularProgressIndicator());
       return Scaffold(
         appBar: AppBar(title: const Text(Strings.recordExperience)),
         body: const Center(child: CircularProgressIndicator()),
@@ -44,6 +51,8 @@ class _ExperienceScreenState extends ConsumerState<ExperienceScreen> {
     final engine = ref.watch(progressionEngineProvider);
     final game = ref.watch(openGameProvider(widget.warbandId));
     final date = game?.date ?? _date;
+    final alreadyEntered =
+        game != null && state.allWarriors.any((w) => w.advances.any((a) => a is ExperienceGain && a.gameId == game.id));
     final theme = Theme.of(context);
 
     Widget line(WarriorState w) {
@@ -78,58 +87,77 @@ class _ExperienceScreenState extends ConsumerState<ExperienceScreen> {
       );
     }
 
+    Future<void> save() async {
+      // Seuls les guerriers encore présents comptent.
+      final gains = {
+        for (final e in _gains.entries)
+          if (state.warrior(e.key) != null) e.key: e.value,
+      };
+      final done = await runProgression(
+        context,
+        ref,
+        widget.warbandId,
+        RecordExperience(gains: gains, date: date, gameId: game?.id),
+        game == null ? Strings.experienceSaved(Strings.date(date)) : Strings.experienceForGame(game.number),
+      );
+      if (!done || !context.mounted) return;
+      if (widget.embedded) {
+        setState(_gains.clear);
+        widget.onSaved?.call();
+      } else {
+        Navigator.pop(context);
+      }
+    }
+
+    final list = ListView(
+      padding: const EdgeInsets.only(bottom: 88),
+      children: [
+        Padding(padding: const EdgeInsets.all(16), child: Text(Strings.experienceIntro)),
+        if (game != null)
+          ListTile(
+            leading: const Icon(Icons.flag_outlined),
+            title: Text(Strings.gameNumber(game.number)),
+            subtitle: Text(Strings.date(game.date)),
+          )
+        else
+          ListTile(
+            leading: const Icon(Icons.event),
+            title: const Text(Strings.gameDate),
+            subtitle: Text(Strings.date(_date)),
+            onTap: () async {
+              final picked = await showDatePicker(
+                context: context,
+                initialDate: _date,
+                firstDate: DateTime(2000),
+                lastDate: DateTime(2100),
+              );
+              if (picked != null) setState(() => _date = picked);
+            },
+          ),
+        // Saisie déjà faite pour cette partie : la rappeler, pour éviter
+        // un doublon.
+        if (game != null && alreadyEntered)
+          const Padding(padding: EdgeInsets.fromLTRB(16, 8, 16, 0), child: Text(Strings.xpAlreadyEntered)),
+        const Divider(),
+        // Les guerriers morts ou renvoyés ne gagnent plus d'expérience.
+        for (final w in state.activeHeroes) line(w),
+        if (state.henchmen.any((w) => !w.isRetired)) const Divider(),
+        for (final w in state.henchmen.where((w) => !w.isRetired)) line(w),
+        if (widget.embedded)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: FilledButton.icon(icon: const Icon(Icons.check), label: const Text(Strings.save), onPressed: save),
+          ),
+      ],
+    );
+    if (widget.embedded) return list;
     return Scaffold(
       appBar: AppBar(title: const Text(Strings.recordExperience)),
-      body: ListView(
-        padding: const EdgeInsets.only(bottom: 88),
-        children: [
-          Padding(padding: const EdgeInsets.all(16), child: Text(Strings.experienceIntro)),
-          if (game != null)
-            ListTile(
-              leading: const Icon(Icons.flag_outlined),
-              title: Text(Strings.gameNumber(game.number)),
-              subtitle: Text(Strings.date(game.date)),
-            )
-          else
-            ListTile(
-              leading: const Icon(Icons.event),
-              title: const Text(Strings.gameDate),
-              subtitle: Text(Strings.date(_date)),
-              onTap: () async {
-                final picked = await showDatePicker(
-                  context: context,
-                  initialDate: _date,
-                  firstDate: DateTime(2000),
-                  lastDate: DateTime(2100),
-                );
-                if (picked != null) setState(() => _date = picked);
-              },
-            ),
-          const Divider(),
-          // Les guerriers morts ou renvoyés ne gagnent plus d'expérience.
-          for (final w in state.activeHeroes) line(w),
-          if (state.henchmen.any((w) => !w.isRetired)) const Divider(),
-          for (final w in state.henchmen.where((w) => !w.isRetired)) line(w),
-        ],
-      ),
+      body: list,
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.check),
         label: const Text(Strings.save),
-        onPressed: () async {
-          // Seuls les guerriers encore présents comptent.
-          final gains = {
-            for (final e in _gains.entries)
-              if (state.warrior(e.key) != null) e.key: e.value,
-          };
-          final done = await runProgression(
-            context,
-            ref,
-            widget.warbandId,
-            RecordExperience(gains: gains, date: date, gameId: game?.id),
-            game == null ? Strings.experienceSaved(Strings.date(date)) : Strings.experienceForGame(game.number),
-          );
-          if (done && context.mounted) Navigator.pop(context);
-        },
+        onPressed: save,
       ),
     );
   }

@@ -58,6 +58,7 @@ class TreasuryScreen extends ConsumerWidget {
                 children: [
                   Text(Strings.treasury, style: theme.textTheme.labelMedium),
                   Text(Strings.co(engine.treasury(state)), style: theme.textTheme.headlineMedium),
+                  if (state.wyrdstone > 0) Text(Strings.wyrdstoneStock(state.wyrdstone)),
                   if (!state.started) ...[
                     const SizedBox(height: 8),
                     const Text(Strings.notStartedYet),

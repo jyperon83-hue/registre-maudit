@@ -181,6 +181,7 @@ abstract final class Strings {
   static String snapshotTitle(int gameNumber) => gameNumber == 0 ? 'Création' : 'Après la partie $gameNumber';
   static const recordGameXp = 'Saisir l\'expérience';
   static const xpEntered = 'XP saisis';
+  static const xpAlreadyEntered = 'XP déjà saisis pour cette partie : une nouvelle saisie s\'ajoute à la première.';
   static const xpNotEntered = 'XP à saisir';
   static const optionalCampaign = 'Campagne (facultatif)';
   static const winnerMark = 'vainqueur';
@@ -234,6 +235,12 @@ abstract final class Strings {
   static const postBattleIntro =
       'Lancez vos dés et saisissez les résultats : l\'application applique les tables. Chaque étape s\'annule '
       'comme toute saisie.';
+  static const closingIntro =
+      'Clôture de la partie : passez les 6 étapes avec « Suivant », puis « Terminer ». Revenir en arrière annule la clôture.';
+  static const previous = 'Précédent';
+  static const next = 'Suivant';
+  static const finish = 'Terminer';
+  static String stepOf(int n, int total, String title) => 'Étape $n/$total · ${title.substring(3)}';
   static const stepInjuries = '1. Blessures graves';
   static const stepExperience = '2. Expérience';
   static const stepExploration = '3. Exploration';
@@ -271,7 +278,6 @@ abstract final class Strings {
   static String newLeader(String name) => 'Nouveau chef : $name';
   static String ldXp(int ld, int xp) => 'Cd $ld · $xp XP';
   static const openPostBattle = 'Après la partie (blessures, exploration…)';
-  static const closeGameReminder = 'Pensez d\'abord à l\'après-partie de chaque bande (blessures, exploration, vente).';
 
   // Trésor, réserve et comptoir (V2-3)
   static const treasuryAndStash = 'Trésor et réserve';
@@ -291,6 +297,9 @@ abstract final class Strings {
   static const adjustmentHint = 'Négatif pour retirer de l\'or.';
   static const reason = 'Motif';
   static const stash = 'Réserve';
+  static const wyrdstone = 'Malepierre';
+  static String shards(int n) => '$n fragment${n > 1 ? 's' : ''}';
+  static String stashCount(int n) => '$n objet${n > 1 ? 's' : ''}';
   static const emptyStash = 'La réserve est vide.';
   static const buyAtTradingPost = 'Acheter au comptoir';
   static const tradingPost = 'Comptoir';

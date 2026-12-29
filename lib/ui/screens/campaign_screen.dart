@@ -108,7 +108,8 @@ class _CampaignView extends ConsumerWidget {
               title: Text(w.state.name),
               subtitle: Text(
                 '${catalog.warband(w.state.typeId)?.name ?? w.state.typeId}\n'
-                '${Strings.rating} ${creation.rating(w.state)} · ${Strings.xp(w.state.totalXp)} · '
+                '${Strings.rating} ${creation.rating(w.state)} · ${Strings.treasury} ${Strings.co(creation.treasury(w.state))} · '
+                '${Strings.xp(w.state.totalXp)} · '
                 '${Strings.gamesPlayed} ${engine.gamesPlayed(w.id, data.games)}',
               ),
               isThreeLine: true,

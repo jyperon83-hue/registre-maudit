@@ -277,6 +277,10 @@ class _WarbandView extends ConsumerWidget {
                       _Stat(Strings.rating, '${snapshot?.rating ?? engine.rating(state)}'),
                       _Stat(Strings.models, '${engine.modelCount(state)} / ${engine.maxWarriors(state)}'),
                       _Stat(Strings.heroes, '${state.activeHeroes.length} / 6'),
+                      // Après-partie (V2-4) : malepierre gardée et objets en
+                      // réserve, visibles sans ouvrir le trésor.
+                      if (state.wyrdstone > 0) _Stat(Strings.wyrdstone, Strings.shards(state.wyrdstone)),
+                      if (state.stash.isNotEmpty) _Stat(Strings.stash, Strings.stashCount(state.stash.length)),
                     ],
                   ),
                 ],

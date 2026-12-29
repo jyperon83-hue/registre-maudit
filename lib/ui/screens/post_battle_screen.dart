@@ -27,10 +27,14 @@ import 'experience_screen.dart';
 import 'treasury_screen.dart';
 import 'warband_screen.dart';
 
+/// Assistant d'après-partie : une page par étape (retours de test). À la
+/// clôture d'une partie ([closing]), la dernière page renvoie `true` par
+/// « Terminer » ; quitter l'assistant autrement renvoie `null`.
 class PostBattleScreen extends ConsumerStatefulWidget {
-  const PostBattleScreen({super.key, required this.warbandId});
+  const PostBattleScreen({super.key, required this.warbandId, this.closing = false});
 
   final String warbandId;
+  final bool closing;
 
   @override
   ConsumerState<PostBattleScreen> createState() => _PostBattleScreenState();
@@ -39,6 +43,17 @@ class PostBattleScreen extends ConsumerStatefulWidget {
 class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
   final _dice = TextEditingController();
   int _sell = 1;
+
+  /// Page affichée (0 à 5).
+  int _step = 0;
+  static const _titles = [
+    Strings.stepInjuries,
+    Strings.stepExperience,
+    Strings.stepExploration,
+    Strings.stepSale,
+    Strings.stepPurchases,
+    Strings.stepSuccession,
+  ];
 
   String get warbandId => widget.warbandId;
 
@@ -62,11 +77,6 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
     final theme = Theme.of(context);
     String name(WarriorState w) => w.name.isEmpty ? def.warrior(w.typeId)!.name : w.name;
 
-    Widget header(String text) => Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
-      child: Text(text, style: theme.textTheme.titleLarge),
-    );
-
     final dice = _parseDice(_dice.text);
     final explored = dice.isEmpty ? null : engine.explore(dice).outcome;
     final standing = state.activeHeroes.length;
@@ -74,188 +84,210 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
     final candidates = engine.successionCandidates(state);
     final sell = _sell.clamp(1, state.wyrdstone < 1 ? 1 : state.wyrdstone);
 
-    return Scaffold(
-      appBar: AppBar(title: Text('${Strings.postBattle} · ${state.name}')),
-      body: ListView(
-        padding: const EdgeInsets.only(bottom: 32),
-        children: [
-          Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: Text(Strings.postBattleIntro)),
-
-          // 1. Blessures graves.
-          header(Strings.stepInjuries),
-          for (final w in state.activeHeroes)
+    Widget page(List<Widget> children) =>
+        ListView(padding: const EdgeInsets.only(top: 8, bottom: 24), children: children);
+    final pages = <Widget Function()>[
+      () => page([
+        if (widget.closing)
+          Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 0), child: Text(Strings.closingIntro)),
+        Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 8), child: Text(Strings.postBattleIntro)),
+        // 1. Blessures graves.
+        for (final w in state.activeHeroes)
+          ListTile(
+            title: Text(name(w)),
+            subtitle: Text(_injuriesThisGame(w, game)),
+            trailing: OutlinedButton(
+              onPressed: () => _heroInjury(context, engine, state, w, name(w)),
+              child: const Text(Strings.outOfAction),
+            ),
+          ),
+        // Les Héros retirés pendant cette partie restent listés : la
+        // blessure qui les a tués est visible.
+        for (final w in state.heroes.where((h) => h.isRetired && _hasGameEntry(h, game)))
+          ListTile(enabled: false, title: Text(name(w)), subtitle: Text(_injuriesThisGame(w, game))),
+        for (final w in state.henchmen.where((h) => !h.isRetired))
+          ListTile(
+            title: Text('${w.activeSize} × ${name(w)}'),
+            trailing: OutlinedButton(
+              onPressed: () => _henchmen(context, engine, w, name(w)),
+              child: const Text(Strings.outOfAction),
+            ),
+          ),
+      ]),
+      // Expérience : le formulaire de saisie, dans la page.
+      () => ExperienceScreen(warbandId: warbandId, embedded: true, onSaved: () => setState(() => _step++)),
+      () => page([
+        // 3. Exploration.
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(Strings.explorationDiceCount(engine.explorationDice(standingHeroes: standing, winner: winner))),
+              Text(catalog.exploration.dice.text, style: theme.textTheme.bodySmall),
+              TextField(
+                key: const Key('explorationDice'),
+                controller: _dice,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[1-6 ]'))],
+                decoration: const InputDecoration(labelText: Strings.explorationDiceHint),
+                onChanged: (_) => setState(() {}),
+              ),
+              if (explored != null) ...[
+                const SizedBox(height: 8),
+                Text(Strings.explorationTotal(explored.total, explored.shards)),
+                if (explored.locations.isEmpty) const Text(Strings.noLocation),
+                for (final l in explored.locations)
+                  Card(
+                    child: ListTile(title: Text('${l.dice.join(' ')} : ${l.name}'), subtitle: Text(l.text)),
+                  ),
+                FilledButton.tonal(
+                  onPressed: () => _explore(context, engine, catalog, state, explored),
+                  child: const Text(Strings.recordExploration),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ]),
+      () => page([
+        // 4. Vente de la malepierre.
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(Strings.wyrdstoneStock(state.wyrdstone)),
+              Text(catalog.exploration.wyrdstoneSale.text, style: theme.textTheme.bodySmall),
+              if (state.wyrdstone == 0)
+                const Text(Strings.noWyrdstone)
+              else
+                Row(
+                  children: [
+                    IconButton(
+                      tooltip: 'Moins',
+                      icon: const Icon(Icons.remove),
+                      onPressed: sell > 1 ? () => setState(() => _sell = sell - 1) : null,
+                    ),
+                    Text('$sell'),
+                    IconButton(
+                      tooltip: 'Plus',
+                      icon: const Icon(Icons.add),
+                      onPressed: sell < state.wyrdstone ? () => setState(() => _sell = sell + 1) : null,
+                    ),
+                    Expanded(
+                      child: FilledButton.tonal(
+                        onPressed: () => runStep(
+                          context,
+                          ref,
+                          warbandId,
+                          (s) => engine.sellWyrdstone(s, sell, date: DateTime.now(), gameId: game?.id),
+                          Strings.sellWyrdstone(sell, engine.wyrdstonePrice(state, sell) ?? 0),
+                        ),
+                        child: Text(Strings.sellWyrdstone(sell, engine.wyrdstonePrice(state, sell) ?? 0)),
+                      ),
+                    ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+      ]),
+      () => page([
+        // 5. Achats et recrutement : écrans existants.
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                icon: const Icon(Icons.savings_outlined),
+                label: const Text(Strings.openTreasury),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => TreasuryScreen(warbandId: warbandId)),
+                ),
+              ),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.groups_outlined),
+                label: const Text(Strings.openWarband),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => WarbandScreen(warbandId: warbandId)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ]),
+      () => page([
+        // 6. Succession du chef.
+        if (candidates.isEmpty)
+          const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: Text(Strings.leaderPresentText))
+        else ...[
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              [
+                catalog.progression.leaderSuccession.text,
+                ?engine.successionException(state)?.text,
+                if (engine.successionTie(state)) Strings.successionTie,
+              ].join('\n\n'),
+            ),
+          ),
+          for (final w in candidates)
             ListTile(
               title: Text(name(w)),
-              subtitle: Text(_injuriesThisGame(w, game)),
-              trailing: OutlinedButton(
-                onPressed: () => _heroInjury(context, engine, state, w, name(w)),
-                child: const Text(Strings.outOfAction),
-              ),
-            ),
-          // Les Héros retirés pendant cette partie restent listés : la
-          // blessure qui les a tués est visible.
-          for (final w in state.heroes.where((h) => h.isRetired && _hasGameEntry(h, game)))
-            ListTile(enabled: false, title: Text(name(w)), subtitle: Text(_injuriesThisGame(w, game))),
-          for (final w in state.henchmen.where((h) => !h.isRetired))
-            ListTile(
-              title: Text('${w.activeSize} × ${name(w)}'),
-              trailing: OutlinedButton(
-                onPressed: () => _henchmen(context, engine, w, name(w)),
-                child: const Text(Strings.outOfAction),
-              ),
-            ),
-
-          // 2. Expérience.
-          header(Strings.stepExperience),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: OutlinedButton.icon(
-              icon: const Icon(Icons.military_tech_outlined),
-              label: const Text(Strings.recordExperience),
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute<void>(builder: (_) => ExperienceScreen(warbandId: warbandId)),
-              ),
-            ),
-          ),
-
-          // 3. Exploration.
-          header(Strings.stepExploration),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(Strings.explorationDiceCount(engine.explorationDice(standingHeroes: standing, winner: winner))),
-                Text(catalog.exploration.dice.text, style: theme.textTheme.bodySmall),
-                TextField(
-                  key: const Key('explorationDice'),
-                  controller: _dice,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[1-6 ]'))],
-                  decoration: const InputDecoration(labelText: Strings.explorationDiceHint),
-                  onChanged: (_) => setState(() {}),
+              subtitle: Text(Strings.ldXp(engine.progression.currentStat(state, w, Stat.ld) ?? 0, w.totalXp)),
+              trailing: FilledButton.tonal(
+                onPressed: () => runStep(
+                  context,
+                  ref,
+                  warbandId,
+                  (s) => engine.designateLeader(s, w.id),
+                  Strings.newLeader(name(w)),
                 ),
-                if (explored != null) ...[
-                  const SizedBox(height: 8),
-                  Text(Strings.explorationTotal(explored.total, explored.shards)),
-                  if (explored.locations.isEmpty) const Text(Strings.noLocation),
-                  for (final l in explored.locations)
-                    Card(
-                      child: ListTile(title: Text('${l.dice.join(' ')} : ${l.name}'), subtitle: Text(l.text)),
-                    ),
-                  FilledButton.tonal(
-                    onPressed: () => _explore(context, engine, catalog, state, explored),
-                    child: const Text(Strings.recordExploration),
-                  ),
-                ],
-              ],
-            ),
-          ),
-
-          // 4. Vente de la malepierre.
-          header(Strings.stepSale),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(Strings.wyrdstoneStock(state.wyrdstone)),
-                Text(catalog.exploration.wyrdstoneSale.text, style: theme.textTheme.bodySmall),
-                if (state.wyrdstone == 0)
-                  const Text(Strings.noWyrdstone)
-                else
-                  Row(
-                    children: [
-                      IconButton(
-                        tooltip: 'Moins',
-                        icon: const Icon(Icons.remove),
-                        onPressed: sell > 1 ? () => setState(() => _sell = sell - 1) : null,
-                      ),
-                      Text('$sell'),
-                      IconButton(
-                        tooltip: 'Plus',
-                        icon: const Icon(Icons.add),
-                        onPressed: sell < state.wyrdstone ? () => setState(() => _sell = sell + 1) : null,
-                      ),
-                      Expanded(
-                        child: FilledButton.tonal(
-                          onPressed: () => runStep(
-                            context,
-                            ref,
-                            warbandId,
-                            (s) => engine.sellWyrdstone(s, sell, date: DateTime.now(), gameId: game?.id),
-                            Strings.sellWyrdstone(sell, engine.wyrdstonePrice(state, sell) ?? 0),
-                          ),
-                          child: Text(Strings.sellWyrdstone(sell, engine.wyrdstonePrice(state, sell) ?? 0)),
-                        ),
-                      ),
-                    ],
-                  ),
-              ],
-            ),
-          ),
-
-          // 5. Achats et recrutement : écrans existants.
-          header(Strings.stepPurchases),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.savings_outlined),
-                  label: const Text(Strings.openTreasury),
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(builder: (_) => TreasuryScreen(warbandId: warbandId)),
-                  ),
-                ),
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.groups_outlined),
-                  label: const Text(Strings.openWarband),
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(builder: (_) => WarbandScreen(warbandId: warbandId)),
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          // 6. Succession du chef.
-          header(Strings.stepSuccession),
-          if (candidates.isEmpty)
-            const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: Text(Strings.leaderPresentText))
-          else ...[
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                [
-                  catalog.progression.leaderSuccession.text,
-                  ?engine.successionException(state)?.text,
-                  if (engine.successionTie(state)) Strings.successionTie,
-                ].join('\n\n'),
+                child: const Text(Strings.designateLeader),
               ),
             ),
-            for (final w in candidates)
-              ListTile(
-                title: Text(name(w)),
-                subtitle: Text(Strings.ldXp(engine.progression.currentStat(state, w, Stat.ld) ?? 0, w.totalXp)),
-                trailing: FilledButton.tonal(
-                  onPressed: () => runStep(
-                    context,
-                    ref,
-                    warbandId,
-                    (s) => engine.designateLeader(s, w.id),
-                    Strings.newLeader(name(w)),
-                  ),
-                  child: const Text(Strings.designateLeader),
-                ),
-              ),
-          ],
         ],
+      ]),
+    ];
+    final last = _step == pages.length - 1;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('${Strings.postBattle} · ${state.name}'),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(28),
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(Strings.stepOf(_step + 1, pages.length, _titles[_step]), style: theme.textTheme.titleMedium),
+          ),
+        ),
+      ),
+      body: pages[_step](),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: _step == 0
+                    ? const SizedBox()
+                    : OutlinedButton(onPressed: () => setState(() => _step--), child: const Text(Strings.previous)),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: FilledButton(
+                  onPressed: last ? () => Navigator.pop(context, true) : () => setState(() => _step++),
+                  child: Text(last ? Strings.finish : Strings.next),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

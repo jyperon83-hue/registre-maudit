@@ -281,6 +281,8 @@ pw.Document buildWarbandDocument(RulesCatalog catalog, PdfFonts fonts, WarbandSh
             figure(Strings.treasury, Strings.co(creation.treasury(state))),
             figure(Strings.models, '${creation.modelCount(state)} / ${creation.maxWarriors(state)}'),
             figure(Strings.totalXp, '${state.totalXp}'),
+            if (state.wyrdstone > 0) figure(Strings.wyrdstone, Strings.shards(state.wyrdstone)),
+            if (state.stash.isNotEmpty) figure(Strings.stash, Strings.stashCount(state.stash.length)),
           ],
         ),
         pw.SizedBox(height: 10),

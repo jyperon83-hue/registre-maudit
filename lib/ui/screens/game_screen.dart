@@ -188,10 +188,22 @@ class GameScreen extends ConsumerWidget {
   }
 
   Future<void> _close(BuildContext context, WidgetRef ref, CampaignGame game) async {
+    // Retours de test : l'après-partie de chaque bande engagée s'enchaîne
+    // avant la clôture, page par page, pour que l'instantané en tienne
+    // compte. Quitter l'assistant sans « Terminer » annule la clôture.
+    for (final id in game.warbandIds) {
+      await ref.read(warbandEditorProvider(id).future);
+      if (!context.mounted) return;
+      final done = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(builder: (_) => PostBattleScreen(warbandId: id, closing: true)),
+      );
+      if (done != true || !context.mounted) return;
+    }
     final ok = await confirmAction(
       context,
       title: Strings.closeGame,
-      message: '${Strings.closeGameReminder}\n\n${Strings.closeGameConfirm(game.number)}',
+      message: Strings.closeGameConfirm(game.number),
       confirmLabel: Strings.closeGame,
     );
     if (!ok || !context.mounted) return;

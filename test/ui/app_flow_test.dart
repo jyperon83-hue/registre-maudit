@@ -52,6 +52,16 @@ Future<void> closeApp(WidgetTester tester) async {
 /// Retour arrière (`pageBack` cherche l'infobulle anglaise « Back »).
 Future<void> goBack(WidgetTester tester) => tester.tap(find.byType(BackButton));
 
+/// Passe les 6 pages de l'après-partie sans rien saisir, puis « Terminer ».
+Future<void> skipPostBattle(WidgetTester tester) async {
+  for (var i = 0; i < 5; i++) {
+    await tester.tap(find.text(Strings.next));
+    await tester.pumpAndSettle();
+  }
+  await tester.tap(find.text(Strings.finish));
+  await tester.pumpAndSettle();
+}
+
 /// Tape un texte, amené au milieu de l'écran (hors de portée d'un message
 /// « Annuler » affiché en bas).
 Future<void> tapText(WidgetTester tester, String text) async {
@@ -370,8 +380,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(Strings.xpEntered), findsOneWidget);
 
-    // F16 : clôturer la partie, avec confirmation.
+    // F16 : clôturer la partie : l'après-partie de chaque bande s'enchaîne
+    // (6 pages), puis la confirmation.
     await tapText(tester, Strings.closeGame);
+    expect(find.text(Strings.closingIntro), findsOneWidget);
+    await skipPostBattle(tester);
+    await skipPostBattle(tester);
     await tester.tap(find.widgetWithText(FilledButton, Strings.closeGame).last); // confirmation
     await tester.pumpAndSettle();
     expect(find.text(Strings.closed), findsOneWidget);
@@ -719,6 +733,11 @@ void main() {
     await tapText(tester, Strings.applyResults);
     expect(find.text('2 × Vermineux'), findsOneWidget);
 
+    // Page 2 : expérience, puis page 3 : exploration.
+    await tapText(tester, Strings.next);
+    expect(find.text(Strings.stepOf(2, 6, Strings.stepExperience)), findsOneWidget);
+    await tapText(tester, Strings.next);
+
     // Exploration : 3 3 5 → 2 fragments et le Cadavre (D6 = 3 : une dague).
     await scrollTo(tester, find.byKey(const Key('explorationDice')));
     await tester.enterText(find.byKey(const Key('explorationDice')), '3 3 5');
@@ -731,7 +750,7 @@ void main() {
     await tapText(tester, Strings.confirm);
     expect(find.textContaining('Dague : 1 × Dague (réserve)'), findsOneWidget);
     await tapText(tester, Strings.applyResults);
-    await scrollTo(tester, find.text(Strings.wyrdstoneStock(2)));
+    await tapText(tester, Strings.next);
     expect(find.text(Strings.wyrdstoneStock(2)), findsOneWidget);
 
     // Vente : 2 fragments, 4 figurines (tranche 4-6) → 55 co.
@@ -740,7 +759,8 @@ void main() {
     await tester.pumpAndSettle();
     await tapText(tester, Strings.sellWyrdstone(2, 55));
     expect(find.text(Strings.wyrdstoneStock(0)), findsOneWidget);
-    await scrollTo(tester, find.text(Strings.leaderPresentText));
+    await tapText(tester, Strings.next);
+    await tapText(tester, Strings.next);
     expect(find.text(Strings.leaderPresentText), findsOneWidget);
 
     // Trésor : 360 + 55 ; la dague est en réserve.
@@ -748,6 +768,74 @@ void main() {
     expect(stored.gold.last.amount, 55);
     expect(stored.stash.single.item.item, 'dagger');
     expect(stored.warrior('chef')!.advances.single, isA<Advance>());
+    await closeApp(tester);
+  });
+
+  testWidgets('retours de test : l\'après-partie à la clôture garde or, malepierre et objets trouvés', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 29);
+    await WarbandRepository(db).create(
+      'b',
+      const WarbandState(
+        typeId: 'skaven_eshin',
+        name: 'Les Griffes',
+        startingGold: 500,
+        heroes: [
+          WarriorState(id: 'chef', typeId: 'assassin_adept', name: 'Skrikk', startingXp: 20),
+          WarriorState(id: 'n', typeId: 'night_runner', name: 'Ombre'),
+        ],
+        henchmen: [WarriorState(id: 'v', typeId: 'verminkin', size: 3)],
+      ),
+      createdAt: day,
+    );
+    await CampaignRepository(db).create(Campaign(id: 'c', name: 'Hiver', startDate: day), ['b']);
+    await pumpApp(tester, db);
+    // Feuille ouverte avant la partie : l'éditeur garde l'état d'avant.
+    await tapText(tester, 'Les Griffes');
+    expect(find.text('360 co / 500'), findsOneWidget);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.campaigns);
+    await tapText(tester, 'Hiver');
+    await tapText(tester, Strings.newGame);
+    await tapText(tester, Strings.save);
+
+    // Clôture : l'assistant s'ouvre ; exploration 3 3 5 (2 fragments, une
+    // dague au Cadavre), vente d'un fragment (4 figurines : 40 co).
+    await tapText(tester, Strings.closeGame);
+    await tapText(tester, Strings.next);
+    await tapText(tester, Strings.next);
+    await tester.enterText(find.byKey(const Key('explorationDice')), '3 3 5');
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.recordExploration);
+    await tester.enterText(find.byKey(const Key('rollField')), '3');
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.confirm);
+    await tapText(tester, Strings.applyResults);
+    await tapText(tester, Strings.next);
+    await tapText(tester, Strings.sellWyrdstone(1, 40));
+    expect(find.text(Strings.wyrdstoneStock(1)), findsOneWidget);
+    // Page 5 : la feuille de bande montre le trésor, la malepierre et la réserve.
+    await tapText(tester, Strings.next);
+    await tapText(tester, Strings.openWarband);
+    expect(find.text('400 co'), findsOneWidget);
+    expect(find.text(Strings.shards(1)), findsOneWidget);
+    expect(find.text(Strings.stashCount(1)), findsOneWidget);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.next);
+    await tapText(tester, Strings.finish);
+    await tester.tap(find.widgetWithText(FilledButton, Strings.closeGame).last); // confirmation
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.closed), findsOneWidget);
+
+    // Après la clôture : rien n'est perdu, ni en base ni dans l'instantané.
+    final stored = (await WarbandRepository(db).load('b'))!.state;
+    expect(stored.gold.map((g) => g.amount), [360, 40]);
+    expect(stored.wyrdstone, 1);
+    expect(stored.stash.single.item.item, 'dagger');
+    final snapshot = (await CampaignRepository(db).snapshotsOf('b')).last.state;
+    expect(snapshot, stored);
     await closeApp(tester);
   });
 }
