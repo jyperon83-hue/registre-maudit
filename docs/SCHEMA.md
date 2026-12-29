@@ -92,7 +92,7 @@ Schéma : `schema/warband.schema.json`.
 | `isLeader` | booléen | oui | Chef de la bande. Exactement un type de Héros par bande, avec `min` = `max` = 1. |
 | `cost` | entier ≥ 0 | oui | Coût de recrutement en co. |
 | `startingXp` | entier ≥ 0 | oui | Expérience de départ. |
-| `race` | id | oui | Clé de `progression.json > racialMaximums`. |
+| `race` | id | oui | Clé de `progression.json > racialMaximums` ou de `racesWithoutMaximums`. |
 | `profile` | profil | oui | Voir « Profil » ci-dessous. |
 | `equipmentList` | id ou `null` | oui | Clé de `equipmentLists`. `null` : aucun équipement. |
 | `equipmentRestriction` | `{excludeCategories[], excludeItems[]}` | non | Catégories ou objets interdits malgré la liste. |
@@ -102,11 +102,12 @@ Schéma : `schema/warband.schema.json`.
 | `specialRules[]` | règle spéciale | oui | |
 | `gainsXp` | booléen | oui | |
 | `options` | `{list, min}` | non | Options payantes : clé de `purchasableOptions` et nombre minimum à prendre. |
+| `constraints[]` | contrainte | non | Comme pour les hommes de main (V2-5, ex. Écuyers des Chevaliers bretonniens). |
 | `notes` | texte | non | |
 
 ### Homme de main (`henchmen[]`)
 
-Mêmes champs que le Héros, sauf `isLeader`, `skillLists`, `spellList` et `startingSpells`. En plus :
+Mêmes champs que le Héros (contraintes comprises), sauf `isLeader`, `skillLists`, `spellList` et `startingSpells`. En plus :
 
 | Champ | Type | Obligatoire | Description |
 | --- | --- | --- | --- |
@@ -125,7 +126,7 @@ Mêmes champs que le Héros, sauf `isLeader`, `skillLists`, `spellList` et `star
 | --- | --- | --- |
 | `requires` | `unit` | Ce type exige la présence du guerrier `unit` dans la bande. |
 | `maxPerUnits` | `ratio`, `races[]` | Au plus `ratio` de ce type par guerrier des races indiquées. |
-| `maxNotMoreThan` | `unit` | Jamais plus de ce type que de guerriers `unit`. |
+| `maxNotMoreThan` | `unit` ou `units[]` | Jamais plus de ce type que de guerriers `unit`. Avec `units[]` (au moins 2 types, jamais avec `unit`), les effectifs des types listés s'additionnent (V2-5). |
 
 ### Profil
 
@@ -150,7 +151,7 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 
 ### Options payantes (`purchasableOptions.<id>`)
 
-`{name, pricing, pricingNote?, items[]}`. `pricing` vaut `first_normal_then_double` : la première option est au prix indiqué, chaque suivante au double. Chaque option : `{id, name, cost, effect}`.
+`{name, pricing, pricingNote?, items[]}`. `pricing` vaut `first_normal_then_double` (la première option au prix indiqué, chaque suivante au double) ou `flat` (chaque option à son prix, V2-5 : marques sacrées, cheval de guerre). Chaque option : `{id, name, cost, effect}`.
 
 ## `common/equipment.json`
 
@@ -169,6 +170,8 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 | `rarity` | `"commun"`, entier (Rare N) ou `null` | oui | `null` : non renseignée dans la source. |
 | `rarityNote` | texte | non | Exceptions de rareté ou prix selon la bande (ex. « Commune pour les Sœurs de Sigmar »). |
 | `rules[]` | texte | oui | Résumés des règles de l'objet. |
+| `source` | texte | non | Source d'un objet propre à une bande (V2-5). |
+| `warbands[]` | id | non | Objet réservé à ces bandes au comptoir (source : « X only »). Absent : toutes les bandes. |
 
 ## `common/skills.json`
 
@@ -194,6 +197,7 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 | `warbandRating` | `{pointsPerWarrior, pointsPerLargeCreature, plusTotalXp}`. |
 | `characteristics` | Libellés français des 9 caractéristiques. |
 | `racialMaximums` | `{<race>: {name, M, WS, …, Ld}}`. |
+| `racesWithoutMaximums` | `{<race>: texte}` : races sans maximums publiés (animaux, créatures, squelettes) ; aucun avertissement de maximum. |
 
 ## Tables d'après-partie (V2-2)
 
@@ -246,9 +250,9 @@ Un effet (`TableEffect`) a un `type` et des champs selon ce type :
 
 - Index : identifiants uniques ; `id` et `grade` identiques à ceux du fichier de la bande.
 - Bande : `minWarriors ≤ maxWarriors` ; exactement un type de Héros chef, avec `min` = `max` = 1 ; identifiants de guerriers uniques ; `min ≤ max` et `groupMin ≤ groupMax` ; profil simple complet.
-- Références : `race` → `racialMaximums` ; `equipmentList` → `equipmentLists` ; `item` et `excludeItems` → catalogue d'équipement ; `skillLists` → listes standard ou de la bande ; `spellList` → `spellLists` de la bande ; `spellLists` → `common/spells.json` ; `options.list` → `purchasableOptions` ; `restrictedTo`, `ifHas` et `unit` → guerriers de la bande ; `ladsGotTalentSkillLists` → listes standard.
+- Références : `race` → `racialMaximums` ; `equipmentList` → `equipmentLists` ; `item` et `excludeItems` → catalogue d'équipement ; `skillLists` → listes standard ou de la bande ; `spellList` → `spellLists` de la bande ; `spellLists` → `common/spells.json` ; `options.list` → `purchasableOptions` ; `restrictedTo`, `ifHas`, `unit` et `units` → guerriers de la bande ; `warbands` des objets → bandes de l'index ; `ladsGotTalentSkillLists` → listes standard.
 - Liste d'équipement : pas d'objet en double ; `cost` ou `costMultiplier` renseigné.
-- Contraintes : champs requis selon le `type`.
+- Contraintes (Héros et hommes de main) : champs requis selon le `type` ; `units` seulement pour `maxNotMoreThan`, sans `unit`.
 - Sorts : la table D6 couvre 1 à 6 une seule fois ; identifiants uniques.
 - Après-partie : la table D66 des Héros et chaque jet secondaire couvrent toutes les valeurs du dé une seule fois ; champs requis selon le type d'effet ; `item` → catalogue (et `pair` seulement pour un objet vendu par paire) ; `reroll` → ids de la table ; `onlyFor`, `notFor`, `leaderSuccession.exceptions[].warband` → bandes de l'index ; `successor` → Héros de la bande ; un lieu par multiple de 2 à 6 dés ; tranches de malepierre et d'effectif contiguës ; une valeur d'or par tranche d'effectif.
 - Progression : seuils strictement croissants ; tables 2D6 et seconds jets D6 complets et sans chevauchement ; champ requis selon `result` ; tranches d'outsider contiguës.

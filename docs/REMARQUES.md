@@ -113,6 +113,25 @@ Sources : mordheimer.pages.dev (pages Campaigns et Trading Post), citées dans c
 - **Vente de malepierre** : une seule vente par après-partie (règle) n'est pas contrôlée ; l'effectif pris en compte est l'effectif actif au moment de la vente (après les morts).
 - **Succession** : le successeur garde son type (profil, listes de compétences et d'équipement) ; la règle « utilise la liste d'équipement du chef » et la compétence Chef ne sont pas appliquées par l'appli. Il est reconnu comme chef par la validation.
 
+### V2-5 (bandes du grade 1b)
+
+- **Sources** : 22 bandes depuis mordheimer.pages.dev (pages des bandes, de la magie et du catalogue, consultées le 29/12/2026) ; les Ostermarkers depuis Fanatic Online 19 (Broheim). Les ids de fichiers gardent les noms de travail (ex. `rangers_nains`), les noms affichés suivent SPEC §3.2.
+- **Contrôles non automatisés** : les `notes` de chaque bande listent les règles que l'appli ne contrôle pas (ex. armes réservées à un guerrier, montures, règles de déroute) ; le joueur les applique.
+- **Filtre par grade** : à la création, tous les grades sont proposés par défaut ; le filtre n'est pas enregistré (pas encore de « bandes autorisées » par campagne).
+- **Raretés inconnues** : objets propres aux bandes sans rareté dans la source (hache de jet, munitions des Pirates, styles des Gladiateurs, char squelette) ; ils restent achetables par la liste de la bande.
+- Amazones (Lustrie), Amazones (Mordheim) : la liste des Rituels amazones est sur une page à part du site (magic/amazon-rituals) ; saisie.
+- Bonus de rareté propres à une bande (Bédouin « Marchand du désert » +1) : non appliqués automatiquement, comme les autres règles de bande ; le joueur les compte dans son jet.
+- Objets réservés (champ `warbands` du catalogue) : seuls les objets dont la source dit « X only » sont filtrés au comptoir.
+- Elfes noirs : la Sorcière n'a pas de nombre de sorts de départ dans la source (TODO, comme le Prêtre de Taal).
+- Rôdeurs nains : les runes mineures n'ont pas de table D6 numérotée (« déterminée au hasard ») ; numéros D6 dans l'ordre de la liste de la source. Les runes sont saisies comme une liste de sorts (difficulté = 2D6 à atteindre).
+- Bandits du Hochland : la « liste des Héros bandits » citée pour le Prince n'est pas sur le site ; il utilise la liste des bandits (TODO). Hache de jet : ni règles ni rareté sur le site (TODO). Fourrageurs et Savent à qui vendre ne sont pas automatisés.
+- Hommes-lézards : le Prêtre skink n'a pas de nombre de sorts de départ dans la source (TODO). Attaques « 1+1 » des Saurus : A = 1 plus la morsure en règle spéciale. Une seule Marque sacrée par Héros, à son recrutement (non contrôlé).
+- Chasseurs cornus : le Prêtre de Taal n'a pas de nombre de prières de départ (TODO). La page des Prières de Taal dit qu'elles « fonctionnent comme les Prières de Sigmar » (le Prêtre-guerrier commence avec une prière) : piste pour la décision en attente.
+- Guerriers fantômes : le Tisseur d'ombre n'a pas de nombre de sorts de départ dans la source (TODO).
+- Skaven du Clan Pestilens : le Sorcier pestilent n'a pas de nombre de sorts de départ dans la source (TODO).
+- Gardiens des tombes : le Prêtre liche n'a pas de nombre de sorts de départ (TODO). Char squelette : 200 + 10D6 co, la part aléatoire s'ajoute en ajustement d'or. Squelettes et scorpions en race `animal` (pas de maximums publiés). Le dé d'exploration supplémentaire n'est pas automatique.
+- Ostermarkers : absents de mordheimer.pages.dev ; saisis depuis Fanatic Online 19 (PDF sur Broheim) : liste des Mercenaires du livre de règles sans règle de ville, plus relance des tests seul/déroute et chien de guerre du Capitaine (gratuité non précisée : prix de base 25 co, TODO).
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

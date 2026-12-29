@@ -342,6 +342,7 @@ Huit décisions sont prises ; les autres points restent à trancher avant ou pen
 | Campagnes et historique | Les bandes et leur évolution sont sauvegardées dans le temps (un instantané par partie). Une campagne regroupe plusieurs bandes de départ. |
 | Périmètre des bandes | V1 limitée aux 13 bandes Core + 1a (15 listes avec les variantes de Mercenaires). Les autres bandes déjà saisies restent dans le dépôt mais ne sont pas activées en V1. |
 | Sources des bandes | Aucun nouveau document source : Claude Code part des fichiers JSON existants. Les Ostermarkers (grade 1b) sont hors périmètre. |
+| Sources des bandes 1b (V2-5, 29/12/2026) | 22 bandes saisies depuis mordheimer.pages.dev, les Ostermarkers depuis Fanatic Online 19 (Broheim) : liste des Mercenaires du livre de règles et règles propres. Trous signalés dans `docs/REMARQUES.md`. |
 | Langue | Français, pour l'interface comme pour les données (noms des bandes, guerriers, équipements, compétences). |
 | Plateforme | Android uniquement en V1. iOS n'est pas développé ni publié pour l'instant, mais le code reste compatible pour le faire plus tard. |
 | Diffusion | Application publique, publiée sur le Google Play Store, avec les données des bandes intégrées (stratégie B ci-dessous). Le risque de retrait est accepté. |
