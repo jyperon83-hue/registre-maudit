@@ -13,6 +13,7 @@ import 'package:mordheim_app/data/db/db_providers.dart';
 import 'package:mordheim_app/data/db/warband_repository.dart';
 import 'package:mordheim_app/data/rules/rules_providers.dart';
 import 'package:mordheim_app/domain/engine/creation_actions.dart';
+import 'package:mordheim_app/domain/engine/post_battle_engine.dart';
 import 'package:mordheim_app/domain/engine/progression_actions.dart';
 import 'package:mordheim_app/domain/engine/rule_violation.dart';
 import 'package:mordheim_app/domain/models/rules/stat.dart';
@@ -214,5 +215,41 @@ void main() {
       ],
       [ViolationCode.gameInProgress],
     );
+  });
+
+  test('V2-4 : l\'instantané de la partie reflète l\'après-partie', () async {
+    final actions = container.read(campaignActionsProvider);
+    final id = await actions.create(name: 'Hiver', startDate: day, warbandIds: ['a']);
+    final result = await actions.recordGame(await campaign(id), date: day, warbandIds: ['a']);
+    final game = (await campaign(id)).games.single;
+    expect(result.violations, isEmpty);
+    expect((await stored('a')).started, isTrue, reason: 'la première partie démarre la bande');
+
+    // Blessure grave du chef (D66 = 31, borgne) et malepierre trouvée.
+    final engine = container.read(postBattleEngineProvider);
+    final borgne = engine.lookup(engine.rules.injuries.heroes, 31)!;
+    expect(
+      await editor('a').runStep(
+        (s) => engine.applyHeroInjury(
+          s,
+          'a-chef',
+          [for (final e in borgne.effects) ResolvedEffect(e, source: borgne.name)],
+          date: day,
+          gameId: game.id,
+        ),
+        'Blessure',
+      ),
+      isEmpty,
+    );
+    expect(
+      await editor('a')
+          .runStep((s) => engine.applyExploration(s, shards: 3, date: day, gameId: game.id), 'Exploration'),
+      isEmpty,
+    );
+    expect(await actions.closeGame(game), isEmpty);
+
+    final snap = (await campaign(id)).snapshot('a', 1)!;
+    expect(snap.state.wyrdstone, 3);
+    expect(snap.state.heroes.single.injuryModifiers, {Stat.bs: -1});
   });
 }

@@ -710,7 +710,10 @@ class _ProfileTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Gains et blessures graves (V2-4) : un profil amélioré est en couleur,
+    // un profil diminué en rouge.
     final gains = warrior.statGains;
+    final injuries = warrior.injuryModifiers;
     final over = engine.statsOverMaximum(state, warrior);
     final max = engine.racialMaximum(type);
 
@@ -729,6 +732,10 @@ class _ProfileTable extends StatelessWidget {
     TextStyle? styleFor(Stat s) {
       if (over.contains(s)) {
         return theme.textTheme.bodyLarge!.copyWith(color: theme.colorScheme.error, fontWeight: FontWeight.bold);
+      }
+      final delta = (gains[s] ?? 0) + (injuries[s] ?? 0);
+      if (delta < 0) {
+        return theme.textTheme.bodyLarge!.copyWith(color: theme.colorScheme.error);
       }
       if ((gains[s] ?? 0) != 0) {
         return theme.textTheme.bodyLarge!.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.bold);

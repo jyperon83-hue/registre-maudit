@@ -13,6 +13,7 @@ import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import 'experience_screen.dart';
 import 'free_games_screen.dart';
+import 'post_battle_screen.dart';
 import 'treasury_screen.dart';
 import 'progression_dialogs.dart';
 import 'recruit_screen.dart';
@@ -207,6 +208,21 @@ class _WarbandView extends ConsumerWidget {
                 leading: const Icon(Icons.flag),
                 title: Text('${Strings.gameNumber(game.number)} ${Strings.inProgress}'),
                 subtitle: Text(Strings.linkedToGame(game.number)),
+              ),
+            ),
+          // Après la partie (V2-4), pendant la partie en cours.
+          if (game != null)
+            Card(
+              margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+              child: ListTile(
+                leading: const Icon(Icons.healing_outlined),
+                title: const Text(Strings.postBattle),
+                subtitle: const Text(Strings.openPostBattle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => PostBattleScreen(warbandId: warbandId)),
+                ),
               ),
             ),
           // Sorts de départ à tirer avant la première partie du lanceur

@@ -9,7 +9,7 @@ Le code est dans `lib/data/backup/backup_file.dart` (lecture, écriture, contrô
 | Champ | Type | Contenu |
 | --- | --- | --- |
 | `format` | texte | Toujours `feuille-de-bande/sauvegarde`. Tout autre fichier est refusé. |
-| `version` | entier | Version du format, actuellement `4` (la version 2 ajoute les retraits au journal, la version 3 les parties libres et les sorts de départ, la version 4 le journal d'or et la réserve ; les fichiers des versions précédentes restent lisibles). Un fichier d'une version plus récente que l'application est refusé, avec une invitation à mettre l'application à jour. |
+| `version` | entier | Version du format, actuellement `4` (la version 2 ajoute les retraits au journal, la version 3 les parties libres et les sorts de départ, la version 4 le journal d'or et la réserve, la version 5 les blessures graves, le chef désigné et la malepierre gardée ; les fichiers des versions précédentes restent lisibles). Un fichier d'une version plus récente que l'application est refusé, avec une invitation à mettre l'application à jour. |
 | `kind` | texte | `warband` (une bande) ou `campaign` (une campagne complète). |
 | `exportedAt` | date | Date et heure de l'export. |
 | `campaign` | objet | Campagne, présente seulement pour `campaign`. |
@@ -48,6 +48,12 @@ Depuis la version 4, `state` contient aussi :
 - `stash` : la réserve, chaque objet avec `item` (même format que l'équipement) et `baseCost` (prix de base, dont la revente rend la moitié).
 
 Les deux sont absents, donc vides, dans les fichiers plus anciens.
+
+Depuis la version 5 (V2-4) :
+
+- le journal d'un guerrier peut contenir des entrées `injury` (blessure grave) : `name` (résultat de la table), `stat` et `value` (caractéristique perdue, facultatives), `text` (effet à retenir) ;
+- `state.leaderId` : id du Héros désigné chef après la mort ou le départ du chef (`null` sinon) ; il suit les nouveaux ids à l'import d'une copie ;
+- `state.wyrdstone` : fragments de malepierre gardés, non vendus (0 par défaut).
 
 Une entrée `retirement` (version 2) marque des figurines mortes ou renvoyées : `count` (1 pour un Héros, nombre de membres pour un groupe) et `reason` (`dead` ou `dismissed`). La taille du groupe (`size`) compte toujours les figurines achetées ; les figurines encore dans la bande sont `size` moins la somme des `count`.
 

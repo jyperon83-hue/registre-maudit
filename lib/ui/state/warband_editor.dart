@@ -9,6 +9,7 @@ import '../../data/rules/rules_providers.dart';
 import '../../domain/engine/creation_actions.dart';
 import '../../domain/engine/creation_engine.dart';
 import '../../domain/engine/progression_actions.dart';
+import '../../domain/engine/post_battle_engine.dart';
 import '../../domain/engine/progression_engine.dart';
 import '../../domain/engine/rule_violation.dart';
 import '../../domain/models/warband/warband_state.dart';
@@ -23,6 +24,11 @@ final creationEngineProvider = Provider<CreationEngine>(
 /// Moteur de progression (lot L3), mêmes conditions.
 final progressionEngineProvider = Provider<ProgressionEngine>(
   (ref) => ProgressionEngine(ref.watch(rulesCatalogProvider).requireValue),
+);
+
+/// Moteur d'après-partie (lot V2-4), mêmes conditions.
+final postBattleEngineProvider = Provider<PostBattleEngine>(
+  (ref) => PostBattleEngine(ref.watch(rulesCatalogProvider).requireValue),
 );
 
 /// Une opération annulable : l'état d'avant et son libellé.
@@ -76,6 +82,9 @@ class WarbandEditor extends AsyncNotifier<EditorState> {
   /// opération. Les avertissements non bloquants sont à montrer avant.
   Future<List<RuleViolation>> progress(ProgressionAction action, String label) =>
       _run((s) => ref.read(progressionEngineProvider).apply(s, action), label);
+
+  /// Étape d'après-partie (V2-4) ou autre calcul du moteur, annulable.
+  Future<List<RuleViolation>> runStep(EngineResult Function(WarbandState) step, String label) => _run(step, label);
 
   Future<List<RuleViolation>> _run(EngineResult Function(WarbandState) step, String label) async {
     final current = await _current();

@@ -7,8 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordheim_app/data/db/app_database.dart';
+import 'package:mordheim_app/data/db/campaign_repository.dart';
+import 'package:mordheim_app/domain/models/campaign/campaign.dart';
 import 'package:mordheim_app/data/db/db_providers.dart';
 import 'package:mordheim_app/data/db/warband_repository.dart';
+import 'package:mordheim_app/domain/models/warband/advance.dart';
 import 'package:mordheim_app/domain/models/warband/warband_state.dart';
 import 'package:mordheim_app/data/rules/rules_providers.dart';
 import 'package:mordheim_app/l10n/strings.dart';
@@ -314,12 +317,12 @@ void main() {
     expect(find.text('${Strings.newGame} : ${Strings.gameNumber(1)}'), findsOneWidget);
     await tapText(tester, Strings.save);
     expect(find.text(Strings.gameNumber(1)), findsOneWidget); // écran de la partie
+    await scrollTo(tester, find.text(Strings.xpNotEntered));
     expect(find.text(Strings.xpNotEntered), findsOneWidget);
     // Première partie du Sorcier : ses sorts de départ sont rappelés, puis
     // choisis depuis la feuille de bande (V2-1).
     expect(find.text('${Strings.xpNotEntered}\n${Strings.startingSpellsPending}'), findsOneWidget);
-    await tester.tap(find.text('Les Griffes'));
-    await tester.pumpAndSettle();
+    await tapText(tester, 'Les Griffes');
     await tapText(tester, Strings.startingSpellsToChoose('Sorcier Eshin', 1));
     await tapText(tester, 'Furie noire');
     expect(find.text(Strings.startingSpellsToChoose('Sorcier Eshin', 1)), findsNothing);
@@ -635,6 +638,87 @@ void main() {
     await goBack(tester);
     await tester.pumpAndSettle();
     expect(find.text('442 co'), findsOneWidget);
+    await closeApp(tester);
+  });
+
+  testWidgets('V2-4 : après la partie — blessure, hommes de main, exploration, vente', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 29);
+    // Bande commencée, engagée dans une partie en cours.
+    await WarbandRepository(db).create(
+      'b',
+      WarbandState(
+        typeId: 'skaven_eshin',
+        name: 'Les Griffes',
+        startingGold: 500,
+        heroes: const [
+          WarriorState(id: 'chef', typeId: 'assassin_adept', name: 'Skrikk', startingXp: 20),
+          WarriorState(id: 'n', typeId: 'night_runner', name: 'Ombre'),
+        ],
+        henchmen: const [WarriorState(id: 'v', typeId: 'verminkin', size: 3)],
+        gold: [GoldEntry(date: day, kind: GoldKind.start, amount: 360)],
+      ),
+      createdAt: day,
+    );
+    final campaigns = CampaignRepository(db);
+    await campaigns.create(Campaign(id: 'c', name: 'Hiver', startDate: day), ['b']);
+    await campaigns.recordGame(
+      CampaignGame(id: 'g', campaignId: 'c', number: 1, date: day, warbandIds: const ['b']),
+      const [],
+    );
+    await pumpApp(tester, db);
+    await tapText(tester, 'Les Griffes');
+    await tapText(tester, Strings.openPostBattle);
+    expect(find.text(Strings.postBattleIntro), findsOneWidget);
+
+    // Blessure grave de Skrikk : D66 = 22, blessure à la jambe.
+    await tester.tap(find.text(Strings.outOfAction).first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('rollField')), '22');
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.confirm);
+    expect(find.textContaining('Blessure à la jambe : -1 M'), findsOneWidget);
+    await tapText(tester, Strings.applyResults);
+    expect(find.text('Blessure à la jambe'), findsOneWidget);
+
+    // Vermineux hors de combat : 1 et 5, un mort.
+    await tester.tap(find.text(Strings.outOfAction).at(2));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('henchmenRolls')), '1 5');
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.henchmenDead(1)), findsOneWidget);
+    await tapText(tester, Strings.applyResults);
+    expect(find.text('2 × Vermineux'), findsOneWidget);
+
+    // Exploration : 3 3 5 → 2 fragments et le Cadavre (D6 = 3 : une dague).
+    await scrollTo(tester, find.byKey(const Key('explorationDice')));
+    await tester.enterText(find.byKey(const Key('explorationDice')), '3 3 5');
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.explorationTotal(11, 2)), findsOneWidget);
+    expect(find.text('3 3 : Cadavre'), findsOneWidget);
+    await tapText(tester, Strings.recordExploration);
+    await tester.enterText(find.byKey(const Key('rollField')), '3');
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.confirm);
+    expect(find.textContaining('Dague : 1 × Dague (réserve)'), findsOneWidget);
+    await tapText(tester, Strings.applyResults);
+    await scrollTo(tester, find.text(Strings.wyrdstoneStock(2)));
+    expect(find.text(Strings.wyrdstoneStock(2)), findsOneWidget);
+
+    // Vente : 2 fragments, 4 figurines (tranche 4-6) → 55 co.
+    await scrollTo(tester, find.byTooltip('Plus'));
+    await tester.tap(find.byTooltip('Plus'));
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.sellWyrdstone(2, 55));
+    expect(find.text(Strings.wyrdstoneStock(0)), findsOneWidget);
+    await scrollTo(tester, find.text(Strings.leaderPresentText));
+    expect(find.text(Strings.leaderPresentText), findsOneWidget);
+
+    // Trésor : 360 + 55 ; la dague est en réserve.
+    final stored = (await WarbandRepository(db).load('b'))!.state;
+    expect(stored.gold.last.amount, 55);
+    expect(stored.stash.single.item.item, 'dagger');
+    expect(stored.warrior('chef')!.advances.single, isA<Advance>());
     await closeApp(tester);
   });
 }

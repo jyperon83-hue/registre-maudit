@@ -228,6 +228,50 @@ abstract final class Strings {
 
   static const injury = 'Blessure grave';
 
+  // Après la partie (V2-4)
+  static const postBattle = 'Après la partie';
+  static const postBattleIntro =
+      'Lancez vos dés et saisissez les résultats : l\'application applique les tables. Chaque étape s\'annule '
+      'comme toute saisie.';
+  static const stepInjuries = '1. Blessures graves';
+  static const stepExperience = '2. Expérience';
+  static const stepExploration = '3. Exploration';
+  static const stepSale = '4. Vente de la malepierre';
+  static const stepPurchases = '5. Achats et recrutement';
+  static const stepSuccession = '6. Succession du chef';
+  static const outOfAction = 'Hors de combat';
+  static const noInjuryYet = 'Aucune blessure saisie pour cette partie.';
+  static String injuryRoll(String name) => 'Blessure de $name : D66';
+  static const d66Hint = 'Dizaines puis unités, ex. 35.';
+  static String rollFor(String roll, String source) => '$roll pour « $source »';
+  static String rollRange(int min, int max) => 'Résultat de $min à $max';
+  static const rerollResult = 'Ce résultat se relance (blessures multiples) : saisissez un nouveau jet.';
+  static String multipleCount(String roll) => 'Nombre de blessures supplémentaires ($roll)';
+  static const applyResults = 'Appliquer';
+  static const resultsTitle = 'Résultat';
+  static String henchmenOutOfAction(String name) => '$name : membres hors de combat';
+  static const henchmenRollsHint = 'Un D6 par membre hors de combat, ex. 1 4 6.';
+  static String henchmenDead(int n) => n == 0 ? 'Aucun mort : tous reviennent.' : '$n retiré(s) définitivement (1-2).';
+  static const explorationDiceHint = 'Vos dés d\'exploration, ex. 3 3 5.';
+  static String explorationDiceCount(int n) => 'Dés à lancer : $n (Héros debout, +1 si vainqueur ; 6 au plus).';
+  static String explorationTotal(int total, int shards) => 'Total $total : $shards fragment(s) de malepierre.';
+  static const noLocation = 'Aucun multiple : pas de lieu particulier.';
+  static const recordExploration = 'Enregistrer l\'exploration';
+  static const manualEffectsTitle = 'À reporter vous-même';
+  static String wyrdstoneStock(int n) => 'Malepierre gardée : $n fragment(s).';
+  static String sellWyrdstone(int n, int gold) => 'Vendre $n fragment(s) : +$gold co';
+  static const noWyrdstone = 'Aucun fragment à vendre.';
+  static const openTreasury = 'Trésor, réserve et comptoir';
+  static const openWarband = 'Feuille de bande (recruter, équiper)';
+  static const leaderPresentText = 'La bande a son chef.';
+  static const successionHint = 'Meilleur Commandement, puis le plus d\'XP ; égalité : départagez au D6.';
+  static const successionTie = 'Égalité entre les premiers : lancez un D6 pour les départager.';
+  static const designateLeader = 'Désigner chef';
+  static String newLeader(String name) => 'Nouveau chef : $name';
+  static String ldXp(int ld, int xp) => 'Cd $ld · $xp XP';
+  static const openPostBattle = 'Après la partie (blessures, exploration…)';
+  static const closeGameReminder = 'Pensez d\'abord à l\'après-partie de chaque bande (blessures, exploration, vente).';
+
   // Trésor, réserve et comptoir (V2-3)
   static const treasuryAndStash = 'Trésor et réserve';
   static const goldJournal = 'Journal d\'or';

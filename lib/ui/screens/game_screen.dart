@@ -9,6 +9,7 @@ import '../state/campaigns.dart';
 import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
 import 'experience_screen.dart';
+import 'post_battle_screen.dart';
 import 'warband_screen.dart';
 
 /// Enregistrer une partie (F15) : date, bandes engagées, vainqueur
@@ -190,7 +191,7 @@ class GameScreen extends ConsumerWidget {
     final ok = await confirmAction(
       context,
       title: Strings.closeGame,
-      message: Strings.closeGameConfirm(game.number),
+      message: '${Strings.closeGameReminder}\n\n${Strings.closeGameConfirm(game.number)}',
       confirmLabel: Strings.closeGame,
     );
     if (!ok || !context.mounted) return;
@@ -243,7 +244,7 @@ class _EngagedWarband extends ConsumerWidget {
     final spellsToChoose = state == null
         ? 0
         : state.activeHeroes.fold(0, (sum, w) => sum + progression.missingStartingSpells(state, w));
-    return ListTile(
+    final tile = ListTile(
       title: Text('$name$winner'),
       subtitle: Text(
         [
@@ -265,6 +266,28 @@ class _EngagedWarband extends ConsumerWidget {
         },
         child: const Text(Strings.recordGameXp),
       ),
+    );
+    // Après la partie (V2-4) : blessures, exploration, vente, succession.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        tile,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: OutlinedButton.icon(
+            icon: const Icon(Icons.healing_outlined),
+            label: const Text(Strings.openPostBattle),
+            onPressed: () async {
+              await ref.read(warbandEditorProvider(warbandId).future);
+              if (!context.mounted) return;
+              await Navigator.push(
+                context,
+                MaterialPageRoute<void>(builder: (_) => PostBattleScreen(warbandId: warbandId)),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }

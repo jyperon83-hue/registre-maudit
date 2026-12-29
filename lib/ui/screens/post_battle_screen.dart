@@ -1,0 +1,645 @@
+// Après la partie (lot V2-4, SPEC §6.3) : blessures graves, expérience,
+// exploration, vente de la malepierre, achats, succession du chef.
+//
+// Le joueur lance ses dés ; cet écran lui demande chaque résultat (jet
+// principal, jets secondaires, choix) et passe au moteur d'après-partie
+// (PostBattleEngine) les effets finaux. Tables : common/injuries.json,
+// common/exploration.json, progression.json > leaderSuccession.
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../data/rules/rules_providers.dart';
+import '../../domain/engine/post_battle_engine.dart';
+import '../../domain/models/campaign/campaign.dart';
+import '../../domain/models/rules/post_battle_rules.dart';
+import '../../domain/models/rules/rules_catalog.dart';
+import '../../domain/models/rules/stat.dart';
+import '../../domain/models/warband/advance.dart';
+import '../../domain/models/warband/warband_state.dart';
+import '../../l10n/strings.dart';
+import '../state/campaigns.dart';
+import '../state/warband_editor.dart';
+import '../widgets/dialogs.dart';
+import '../widgets/editor_actions.dart';
+import 'experience_screen.dart';
+import 'treasury_screen.dart';
+import 'warband_screen.dart';
+
+class PostBattleScreen extends ConsumerStatefulWidget {
+  const PostBattleScreen({super.key, required this.warbandId});
+
+  final String warbandId;
+
+  @override
+  ConsumerState<PostBattleScreen> createState() => _PostBattleScreenState();
+}
+
+class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
+  final _dice = TextEditingController();
+  int _sell = 1;
+
+  String get warbandId => widget.warbandId;
+
+  @override
+  void dispose() {
+    _dice.dispose();
+    super.dispose();
+  }
+
+  /// D6 saisis, ex. « 3 3 5 » ou « 335 ».
+  static List<int> _parseDice(String text) => [for (final c in text.split('')) ?int.tryParse(c)];
+
+  @override
+  Widget build(BuildContext context) {
+    final data = ref.watch(warbandEditorProvider(warbandId)).requireValue;
+    final catalog = ref.watch(rulesCatalogProvider).requireValue;
+    final engine = ref.watch(postBattleEngineProvider);
+    final game = ref.watch(openGameProvider(warbandId));
+    final state = data.state;
+    final def = catalog.warband(state.typeId)!;
+    final theme = Theme.of(context);
+    String name(WarriorState w) => w.name.isEmpty ? def.warrior(w.typeId)!.name : w.name;
+
+    Widget header(String text) => Padding(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
+      child: Text(text, style: theme.textTheme.titleLarge),
+    );
+
+    final dice = _parseDice(_dice.text);
+    final explored = dice.isEmpty ? null : engine.explore(dice).outcome;
+    final standing = state.activeHeroes.length;
+    final winner = game?.winnerId == warbandId;
+    final candidates = engine.successionCandidates(state);
+    final sell = _sell.clamp(1, state.wyrdstone < 1 ? 1 : state.wyrdstone);
+
+    return Scaffold(
+      appBar: AppBar(title: Text('${Strings.postBattle} · ${state.name}')),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 32),
+        children: [
+          Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: Text(Strings.postBattleIntro)),
+
+          // 1. Blessures graves.
+          header(Strings.stepInjuries),
+          for (final w in state.activeHeroes)
+            ListTile(
+              title: Text(name(w)),
+              subtitle: Text(_injuriesThisGame(w, game)),
+              trailing: OutlinedButton(
+                onPressed: () => _heroInjury(context, engine, state, w, name(w)),
+                child: const Text(Strings.outOfAction),
+              ),
+            ),
+          // Les Héros retirés pendant cette partie restent listés : la
+          // blessure qui les a tués est visible.
+          for (final w in state.heroes.where((h) => h.isRetired && _hasGameEntry(h, game)))
+            ListTile(enabled: false, title: Text(name(w)), subtitle: Text(_injuriesThisGame(w, game))),
+          for (final w in state.henchmen.where((h) => !h.isRetired))
+            ListTile(
+              title: Text('${w.activeSize} × ${name(w)}'),
+              trailing: OutlinedButton(
+                onPressed: () => _henchmen(context, engine, w, name(w)),
+                child: const Text(Strings.outOfAction),
+              ),
+            ),
+
+          // 2. Expérience.
+          header(Strings.stepExperience),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: OutlinedButton.icon(
+              icon: const Icon(Icons.military_tech_outlined),
+              label: const Text(Strings.recordExperience),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(builder: (_) => ExperienceScreen(warbandId: warbandId)),
+              ),
+            ),
+          ),
+
+          // 3. Exploration.
+          header(Strings.stepExploration),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(Strings.explorationDiceCount(engine.explorationDice(standingHeroes: standing, winner: winner))),
+                Text(catalog.exploration.dice.text, style: theme.textTheme.bodySmall),
+                TextField(
+                  key: const Key('explorationDice'),
+                  controller: _dice,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[1-6 ]'))],
+                  decoration: const InputDecoration(labelText: Strings.explorationDiceHint),
+                  onChanged: (_) => setState(() {}),
+                ),
+                if (explored != null) ...[
+                  const SizedBox(height: 8),
+                  Text(Strings.explorationTotal(explored.total, explored.shards)),
+                  if (explored.locations.isEmpty) const Text(Strings.noLocation),
+                  for (final l in explored.locations)
+                    Card(
+                      child: ListTile(title: Text('${l.dice.join(' ')} : ${l.name}'), subtitle: Text(l.text)),
+                    ),
+                  FilledButton.tonal(
+                    onPressed: () => _explore(context, engine, catalog, state, explored),
+                    child: const Text(Strings.recordExploration),
+                  ),
+                ],
+              ],
+            ),
+          ),
+
+          // 4. Vente de la malepierre.
+          header(Strings.stepSale),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(Strings.wyrdstoneStock(state.wyrdstone)),
+                Text(catalog.exploration.wyrdstoneSale.text, style: theme.textTheme.bodySmall),
+                if (state.wyrdstone == 0)
+                  const Text(Strings.noWyrdstone)
+                else
+                  Row(
+                    children: [
+                      IconButton(
+                        tooltip: 'Moins',
+                        icon: const Icon(Icons.remove),
+                        onPressed: sell > 1 ? () => setState(() => _sell = sell - 1) : null,
+                      ),
+                      Text('$sell'),
+                      IconButton(
+                        tooltip: 'Plus',
+                        icon: const Icon(Icons.add),
+                        onPressed: sell < state.wyrdstone ? () => setState(() => _sell = sell + 1) : null,
+                      ),
+                      Expanded(
+                        child: FilledButton.tonal(
+                          onPressed: () => runStep(
+                            context,
+                            ref,
+                            warbandId,
+                            (s) => engine.sellWyrdstone(s, sell, date: DateTime.now(), gameId: game?.id),
+                            Strings.sellWyrdstone(sell, engine.wyrdstonePrice(state, sell) ?? 0),
+                          ),
+                          child: Text(Strings.sellWyrdstone(sell, engine.wyrdstonePrice(state, sell) ?? 0)),
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+
+          // 5. Achats et recrutement : écrans existants.
+          header(Strings.stepPurchases),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.savings_outlined),
+                  label: const Text(Strings.openTreasury),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(builder: (_) => TreasuryScreen(warbandId: warbandId)),
+                  ),
+                ),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.groups_outlined),
+                  label: const Text(Strings.openWarband),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(builder: (_) => WarbandScreen(warbandId: warbandId)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // 6. Succession du chef.
+          header(Strings.stepSuccession),
+          if (candidates.isEmpty)
+            const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: Text(Strings.leaderPresentText))
+          else ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(
+                [
+                  catalog.progression.leaderSuccession.text,
+                  ?engine.successionException(state)?.text,
+                  if (engine.successionTie(state)) Strings.successionTie,
+                ].join('\n\n'),
+              ),
+            ),
+            for (final w in candidates)
+              ListTile(
+                title: Text(name(w)),
+                subtitle: Text(Strings.ldXp(engine.progression.currentStat(state, w, Stat.ld) ?? 0, w.totalXp)),
+                trailing: FilledButton.tonal(
+                  onPressed: () => runStep(
+                    context,
+                    ref,
+                    warbandId,
+                    (s) => engine.designateLeader(s, w.id),
+                    Strings.newLeader(name(w)),
+                  ),
+                  child: const Text(Strings.designateLeader),
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  static bool _hasGameEntry(WarriorState w, CampaignGame? game) =>
+      game != null && w.advances.any((a) => a.gameId == game.id && (a is Injury || a is Retirement));
+
+  /// Blessures saisies pour cette partie.
+  String _injuriesThisGame(WarriorState w, CampaignGame? game) {
+    final names = [
+      for (final a in w.advances.whereType<Injury>())
+        if (game == null || a.gameId == game.id) a.name,
+    ];
+    return names.isEmpty ? Strings.noInjuryYet : names.join(', ');
+  }
+
+  // ---------------------------------------------------------------------------
+  // Blessures graves
+  // ---------------------------------------------------------------------------
+
+  Future<void> _heroInjury(
+    BuildContext context,
+    PostBattleEngine engine,
+    WarbandState state,
+    WarriorState w,
+    String name,
+  ) async {
+    final table = engine.rules.injuries.heroes;
+    final roll = await _askRoll(context, title: Strings.injuryRoll(name), min: 11, max: 66, d66: true);
+    if (roll == null || !context.mounted) return;
+    final result = engine.lookup(table, roll)!;
+    final resolver = _Resolver(context, engine, state);
+    final effects = await resolver.walk(result.effects, result.name, result.text ?? '');
+    if (effects == null || !context.mounted) return;
+    final ok = await _confirmResults(context, [result.name, ...resolver.steps], effects, engine.rules);
+    if (!ok || !context.mounted) return;
+    final game = ref.read(openGameProvider(warbandId));
+    await runStep(
+      context,
+      ref,
+      warbandId,
+      (s) => engine.applyHeroInjury(s, w.id, effects, date: DateTime.now(), gameId: game?.id),
+      '${Strings.injury} : $name — ${result.name}',
+    );
+  }
+
+  Future<void> _henchmen(BuildContext context, PostBattleEngine engine, WarriorState w, String name) async {
+    final rolls = await showDialog<List<int>>(
+      context: context,
+      builder: (context) =>
+          _HenchmenDialog(title: Strings.henchmenOutOfAction(name), max: w.activeSize, engine: engine),
+    );
+    if (rolls == null || !context.mounted) return;
+    final game = ref.read(openGameProvider(warbandId));
+    await runStep(
+      context,
+      ref,
+      warbandId,
+      (s) => engine.applyHenchmanInjuries(s, w.id, rolls, date: DateTime.now(), gameId: game?.id),
+      '$name : ${Strings.henchmenDead(engine.henchmenDead(rolls))}',
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Exploration
+  // ---------------------------------------------------------------------------
+
+  Future<void> _explore(
+    BuildContext context,
+    PostBattleEngine engine,
+    RulesCatalog catalog,
+    WarbandState state,
+    ExplorationOutcome outcome,
+  ) async {
+    final resolver = _Resolver(context, engine, state);
+    final effects = <ResolvedEffect>[];
+    for (final l in outcome.locations) {
+      final found = await resolver.walk(l.effects, l.name, l.text);
+      if (found == null || !context.mounted) return;
+      effects.addAll(found);
+    }
+    if (!context.mounted) return;
+    final ok = await _confirmResults(
+      context,
+      [Strings.explorationTotal(outcome.total, outcome.shards), ...resolver.steps],
+      effects,
+      catalog,
+    );
+    if (!ok || !context.mounted) return;
+    final game = ref.read(openGameProvider(warbandId));
+    final done = await runStep(
+      context,
+      ref,
+      warbandId,
+      (s) =>
+          engine.applyExploration(s, shards: outcome.shards, effects: effects, date: DateTime.now(), gameId: game?.id),
+      Strings.recordExploration,
+    );
+    final manual = engine.manualEffects(state, effects);
+    if (done && manual.isNotEmpty && context.mounted) {
+      await showMessage(
+        context,
+        title: Strings.manualEffectsTitle,
+        message: manual.map((e) => '• ${describeEffect(e, catalog)}').join('\n'),
+      );
+    }
+    if (done) setState(_dice.clear);
+  }
+
+  /// Récapitulatif avant application.
+  Future<bool> _confirmResults(
+    BuildContext context,
+    List<String> steps,
+    List<ResolvedEffect> effects,
+    RulesCatalog catalog,
+  ) => confirmAction(
+    context,
+    title: Strings.resultsTitle,
+    message: [
+      ...steps,
+      '',
+      for (final e in effects) '• ${describeEffect(e, catalog)}',
+      if (effects.isEmpty) '• Aucun effet.',
+    ].join('\n'),
+    confirmLabel: Strings.applyResults,
+  );
+}
+
+/// Libellé d'un effet résolu, ex. « Blessure à la jambe : −1 M ».
+String describeEffect(ResolvedEffect r, RulesCatalog catalog) {
+  final e = r.effect;
+  final n = r.amount;
+  final what = switch (e.type) {
+    EffectType.dead => 'mort',
+    EffectType.stat => '${e.value} ${e.stat?.label ?? ''}',
+    EffectType.missGames => 'manque ${n ?? e.games} partie(s)',
+    EffectType.loseEquipment => 'tout l\'équipement est perdu',
+    EffectType.captured => 'capturé',
+    EffectType.xp =>
+      '+${n ?? e.value} XP${e.who == 'heroes'
+          ? ' (à répartir entre les Héros)'
+          : e.who == 'leader'
+          ? ' (chef)'
+          : ''}',
+    EffectType.gold => '+${n ?? e.roll} co',
+    EffectType.shards => '+${n ?? e.roll} fragment(s) de malepierre',
+    EffectType.item =>
+      '${n ?? e.count ?? 1} × ${e.name ?? catalog.equipment[e.item]?.name ?? e.item}'
+          '${e.item != null && catalog.equipment.containsKey(e.item) ? ' (réserve)' : ''}',
+    EffectType.explorationBonus => '+${e.dice} dé(s) à la prochaine exploration',
+    EffectType.note ||
+    EffectType.multiple ||
+    EffectType.roll ||
+    EffectType.choice => r.text.isEmpty ? 'à noter' : r.text,
+  };
+  return '${r.source} : $what';
+}
+
+/// Demande au joueur les jets secondaires et les choix d'une liste
+/// d'effets, et renvoie les effets finaux. [steps] garde la trace des
+/// résultats lus, pour le récapitulatif.
+class _Resolver {
+  _Resolver(this.context, this.engine, this.state);
+
+  final BuildContext context;
+  final PostBattleEngine engine;
+  final WarbandState state;
+  final steps = <String>[];
+
+  Future<List<ResolvedEffect>?> walk(List<TableEffect> effects, String source, String text) async {
+    final out = <ResolvedEffect>[];
+    for (final e in effects) {
+      if (!context.mounted) return null;
+      switch (e.type) {
+        case EffectType.roll:
+          final range = engine.rollRange(e.roll!);
+          final roll = await _askRoll(
+            context,
+            title: Strings.rollFor(e.roll!, source),
+            min: range.min,
+            max: range.max,
+            d66: e.roll == 'D66',
+          );
+          if (roll == null) return null;
+          final result = engine.lookup(e.results, roll)!;
+          steps.add('${e.roll} = $roll : ${result.name}');
+          final sub = await walk(result.effects, result.name, result.text ?? '');
+          if (sub == null) return null;
+          out.addAll(sub);
+        case EffectType.choice:
+          final options = [
+            for (final o in e.options)
+              if ((o.onlyFor == null || o.onlyFor!.contains(state.typeId)) &&
+                  !(o.notFor?.contains(state.typeId) ?? false))
+                o,
+          ];
+          if (!context.mounted) return null;
+          final option = await showDialog<TableOption>(
+            context: context,
+            builder: (context) => SimpleDialog(
+              title: Text(source),
+              children: [
+                if (text.isNotEmpty)
+                  Padding(padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8), child: Text(text)),
+                for (final o in options)
+                  ListTile(
+                    title: Text(o.name),
+                    subtitle: o.text == null ? null : Text(o.text!),
+                    onTap: () => Navigator.pop(context, o),
+                  ),
+              ],
+            ),
+          );
+          if (option == null) return null;
+          steps.add('$source : ${option.name}');
+          final sub = await walk(option.effects, option.name, option.text ?? '');
+          if (sub == null) return null;
+          out.addAll(sub);
+        case EffectType.multiple:
+          // Blessures multiples : D6 blessures de plus, en relançant les
+          // résultats indiqués (common/injuries.json).
+          final range = engine.rollRange(e.roll!);
+          final count = await _askRoll(context, title: Strings.multipleCount(e.roll!), min: range.min, max: range.max);
+          if (count == null) return null;
+          steps.add('$source : $count blessure(s)');
+          for (var i = 0; i < count; i++) {
+            TableResult? result;
+            while (result == null) {
+              if (!context.mounted) return null;
+              final roll = await _askRoll(
+                context,
+                title: '${Strings.injury} ${i + 1}/$count : D66',
+                min: 11,
+                max: 66,
+                d66: true,
+              );
+              if (roll == null) return null;
+              final r = engine.lookup(engine.rules.injuries.heroes, roll)!;
+              if (e.reroll.contains(r.id)) {
+                if (context.mounted) await showMessage(context, title: r.name, message: Strings.rerollResult);
+                continue;
+              }
+              result = r;
+              steps.add('D66 = $roll : ${r.name}');
+            }
+            final sub = await walk(result.effects, result.name, result.text ?? '');
+            if (sub == null) return null;
+            out.addAll(sub);
+          }
+        default:
+          final expr = engine.amountExpr(e);
+          int? amount;
+          if (expr != null && engine.needsRoll(expr)) {
+            final range = engine.rollRange(expr);
+            final roll = await _askRoll(context, title: Strings.rollFor(expr, source), min: range.min, max: range.max);
+            if (roll == null) return null;
+            amount = engine.valueOf(expr, roll);
+            steps.add('$expr = $roll');
+          }
+          out.add(ResolvedEffect(e, amount: amount, source: source, text: text));
+      }
+    }
+    return out;
+  }
+}
+
+/// Demande un résultat de dés entre [min] et [max] (D66 : dizaines et
+/// unités de 1 à 6).
+Future<int?> _askRoll(
+  BuildContext context, {
+  required String title,
+  required int min,
+  required int max,
+  bool d66 = false,
+}) => showDialog<int>(
+  context: context,
+  builder: (context) => _RollDialog(title: title, min: min, max: max, d66: d66),
+);
+
+class _RollDialog extends StatefulWidget {
+  const _RollDialog({required this.title, required this.min, required this.max, required this.d66});
+  final String title;
+  final int min;
+  final int max;
+  final bool d66;
+
+  @override
+  State<_RollDialog> createState() => _RollDialogState();
+}
+
+class _RollDialogState extends State<_RollDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  bool _valid(int? v) =>
+      v != null && v >= widget.min && v <= widget.max && (!widget.d66 || (v % 10 >= 1 && v % 10 <= 6));
+
+  @override
+  Widget build(BuildContext context) {
+    final value = int.tryParse(_controller.text);
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(
+        key: const Key('rollField'),
+        controller: _controller,
+        autofocus: true,
+        keyboardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        decoration: InputDecoration(
+          labelText: Strings.rollRange(widget.min, widget.max),
+          helperText: widget.d66 ? Strings.d66Hint : null,
+        ),
+        onChanged: (_) => setState(() {}),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text(Strings.cancel)),
+        FilledButton(
+          onPressed: _valid(value) ? () => Navigator.pop(context, value) : null,
+          child: const Text(Strings.confirm),
+        ),
+      ],
+    );
+  }
+}
+
+/// D6 des hommes de main hors de combat d'un groupe.
+class _HenchmenDialog extends StatefulWidget {
+  const _HenchmenDialog({required this.title, required this.max, required this.engine});
+  final String title;
+  final int max;
+  final PostBattleEngine engine;
+
+  @override
+  State<_HenchmenDialog> createState() => _HenchmenDialogState();
+}
+
+class _HenchmenDialogState extends State<_HenchmenDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rolls = _PostBattleScreenState._parseDice(_controller.text);
+    final valid = rolls.isNotEmpty && rolls.length <= widget.max;
+    return AlertDialog(
+      title: Text(widget.title),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(widget.engine.rules.injuries.henchmen.text),
+          TextField(
+            key: const Key('henchmenRolls'),
+            controller: _controller,
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[1-6 ]'))],
+            decoration: const InputDecoration(labelText: Strings.henchmenRollsHint),
+            onChanged: (_) => setState(() {}),
+          ),
+          if (valid)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(Strings.henchmenDead(widget.engine.henchmenDead(rolls))),
+            ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text(Strings.cancel)),
+        FilledButton(
+          onPressed: valid ? () => Navigator.pop(context, rolls) : null,
+          child: const Text(Strings.applyResults),
+        ),
+      ],
+    );
+  }
+}

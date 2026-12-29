@@ -104,6 +104,15 @@ Sources : mordheimer.pages.dev (pages Campaigns et Trading Post), citées dans c
 - **Groupes avec des figurines retirées** : un achat est payé pour les membres actifs seulement, une revente rend la moitié pour les membres actifs ; l'équipement des morts est perdu avec eux.
 - **Comptoir** : tout le catalogue s'achète pour la réserve ; un guerrier ne reçoit ensuite de la réserve que ce que permet sa liste d'équipement.
 
+### V2-4 (après la partie)
+
+- **Héros hors de combat** : l'appli ne sait pas qui a été mis hors de combat ; le joueur ouvre la blessure grave des Héros concernés. Le nombre de dés d'exploration affiché compte tous les Héros actifs (+1 au vainqueur) : retirez vous-même ceux qui sont tombés.
+- **Effets appliqués automatiquement** : mort, caractéristique perdue, parties manquées (notées), équipement perdu, capture et effets à noter (journal du guerrier), XP, or, fragments, objets du catalogue trouvés (mis en réserve au prix de base du comptoir), XP du chef. **À reporter soi-même** (liste affichée après l'exploration) : objets hors catalogue, XP « à répartir entre les Héros », dés d'exploration en plus, effets visant un Héros d'un lieu (ex. un Héros tué au puits).
+- **Parties manquées, capture** : seulement notées au journal ; l'appli n'empêche pas le guerrier de jouer.
+- **Blessures multiples** : un résultat à relancer (mort, blessures multiples, capture) est refusé et redemandé.
+- **Vente de malepierre** : une seule vente par après-partie (règle) n'est pas contrôlée ; l'effectif pris en compte est l'effectif actif au moment de la vente (après les morts).
+- **Succession** : le successeur garde son type (profil, listes de compétences et d'équipement) ; la règle « utilise la liste d'équipement du chef » et la compétence Chef ne sont pas appliquées par l'appli. Il est reconnu comme chef par la validation.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.
