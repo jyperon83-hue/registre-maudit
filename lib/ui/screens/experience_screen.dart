@@ -48,7 +48,7 @@ class _ExperienceScreenState extends ConsumerState<ExperienceScreen> {
 
     Widget line(WarriorState w) {
       final type = def.warrior(w.typeId)!;
-      final title = [if (!state.isHero(w.id)) '${w.size} ×', w.name.isEmpty ? type.name : w.name].join(' ');
+      final title = [if (!state.isHero(w.id)) '${w.activeSize} ×', w.name.isEmpty ? type.name : w.name].join(' ');
       if (!type.gainsXp) {
         return ListTile(enabled: false, title: Text(title), subtitle: const Text(Strings.noExperienceGain));
       }
@@ -106,9 +106,10 @@ class _ExperienceScreenState extends ConsumerState<ExperienceScreen> {
               },
             ),
           const Divider(),
-          for (final w in state.heroes) line(w),
-          if (state.henchmen.isNotEmpty) const Divider(),
-          for (final w in state.henchmen) line(w),
+          // Les guerriers morts ou renvoyés ne gagnent plus d'expérience.
+          for (final w in state.activeHeroes) line(w),
+          if (state.henchmen.any((w) => !w.isRetired)) const Divider(),
+          for (final w in state.henchmen.where((w) => !w.isRetired)) line(w),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(

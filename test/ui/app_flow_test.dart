@@ -415,4 +415,75 @@ void main() {
     expect(utf8.decode(files.shared.last.bytes), contains('"kind": "campaign"'));
     await closeApp(tester);
   });
+
+  testWidgets('statut (F07) : retirer un chef et des membres d\'un groupe, puis réintégrer', (tester) async {
+    await pumpApp(tester, AppDatabase(NativeDatabase.memory()));
+    await tapText(tester, Strings.newWarband);
+    await tester.tap(find.text(Strings.warbandType));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Skaven du Clan Eshin  ·  Grade Core');
+    await tester.enterText(find.widgetWithText(TextFormField, Strings.warbandName), 'Les Griffes');
+    await tapText(tester, Strings.create);
+    await tapText(tester, Strings.recruitHero);
+    await tapText(tester, 'Adepte assassin');
+    await tapText(tester, Strings.recruit);
+    await tapText(tester, Strings.recruitHenchmen);
+    await tapText(tester, 'Vermineux');
+    await tester.tap(find.byIcon(Icons.add_circle_outline));
+    await tester.tap(find.byIcon(Icons.add_circle_outline));
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.recruit);
+    expect(find.text('380 co / 500'), findsOneWidget);
+    expect(find.text('4 / 20'), findsOneWidget);
+
+    // Deux Vermineux meurent : l'effectif baisse, l'or reste dépensé.
+    await tapText(tester, '3 × Vermineux · 0 XP');
+    await tapText(tester, Strings.retire);
+    await tester.tap(find.byTooltip('Plus'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 3'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, Strings.retire));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('1 actif, 2 retirés (Mort)'), findsOneWidget);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+    expect(find.text('1 × Vermineux · 0 XP · 2 retirés'), findsOneWidget);
+    expect(find.text('380 co / 500'), findsOneWidget);
+    expect(find.text('2 / 20'), findsOneWidget);
+
+    // Le chef est renvoyé : il passe dans la section des retirés.
+    await tapText(tester, 'Adepte assassin');
+    expect(find.byTooltip(Strings.dismiss), findsOneWidget);
+    await tapText(tester, Strings.retire);
+    await tester.tap(find.text('Renvoyé'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, Strings.retire));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('${Strings.status} : Renvoyé'), findsOneWidget);
+    // Plus de progression, ni d'annulation du recrutement (son or est perdu).
+    expect(find.text(Strings.statGain), findsNothing);
+    expect(find.byTooltip(Strings.dismiss), findsNothing);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.noHero), findsOneWidget);
+    expect(find.text('0 / 6'), findsOneWidget);
+    expect(find.textContaining('Le chef de la bande (Adepte assassin) est retiré'), findsOneWidget);
+    await scrollTo(tester, find.text(Strings.retiredSection));
+    expect(find.text('20 XP · Renvoyé'), findsOneWidget);
+
+    // Erreur de saisie : on le réintègre (après avoir fermé le message
+    // « Annuler », qui couvre le bas de la liste).
+    ScaffoldMessenger.of(tester.element(find.text(Strings.retiredSection))).hideCurrentSnackBar();
+    await tester.pumpAndSettle();
+    await tapText(tester, '20 XP · Renvoyé');
+    await tapText(tester, Strings.reinstate);
+    await tester.tap(find.widgetWithText(FilledButton, Strings.reinstate));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('${Strings.status} : ${Strings.active}'), findsOneWidget);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.retiredSection), findsNothing);
+    expect(find.text('1 / 6'), findsOneWidget);
+    await closeApp(tester);
+  });
 }

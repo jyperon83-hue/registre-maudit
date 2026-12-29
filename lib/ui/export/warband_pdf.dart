@@ -214,7 +214,7 @@ pw.Document buildWarbandDocument(RulesCatalog catalog, PdfFonts fonts, WarbandSh
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       text(
-                        [if (w.name.isNotEmpty) w.name else type.name, if (!heroes) '× ${w.size}'].join(' '),
+                        [if (w.name.isNotEmpty) w.name else type.name, if (!heroes) '× ${w.activeSize}'].join(' '),
                         style: bold,
                       ),
                       if (w.name.isNotEmpty) text(type.name, style: small),
@@ -284,9 +284,10 @@ pw.Document buildWarbandDocument(RulesCatalog catalog, PdfFonts fonts, WarbandSh
           ],
         ),
         pw.SizedBox(height: 10),
-        table(Strings.heroes, state.heroes, heroes: true),
+        // La feuille montre la bande en jeu : sans les morts ni les renvoyés.
+        table(Strings.heroes, state.activeHeroes, heroes: true),
         pw.SizedBox(height: 10),
-        table(Strings.henchmen, state.henchmen, heroes: false),
+        table(Strings.henchmen, state.henchmen.where((w) => !w.isRetired).toList(), heroes: false),
         pw.SizedBox(height: 6),
         text(
           'Profil courant : profil de base + gains saisis (en gras).'

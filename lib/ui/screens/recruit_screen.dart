@@ -68,7 +68,7 @@ class RecruitScreen extends ConsumerWidget {
   String _limitLabel(WarriorDef type, WarbandState state) {
     final count = (type.isHero ? state.heroes : state.henchmen)
         .where((w) => w.typeId == type.id)
-        .fold(0, (sum, w) => sum + w.size);
+        .fold(0, (sum, w) => sum + w.activeSize);
     final limit = '${type.min}-${type.max ?? '∞'}';
     final group = type.isHero ? '' : ' · groupe de ${type.groupMin} à ${type.groupMax ?? '∞'}';
     return '$limit$group · $count recruté(s)';

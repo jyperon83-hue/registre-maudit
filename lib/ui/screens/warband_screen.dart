@@ -5,6 +5,7 @@ import '../../data/db/db_providers.dart';
 import '../../data/rules/rules_providers.dart';
 import '../../domain/models/campaign/campaign.dart';
 import '../../domain/models/rules/warband_def.dart';
+import '../../domain/models/warband/advance.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
 import '../state/warband_editor.dart';
@@ -196,7 +197,7 @@ class _WarbandView extends ConsumerWidget {
                       _Stat(Strings.treasury, '${Strings.co(engine.treasury(state))} / ${state.startingGold}'),
                       _Stat(Strings.rating, '${snapshot?.rating ?? engine.rating(state)}'),
                       _Stat(Strings.models, '${engine.modelCount(state)} / ${engine.maxWarriors(state)}'),
-                      _Stat(Strings.heroes, '${state.heroes.length} / 6'),
+                      _Stat(Strings.heroes, '${state.activeHeroes.length} / 6'),
                     ],
                   ),
                 ],
@@ -237,7 +238,7 @@ class _WarbandView extends ConsumerWidget {
               child: FilledButton.tonalIcon(
                 icon: const Icon(Icons.military_tech_outlined),
                 label: const Text(Strings.recordExperience),
-                onPressed: state.allWarriors.isEmpty
+                onPressed: state.activeWarriors.isEmpty
                     ? null
                     : () => Navigator.push(
                         context,
@@ -248,7 +249,7 @@ class _WarbandView extends ConsumerWidget {
           _Section(
             title: Strings.heroes,
             empty: Strings.noHero,
-            warriors: state.heroes,
+            warriors: state.activeHeroes,
             warbandId: warbandId,
             def: def,
             data: data,
@@ -259,7 +260,7 @@ class _WarbandView extends ConsumerWidget {
           _Section(
             title: Strings.henchmen,
             empty: Strings.noHenchmen,
-            warriors: state.henchmen,
+            warriors: state.henchmen.where((w) => !w.isRetired).toList(),
             warbandId: warbandId,
             def: def,
             data: data,
@@ -267,6 +268,19 @@ class _WarbandView extends ConsumerWidget {
             heroes: false,
             frozen: readOnly ? state : null,
           ),
+          // Morts et renvoyés (F07) : leur fiche reste consultable.
+          if (state.allWarriors.any((w) => w.isRetired))
+            _Section(
+              title: Strings.retiredSection,
+              empty: '',
+              warriors: state.allWarriors.where((w) => w.isRetired).toList(),
+              warbandId: warbandId,
+              def: def,
+              data: data,
+              buttonLabel: null,
+              heroes: null,
+              frozen: readOnly ? state : null,
+            ),
         ],
       ),
     );
@@ -310,8 +324,12 @@ class _Section extends ConsumerWidget {
   final String warbandId;
   final WarbandDef def;
   final EditorState data;
-  final String buttonLabel;
-  final bool heroes;
+
+  /// `null` : pas de bouton de recrutement (section des retirés).
+  final String? buttonLabel;
+
+  /// `null` : section mêlant Héros et groupes (retirés).
+  final bool? heroes;
 
   /// État figé (instantané) : lecture seule.
   final WarbandState? frozen;
@@ -333,10 +351,15 @@ class _Section extends ConsumerWidget {
             builder: (context) {
               final type = def.warrior(w.typeId)!;
               final items = w.equipment.map((i) => catalog.equipment[i.item]?.name ?? i.item).join(', ');
-              final size = heroes ? '' : '${w.size} × ';
+              final group = !data.state.isHero(w.id);
+              // Un groupe compte ses membres actifs ; ses retirés sont
+              // signalés à part (leur coût reste dans le total).
+              final size = !group ? '' : '${w.isRetired ? w.size : w.activeSize} × ';
               final kind = [
-                if (w.name.isNotEmpty || !heroes) '$size${type.name}',
+                if (w.name.isNotEmpty || group) '$size${type.name}',
                 if (type.gainsXp) Strings.xp(w.totalXp),
+                if (w.retiredCount > 0 && !w.isRetired) Strings.retiredMembers(w.retiredCount),
+                if (w.isRetired) _retiredLabel(w),
               ].join(' · ');
               return ListTile(
                 title: Text(w.name.isEmpty ? type.name : w.name),
@@ -351,17 +374,17 @@ class _Section extends ConsumerWidget {
               );
             },
           ),
-        if (frozen == null)
+        if (frozen == null && buttonLabel != null)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: OutlinedButton.icon(
               icon: const Icon(Icons.person_add_alt),
-              label: Text(buttonLabel),
+              label: Text(buttonLabel!),
               onPressed: () async {
                 final label = await Navigator.push<String>(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => RecruitScreen(warbandId: warbandId, heroes: heroes),
+                    builder: (_) => RecruitScreen(warbandId: warbandId, heroes: heroes!),
                   ),
                 );
                 if (label != null && context.mounted) showUndoSnack(context, ref, warbandId, label);
@@ -372,3 +395,7 @@ class _Section extends ConsumerWidget {
     );
   }
 }
+
+/// Motif(s) du retrait d'un guerrier, ex. « Mort » ou « Mort, Renvoyé ».
+String _retiredLabel(WarriorState w) =>
+    w.advances.whereType<Retirement>().map((a) => a.reason.label).toSet().join(', ');

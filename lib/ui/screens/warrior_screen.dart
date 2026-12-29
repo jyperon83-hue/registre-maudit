@@ -10,6 +10,7 @@ import '../../domain/engine/progression_engine.dart';
 import '../../domain/models/rules/rules_catalog.dart';
 import '../../domain/models/rules/stat.dart';
 import '../../domain/models/rules/warband_def.dart';
+import '../../domain/models/warband/advance.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
 import '../../domain/models/campaign/campaign.dart';
@@ -61,6 +62,9 @@ class WarriorScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final title = w.name.isEmpty ? type.name : w.name;
     final modelCost = engine.modelCost(def, w);
+    // Un guerrier retiré (mort ou renvoyé) ne se modifie plus : seule la
+    // réintégration est possible.
+    final editable = !readOnly && !w.isRetired;
 
     Widget header(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
@@ -83,11 +87,14 @@ class WarriorScreen extends ConsumerWidget {
                     .edit((s) => _rename(s, w.id, name), '${Strings.rename} : ${name.isEmpty ? type.name : name}');
               },
             ),
-            IconButton(
-              tooltip: Strings.dismiss,
-              icon: const Icon(Icons.person_remove_outlined),
-              onPressed: () => _dismiss(context, ref, engine, state, w, title),
-            ),
+            // Annuler le recrutement rend l'or : impossible une fois des
+            // figurines retirées (leur or est perdu).
+            if (w.retiredCount == 0)
+              IconButton(
+                tooltip: Strings.dismiss,
+                icon: const Icon(Icons.person_remove_outlined),
+                onPressed: () => _dismiss(context, ref, engine, state, w, title),
+              ),
           ],
         ],
       ),
@@ -104,7 +111,7 @@ class WarriorScreen extends ConsumerWidget {
                   Strings.promotedHero
                 else
                   type.isLeader ? 'Héros · Chef' : 'Héros',
-                '${Strings.status} : ${Strings.active}',
+                '${Strings.status} : ${_statusLabel(w, isHero)}',
               ].join(' · '),
             ),
             trailing: Text(
@@ -114,6 +121,31 @@ class WarriorScreen extends ConsumerWidget {
               textAlign: TextAlign.end,
             ),
           ),
+
+          // Statut (F07, SPEC §2.5) : retirer de la bande (mort ou renvoyé),
+          // ou réintégrer pour corriger une erreur.
+          if (!readOnly && (!w.isRetired || w.retiredCount > 0))
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  if (!w.isRetired)
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.heart_broken_outlined),
+                      label: const Text(Strings.retire),
+                      onPressed: () => _retire(context, ref, state, w, title, isHero, game),
+                    ),
+                  if (w.retiredCount > 0)
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.restore),
+                      label: const Text(Strings.reinstate),
+                      onPressed: () => _reinstate(context, ref, w, title),
+                    ),
+                ],
+              ),
+            ),
 
           // Profil courant : profil de base + gains saisis (SPEC §5.4).
           header(Strings.profile),
@@ -126,7 +158,7 @@ class WarriorScreen extends ConsumerWidget {
 
           // Saisie de la progression (F08 à F11) : le joueur saisit le
           // résultat de ses propres dés.
-          if (type.gainsXp && !readOnly) ...[
+          if (type.gainsXp && editable) ...[
             header(Strings.progression),
             if (game != null)
               Padding(
@@ -174,8 +206,11 @@ class WarriorScreen extends ConsumerWidget {
 
           if (!isHero) ...[
             header(Strings.groupSize),
-            if (readOnly)
-              ListTile(title: Text('${w.size}'))
+            if (!editable)
+              ListTile(
+                title: Text('${w.activeSize}'),
+                subtitle: w.retiredCount > 0 ? Text(Strings.retiredMembers(w.retiredCount)) : null,
+              )
             else
               _GroupSize(warbandId: warbandId, warrior: w, type: type),
           ],
@@ -188,7 +223,7 @@ class WarriorScreen extends ConsumerWidget {
             for (final (index, owned) in w.equipment.indexed)
               ListTile(
                 title: Text(_itemLabel(catalog, owned)),
-                trailing: readOnly
+                trailing: !editable
                     ? null
                     : IconButton(
                         tooltip: 'Retirer',
@@ -202,7 +237,7 @@ class WarriorScreen extends ConsumerWidget {
                         ),
                       ),
               ),
-            if (!readOnly)
+            if (editable)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: OutlinedButton.icon(
@@ -224,7 +259,7 @@ class WarriorScreen extends ConsumerWidget {
               ListTile(
                 title: Text(def.purchasableOptions[opts.list]!.items.firstWhere((o) => o.id == id).name),
                 subtitle: Text(def.purchasableOptions[opts.list]!.items.firstWhere((o) => o.id == id).effect),
-                trailing: readOnly
+                trailing: !editable
                     ? null
                     : IconButton(
                         tooltip: 'Retirer',
@@ -243,7 +278,7 @@ class WarriorScreen extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(note, style: theme.textTheme.bodySmall),
               ),
-            if (!readOnly)
+            if (editable)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: OutlinedButton.icon(
@@ -480,7 +515,55 @@ class WarriorScreen extends ConsumerWidget {
     return name;
   }
 
-  /// Renvoyer pendant la création : confirmé, le coût est rendu au trésor.
+  /// Statut affiché : « Actif », « Mort », « Renvoyé », ou pour un groupe
+  /// « 2 actifs · 1 retiré ».
+  static String _statusLabel(WarriorState w, bool isHero) {
+    final reasons = w.advances.whereType<Retirement>().map((a) => a.reason.label).toSet().join(', ');
+    if (w.isRetired) return reasons;
+    if (w.retiredCount == 0) return Strings.active;
+    return '${Strings.activeMembers(w.activeSize)}, ${Strings.retiredMembers(w.retiredCount)} ($reasons)';
+  }
+
+  /// Retirer de la bande (F07) : motif et, pour un groupe, nombre de membres.
+  /// Rattaché à la partie en cours, comme les autres saisies.
+  Future<void> _retire(
+    BuildContext context,
+    WidgetRef ref,
+    WarbandState state,
+    WarriorState w,
+    String title,
+    bool isHero,
+    CampaignGame? game,
+  ) async {
+    final choice = await showDialog<({RetirementReason reason, int count})>(
+      context: context,
+      builder: (_) => _RetireDialog(title: '${Strings.retire} : $title', maxCount: isHero ? 1 : w.activeSize),
+    );
+    if (choice == null || !context.mounted) return;
+    final action = RetireWarrior(
+      warriorId: w.id,
+      count: choice.count,
+      reason: choice.reason,
+      date: _when(game).date,
+      gameId: game?.id,
+    );
+    final label = '${choice.reason.label} : ${choice.count > 1 ? '${choice.count} × ' : ''}$title';
+    await runProgression(context, ref, warbandId, action, label);
+  }
+
+  /// Réintégrer la dernière figurine retirée (correction d'une saisie).
+  Future<void> _reinstate(BuildContext context, WidgetRef ref, WarriorState w, String title) async {
+    final ok = await confirmAction(
+      context,
+      title: '${Strings.reinstate} $title ?',
+      message: Strings.reinstateExplain,
+      confirmLabel: Strings.reinstate,
+    );
+    if (!ok || !context.mounted) return;
+    await runAction(context, ref, warbandId, ReinstateWarrior(w.id), '${Strings.reinstate} : $title');
+  }
+
+  /// Annuler le recrutement : confirmé, le coût est rendu au trésor.
   Future<void> _dismiss(
     BuildContext context,
     WidgetRef ref,
@@ -649,9 +732,13 @@ class _GroupSize extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final engine = ref.watch(creationEngineProvider);
     final state = ref.watch(warbandEditorProvider(warbandId)).requireValue.state;
+    // Ajouter ou retirer un membre change le nombre de figurines achetées ;
+    // l'effectif affiché est celui des membres actifs (les retirés restent
+    // payés).
+    final active = warrior.activeSize;
     final grow = SetGroupSize(warriorId: warrior.id, size: warrior.size + 1);
     final canGrow = engine.apply(state, grow) is Accepted;
-    final canShrink = warrior.size > type.groupMin;
+    final canShrink = active > type.groupMin;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -665,11 +752,17 @@ class _GroupSize extends ConsumerWidget {
                   ref,
                   warbandId,
                   SetGroupSize(warriorId: warrior.id, size: warrior.size - 1),
-                  'Effectif : ${warrior.size - 1} × ${type.name}',
+                  'Effectif : ${active - 1} × ${type.name}',
                 )
               : null,
         ),
-        Text('${warrior.size}', style: Theme.of(context).textTheme.headlineSmall),
+        Column(
+          children: [
+            Text('$active', style: Theme.of(context).textTheme.headlineSmall),
+            if (warrior.retiredCount > 0)
+              Text(Strings.retiredMembers(warrior.retiredCount), style: Theme.of(context).textTheme.bodySmall),
+          ],
+        ),
         IconButton(
           tooltip: 'Ajouter un membre',
           iconSize: 32,
@@ -687,7 +780,7 @@ class _GroupSize extends ConsumerWidget {
                     confirmLabel: Strings.recruit,
                   );
                   if (ok && context.mounted) {
-                    await runAction(context, ref, warbandId, grow, 'Effectif : ${warrior.size + 1} × ${type.name}');
+                    await runAction(context, ref, warbandId, grow, 'Effectif : ${active + 1} × ${type.name}');
                   }
                 }
               : null,
@@ -695,4 +788,70 @@ class _GroupSize extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Choix du motif (mort ou renvoyé) et, pour un groupe, du nombre de membres
+/// retirés. Le joueur a lancé ses propres dés de blessures graves.
+class _RetireDialog extends StatefulWidget {
+  const _RetireDialog({required this.title, required this.maxCount});
+  final String title;
+  final int maxCount;
+
+  @override
+  State<_RetireDialog> createState() => _RetireDialogState();
+}
+
+class _RetireDialogState extends State<_RetireDialog> {
+  var _reason = RetirementReason.dead;
+  var _count = 1;
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(widget.title),
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(Strings.retireReason, style: Theme.of(context).textTheme.labelLarge),
+        RadioGroup<RetirementReason>(
+          groupValue: _reason,
+          onChanged: (r) => setState(() => _reason = r!),
+          child: Column(
+            children: [
+              for (final r in RetirementReason.values)
+                RadioListTile<RetirementReason>(value: r, title: Text(r.label), contentPadding: EdgeInsets.zero),
+            ],
+          ),
+        ),
+        if (widget.maxCount > 1) ...[
+          Text(Strings.retireCount, style: Theme.of(context).textTheme.labelLarge),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                tooltip: 'Moins',
+                icon: const Icon(Icons.remove_circle_outline),
+                onPressed: _count > 1 ? () => setState(() => _count--) : null,
+              ),
+              Text('$_count / ${widget.maxCount}', style: Theme.of(context).textTheme.titleMedium),
+              IconButton(
+                tooltip: 'Plus',
+                icon: const Icon(Icons.add_circle_outline),
+                onPressed: _count < widget.maxCount ? () => setState(() => _count++) : null,
+              ),
+            ],
+          ),
+        ],
+        const SizedBox(height: 8),
+        Text(Strings.retireExplain, style: Theme.of(context).textTheme.bodySmall),
+      ],
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: const Text(Strings.cancel)),
+      FilledButton(
+        onPressed: () => Navigator.pop(context, (reason: _reason, count: _count)),
+        child: const Text(Strings.retire),
+      ),
+    ],
+  );
 }

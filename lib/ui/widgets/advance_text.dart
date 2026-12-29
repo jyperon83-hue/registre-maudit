@@ -14,6 +14,8 @@ String describeAdvance(RulesCatalog catalog, WarbandDef def, WarriorDef type, Ad
       '${Strings.addSkill} : ${skillName(catalog, def, listId, skillId)} (${listName(listId)})',
     SpellGain(:final spellId) => '${Strings.addSpell} : ${spellName(catalog, type, spellId)}',
     Promotion(:final skillLists) => '${Strings.ladsGotTalent} : devient Héros (${skillLists.map(listName).join(', ')})',
+    Retirement(:final count, :final reason) =>
+      '${Strings.retired} : ${reason.label.toLowerCase()}${count > 1 ? ' ($count figurines)' : ''}',
   };
 }
 

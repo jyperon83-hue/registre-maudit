@@ -60,7 +60,21 @@ abstract final class Strings {
   static const status = 'Statut';
   static const active = 'Actif';
   static const groupSize = 'Effectif du groupe';
-  static const dismiss = 'Renvoyer';
+  static const dismiss = 'Annuler le recrutement';
+
+  // Statut d'un guerrier (F07, SPEC §2.5)
+  static const retire = 'Retirer de la bande';
+  static const reinstate = 'Réintégrer';
+  static const retired = 'Retiré';
+  static const retiredSection = 'Retirés de la bande';
+  static const retireReason = 'Motif';
+  static const retireCount = 'Figurines retirées';
+  static const retireExplain =
+      'Le guerrier ne compte plus dans l\'effectif, les limites ni la valeur de bande. '
+      'L\'or dépensé pour lui n\'est pas rendu, et son équipement est perdu.';
+  static const reinstateExplain = 'Pour corriger une erreur : la dernière figurine retirée revient dans la bande.';
+  static String retiredMembers(int n) => '$n retiré${n > 1 ? 's' : ''}';
+  static String activeMembers(int n) => '$n actif${n > 1 ? 's' : ''}';
   static const options = 'Options';
   static const addOption = 'Ajouter';
   static const notes = 'Remarques';
