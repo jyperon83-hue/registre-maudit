@@ -1,4 +1,4 @@
-package com.example.mordheim_app
+package fr.jyp.registremaudit
 
 import io.flutter.embedding.android.FlutterActivity
 
