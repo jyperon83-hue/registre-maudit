@@ -59,6 +59,13 @@ enum ViolationCode {
   invalidGold,
   noSuchStashItem,
   notEnoughStashItems,
+  // Après la partie (V2-4).
+  unresolvedEffect,
+  invalidRoll,
+  tooManyRolls,
+  notEnoughWyrdstone,
+  leaderPresent,
+  wrongSuccessor,
   promotionNotAllowed,
   invalidSkillListChoice,
 

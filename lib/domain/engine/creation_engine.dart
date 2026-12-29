@@ -543,14 +543,14 @@ class CreationEngine {
 
     // Livre de règles : une bande a exactement un chef.
     final leader = def.heroes.firstWhere((h) => h.isLeader);
-    if (!state.activeHeroes.any((h) => h.typeId == leader.id)) {
+    if (currentLeader(state) == null) {
       if (state.heroes.any((h) => h.typeId == leader.id)) {
-        // Chef mort ou renvoyé : la succession n'est pas gérée par
-        // l'application (hors périmètre V1, SPEC §2.5).
+        // Chef mort ou renvoyé : un successeur se désigne après la partie
+        // (V2-4, progression.json > leaderSuccession).
         out.add(
           RuleViolation(
             ViolationCode.leaderRetired,
-            'Le chef de la bande (${leader.name}) est retiré : la bande n\'a plus de chef.',
+            'Le chef de la bande (${leader.name}) est retiré : désignez son successeur (après la partie).',
           ),
         );
       } else {
@@ -887,6 +887,17 @@ class CreationEngine {
   int treasury(WarbandState state) {
     final journal = state.gold.fold(0, (sum, e) => sum + e.amount);
     return state.started ? journal : state.startingGold - totalCost(state) + journal;
+  }
+
+  /// Chef actuel : le Héros désigné après une succession (V2-4), sinon le
+  /// Héros actif du type chef ; `null` si la bande n'a plus de chef.
+  WarriorState? currentLeader(WarbandState state) {
+    if (state.leaderId case final id?) {
+      final w = state.activeHeroes.where((h) => h.id == id).firstOrNull;
+      if (w != null) return w;
+    }
+    final leader = _def(state).heroes.firstWhere((h) => h.isLeader);
+    return state.activeHeroes.where((h) => h.typeId == leader.id).firstOrNull;
   }
 
   /// Nombre de figurines actives (Héros + membres des groupes), sans les

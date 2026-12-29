@@ -17,6 +17,11 @@ String describeAdvance(RulesCatalog catalog, WarbandDef def, WarriorDef type, Ad
     Promotion(:final skillLists) => '${Strings.ladsGotTalent} : devient Héros (${skillLists.map(listName).join(', ')})',
     Retirement(:final count, :final reason) =>
       '${Strings.retired} : ${reason.label.toLowerCase()}${count > 1 ? ' ($count figurines)' : ''}',
+    Injury(:final name, :final stat, :final value, :final text) => [
+      '${Strings.injury} : $name',
+      if (stat != null) '${value > 0 ? '+' : ''}$value ${stat.label}',
+      if (text.isNotEmpty) text,
+    ].join(' — '),
   };
 }
 

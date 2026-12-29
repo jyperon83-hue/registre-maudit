@@ -226,6 +226,8 @@ abstract final class Strings {
   static const optionalName = 'Nom (facultatif)';
   static const total = 'Total';
 
+  static const injury = 'Blessure grave';
+
   // Trésor, réserve et comptoir (V2-3)
   static const treasuryAndStash = 'Trésor et réserve';
   static const goldJournal = 'Journal d\'or';

@@ -59,6 +59,19 @@ sealed class Advance with _$Advance {
     required RetirementReason reason,
   }) = Retirement;
 
+  /// Blessure grave (V2-4, après la partie) : [name] est le résultat de la
+  /// table (common/injuries.json), [stat] et [value] une caractéristique
+  /// perdue (ex. M −1), [text] l'effet à retenir (parties manquées,
+  /// capture…). Le profil courant en tient compte.
+  const factory Advance.injury({
+    required DateTime date,
+    String? gameId,
+    required String name,
+    Stat? stat,
+    @Default(0) int value,
+    @Default('') String text,
+  }) = Injury;
+
   factory Advance.fromJson(Map<String, Object?> json) => _$AdvanceFromJson(json);
 }
 

@@ -30,6 +30,12 @@ class Warbands extends Table {
   /// Campagne de rattachement (F02, F14), facultative.
   TextColumn get campaignId => text().nullable().references(Campaigns, #id, onDelete: KeyAction.setNull)();
 
+  /// Héros désigné chef après une succession (V2-4), facultatif.
+  TextColumn get leaderId => text().nullable()();
+
+  /// Fragments de malepierre gardés (V2-4).
+  IntColumn get wyrdstone => integer().withDefault(const Constant(0))();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -158,7 +164,9 @@ class WarriorOptions extends Table {
 /// - `spell` : [refId] (sort), [gain] = 1 pour un sort de départ (V2-1) ;
 /// - `promotion` : [lists] (listes choisies, séparées par des virgules) ;
 /// - `retirement` : [gain] (nombre de figurines retirées) et [refId] (motif :
-///   `dead` ou `dismissed`). Ajout sans changement de schéma.
+///   `dead` ou `dismissed`). Ajout sans changement de schéma ;
+/// - `injury` (V2-4) : [refId] (nom du résultat), [stat] et [gain]
+///   (caractéristique perdue, facultatives), [lists] (texte de l'effet).
 @DataClassName('AdvanceRow')
 class Advances extends Table {
   TextColumn get warriorId => text().references(Warriors, #id, onDelete: KeyAction.cascade)();
@@ -246,7 +254,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'bandes'));
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -273,6 +281,11 @@ class AppDatabase extends _$AppDatabase {
       if (from < 5 && to >= 5) {
         await m.createTable(warbandGold);
         await m.createTable(warbandStash);
+      }
+      // v5 → v6 (lot V2-4) : chef désigné et malepierre gardée.
+      if (from < 6 && to >= 6) {
+        await m.addColumn(warbands, warbands.leaderId);
+        await m.addColumn(warbands, warbands.wyrdstone);
       }
     },
     beforeOpen: (details) async {

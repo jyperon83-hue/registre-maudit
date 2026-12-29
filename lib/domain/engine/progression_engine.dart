@@ -138,7 +138,7 @@ class ProgressionEngine {
     // saisie (SPEC §2.3) : simple avertissement.
     final base = type.profile[stat];
     final max = racialMaximum(type);
-    final after = base == null ? null : base + (w.statGains[stat] ?? 0) + action.value;
+    final after = base == null ? null : currentStat(state, w, stat)! + action.value;
     if (after != null && max != null && after > max[stat]) {
       warnings.add(
         _error(
@@ -170,10 +170,11 @@ class ProgressionEngine {
   }
 
   /// Valeur courante d'une caractéristique : profil de base (JSON) + gains
-  /// saisis. `null` si elle n'est pas un nombre fixe (ex. mouvement « 2D6 »).
+  /// saisis + blessures graves (V2-4). `null` si elle n'est pas un nombre
+  /// fixe (ex. mouvement « 2D6 »).
   int? currentStat(WarbandState state, WarriorState w, Stat stat) {
     final base = _def(state).warrior(w.typeId)!.profile[stat];
-    return base == null ? null : base + (w.statGains[stat] ?? 0);
+    return base == null ? null : base + (w.statGains[stat] ?? 0) + (w.injuryModifiers[stat] ?? 0);
   }
 
   /// Maximums raciaux du type, `null` si la race n'en a pas.

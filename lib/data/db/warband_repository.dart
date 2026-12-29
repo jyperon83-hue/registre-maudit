@@ -39,6 +39,8 @@ class WarbandRepository {
                 startingGold: state.startingGold,
                 createdAt: createdAt ?? DateTime.now(),
                 campaignId: Value(campaignId),
+                leaderId: Value(state.leaderId),
+                wyrdstone: Value(state.wyrdstone),
               ),
             );
         await _writeWarriors(id, state);
@@ -47,7 +49,13 @@ class WarbandRepository {
   /// Remplace l'état enregistré d'une bande (sans toucher à sa campagne).
   Future<void> save(String id, WarbandState state) => db.transaction(() async {
     final updated = await (db.update(db.warbands)..where((w) => w.id.equals(id))).write(
-      WarbandsCompanion(typeId: Value(state.typeId), name: Value(state.name), startingGold: Value(state.startingGold)),
+      WarbandsCompanion(
+        typeId: Value(state.typeId),
+        name: Value(state.name),
+        startingGold: Value(state.startingGold),
+        leaderId: Value(state.leaderId),
+        wyrdstone: Value(state.wyrdstone),
+      ),
     );
     if (updated != 1) throw StateError('Bande introuvable : $id');
     // Objets, options et journal sont supprimés en cascade avec les guerriers.
@@ -130,6 +138,8 @@ class WarbandRepository {
         typeId: row.typeId,
         name: row.name,
         startingGold: row.startingGold,
+        leaderId: row.leaderId,
+        wyrdstone: row.wyrdstone,
         heroes: [for (final w in warriors.where((w) => w.isHero)) toState(w)],
         henchmen: [for (final w in warriors.where((w) => !w.isHero)) toState(w)],
         gold: [
@@ -234,6 +244,7 @@ class WarbandRepository {
         SpellGain() => 'spell',
         Promotion() => 'promotion',
         Retirement() => 'retirement',
+        Injury() => 'injury',
       },
       date: a.date,
       gameId: Value(a.gameId),
@@ -249,6 +260,12 @@ class WarbandRepository {
       ),
       Promotion(:final skillLists) => row.copyWith(lists: Value(skillLists.join(','))),
       Retirement(:final count, :final reason) => row.copyWith(gain: Value(count), refId: Value(reason.name)),
+      Injury(:final name, :final stat, :final value, :final text) => row.copyWith(
+        refId: Value(name),
+        stat: Value(stat?.key),
+        gain: Value(value),
+        lists: Value(text),
+      ),
     };
   }
 
@@ -263,6 +280,14 @@ class WarbandRepository {
       gameId: r.gameId,
       count: r.gain!,
       reason: RetirementReason.values.byName(r.refId!),
+    ),
+    'injury' => Advance.injury(
+      date: r.date,
+      gameId: r.gameId,
+      name: r.refId!,
+      stat: r.stat == null ? null : Stat.fromKey(r.stat!),
+      value: r.gain ?? 0,
+      text: r.lists ?? '',
     ),
     _ => throw StateError('Entrée de journal inconnue : ${r.kind}'),
   };

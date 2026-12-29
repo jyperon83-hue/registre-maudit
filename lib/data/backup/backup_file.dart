@@ -81,7 +81,9 @@ class BackupFile {
   /// Version 4 : journal d'or (`gold`) et réserve (`stash`) de la bande
   /// (V2-3) ; une application plus ancienne refuse le fichier plutôt que de
   /// perdre le trésor.
-  static const version = 4;
+  /// Version 5 : blessures graves (`injury`) au journal, chef désigné
+  /// (`leaderId`) et malepierre gardée (`wyrdstone`) (V2-4).
+  static const version = 5;
 
   final BackupKind kind;
   final DateTime exportedAt;
@@ -303,6 +305,7 @@ class BackupFile {
       SpellGain() => a.copyWith(gameId: idOrNull(a.gameId)),
       Promotion() => a.copyWith(gameId: idOrNull(a.gameId)),
       Retirement() => a.copyWith(gameId: idOrNull(a.gameId)),
+      Injury() => a.copyWith(gameId: idOrNull(a.gameId)),
     };
     WarriorState warrior(WarriorState w) =>
         w.copyWith(id: id(w.id), advances: [for (final a in w.advances) advance(a)]);
@@ -310,6 +313,7 @@ class BackupFile {
       heroes: [for (final w in s.heroes) warrior(w)],
       henchmen: [for (final w in s.henchmen) warrior(w)],
       gold: [for (final g in s.gold) g.copyWith(gameId: idOrNull(g.gameId))],
+      leaderId: idOrNull(s.leaderId),
     );
 
     return BackupFile(

@@ -35,6 +35,14 @@ abstract class WarbandState with _$WarbandState {
     /// Réserve de la bande (V2-3) : équipement gardé pour plus tard
     /// (Livre de règles, « Selling » : « hoarded for future use »).
     @Default([]) List<StashedItem> stash,
+
+    /// Héros désigné chef après la mort ou le départ du chef (V2-4,
+    /// progression.json > leaderSuccession). `null` : le chef est le Héros du
+    /// type chef.
+    String? leaderId,
+
+    /// Fragments de malepierre gardés, non vendus (V2-4).
+    @Default(0) int wyrdstone,
   }) = _WarbandState;
 
   const WarbandState._();
@@ -108,6 +116,15 @@ abstract class WarriorState with _$WarriorState {
   /// Expérience actuelle : XP de départ + XP saisis (celle de chaque membre
   /// pour un groupe).
   int get totalXp => advances.whereType<ExperienceGain>().fold(startingXp, (sum, a) => sum + a.xp);
+
+  /// Caractéristiques perdues par blessure grave (V2-4), par caractéristique.
+  Map<Stat, int> get injuryModifiers {
+    final out = <Stat, int>{};
+    for (final a in advances.whereType<Injury>()) {
+      if (a.stat case final stat?) out[stat] = (out[stat] ?? 0) + a.value;
+    }
+    return out;
+  }
 
   /// Total des gains saisis, par caractéristique.
   Map<Stat, int> get statGains {
