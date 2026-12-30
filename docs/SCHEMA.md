@@ -170,7 +170,7 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 | `range` | entier ou `null` | non | Portée en pas. |
 | `strength` | texte | non | Ex. « Utilisateur +1 », « 4 ». |
 | `save` | texte ou `null` | non | Sauvegarde d'armure. |
-| `rarity` | `"commun"`, entier (Rare N) ou `null` | oui | `null` : non renseignée dans la source. |
+| `rarity` | `"commun"`, entier de 2 à 15 (Rare N) ou `null` | oui | `null` : non renseignée dans la source. Rare 13 à 15 : objets du grade 2b (canon ratling, bras pneumatique, gland magique). |
 | `rarityNote` | texte | non | Exceptions de rareté ou prix selon la bande (ex. « Commune pour les Sœurs de Sigmar »). |
 | `rules[]` | texte | oui | Résumés des règles de l'objet. |
 | `source` | texte | non | Source d'un objet propre à une bande (V2-5). |

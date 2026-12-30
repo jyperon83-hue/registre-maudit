@@ -551,6 +551,54 @@
       "I": 6,
       "A": 5,
       "Ld": 9
+    },
+    "esprit": {
+      "name": "Esprit",
+      "M": 5,
+      "WS": 5,
+      "BS": 0,
+      "S": 4,
+      "T": 3,
+      "W": 4,
+      "I": 5,
+      "A": 3,
+      "Ld": 9
+    },
+    "spectre_cairn": {
+      "name": "Spectre des cairns",
+      "M": 5,
+      "WS": 6,
+      "BS": 4,
+      "S": 4,
+      "T": 3,
+      "W": 5,
+      "I": 5,
+      "A": 3,
+      "Ld": 10
+    },
+    "dryade": {
+      "name": "Dryade",
+      "M": 5,
+      "WS": 6,
+      "BS": 4,
+      "S": 4,
+      "T": 5,
+      "W": 4,
+      "I": 5,
+      "A": 3,
+      "Ld": 10
+    },
+    "homme_arbre": {
+      "name": "Homme-arbre",
+      "M": 6,
+      "WS": 5,
+      "BS": 0,
+      "S": 5,
+      "T": 5,
+      "W": 5,
+      "I": 2,
+      "A": 4,
+      "Ld": 10
     }
   },
   "racialMaximumsNote": "Maximums raciaux : https://mordheimer.pages.dev/docs/campaigns/experience (consulté le 29 décembre 2026). Saurus : la source indique « 4+1 » en Attaques ; 4 est retenu.",

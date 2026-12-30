@@ -107,6 +107,18 @@ const grade2bWarbands = {
   'orques_sauvages_sartosa',
   'pirates_mer_de_cathay',
   'tueurs_pirates',
+  'night_haint',
+  'strigany_des_rivieres',
+  'garde_des_marais',
+  'ingenieurs_exiles',
+  'chevaliers_des_landes_ameres',
+  'rois_de_la_pegre',
+  'marchands_de_metal',
+  'mootlanders_militants',
+  'fantomes_des_mers',
+  'pillards_de_stromfels',
+  'alliance_des_bas_fonds',
+  'guet_de_marienburg',
 };
 
 /// Bandes hors des grades prévus, ajoutées à la demande (retours de test) :
@@ -125,4 +137,5 @@ const startingSpellsUnknown = {
   'prophet',
   'friar',
   'mist_mage',
+  'mutant_priest',
 };

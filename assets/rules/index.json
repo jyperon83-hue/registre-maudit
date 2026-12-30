@@ -441,6 +441,90 @@
       "grade": "2b",
       "file": "warbands/tueurs_pirates.json",
       "enabled": true
+    },
+    {
+      "id": "night_haint",
+      "name": "Night Haint",
+      "grade": "2b",
+      "file": "warbands/night_haint.json",
+      "enabled": true
+    },
+    {
+      "id": "strigany_des_rivieres",
+      "name": "Strigany des rivières (Channel Rats)",
+      "grade": "2b",
+      "file": "warbands/strigany_des_rivieres.json",
+      "enabled": true
+    },
+    {
+      "id": "chevaliers_des_landes_ameres",
+      "name": "Chevaliers des Landes amères",
+      "grade": "2b",
+      "file": "warbands/chevaliers_des_landes_ameres.json",
+      "enabled": true
+    },
+    {
+      "id": "ingenieurs_exiles",
+      "name": "Ingénieurs exilés",
+      "grade": "2b",
+      "file": "warbands/ingenieurs_exiles.json",
+      "enabled": true
+    },
+    {
+      "id": "rois_de_la_pegre",
+      "name": "Rois de la pègre (Low Kings)",
+      "grade": "2b",
+      "file": "warbands/rois_de_la_pegre.json",
+      "enabled": true
+    },
+    {
+      "id": "marchands_de_metal",
+      "name": "Marchands de métal (clan Skryre)",
+      "grade": "2b",
+      "file": "warbands/marchands_de_metal.json",
+      "enabled": true
+    },
+    {
+      "id": "garde_des_marais",
+      "name": "Garde des marais (Fen Guard)",
+      "grade": "2b",
+      "file": "warbands/garde_des_marais.json",
+      "enabled": true
+    },
+    {
+      "id": "mootlanders_militants",
+      "name": "Mootlanders militants",
+      "grade": "2b",
+      "file": "warbands/mootlanders_militants.json",
+      "enabled": true
+    },
+    {
+      "id": "fantomes_des_mers",
+      "name": "Fantômes des mers (rangers elfes de la mer)",
+      "grade": "2b",
+      "file": "warbands/fantomes_des_mers.json",
+      "enabled": true
+    },
+    {
+      "id": "pillards_de_stromfels",
+      "name": "Pillards de Stromfels (Shallows Beasts)",
+      "grade": "2b",
+      "file": "warbands/pillards_de_stromfels.json",
+      "enabled": true
+    },
+    {
+      "id": "alliance_des_bas_fonds",
+      "name": "Alliance des bas-fonds",
+      "grade": "2b",
+      "file": "warbands/alliance_des_bas_fonds.json",
+      "enabled": true
+    },
+    {
+      "id": "guet_de_marienburg",
+      "name": "Guet de Marienburg",
+      "grade": "2b",
+      "file": "warbands/guet_de_marienburg.json",
+      "enabled": true
     }
   ]
 }

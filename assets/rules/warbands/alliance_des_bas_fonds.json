@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "id": "alliance_des_bas_fonds",
+  "name": "Alliance des bas-fonds",
+  "nameEn": "Underworld Alliance",
+  "grade": "2b",
+  "tags": [
+    "skaven",
+    "peau_verte",
+    "mal"
+  ],
+  "source": "Underworld Alliance (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutiny/Underworld%20Alliance.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 4,
+  "maxWarriors": 20,
+  "notes": [
+    "Deux chefs : la Brute gobeline est le chef de la bande dans l'application ; le Seigneur des taudis est un Héros obligatoire avec sa règle de commandement.",
+    "Compétences académiques : si un chef en prend une, l'autre doit prendre une compétence académique à sa progression suivante (non contrôlé).",
+    "Mutations : prix du chapitre « Personnages corrompus », absent (TODO) ; à saisir comme objet libre.",
+    "Troll de malepierre : entretien évoqué mais non chiffré (TODO).",
+    "Squigs des égouts : 0-4 dans le choix des guerriers, 0-5 dans leur description ; 4 retenu."
+  ],
+  "specialRules": [
+    {
+      "id": "alliance_inconvenience",
+      "name": "Alliance d'infortune",
+      "effect": "Deux chefs : seuls les skavens utilisent le Cd du Seigneur des taudis, seuls les gobelins celui de la Brute ; deux tests de déroute, un par chef : un échec fait fuir sa race (le troll fuit quand les deux fuient)"
+    },
+    {
+      "id": "factional_jealousy",
+      "name": "Jalousie",
+      "effect": "Un guerrier n'intercepte jamais une charge visant un guerrier de l'autre race"
+    },
+    {
+      "id": "glory_hogz",
+      "name": "Assoiffés de gloire",
+      "effect": "Une race en fuite : début de tour, 2D6 ; un double la fait revenir par un bord au hasard (une fois par bataille)"
+    },
+    {
+      "id": "power_grab",
+      "name": "Prise de pouvoir",
+      "effect": "Au début de la partie, la race la plus nombreuse a +1 en Cd, l'autre -1"
+    },
+    {
+      "id": "plenty_more",
+      "name": "Y en a d'autres",
+      "effect": "Un chef mort est remplacé par un Héros de sa race (qui prend titre et règles) ; un nouveau Héros de ce type peut être engagé"
+    },
+    {
+      "id": "whoz_da_boss",
+      "name": "C'est qui l'chef !",
+      "effect": "Après une victoire, au lieu de +1 XP au chef, D6 : 1 personne, 2-3 la Brute, 4-5 le Seigneur des taudis, 6 les deux"
+    },
+    {
+      "id": "warpstone_breakfast",
+      "name": "Malepierre au petit-déjeuner",
+      "effect": "Un Héros peut commencer avec une mutation (deux pour un chef) parmi morsure venimeuse, bras supplémentaire, brute massive, régénération, ventouses, bras élastiques, jumeau vestigial, nuée de mouches, à leur prix ; sur un double en progression, peut en acheter une"
+    }
+  ],
+  "specialSkills": {
+    "id": "underworld_special",
+    "name": "Compétences de l'Alliance des bas-fonds",
+    "skills": [
+      {
+        "id": "toss_me",
+        "name": "Lance-moi !",
+        "effect": "Au contact du troll : lancé de 2D6\" (test d'Initiative pour atterrir) ; sur un ennemi, charge plongeante (raté : touche de F3 pour les deux) ; double 1 : le troll le mange (hors de combat)",
+        "restriction": null
+      },
+      {
+        "id": "ha_watch_this",
+        "name": "Ha ! Regarde ça",
+        "effect": "Si un Héros de l'autre race rate une attaque dans le même combat : une attaque de plus (une fois par round)",
+        "restriction": null
+      },
+      {
+        "id": "infiltration_uw",
+        "name": "Infiltration",
+        "effect": "Comme la compétence skaven",
+        "restriction": null
+      },
+      {
+        "id": "wyrdstone_addict",
+        "name": "Accro à la malepierre",
+        "effect": "Après la bataille, mange un fragment de malepierre : jet sur la table du toucher du warp ; insensible aux armes corrompues",
+        "restriction": null
+      },
+      {
+        "id": "stuff_em_with_green",
+        "name": "Gave-les de vert",
+        "effect": "Après la partie, nourrit un squig ou rat géant d'une malepierre ; à la partie suivante (désigné en secret), il peut exploser en chargeant ou chargé : blessure sur 4+ à 2\" (affecte les morts-vivants), puis il est perdu",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "goblin_bully",
+      "name": "Brute gobeline",
+      "nameEn": "Goblin Bully",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 50,
+      "startingXp": 20,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "gr",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed",
+        "underworld_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader_goblins",
+          "name": "Chef",
+          "effect": "Les gobelins à 6\" peuvent utiliser son Cd"
+        },
+        {
+          "id": "one_upmanship",
+          "name": "Surenchère",
+          "effect": "Relance ses jets pour toucher dans le même combat que le Seigneur des taudis"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "slum_lord",
+      "name": "Seigneur des taudis",
+      "nameEn": "Skaven Slum Lord",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 20,
+      "race": "skaven",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "sk",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed",
+        "underworld_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader_skaven",
+          "name": "Chef",
+          "effect": "Les skavens à 6\" peuvent utiliser son Cd"
+        },
+        {
+          "id": "sneaky_snark",
+          "name": "Fourbe",
+          "effect": "Quand la Brute met un ennemi hors de combat dans le même combat : sur 4+, l'XP va au Seigneur des taudis"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "stinky_git",
+      "name": "Gobelin puant",
+      "nameEn": "Goblin Stinky Git",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "gr",
+      "skillLists": [
+        "shooting",
+        "speed",
+        "underworld_special"
+      ],
+      "specialRules": [
+        {
+          "id": "disgusting",
+          "name": "Dégoûtant",
+          "effect": "Insensible au poison ; résiste à une maladie sur 4+ (à la contamination)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "slave_champion",
+      "name": "Champion esclave",
+      "nameEn": "Skaven Slave Champion",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "sk",
+      "skillLists": [
+        "combat",
+        "speed",
+        "underworld_special"
+      ],
+      "specialRules": [
+        {
+          "id": "tunnel_rat",
+          "name": "Rat des tunnels",
+          "effect": "Relance les tests de caractéristique dans les égouts et sous terre"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "boglar",
+      "name": "Boglar",
+      "nameEn": "Boglar",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 2,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "gr",
+      "specialRules": [
+        {
+          "id": "largely_insignificant",
+          "name": "Insignifiants",
+          "effect": "Comptent dans l'effectif mais pas pour la déroute"
+        },
+        {
+          "id": "bicker",
+          "name": "Chamaillerie",
+          "effect": "Début de tour, D6 pour chaque Boglar à 2\" d'un autre hors combat : sur 1, il ne fait rien"
+        },
+        {
+          "id": "regeneration",
+          "name": "Régénération",
+          "effect": "Ignore une blessure sur 5+ au D6 (pas contre le feu)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "sewer_squig",
+      "name": "Squig des égouts",
+      "nameEn": "Sewer Squig",
+      "type": "henchman",
+      "min": 0,
+      "max": 4,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "gobelin",
+      "profile": {
+        "M": "2D6",
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "sewer_squig_move",
+          "name": "Mouvement",
+          "effect": "Sur terre 2D6-1\" ; nage de 2D6\" sans pénalité (pas aquatique)"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "notes": "Grande gueule et brutalité : pas d'équipement."
+    },
+    {
+      "id": "skaven_slave",
+      "name": "Esclave skaven",
+      "nameEn": "Skaven Slave",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 10,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": "sk",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "giant_rat",
+      "name": "Rat géant",
+      "nameEn": "Giant Rat",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 6,
+        "WS": 2,
+        "BS": 0,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "warpstone_troll",
+      "name": "Troll de malepierre",
+      "nameEn": "Warpstone Troll",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 250,
+      "startingXp": 0,
+      "race": "gobelin",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 2,
+        "S": 4,
+        "T": 4,
+        "W": 3,
+        "I": 2,
+        "A": 4,
+        "Ld": 7
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité"
+        },
+        {
+          "id": "regeneration",
+          "name": "Régénération",
+          "effect": "Ignore une blessure sur 4+ au D6 (pas contre le feu)"
+        },
+        {
+          "id": "mutates",
+          "name": "Mutant",
+          "effect": "Blessé 3 fois ou plus sans être hors de combat : jet sur la table des mutations aléatoires"
+        },
+        {
+          "id": "vomit",
+          "name": "Vomi",
+          "effect": "Au lieu de ses attaques : une touche automatique de F5 sans sauvegarde"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false,
+      "notes": "Pas d'arme (porte souvent un gros gourdin) ; compte dans les deux races pour la déroute."
+    }
+  ],
+  "equipmentLists": {
+    "gr": {
+      "name": "Équipement des peaux-vertes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "squig_prodder",
+          "cost": 15
+        },
+        {
+          "item": "ball_and_chain",
+          "cost": 15,
+          "restrictedTo": [
+            "goblin_bully",
+            "stinky_git",
+            "slum_lord",
+            "slave_champion"
+          ]
+        },
+        {
+          "item": "man_catcher",
+          "cost": 25,
+          "restrictedTo": [
+            "goblin_bully",
+            "slum_lord"
+          ]
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "blowpipe",
+          "cost": 25
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15,
+          "restrictedTo": [
+            "goblin_bully",
+            "stinky_git",
+            "slum_lord",
+            "slave_champion"
+          ],
+          "note": "Étoiles de lancer"
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "mad_cap_mushrooms",
+          "cost": 15,
+          "restrictedTo": [
+            "goblin_bully",
+            "stinky_git",
+            "slum_lord",
+            "slave_champion"
+          ]
+        },
+        {
+          "item": "black_lotus",
+          "cost": 10,
+          "restrictedTo": [
+            "goblin_bully",
+            "stinky_git",
+            "slum_lord",
+            "slave_champion"
+          ]
+        },
+        {
+          "item": "warpstone_amulet",
+          "cost": 10,
+          "restrictedTo": [
+            "goblin_bully",
+            "stinky_git",
+            "slum_lord",
+            "slave_champion"
+          ]
+        }
+      ]
+    },
+    "sk": {
+      "name": "Équipement des skavens",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "weeping_blades",
+          "cost": 50,
+          "restrictedTo": [
+            "goblin_bully",
+            "stinky_git",
+            "slum_lord",
+            "slave_champion"
+          ]
+        },
+        {
+          "item": "man_catcher",
+          "cost": 25,
+          "restrictedTo": [
+            "goblin_bully",
+            "slum_lord"
+          ]
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15,
+          "restrictedTo": [
+            "goblin_bully",
+            "stinky_git",
+            "slum_lord",
+            "slave_champion"
+          ],
+          "note": "Étoiles de lancer"
+        },
+        {
+          "item": "blowpipe",
+          "cost": 25
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "mad_cap_mushrooms",
+          "cost": 15,
+          "restrictedTo": [
+            "goblin_bully",
+            "stinky_git",
+            "slum_lord",
+            "slave_champion"
+          ]
+        },
+        {
+          "item": "black_lotus",
+          "cost": 10,
+          "restrictedTo": [
+            "goblin_bully",
+            "stinky_git",
+            "slum_lord",
+            "slave_champion"
+          ]
+        },
+        {
+          "item": "warpstone_amulet",
+          "cost": 10,
+          "restrictedTo": [
+            "goblin_bully",
+            "stinky_git",
+            "slum_lord",
+            "slave_champion"
+          ]
+        }
+      ]
+    }
+  }
+}

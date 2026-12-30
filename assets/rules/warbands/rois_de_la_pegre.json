@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "id": "rois_de_la_pegre",
+  "name": "Rois de la pègre (Low Kings)",
+  "nameEn": "Low Kings",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "Low Kings (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutiny/Low%20Kings.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Coffre de fer : « X co » dans la liste ; 30 co d'après la description.",
+    "Tableau de compétences relu d'après la position des coches."
+  ],
+  "specialRules": [
+    {
+      "id": "underworld_contacts",
+      "name": "Contacts de la pègre",
+      "effect": "Un Héros qui visite un bordel, un tripot, une fumerie… relance ses dés (second résultat gardé)"
+    }
+  ],
+  "specialSkills": {
+    "id": "mobsmen_special",
+    "name": "Compétences des truands",
+    "skills": [
+      {
+        "id": "backstabber",
+        "name": "Poignardeur",
+        "effect": "Peut charger un ennemi qu'il ne voit pas, à portée : +1 pour toucher et +1 aux blessures graves au premier round",
+        "restriction": null
+      },
+      {
+        "id": "pick_locks",
+        "name": "Crochetage",
+        "effect": "Ouvre une porte verrouillée sur un test d'Initiative",
+        "restriction": null
+      },
+      {
+        "id": "poisoner",
+        "name": "Empoisonneur",
+        "effect": "Commence chaque partie avec ses armes enduites de lotus noir ou de venin noir (au choix, sans achat ; jamais pour d'autres)",
+        "restriction": null
+      },
+      {
+        "id": "slaver",
+        "name": "Esclavagiste",
+        "effect": "Les ennemis qu'il met hors de combat au corps à corps sont capturés (sauf déroute) et doivent être vendus ou échangés ; deux esclavagistes au plus dans la bande",
+        "restriction": null
+      },
+      {
+        "id": "stealthy",
+        "name": "Discret",
+        "effect": "Se cache même après avoir couru ; court à 8\" des ennemis s'il commence et finit caché",
+        "restriction": null
+      },
+      {
+        "id": "cutpurse",
+        "name": "Coupe-bourse",
+        "effect": "Un trésor de plus en fin de partie s'il a joué sans être mis hors de combat",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "racketeer",
+      "name": "Racketteur",
+      "nameEn": "Racketeer",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 75,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed",
+        "mobsmen_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "looter",
+          "name": "Pilleur",
+          "effect": "S'il met un ennemi hors de combat (sans l'être lui-même) : un trésor de plus pour sa bande"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "enforcer",
+      "name": "Homme de main du patron",
+      "nameEn": "Enforcer",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "mobsmen_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "fence",
+      "name": "Receleur",
+      "nameEn": "Fence",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 55,
+      "startingXp": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed",
+        "mobsmen_special"
+      ],
+      "specialRules": [
+        {
+          "id": "sham",
+          "name": "Camelote",
+          "effect": "Objets achetés par lui : prix de base (sans le supplément aléatoire), à moitié prix ; au premier usage, sur un 1 au D6, c'est un faux"
+        },
+        {
+          "id": "fence_chart",
+          "name": "Arrivages",
+          "effect": "Après chaque bataille, D6 : 1 livre de cuisine halfling, 2 arme d'ithilmar, 3 arme en gromril, 4 tome de magie ou tome sacré, 5 long fusil ou arc elfique, 6 paire de pistolets de duel"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "guttersnipe",
+      "name": "Gamin des rues",
+      "nameEn": "Guttersnipe",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "speed",
+        "mobsmen_special"
+      ],
+      "specialRules": [
+        {
+          "id": "tea_leaf",
+          "name": "Voleur !",
+          "effect": "Après la bataille, tente de voler un objet : commun sur 2+ au D6, rare sur 2D6 supérieur à sa rareté ; raté, D6 : 6 pendu (retiré)"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "smuggler",
+      "name": "Contrebandier",
+      "nameEn": "Smuggler",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "bruiser",
+      "name": "Cogneur",
+      "nameEn": "Bruiser",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "rapscallion",
+      "name": "Chenapan",
+      "nameEn": "Rapscallion",
+      "type": "henchman",
+      "min": 0,
+      "max": 4,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "eq",
+      "specialRules": [
+        {
+          "id": "hide_in_shadows",
+          "name": "Caché dans les ombres",
+          "effect": "À 1\" d'un mur ou obstacle : test d'Initiative pour le charger ou lui tirer dessus"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "eq": {
+      "name": "Équipement des truands",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Gourdin ou masse"
+        },
+        {
+          "item": "knuckledusters",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "morning_star",
+          "cost": 10
+        },
+        {
+          "item": "spiked_gauntlet",
+          "cost": 15,
+          "restrictedTo": [
+            "enforcer"
+          ]
+        },
+        {
+          "item": "net",
+          "cost": 5
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "blunderbuss",
+          "cost": 30
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "rope_and_hook",
+          "cost": 5
+        },
+        {
+          "item": "lantern",
+          "cost": 10
+        },
+        {
+          "item": "thiefs_cloak",
+          "cost": 15
+        },
+        {
+          "item": "lock_picks",
+          "cost": 15,
+          "restrictedTo": [
+            "fence"
+          ]
+        },
+        {
+          "item": "fence_strongbox",
+          "cost": 30,
+          "restrictedTo": [
+            "fence"
+          ]
+        }
+      ]
+    }
+  }
+}

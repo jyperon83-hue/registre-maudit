@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 1,
+  "id": "fantomes_des_mers",
+  "name": "Fantômes des mers (rangers elfes de la mer)",
+  "nameEn": "Sea Ghosts (Sea Elf Rangers)",
+  "grade": "2b",
+  "tags": [
+    "elfe",
+    "bien"
+  ],
+  "source": "Sea Ghosts (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutiny/Sea%20Ghosts.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Hommes de main : 2 XP de départ (source).",
+    "Lyre elfique : +1 à l'effectif maximum avec des Ménestrels équipés, non calculé.",
+    "Entretien du Mage elfe à 25 co : non calculé.",
+    "Danses des Danseurs de guerre ajoutées aux compétences spéciales, réservées au Maître des festins et aux Ménestrels promus.",
+    "Tableau de compétences relu d'après la position des coches."
+  ],
+  "specialRules": [
+    {
+      "id": "sundering",
+      "name": "Déchirure",
+      "effect": "Haïssent les Elfes noirs"
+    },
+    {
+      "id": "excellent_sight",
+      "name": "Vue perçante",
+      "effect": "Repèrent les ennemis cachés à deux fois leur Initiative"
+    },
+    {
+      "id": "distaste_poison",
+      "name": "Dégoût du poison",
+      "effect": "Jamais de poison"
+    },
+    {
+      "id": "tolerant",
+      "name": "Tolérants",
+      "effect": "Tout franc-tireur sauf Elfe noir, Skaven, Chaos et Assassin"
+    },
+    {
+      "id": "magicians",
+      "name": "Magiciens",
+      "effect": "Le Mage elfe franc-tireur se garde pour 25 co d'entretien"
+    },
+    {
+      "id": "unforgiving",
+      "name": "Rancuniers",
+      "effect": "Jamais d'alliance avec Elfes noirs, Chaos ou Skavens"
+    },
+    {
+      "id": "river_boat",
+      "name": "Bateau de rivière",
+      "effect": "La bande peut avoir un bateau de rivière"
+    }
+  ],
+  "specialSkills": {
+    "id": "sea_elf_special",
+    "name": "Compétences des rangers elfes de la mer",
+    "skills": [
+      {
+        "id": "infiltration_elf",
+        "name": "Infiltration",
+        "effect": "Déployé après l'adversaire, hors de vue et à plus de 12\" de tout ennemi",
+        "restriction": null
+      },
+      {
+        "id": "luck",
+        "name": "Chance",
+        "effect": "Une fois par partie, relance un de ses dés",
+        "restriction": null
+      },
+      {
+        "id": "see_in_shadows",
+        "name": "Voir dans les ombres",
+        "effect": "Peut toujours tenter de charger un ennemi qu'il ne voit pas, s'il a le mouvement pour l'atteindre",
+        "restriction": null
+      },
+      {
+        "id": "hide_in_shadows",
+        "name": "Caché dans les ombres",
+        "effect": "Un ennemi qui tente de le repérer quand il est caché divise son Initiative par deux",
+        "restriction": null
+      },
+      {
+        "id": "powerful_build",
+        "name": "Carrure puissante",
+        "effect": "Peut choisir les compétences de Force ; deux elfes au plus avec cette compétence",
+        "restriction": null
+      },
+      {
+        "id": "fey",
+        "name": "Féerique",
+        "effect": "Les sorts hostiles ne l'affectent pas sur 4+ au D6",
+        "restriction": null
+      },
+      {
+        "id": "whirling_death",
+        "name": "Mort tourbillonnante (danse)",
+        "effect": "+1 aux jets de blessure",
+        "restriction": "Maître des festins (au lieu d'une compétence) ou Ménestrel promu ; une danse par round, jamais deux fois de suite"
+      },
+      {
+        "id": "storm_of_blades",
+        "name": "Tempête de lames (danse)",
+        "effect": "+1 A",
+        "restriction": "Maître des festins (au lieu d'une compétence) ou Ménestrel promu ; une danse par round, jamais deux fois de suite"
+      },
+      {
+        "id": "shadows_coil",
+        "name": "Ombres enroulées (danse)",
+        "effect": "Sauvegarde spéciale de 4+ non modifiable",
+        "restriction": "Maître des festins (au lieu d'une compétence) ou Ménestrel promu ; une danse par round, jamais deux fois de suite"
+      },
+      {
+        "id": "woven_mist",
+        "name": "Brume tissée (danse)",
+        "effect": "-1 A mais frappe toujours en premier",
+        "restriction": "Maître des festins (au lieu d'une compétence) ou Ménestrel promu ; une danse par round, jamais deux fois de suite"
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "wayfinder",
+      "name": "Éclaireur des mers",
+      "nameEn": "Wayfinder",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed",
+        "sea_elf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "navigator",
+          "name": "Navigateur",
+          "effect": "Devenu capitaine : relance un dé par bataille à 6\" du bateau de la bande"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "feast_master",
+      "name": "Maître des festins",
+      "nameEn": "Feast-Master",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 90,
+      "startingXp": 14,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 5,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "fm",
+      "skillLists": [
+        "combat",
+        "speed",
+        "sea_elf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "bestial",
+          "name": "Bestial",
+          "effect": "Insensible à la psychologie ; jamais chef"
+        },
+        {
+          "id": "talismanic_tattoos",
+          "name": "Tatouages talismaniques",
+          "effect": "Sauvegarde spéciale de 6+ non modifiable"
+        },
+        {
+          "id": "shadow_dances",
+          "name": "Danses des ombres de Loec",
+          "effect": "Apprend une danse au lieu d'une compétence ; doit en exécuter une à chaque round"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "lookout",
+      "name": "Vigie",
+      "nameEn": "Lookout",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 30,
+      "startingXp": 8,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "sea_elf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "seeker",
+          "name": "Chercheur",
+          "effect": "Modifie un dé d'exploration de +1 ou -1"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "sea_ranger",
+      "name": "Ranger de la mer",
+      "nameEn": "Sea Ranger",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 2,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "minstrel",
+      "name": "Ménestrel",
+      "nameEn": "Minstrel",
+      "type": "henchman",
+      "min": 0,
+      "max": 3,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 45,
+      "startingXp": 2,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "specialRules": [
+        {
+          "id": "songster",
+          "name": "Chanteur",
+          "effect": "Les amis à 6\" relancent les tests de Cd ratés avec +1 (test de déroute compris)"
+        },
+        {
+          "id": "deathdancer",
+          "name": "Danseur de mort",
+          "effect": "Promu Héros, peut apprendre une danse au lieu d'une compétence"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "wildkin",
+      "name": "Sauvageon",
+      "nameEn": "Wildkin",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 60,
+      "startingXp": 2,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 5,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "specialRules": [
+        {
+          "id": "loner",
+          "name": "Solitaire",
+          "effect": "Insensible aux tests « seul » ; jamais chef"
+        },
+        {
+          "id": "animal_charmer",
+          "name": "Charmeur d'animaux",
+          "effect": "Contrôle jusqu'à cinq animaux à 6\" de lui ; au-delà, ils bougent de D6\" au hasard"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "eq": {
+      "name": "Équipement des rangers elfes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Épée ou glaive"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "ithilmar_weapon",
+          "cost": null,
+          "costMultiplier": 3,
+          "note": "3 fois le prix de l'arme"
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "elf_bow",
+          "cost": 35
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "sea_dragon_cloak",
+          "cost": 50
+        },
+        {
+          "item": "ithilmar_armour",
+          "cost": 60
+        },
+        {
+          "item": "rope_and_hook",
+          "cost": 5
+        },
+        {
+          "item": "elven_lyre",
+          "cost": 15,
+          "restrictedTo": [
+            "minstrel"
+          ]
+        },
+        {
+          "item": "elven_wine",
+          "cost": 30
+        },
+        {
+          "item": "compass",
+          "cost": 45
+        },
+        {
+          "item": "elven_cloak",
+          "cost": 75
+        },
+        {
+          "item": "riverboat",
+          "cost": 100
+        }
+      ]
+    },
+    "fm": {
+      "name": "Équipement du maître des festins",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Épée ou glaive"
+        },
+        {
+          "item": "halberd",
+          "cost": 10,
+          "note": "Bâton-lance (compte comme une hallebarde)"
+        },
+        {
+          "item": "double_handed",
+          "cost": 10
+        },
+        {
+          "item": "elven_cloak",
+          "cost": 75
+        }
+      ]
+    }
+  }
+}

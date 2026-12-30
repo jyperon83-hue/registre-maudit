@@ -77,6 +77,14 @@ void main() {
         'skeleton_chariot', // Gardiens des tombes : 0-1 par bande
         'fire_bomb', // Orques pirates (grade 2b) : TODO
         'dwarven_pistol', 'double_barrelled_blunderbuss', // Tueurs pirates (grade 2b) : TODO
+        // Mutiny in Marienburg (grade 2b) : rareté absente des PDF
+        'scythe', 'mortis_engine', // Night Haint
+        'riverboat', 'river_barge', // Strigany, Fantômes des mers, Guet
+        'willow_wood_armour', 'oaken_armour', // Garde des marais
+        'book_of_bad_ideas', // Ingénieurs exilés
+        'field_trebuchet', // Chevaliers des Landes amères : « spécial »
+        'steel_cloth', // Mootlanders militants
+        'falconry_glove', 'watch_carriage', 'marienburg_map', // Guet de Marienburg
       },
     );
     for (final i in unknown) {

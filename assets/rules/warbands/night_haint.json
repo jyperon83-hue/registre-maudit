@@ -1,0 +1,727 @@
+{
+  "schemaVersion": 1,
+  "id": "night_haint",
+  "name": "Night Haint",
+  "nameEn": "Night Haint",
+  "grade": "2b",
+  "tags": [
+    "mort_vivant",
+    "mal"
+  ],
+  "source": "Call of the Night Haint (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutiny/Call%20Of%20The%20Night%20Haint.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Objets trouvés : sur 5+ au D6, utilisables par les éthérés ; sinon par les non-éthérés seulement (à noter sur la feuille).",
+    "Équipement acheté après la création : double prix pour les éthérés (non calculé).",
+    "Prix différents entre la liste et les descriptions : couteau spirituel (25 / 20 co), machine mortis (125 / 195 co) ; le prix de la liste est appliqué.",
+    "Les Esprits peuvent choisir la liste de compétences du Night Haint au lieu des listes ordinaires.",
+    "Le Maître des cadavres utilise les maximums humains ; Banshee et Esprits malins ceux des esprits."
+  ],
+  "specialRules": [
+    {
+      "id": "requilary",
+      "name": "Requilaire",
+      "effect": "Les éthérés commencent dans le Requilaire : à chaque tour, test de Cd (meilleur Cd, celui du Requilaire compris) ; chaque point de réussite déploie un guerrier à 6\" de la machine mortis. Sans machine, le Maître des cadavres porte le Requilaire (il ne court pas). Requilaire détruit : la bande fuit, touche de F5 à D6+6\" (D3 touches aux lanceurs de sorts), le Spectre en crée un autre et manque D3 parties"
+    },
+    {
+      "id": "ethereal",
+      "name": "Éthéré",
+      "effect": "Sauvegarde de 4+ non modifiable après le jet pour toucher (pas avec Esquive ni Pas de côté, sans effet contre la magie : sorts, prières, artefacts) ; un tir arrêté par la sauvegarde touche la cible suivante derrière ; test de Cd au mouvement pour traverser décors et eau (s'il commence son tour dedans, nouveau test, raté : hors de combat) ; objets achetés après la création au double du prix"
+    },
+    {
+      "id": "no_skin",
+      "name": "Pas de peau, pas de service",
+      "effect": "Les éthérés n'entrent pas dans les colonies sauf mention contraire"
+    }
+  ],
+  "specialSkills": {
+    "id": "night_haint_special",
+    "name": "Compétences du Night Haint",
+    "skills": [
+      {
+        "id": "wight_walk",
+        "name": "Marche des revenants",
+        "effect": "Charge à travers les murs ; ne peut pas être intercepté",
+        "restriction": "Éthérés seulement"
+      },
+      {
+        "id": "possession",
+        "name": "Possession",
+        "effect": "En chargeant, au lieu d'attaquer : D6 + Cd de chaque côté ; s'il gagne, il contrôle la figurine pendant son tour (sans courir), puis réapparaît au contact au début du tour ennemi ; raté : n'attaque pas ce round ; pas contre les figurines magiques ou démoniaques",
+        "restriction": "Éthérés seulement"
+      },
+      {
+        "id": "traumatic_passing",
+        "name": "Trépas traumatique",
+        "effect": "Chaque ennemi qu'il met hors de combat invoque un Poltergeist à sa place sur un 6",
+        "restriction": null
+      },
+      {
+        "id": "key_and_gate",
+        "name": "La clé et la porte",
+        "effect": "Peut invoquer les guerriers à 6\" de lui au lieu du Requilaire",
+        "restriction": "Spectre des cairns seulement"
+      },
+      {
+        "id": "siren_song",
+        "name": "Chant de sirène",
+        "effect": "Au corps à corps, charme un ennemi : test de Cd sur 3D6 (le plus bas écarté) ; raté, il ne peut pas l'attaquer et est touché automatiquement ; réussi, plus de test de la partie ; un seul ennemi à la fois, pas les insensibles à la psychologie",
+        "restriction": "Banshee des tombeaux seulement"
+      }
+    ]
+  },
+  "spellLists": [
+    "necromancy_night_haint"
+  ],
+  "heroes": [
+    {
+      "id": "cairn_wraith",
+      "name": "Spectre des cairns",
+      "nameEn": "Cairn Wraith",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 110,
+      "startingXp": 20,
+      "race": "spectre_cairn",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 2,
+        "I": 3,
+        "A": 2,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "academic",
+        "speed",
+        "night_haint_special"
+      ],
+      "spellList": "necromancy_night_haint",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "ethereal",
+          "name": "Éthéré",
+          "effect": "Sauvegarde de 4+ non modifiable après le jet pour toucher (pas avec Esquive ni Pas de côté, sans effet contre la magie : sorts, prières, artefacts) ; un tir arrêté par la sauvegarde touche la cible suivante derrière ; test de Cd au mouvement pour traverser décors et eau (s'il commence son tour dedans, nouveau test, raté : hors de combat) ; objets achetés après la création au double du prix"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Commence avec un sort de nécromancie ; les Zombies des sorts sont remplacés par des Revenants"
+        },
+        {
+          "id": "warrior_wizard",
+          "name": "Sorcier guerrier",
+          "effect": "Porte une armure et lance ses sorts sans pénalité"
+        },
+        {
+          "id": "death_beginning",
+          "name": "La mort n'est qu'un début",
+          "effect": "Sur « Mort » (11-15) aux blessures graves, revient en payant son coût d'engagement plus deux fois son XP, si un Requilaire existe ; Requilaire et Spectre détruits au même round : la bande est dissoute"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "corpse_master",
+      "name": "Maître des cadavres",
+      "nameEn": "Corpse Master",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "shooting",
+        "speed",
+        "night_haint_special"
+      ],
+      "specialRules": [
+        {
+          "id": "magical_void",
+          "name": "Vide magique",
+          "effect": "Sauvegarde de 4+ contre les sorts et armes magiques ennemis"
+        },
+        {
+          "id": "gofer",
+          "name": "Larbin",
+          "effect": "Seul « humain » : visite D3+1 lieux dans les colonies au lieu de 1"
+        },
+        {
+          "id": "guardian_requilary",
+          "name": "Gardien du Requilaire",
+          "effect": "Ne s'éloigne jamais volontairement à plus de 6\" du Requilaire"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "tomb_banshee",
+      "name": "Banshee des tombeaux",
+      "nameEn": "Tomb Banshee",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 60,
+      "startingXp": 8,
+      "race": "esprit",
+      "profile": {
+        "M": 5,
+        "WS": 2,
+        "BS": 0,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "speed",
+        "night_haint_special"
+      ],
+      "specialRules": [
+        {
+          "id": "ethereal",
+          "name": "Éthéré",
+          "effect": "Sauvegarde de 4+ non modifiable après le jet pour toucher (pas avec Esquive ni Pas de côté, sans effet contre la magie : sorts, prières, artefacts) ; un tir arrêté par la sauvegarde touche la cible suivante derrière ; test de Cd au mouvement pour traverser décors et eau (s'il commence son tour dedans, nouveau test, raté : hors de combat) ; objets achetés après la création au double du prix"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "ghostly_howl",
+          "name": "Hurlement spectral",
+          "effect": "Ennemis à 6\" : -D6 au Cd pour les tests de peur"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "malignant_spirit",
+      "name": "Esprit malin",
+      "nameEn": "Malignant Spirit",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "esprit",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 0,
+        "S": 3,
+        "T": 2,
+        "W": 2,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "night_haint_special"
+      ],
+      "specialRules": [
+        {
+          "id": "ethereal",
+          "name": "Éthéré",
+          "effect": "Sauvegarde de 4+ non modifiable après le jet pour toucher (pas avec Esquive ni Pas de côté, sans effet contre la magie : sorts, prières, artefacts) ; un tir arrêté par la sauvegarde touche la cible suivante derrière ; test de Cd au mouvement pour traverser décors et eau (s'il commence son tour dedans, nouveau test, raté : hors de combat) ; objets achetés après la création au double du prix"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "violent_entry",
+          "name": "Entrée violente",
+          "effect": "+1 pour toucher et +1 en Force s'il charge au tour de son invocation"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "revenant",
+      "name": "Revenant",
+      "nameEn": "Revenant",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 1,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "eq",
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "spectral_ascension",
+          "name": "Ascension spectrale",
+          "effect": "Promu par « Le gars a du talent », il devient éthéré"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "spirit_host",
+      "name": "Nuée spirituelle",
+      "nameEn": "Spirit Host",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "esprit",
+      "profile": {
+        "M": 3,
+        "WS": 2,
+        "BS": 0,
+        "S": 2,
+        "T": 2,
+        "W": 3,
+        "I": 2,
+        "A": 3,
+        "Ld": 6
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "ethereal",
+          "name": "Éthéré",
+          "effect": "Sauvegarde de 4+ non modifiable après le jet pour toucher (pas avec Esquive ni Pas de côté, sans effet contre la magie : sorts, prières, artefacts) ; un tir arrêté par la sauvegarde touche la cible suivante derrière ; test de Cd au mouvement pour traverser décors et eau (s'il commence son tour dedans, nouveau test, raté : hors de combat) ; objets achetés après la création au double du prix"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "no_brain",
+          "name": "Sans cervelle",
+          "effect": "Ne gagne jamais d'expérience"
+        },
+        {
+          "id": "spectral_touch",
+          "name": "Toucher spectral",
+          "effect": "Sur un 6 pour toucher, une blessure de plus (jet pour blesser normal)"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false,
+      "notes": "Combat avec griffes et dagues spectrales."
+    },
+    {
+      "id": "poltergeist",
+      "name": "Poltergeist",
+      "nameEn": "Poltergeist",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "esprit",
+      "profile": {
+        "M": 4,
+        "WS": 1,
+        "BS": 1,
+        "S": 1,
+        "T": 1,
+        "W": 1,
+        "I": 1,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "incorporeal",
+          "name": "Incorporel",
+          "effect": "Blessé : hors de combat sans jet de blessure"
+        },
+        {
+          "id": "ethereal",
+          "name": "Éthéré",
+          "effect": "Sauvegarde de 4+ non modifiable après le jet pour toucher (pas avec Esquive ni Pas de côté, sans effet contre la magie : sorts, prières, artefacts) ; un tir arrêté par la sauvegarde touche la cible suivante derrière ; test de Cd au mouvement pour traverser décors et eau (s'il commence son tour dedans, nouveau test, raté : hors de combat) ; objets achetés après la création au double du prix"
+        },
+        {
+          "id": "silent_move",
+          "name": "Déplacement silencieux",
+          "effect": "Toujours caché sauf s'il charge"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "no_brain",
+          "name": "Sans cervelle",
+          "effect": "Ne gagne jamais d'expérience"
+        },
+        {
+          "id": "cause_ruckus",
+          "name": "Vacarme",
+          "effect": "Tir à 6\" sans pénalité, deux tirs de F1"
+        },
+        {
+          "id": "ignored",
+          "name": "Ignorés",
+          "effect": "Hors de combat, ne comptent pas pour le test de déroute"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "notes": "Combat à mains nues sans pénalité."
+    },
+    {
+      "id": "mourngul",
+      "name": "Mourngul",
+      "nameEn": "Mourngul",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 210,
+      "startingXp": 0,
+      "race": "esprit",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 0,
+        "S": 5,
+        "T": 5,
+        "W": 3,
+        "I": 2,
+        "A": 3,
+        "Ld": 6
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "ethereal",
+          "name": "Éthéré",
+          "effect": "Sauvegarde de 4+ non modifiable après le jet pour toucher (pas avec Esquive ni Pas de côté, sans effet contre la magie : sorts, prières, artefacts) ; un tir arrêté par la sauvegarde touche la cible suivante derrière ; test de Cd au mouvement pour traverser décors et eau (s'il commence son tour dedans, nouveau test, raté : hors de combat) ; objets achetés après la création au double du prix"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "no_brain",
+          "name": "Sans cervelle",
+          "effect": "Ne gagne jamais d'expérience"
+        },
+        {
+          "id": "nightmare_birth",
+          "name": "Naissance cauchemardesque",
+          "effect": "Invoqué seulement quand une grande cible a été mise hors de combat, à sa place"
+        },
+        {
+          "id": "ravening_onslaught",
+          "name": "Assaut vorace",
+          "effect": "Chaque 6 pour toucher donne une attaque de plus (et ainsi de suite)"
+        },
+        {
+          "id": "haunter_dark",
+          "name": "Hanteur des ténèbres",
+          "effect": "Sauvegarde éthérée de 3+"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false,
+      "notes": "Combat avec griffes et crocs cauchemardesques."
+    }
+  ],
+  "equipmentLists": {
+    "eq": {
+      "name": "Équipement du Night Haint",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "spirit_knife",
+          "cost": 25,
+          "restrictedTo": [
+            "cairn_wraith",
+            "tomb_banshee",
+            "malignant_spirit"
+          ]
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "scythe",
+          "cost": 15
+        },
+        {
+          "item": "bow",
+          "cost": 15
+        },
+        {
+          "item": "crossbow",
+          "cost": 10
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 25
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50,
+          "restrictedTo": [
+            "malignant_spirit"
+          ]
+        },
+        {
+          "item": "mortis_engine",
+          "cost": 125
+        }
+      ]
+    }
+  }
+}

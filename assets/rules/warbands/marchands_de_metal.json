@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "id": "marchands_de_metal",
+  "name": "Marchands de métal (clan Skryre)",
+  "nameEn": "Metal Mongers",
+  "grade": "2b",
+  "tags": [
+    "skaven",
+    "mal"
+  ],
+  "source": "Metal Mongers (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutiny/Metal%20Mongers.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 20,
+  "notes": [
+    "La source compte en « jetons de malepierre » : 500 au départ, comme des couronnes d'or.",
+    "Ogre mécanique : personnalisation (projecteur de feu de malepierre, gains) par la compétence Rat bricoleur ; gains à saisir au journal.",
+    "Canon ratling : réservé aux Forge-rats et Techniciens par sa description, mais seulement dans la liste des Héros.",
+    "Techniciens : peuvent acheter globes et masques à gaz à leur recrutement.",
+    "Tableau de compétences relu d'après la position des marques."
+  ],
+  "specialRules": [
+    {
+      "id": "skurvey_alliance",
+      "name": "Alliance Skurvey",
+      "effect": "Les Rats pirates viennent du clan Skurvey"
+    }
+  ],
+  "specialSkills": {
+    "id": "metal_mongers_special",
+    "name": "Compétences des Skavens de Skryre",
+    "skills": [
+      {
+        "id": "tail_fighting",
+        "name": "Combat à la queue",
+        "effect": "Tient bouclier, dague ou épée avec sa queue : une attaque de plus ou +1 à la sauvegarde",
+        "restriction": null
+      },
+      {
+        "id": "infiltration_skaven",
+        "name": "Infiltration",
+        "effect": "Déployé après l'adversaire, hors de vue et à plus de 12\" de tout ennemi",
+        "restriction": null
+      },
+      {
+        "id": "unblinking_eye",
+        "name": "Œil fixe",
+        "effect": "Repère les ennemis cachés à deux fois son Initiative en pouces",
+        "restriction": null
+      },
+      {
+        "id": "metallic_body",
+        "name": "Corps métallique",
+        "effect": "Sauvegarde d'armure de 3+",
+        "restriction": null
+      },
+      {
+        "id": "respirator",
+        "name": "Respirateur",
+        "effect": "Ignore les gaz et soporifiques ; insensible au poison",
+        "restriction": null
+      },
+      {
+        "id": "tinker_rat",
+        "name": "Rat bricoleur",
+        "effect": "Après la partie, au lieu d'autre chose : 2D6 sur la table de personnalisation de l'Ogre mécanique",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "engineer_adept",
+      "name": "Ingénieur adepte",
+      "nameEn": "Engineer Adept",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 55,
+      "startingXp": 20,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "he",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed",
+        "metal_mongers_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "black_skaven",
+      "name": "Skaven noir",
+      "nameEn": "Black Skaven",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "skaven",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "he",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "metal_mongers_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "forge_rat",
+      "name": "Forge-rat",
+      "nameEn": "Forge-Rat",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "he",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed",
+        "metal_mongers_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "pirate_rat",
+      "name": "Rat pirate",
+      "nameEn": "Pirate-Rat",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "hm",
+      "specialRules": [
+        {
+          "id": "water_rat",
+          "name": "Rat d'eau",
+          "effect": "Aquatique"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "technician",
+      "name": "Technicien",
+      "nameEn": "Technician",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "hm",
+      "specialRules": [
+        {
+          "id": "globadier",
+          "name": "Globadier",
+          "effect": "Utilise globes de vent empoisonné et masques à gaz"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "machine_ogre",
+      "name": "Ogre mécanique",
+      "nameEn": "Machine-Ogre",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 100,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 5,
+        "T": 5,
+        "W": 3,
+        "I": 1,
+        "A": 3,
+        "Ld": 10
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "bio_machinery",
+          "name": "Biomachine",
+          "effect": "Insensible à la psychologie, ne quitte jamais un combat"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir"
+        },
+        {
+          "id": "warpstone_heart",
+          "name": "Cœur de malepierre",
+          "effect": "Un fragment de malepierre avant chaque partie"
+        },
+        {
+          "id": "warptooth",
+          "name": "Dent de malepierre",
+          "effect": "À plus de 18\" de l'Ingénieur adepte au début du mouvement, ou si celui-ci est hors de combat : M et CC à 0"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "no_brain",
+          "name": "Sans cervelle",
+          "effect": "Ne gagne jamais d'expérience"
+        },
+        {
+          "id": "unreliable",
+          "name": "Peu fiable",
+          "effect": "Chaque tour, D6 : sur 1, table de panne (1 explose, 2 incontrôlable, 3 s'arrête, 4 perte de contrôle, 5-6 gelé)"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false,
+      "notes": "Mâchoires, griffes et force brute : pas d'équipement."
+    }
+  ],
+  "equipmentLists": {
+    "he": {
+      "name": "Équipement des Héros",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Clé (compte comme un gourdin)"
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre ou épée"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 15
+        },
+        {
+          "item": "spike_jawed_snatcher",
+          "cost": 25
+        },
+        {
+          "item": "poison_wind_globe",
+          "cost": 20
+        },
+        {
+          "item": "warplock_pistol",
+          "cost": 35,
+          "costBrace": 70
+        },
+        {
+          "item": "handgun",
+          "cost": 35,
+          "note": "Fusil à malepierre (compte comme une arquebuse)"
+        },
+        {
+          "item": "hunting_rifle",
+          "cost": 200,
+          "note": "Jezzail (compte comme un long fusil d'Hochland)"
+        },
+        {
+          "item": "ratling_gun",
+          "cost": 275,
+          "restrictedTo": [
+            "forge_rat"
+          ]
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "gas_mask",
+          "cost": 15
+        },
+        {
+          "item": "pneumatic_arm",
+          "cost": 140,
+          "restrictedTo": [
+            "engineer_adept"
+          ]
+        }
+      ]
+    },
+    "hm": {
+      "name": "Équipement des hommes de main",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Clé (compte comme un gourdin)"
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre ou épée"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "poison_wind_globe",
+          "cost": 20,
+          "restrictedTo": [
+            "technician"
+          ]
+        },
+        {
+          "item": "gas_mask",
+          "cost": 15,
+          "restrictedTo": [
+            "technician"
+          ]
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    }
+  }
+}

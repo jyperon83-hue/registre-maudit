@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "id": "ingenieurs_exiles",
+  "name": "Ingénieurs exilés",
+  "nameEn": "Guild of Disgraced Engineers",
+  "grade": "2b",
+  "tags": [
+    "nain",
+    "bien"
+  ],
+  "source": "Guild of Disgraced Engineers (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutiny/Guild%20Of%20Disgraced%20Engineers.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Inventions (Livre des mauvaises idées) : fabriquées après la partie à partir d'objets de la bande ; à saisir comme objets libres.",
+    "Gyrocoptère : véhicule (vol, transport, table de panne) ; règles dans le PDF, non calculées.",
+    "Mort du chef : un Apprenti hérite du Livre et devient Ingénieur (peut engager un nouvel Apprenti).",
+    "Tableau de compétences relu d'après la position des coches."
+  ],
+  "specialRules": [
+    {
+      "id": "hard_to_kill",
+      "name": "Dur à tuer",
+      "effect": "Blessures : 1-2 à terre, 3-5 sonné, 6 hors de combat"
+    },
+    {
+      "id": "hard_head",
+      "name": "Tête dure",
+      "effect": "Ignore les règles spéciales des masses, gourdins…"
+    },
+    {
+      "id": "armour_dwarf",
+      "name": "Armure",
+      "effect": "Jamais de pénalité de mouvement due à l'armure"
+    },
+    {
+      "id": "field_test",
+      "name": "Essai sur le terrain",
+      "effect": "Ingénieur, Apprentis (et hommes de main promus) utilisent les inventions ; le Sapeur seulement les armures"
+    },
+    {
+      "id": "experimental",
+      "name": "Expérimental",
+      "effect": "Inventions : un 1 pour toucher (ou un 1 au D6 à l'usage) donne un jet sur la table des armes expérimentales ; un 2 au jet de fabrication perd les composants"
+    }
+  ],
+  "specialSkills": {
+    "id": "engineer_special",
+    "name": "Compétences des ingénieurs nains",
+    "skills": [
+      {
+        "id": "true_grit",
+        "name": "Vrai cran",
+        "effect": "Blessures : 1-3 à terre, 4-5 sonné, 6 hors de combat",
+        "restriction": null
+      },
+      {
+        "id": "thick_skull",
+        "name": "Crâne épais",
+        "effect": "Sauvegarde de 3+ contre « Sonné » (2+ avec un casque, au lieu de la règle du casque)",
+        "restriction": null
+      },
+      {
+        "id": "extra_tough",
+        "name": "Très résistant",
+        "effect": "Peut relancer une fois son jet de blessure grave (second résultat gardé)",
+        "restriction": null
+      },
+      {
+        "id": "tunneler",
+        "name": "Tunnelier",
+        "effect": "Sous terre, avec une bombe à cendres : ouvre un passage vers la surface (touche de F4 à qui est au-dessus)",
+        "restriction": "Sapeur seulement"
+      },
+      {
+        "id": "tinkerer",
+        "name": "Bricoleur",
+        "effect": "Après la partie, jet sur la table de personnalisation du gyrocoptère (aucune autre action)",
+        "restriction": null
+      },
+      {
+        "id": "quick_thinker",
+        "name": "Esprit vif",
+        "effect": "+1 aux jets sur la table des armes expérimentales",
+        "restriction": null
+      },
+      {
+        "id": "master_inventor",
+        "name": "Maître inventeur",
+        "effect": "Tente D3+1 inventions après la partie au lieu d'une",
+        "restriction": "Ingénieur exilé seulement"
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "expelled_engineer",
+      "name": "Ingénieur exilé",
+      "nameEn": "Expelled Engineer",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 85,
+      "startingXp": 20,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 5,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "shooting",
+        "strength",
+        "academic",
+        "engineer_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "inventor",
+          "name": "Inventeur",
+          "effect": "Au lieu de chercher un objet rare ou de visiter un lieu, tente une invention (Livre, composants, test de difficulté)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "sapper",
+      "name": "Sapeur",
+      "nameEn": "Sapper",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 60,
+      "startingXp": 8,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "strength",
+        "academic",
+        "engineer_special"
+      ],
+      "specialRules": [
+        {
+          "id": "make_explosives",
+          "name": "Fabrication d'explosifs",
+          "effect": "Au lieu de chercher un objet rare, test de Cd : deux charges explosives (9 co pièce), deux doses de poudre éclair (11 co), une bombe incendiaire (21 co) ou une bombe à cendres (27 co), payées avant le jet"
+        },
+        {
+          "id": "tunnel_rat",
+          "name": "Rat des tunnels",
+          "effect": "Relance les tests de caractéristique sous terre"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "apprentice_engineer",
+      "name": "Apprenti ingénieur",
+      "nameEn": "Apprentice Engineer",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "shooting",
+        "strength",
+        "engineer_special"
+      ],
+      "specialRules": [
+        {
+          "id": "assistant",
+          "name": "Assistant",
+          "effect": "+1 au jet d'invention par Apprenti qui aide ; ou cherche un objet rare à la place de l'Ingénieur, avec ses bonus"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "thunderer",
+      "name": "Arquebusier",
+      "nameEn": "Thunderer",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 50,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "specialRules": [
+        {
+          "id": "properly_used",
+          "name": "Bien entretenu",
+          "effect": "Règles optionnelles d'enrayement : sur un 1, second dé ; sur 3+, pas d'enrayement (le tir rate)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "beardling",
+      "name": "Barbe-courte",
+      "nameEn": "Beardling",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "gyrocopter",
+      "name": "Gyrocoptère",
+      "nameEn": "Gyrocopter",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 100,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": "2D6",
+        "WS": 0,
+        "BS": 0,
+        "S": 0,
+        "T": 5,
+        "W": 3,
+        "I": 0,
+        "A": 0,
+        "Ld": 0
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fly",
+          "name": "Vol",
+          "effect": "Machine volante"
+        },
+        {
+          "id": "space",
+          "name": "Place",
+          "effect": "Une place de passager (améliorable par Bricoleur)"
+        },
+        {
+          "id": "full_steam",
+          "name": "À toute vapeur !",
+          "effect": "En ligne droite : +D6 au mouvement ; sur un 6, table de panne (relance avec la compétence Pilote)"
+        },
+        {
+          "id": "engine_malfunction",
+          "name": "Panne",
+          "effect": "1 Kaboum !, 2 Surpression, 3-4 Purge d'urgence, 5 Petite fuite, 6 Soupape bloquée (voir le PDF)"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "notes": "Profil : seuls M (2D6), E5 et PV3 sont donnés ; les « - » sont saisis à 0."
+    }
+  ],
+  "equipmentLists": {
+    "eq": {
+      "name": "Équipement des ingénieurs",
+      "items": [
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "dwarf_axe",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "gromril_weapon",
+          "cost": null,
+          "costMultiplier": 3,
+          "note": "3 fois le prix de l'arme"
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "handgun",
+          "cost": 25
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "repeater_pistol",
+          "cost": 25
+        },
+        {
+          "item": "repeater_handgun",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "gromril_armour",
+          "cost": 75
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "book_of_bad_ideas",
+          "cost": 50,
+          "restrictedTo": [
+            "expelled_engineer"
+          ]
+        },
+        {
+          "item": "rope_and_hook",
+          "cost": 5
+        },
+        {
+          "item": "superior_blackpowder",
+          "cost": 20
+        },
+        {
+          "item": "cinderblast_bomb",
+          "cost": 45,
+          "restrictedTo": [
+            "sapper"
+          ],
+          "note": "45 + 3D6 co"
+        }
+      ]
+    }
+  }
+}

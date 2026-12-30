@@ -676,7 +676,7 @@
       ]
     },
     "charms_and_hexes": {
-      "name": "Charmes et maléfices",
+      "name": "Charmes et sortilèges",
       "isPrayer": false,
       "spells": [
         {
@@ -687,14 +687,14 @@
         },
         {
           "d6": 2,
-          "id": "curse",
+          "id": "curse_strigany",
           "name": "Malédiction",
           "difficulty": 6
         },
         {
           "d6": 3,
           "id": "dust_of_the_blind",
-          "name": "Poussière aveuglante",
+          "name": "Poussière d'aveugle",
           "difficulty": 9
         },
         {
@@ -1092,6 +1092,90 @@
           "id": "silent_guardian",
           "name": "Gardien silencieux",
           "difficulty": 9
+        }
+      ]
+    },
+    "necromancy_night_haint": {
+      "name": "Nécromancie (Night Haint)",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "spell_of_awakening_nh",
+          "name": "Sort d'éveil",
+          "difficulty": null
+        },
+        {
+          "d6": 2,
+          "id": "lifestealer_nh",
+          "name": "Voleur de vie",
+          "difficulty": 10
+        },
+        {
+          "d6": 3,
+          "id": "re_animation_nh",
+          "name": "Réanimation",
+          "difficulty": 5
+        },
+        {
+          "d6": 4,
+          "id": "spell_of_doom_nh",
+          "name": "Sort funeste",
+          "difficulty": 9
+        },
+        {
+          "d6": 5,
+          "id": "call_of_vanhel_nh",
+          "name": "Appel de Vanhel",
+          "difficulty": 6
+        },
+        {
+          "d6": 6,
+          "id": "living_horror",
+          "name": "Horreur vivante",
+          "difficulty": 8
+        }
+      ]
+    },
+    "utterances_of_the_oak": {
+      "name": "Paroles du chêne",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "tempest_call",
+          "name": "Appel de la tempête",
+          "difficulty": 10
+        },
+        {
+          "d6": 2,
+          "id": "return_from_the_wild",
+          "name": "Retour de la sauvagerie",
+          "difficulty": 8
+        },
+        {
+          "d6": 3,
+          "id": "awakening_the_wood",
+          "name": "Éveil du bois",
+          "difficulty": 9
+        },
+        {
+          "d6": 4,
+          "id": "traveling_the_green",
+          "name": "Voyage par le vert",
+          "difficulty": 8
+        },
+        {
+          "d6": 5,
+          "id": "entangle",
+          "name": "Enchevêtrement",
+          "difficulty": 7
+        },
+        {
+          "d6": 6,
+          "id": "unleash_spites",
+          "name": "Esprits déchaînés",
+          "difficulty": 7
         }
       ]
     }

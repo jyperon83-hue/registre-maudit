@@ -200,7 +200,7 @@ Fournée 1, Mousillon (10 bandes) :
 - Forestiers d'Artois : sorts de départ du Frère non précisés (TODO).
 - Skaven de Pestilens (Mousillon) : liste distincte de celle de Lustrie (grade 1b) ; nouvel Encensoir de peste.
 
-Fournée 2, Sartosa (13 bandes) :
+Fournée 2, Sartosa (12 bandes) :
 - **Compétences « Pirate »** (colonne « Pirate » des tableaux) : elles sont dans les règles de campagne de Sartosa, absentes des PDF publiés (TODO) ; colonne omise des listes de compétences.
 - **Mousses de pont** (Chiens de cale, Thaggis, Mousses gobelins, recrues de Lothern) : recrutement spécial des règles de campagne ; saisis à 0 co (TODO), sans XP.
 - Tableaux de compétences : les croix sont dessinées dans les PDF de Sartosa ; relues d'après leur position.
@@ -212,6 +212,25 @@ Fournée 2, Sartosa (13 bandes) :
 - Orques sauvages (Sartosa) : la hache de jet reprend l'objet commun (rareté inconnue, TODO déjà noté) ; le PDF la donne Rare 5. Le texte de discussion des auteurs n'est pas saisi.
 - Pirates de la mer de Cathay : équipement de Border Town Burning (katana, chandelles, nunchakus, hameçon, plates, bâton) réservé à la bande.
 - Tueurs pirates : pistolet nain et tromblon à deux canons sans règles ni rareté (TODO) ; Tueurs de trolls des mers comptés comme hommes de main.
+
+Fournée 3, Mutiny in Marienburg (12 bandes) :
+- **PDF sans texte ou à colonnes mêlées** : pages rendues en image (PyMuPDF, hors du projet) et relues à l'œil (Night Haint, tableaux de compétences du Fen Guard et de l'Alliance des bas-fonds).
+- **Rareté 13 à 15** : le schéma accepte désormais Rare 2 à 15 (canon ratling 14, bras pneumatique 13, gland magique 15).
+- **Prix différents entre la liste et la description** : couteau spirituel (25 / 20 co) et machine mortis (125 / 195 co) du Night Haint, cor de la chasse du Fen Guard (110 / 120 co), gland magique (100 / 250 co), coffre du receleur (« X » / 30 co), canon ratling (275 / « X ») ; le prix de la liste est appliqué.
+- **Mutations** (Pillards de Stromfels, Alliance des bas-fonds) et **variations** (Fen Guard) : prix du chapitre « Personnages corrompus », absent (TODO) ; à saisir comme objets libres.
+- **Véhicules** (bateau de rivière, péniche, voiture du guet, gyrocoptère, trébuchet, machine mortis) : règles des véhicules non gérées ; objets ou guerrier avec leurs règles en texte. Bateaux et voiture : règles absentes (TODO).
+- Night Haint : sort de départ du Spectre des cairns (un) ; faux sans règles (TODO) ; races « esprit » et « spectre des cairns » avec les maximums de la source.
+- Strigany des rivières : budget de 600 co ; bateau obligatoire non contrôlé ; Petru avec deux sorts de Charmes et sortilèges ; golem et main rampante au comptoir.
+- Garde des marais : armures de bois de saule et de chêne sans règles (TODO) ; le gland magique reprend les règles des Mootlanders (même supplément) ; hommes de main à 2 XP ; Hommes-arbres à XP double.
+- Ingénieurs exilés : inventions du Livre des mauvaises idées non saisies (objets libres) ; gyrocoptère au profil partiel (« - » saisis à 0).
+- Chevaliers des Landes amères : écuyers limités au nombre de chevaliers ; adoubement à 20 XP à faire à la main.
+- Marchands de métal : « jetons de malepierre » comptés comme des couronnes ; Ogre mécanique personnalisé à la main.
+- Mootlanders militants : tissu d'acier sans règles (TODO).
+- Fantômes des mers : danses des Danseurs de guerre ajoutées aux compétences spéciales ; lyre (+1 à l'effectif) non calculée ; hommes de main à 2 XP.
+- Pillards de Stromfels : prières de Manann absentes (TODO) ; sorts de départ du Prêtre mutant non précisés (TODO).
+- Alliance des bas-fonds : deux chefs ; la Brute gobeline est le chef dans l'application, le Seigneur des taudis un Héros obligatoire ; entretien du troll non chiffré (TODO) ; squigs 0-4 ou 0-5 selon le paragraphe, 4 retenu.
+- Guet de Marienburg : constabulaire (ville, fleuve, marais) à noter ; carte de Marienburg sans règles (TODO).
+- Correction : les sources des objets propres aux bandes 2b portaient deux dates de consultation ; une seule est gardée.
 
 ## Publication (L6)
 

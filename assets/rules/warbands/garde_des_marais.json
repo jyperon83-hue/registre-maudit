@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "id": "garde_des_marais",
+  "name": "Garde des marais (Fen Guard)",
+  "nameEn": "Fen Guard",
+  "grade": "2b",
+  "tags": [
+    "elfe",
+    "bien"
+  ],
+  "source": "Fen Guard (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutiny/Fen%20Guard.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Variations : prix de la liste des mutations des personnages corrompus, non donnés ici (TODO) ; à saisir comme objet libre.",
+    "Armure de bois de saule, armure de chêne : règles absentes du PDF (TODO). Gland magique : règles des Mootlanders militants (même supplément).",
+    "Cor de la chasse : 110 co dans la liste, 120 dans la description ; prix de la liste appliqué. Profils des animaux appelés : voir le PDF.",
+    "Hommes de main : 2 XP de départ (source).",
+    "Les Héros utilisent les maximums des dryades, les Hommes-arbres les leurs."
+  ],
+  "specialRules": [
+    {
+      "id": "immune_drugs_poison",
+      "name": "Insensibles aux drogues et au poison",
+      "effect": "Mais pas aux maladies"
+    },
+    {
+      "id": "fear_fire",
+      "name": "Peur du feu",
+      "effect": "Feux, porteurs de torches et flammes leur font peur"
+    },
+    {
+      "id": "elf_hired_only",
+      "name": "Francs-tireurs",
+      "effect": "Seulement des francs-tireurs elfes"
+    },
+    {
+      "id": "bark_skin",
+      "name": "Peau d'écorce",
+      "effect": "Sauvegarde de 6+ cumulable avec l'armure, jamais réduite sauf par Tranchant ; annulée par « sans sauvegarde » des coups critiques ; pas contre le feu"
+    },
+    {
+      "id": "hard_to_kill_trees",
+      "name": "Durs à tuer",
+      "effect": "Dryades et Rejetons : 1-2 à terre, 3-5 sonné, 6 hors de combat (pas contre le feu)"
+    },
+    {
+      "id": "hard_to_rattle",
+      "name": "Durs à secouer",
+      "effect": "Comptent comme portant un casque (4+ contre « Sonné ») ; pas contre le feu"
+    },
+    {
+      "id": "forest_swamp_walk",
+      "name": "Marche des forêts et marais",
+      "effect": "Aucune pénalité en forêt et en marais"
+    },
+    {
+      "id": "grown_weapons",
+      "name": "Armes poussées",
+      "effect": "Jamais désarmés, armes jamais prises ni échangées ; armes trouvées : seulement vendues"
+    },
+    {
+      "id": "regrowth",
+      "name": "Repousse",
+      "effect": "Une progression future peut effacer une blessure grave"
+    },
+    {
+      "id": "natural_state",
+      "name": "État naturel",
+      "effect": "Jamais de cape, bottes ni autre armure ; jamais de lieu d'après-partie en ville"
+    },
+    {
+      "id": "untainted",
+      "name": "Sans souillure",
+      "effect": "Une vraie mutation : jet de blessure grave (sans Capturé ni Vendu aux arènes) et la mutation est retirée"
+    },
+    {
+      "id": "variation",
+      "name": "Variation",
+      "effect": "Une variation à l'engagement, ou sur un double en progression : liane (tentacule), branche (bras supplémentaire), feuilles épaisses (nuée de mouches), tronc dense (brute massive), épines, spores (sang noir), nid d'oiseau (bec) ; au prix des mutations"
+    }
+  ],
+  "specialSkills": {
+    "id": "fen_guard_special",
+    "name": "Compétences des dryades",
+    "skills": [
+      {
+        "id": "absorption",
+        "name": "Absorption",
+        "effect": "-1 en Force à toutes les attaques contre lui en phase de tir",
+        "restriction": null
+      },
+      {
+        "id": "harvester_of_souls",
+        "name": "Moissonneuse d'âmes",
+        "effect": "En recrutant un Héros, transfère D3 caractéristiques ou compétences d'un Héros mort, pour la moitié de son XP en co ; le nouveau Héros manque sa première partie ; faut la faux de bois-vert",
+        "restriction": "Branchwych seulement"
+      },
+      {
+        "id": "take_root",
+        "name": "Prendre racine",
+        "effect": "+3 en Endurance, mais ne bouge plus de la partie",
+        "restriction": null
+      },
+      {
+        "id": "adaptation",
+        "name": "Adaptation",
+        "effect": "Choisit aussitôt une compétence des 5 listes principales (une fois par guerrier)",
+        "restriction": null
+      },
+      {
+        "id": "gladeborn",
+        "name": "Né des clairières",
+        "effect": "Entre en jeu par une forêt ou un marais à n'importe quel tour après le premier",
+        "restriction": null
+      },
+      {
+        "id": "transform",
+        "name": "Transformation",
+        "effect": "Prend l'apparence d'un Elfe : peut visiter les lieux de la ville après la partie",
+        "restriction": null
+      },
+      {
+        "id": "poison_sap",
+        "name": "Sève empoisonnée",
+        "effect": "Au lieu de commercer, produit D3-1 doses de lotus noir (à répartir dans la bande, invendables)",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "utterances_of_the_oak"
+  ],
+  "heroes": [
+    {
+      "id": "branchwych",
+      "name": "Branchwych",
+      "nameEn": "Branchwych",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 125,
+      "startingXp": 20,
+      "race": "dryade",
+      "profile": {
+        "M": 5,
+        "WS": 2,
+        "BS": 2,
+        "S": 2,
+        "T": 3,
+        "W": 3,
+        "I": 3,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "academic",
+        "speed",
+        "fen_guard_special"
+      ],
+      "spellList": "utterances_of_the_oak",
+      "startingSpells": 2,
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcière",
+          "effect": "Commence avec deux sorts des Paroles du chêne"
+        },
+        {
+          "id": "eternal",
+          "name": "Éternelle",
+          "effect": "Ignore une blessure grave (sauf Mort) contre -1 PV de départ définitif ; Mort : -D3 PV de départ (à 0, morte)"
+        },
+        {
+          "id": "feed_upon_magic",
+          "name": "Se nourrir de magie",
+          "effect": "Entre les parties (ni recherche ni hors de combat) : consomme D3 trésors pour +1 PV de départ définitif"
+        },
+        {
+          "id": "advancement_bw",
+          "name": "Progression",
+          "effect": "+1 PV en progression : peut prendre une compétence à la place"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "branchnymph",
+      "name": "Branchnymphe",
+      "nameEn": "Branchnymph",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 90,
+      "startingXp": 14,
+      "race": "dryade",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 2,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "strength",
+        "fen_guard_special"
+      ],
+      "specialRules": [
+        {
+          "id": "instinctual",
+          "name": "Instinctive",
+          "effect": "Insensible à la psychologie (sauf peur du feu), provoque la peur ; jamais chef"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "spiteborn",
+      "name": "Rejeton",
+      "nameEn": "Spiteborn",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "dryade",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 2,
+        "W": 2,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "strength",
+        "speed",
+        "fen_guard_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "dryad",
+      "name": "Dryade",
+      "nameEn": "Dryad",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 60,
+      "startingXp": 2,
+      "race": "dryade",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 0,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "root_walk",
+          "name": "Marche des racines",
+          "effect": "Court seulement en marais, terre ou forêt ; en ville, marche ou charge seulement"
+        },
+        {
+          "id": "tanglevine",
+          "name": "Lianes",
+          "effect": "-1 A à un ennemi par Dryade au contact après la première (minimum 1)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "treekin",
+      "name": "Homme-arbre",
+      "nameEn": "Treekin",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 180,
+      "startingXp": 2,
+      "race": "homme_arbre",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 0,
+        "S": 4,
+        "T": 4,
+        "W": 3,
+        "I": 1,
+        "A": 2,
+        "Ld": 10
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "redwood",
+          "name": "Séquoia",
+          "effect": "Sauvegarde d'écorce de 4+"
+        },
+        {
+          "id": "slow_growing",
+          "name": "Croissance lente",
+          "effect": "Gagne l'expérience à moitié"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": true,
+      "canBecomeHero": true,
+      "xpMultiplier": 2,
+      "notes": "Pas d'arme ; combat à mains nues sans pénalité."
+    }
+  ],
+  "equipmentLists": {
+    "eq": {
+      "name": "Équipement des dryades",
+      "items": [
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "steel_whip",
+          "cost": 10,
+          "restrictedTo": [
+            "branchwych",
+            "branchnymph",
+            "spiteborn"
+          ],
+          "note": "Fouet"
+        },
+        {
+          "item": "greenwood_scythe",
+          "cost": 60,
+          "restrictedTo": [
+            "branchwych"
+          ]
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15,
+          "restrictedTo": [
+            "branchwych",
+            "branchnymph",
+            "spiteborn"
+          ],
+          "note": "Échardes"
+        },
+        {
+          "item": "fish_hook_shot",
+          "cost": 10,
+          "restrictedTo": [
+            "branchwych",
+            "branchnymph",
+            "spiteborn"
+          ],
+          "note": "Vrille de lierre"
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "iron_bark",
+          "cost": 10,
+          "restrictedTo": [
+            "branchwych",
+            "branchnymph",
+            "spiteborn"
+          ]
+        },
+        {
+          "item": "willow_wood_armour",
+          "cost": 130,
+          "restrictedTo": [
+            "branchwych",
+            "branchnymph",
+            "spiteborn"
+          ]
+        },
+        {
+          "item": "oaken_armour",
+          "cost": 150,
+          "restrictedTo": [
+            "branchwych",
+            "branchnymph",
+            "spiteborn"
+          ]
+        },
+        {
+          "item": "rope_and_hook",
+          "cost": 5,
+          "note": "Liane grimpante"
+        },
+        {
+          "item": "horn_of_the_hunt",
+          "cost": 110,
+          "restrictedTo": [
+            "branchnymph"
+          ]
+        },
+        {
+          "item": "familiar",
+          "cost": 20,
+          "restrictedTo": [
+            "branchwych"
+          ]
+        },
+        {
+          "item": "magic_acorn",
+          "cost": 100
+        },
+        {
+          "item": "healing_herbs",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "id": "strigany_des_rivieres",
+  "name": "Strigany des rivières (Channel Rats)",
+  "nameEn": "River Strigany (Channel Rats)",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "Channel Rats (River Strigany) (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutiny/Channel%20Rats.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 600,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Budget de départ : 600 co (source).",
+    "Caravane fluviale : bateau ou péniche obligatoire, non contrôlé.",
+    "Le Petru peut tirer un sort de nécromancie au lieu d'apprendre une compétence (à saisir à la main).",
+    "Swain de sang et Vampire de substitution : gains à saisir au journal de progression.",
+    "Golem et main rampante : objets propres aux Strigany, achetables au comptoir.",
+    "Tableau de compétences relu d'après la position des coches."
+  ],
+  "specialRules": [
+    {
+      "id": "lucky_white_heather",
+      "name": "Bruyère porte-bonheur",
+      "effect": "Au lieu de chercher un objet rare, un Héros escroque un Héros d'une autre bande : 1 lynché (jet de blessure grave), 2-5 l'autre bande achète un faux porte-bonheur D6 co, 6 vole un objet d'un Héros"
+    },
+    {
+      "id": "shadowy_traditions",
+      "name": "Traditions obscures",
+      "effect": "Le Petru demande une audience au Vieux Père (au lieu d'un objet rare) : test de Cd réussi, un Héros humain (ni chef ni lanceur de sorts ; -1 s'il a des mutations) le visite : 1-3 tué, 4 rien, 5 Swain de sang (+1 I, +1 A ; +1 aux visites suivantes), 6 Vampire de substitution (+1 M, E, PV, I, A ; Sonné devient À terre, peur, insensible au poison, Soif rouge). Raté : le Petru manque la prochaine partie"
+    },
+    {
+      "id": "red_thirst",
+      "name": "Soif rouge",
+      "effect": "Vampires de substitution : D6 au début de chaque tour : 1 test de stupidité, 2-5 rien, 6 frénétique ce tour"
+    },
+    {
+      "id": "water_caravan",
+      "name": "Caravane fluviale",
+      "effect": "La bande doit avoir un bateau de rivière ou une péniche (sans rivière : un chariot et deux chevaux, et « Bricoleur » remplace « Gréeur »)"
+    }
+  ],
+  "specialSkills": {
+    "id": "strigany_special",
+    "name": "Compétences des Strigany",
+    "skills": [
+      {
+        "id": "myths_and_legends",
+        "name": "Mythes et légendes",
+        "effect": "À l'exploration, s'il n'a pas été mis hors de combat, relance un dé (le second résultat est gardé)",
+        "restriction": null
+      },
+      {
+        "id": "bull_rush",
+        "name": "Ruée",
+        "effect": "En chargeant, au lieu d'attaquer : un jet pour toucher à +1 ; touché, l'adversaire est à terre",
+        "restriction": null
+      },
+      {
+        "id": "songster",
+        "name": "Chanteur",
+        "effect": "Les amis à 6\" relancent les tests de Cd ratés avec +1 en Cd (test de déroute compris)",
+        "restriction": null
+      },
+      {
+        "id": "prize_fighter",
+        "name": "Lutteur de foire",
+        "effect": "Aucune pénalité à mains nues, +1 A à mains nues",
+        "restriction": null
+      },
+      {
+        "id": "animal_charmer",
+        "name": "Charmeur d'animaux",
+        "effect": "Contrôle jusqu'à cinq animaux à 6\" de lui ; au-delà, ils bougent de D6\" au hasard et attaquent ce qu'ils touchent",
+        "restriction": null
+      },
+      {
+        "id": "infiltration_strigany",
+        "name": "Infiltration",
+        "effect": "Déployé après l'adversaire, hors de vue et à plus de 12\" de tout ennemi (deux infiltrateurs : D6, le plus bas d'abord)",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "charms_and_hexes"
+  ],
+  "heroes": [
+    {
+      "id": "domnu",
+      "name": "Domnu",
+      "nameEn": "Domnu (Caravan Master)",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 65,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 2,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "strigany_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "prize_fighter_rule",
+          "name": "Lutteur de foire",
+          "effect": "Aucune pénalité à mains nues, +1 A"
+        },
+        {
+          "id": "bear_hug",
+          "name": "Étreinte de l'ours",
+          "effect": "S'il touche le même ennemi de ses deux attaques à mains nues : D6 + F de chaque côté ; égalité ou victoire, une blessure automatique sans sauvegarde ; sinon, rien"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "petru",
+      "name": "Petru",
+      "nameEn": "Petru (Mystic)",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 2,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "pe",
+      "skillLists": [
+        "academic",
+        "speed",
+        "strigany_special"
+      ],
+      "spellList": "charms_and_hexes",
+      "startingSpells": 2,
+      "specialRules": [
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Commence avec deux sorts de Charmes et sortilèges"
+        },
+        {
+          "id": "necromancy_option",
+          "name": "Nécromancie",
+          "effect": "Peut tirer un sort de nécromancie au lieu d'apprendre une compétence"
+        },
+        {
+          "id": "potions",
+          "name": "Potions",
+          "effect": "Avant la bataille, un Héros boit une potion (D6) : 1 -1 E (jusqu'à un 6 en récupération), 2-3 +1 F, 4-5 +1 E (jusqu'à un 1 en récupération), 6 +1 PV pour la bataille"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "tinker",
+      "name": "Rétameur",
+      "nameEn": "Tinker",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "shooting",
+        "academic",
+        "speed",
+        "strigany_special"
+      ],
+      "specialRules": [
+        {
+          "id": "grifter",
+          "name": "Escroc",
+          "effect": "Comme un marchand, permet des échanges avec les autres bandes"
+        },
+        {
+          "id": "rigger",
+          "name": "Gréeur",
+          "effect": "Au contact d'un bateau immobile depuis un tour, répare une partie endommagée (rien d'autre ce tour, pas d'ennemi au contact)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "truant",
+      "name": "Galopin",
+      "nameEn": "Truant",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "strigany_special"
+      ],
+      "specialRules": [
+        {
+          "id": "spry",
+          "name": "Leste",
+          "effect": "Peut courir ou charger en escaladant"
+        },
+        {
+          "id": "taunt",
+          "name": "Provocation",
+          "effect": "En phase de tir, au lieu de tirer : un ennemi en vue fait un test de Cd ; raté, il doit tenter d'aller au corps à corps avec lui à son prochain mouvement"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "gypsy",
+      "name": "Gitan",
+      "nameEn": "Gypsy",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "dead_eye",
+      "name": "Œil de lynx",
+      "nameEn": "Dead-eye",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 50,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "specialRules": [
+        {
+          "id": "dead_eye_shot",
+          "name": "Tir précis",
+          "effect": "Ignore les malus de couvert pour toucher au tir ou au lancer"
+        },
+        {
+          "id": "target_practice",
+          "name": "Tir d'entraînement",
+          "effect": "Un tir quand il est chargé (-1 pour toucher)"
+        },
+        {
+          "id": "weapons_expert",
+          "name": "Expert en armes",
+          "effect": "Livre de règles p. 122"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "fugitive",
+      "name": "Fugitif",
+      "nameEn": "Fugitive",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "specialRules": [
+        {
+          "id": "charismatic",
+          "name": "Charismatique",
+          "effect": "Une figurine du sexe opposé doit réussir un test de Cd pour le charger"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "vagabond",
+      "name": "Vagabond",
+      "nameEn": "Vagabond",
+      "type": "henchman",
+      "min": 0,
+      "max": 4,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "eq",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "eq": {
+      "name": "Équipement des Strigany",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre ou épée"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "net",
+          "cost": 5
+        },
+        {
+          "item": "fish_hook_shot",
+          "cost": 10
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "blunderbuss",
+          "cost": 30,
+          "restrictedTo": [
+            "tinker"
+          ]
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "rope_and_hook",
+          "cost": 5
+        },
+        {
+          "item": "rabbits_foot",
+          "cost": 5,
+          "restrictedTo": [
+            "domnu",
+            "petru",
+            "tinker",
+            "truant"
+          ]
+        },
+        {
+          "item": "compass",
+          "cost": 45,
+          "restrictedTo": [
+            "tinker"
+          ]
+        },
+        {
+          "item": "telescope",
+          "cost": 75,
+          "restrictedTo": [
+            "tinker"
+          ]
+        },
+        {
+          "item": "riverboat",
+          "cost": 100
+        },
+        {
+          "item": "river_barge",
+          "cost": 200
+        }
+      ]
+    },
+    "pe": {
+      "name": "Équipement du Petru",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3,
+          "note": "Masse ou bâton"
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre ou épée"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "rabbits_foot",
+          "cost": 5
+        },
+        {
+          "item": "lucky_charm",
+          "cost": 10
+        },
+        {
+          "item": "tarot_cards",
+          "cost": 50
+        }
+      ]
+    }
+  }
+}

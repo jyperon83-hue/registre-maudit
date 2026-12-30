@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "id": "pillards_de_stromfels",
+  "name": "Pillards de Stromfels (Shallows Beasts)",
+  "nameEn": "Stromfels Reavers (Shallows Beasts)",
+  "grade": "2b",
+  "tags": [
+    "humain",
+    "chaos",
+    "mal"
+  ],
+  "source": "Shallows Beasts (Stromfels Reavers) (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutiny/Shallows%20Beasts.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Mutations des Héros : prix du chapitre « Personnages corrompus », absent (TODO) ; à saisir comme objet libre.",
+    "Prêtre mutant : prières de Manann (chapitre « Faiseurs de miracles ») absentes (TODO) ; sorts de départ des Rituels du Chaos non précisés (TODO). Marque de Manann au lieu d'une compétence sur un double.",
+    "Pas de compétences spéciales dans ce PDF.",
+    "Tableau de compétences relu d'après la position des coches."
+  ],
+  "specialRules": [
+    {
+      "id": "aquatic_mutants",
+      "name": "Mutants aquatiques",
+      "effect": "Tout Héros peut commencer avec une mutation des Personnages corrompus, à son prix : sang noir, grande pince, tentacule, queue préhensile, bec, toucher électrique, créature des eaux, ventouses ou yeux pédonculés (comptent comme hideux)"
+    },
+    {
+      "id": "seafaring",
+      "name": "Marins",
+      "effect": "+2 en Force pour ramer"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [
+    "chaos_rituals"
+  ],
+  "heroes": [
+    {
+      "id": "buccaneer",
+      "name": "Boucanier",
+      "nameEn": "Buccaneer",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 85,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "he",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "swashbuckler",
+          "name": "Bretteur",
+          "effect": "Fin de phase de corps à corps, au contact : test de Cd réussi, il s'éloigne d'un mouvement normal sans être frappé"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "mutant_priest",
+      "name": "Prêtre mutant",
+      "nameEn": "Mutant-Priest",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 75,
+      "startingXp": 14,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "he",
+      "skillLists": [
+        "combat",
+        "academic",
+        "speed"
+      ],
+      "spellList": "chaos_rituals",
+      "specialRules": [
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Rituels du Chaos (livre de règles p. 59)"
+        },
+        {
+          "id": "prayers_manann",
+          "name": "Prières",
+          "effect": "Prières de Manann ; une Marque de Manann au lieu d'une compétence sur un double"
+        },
+        {
+          "id": "bite_attack",
+          "name": "Morsure",
+          "effect": "Attaque de morsure à sa Force, sans pénalité, toujours en dernier"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "renegade",
+      "name": "Renégat",
+      "nameEn": "Renegade",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 10,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "he",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "foundling",
+      "name": "Enfant trouvé",
+      "nameEn": "Foundling",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "he",
+      "skillLists": [
+        "combat",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "blessed_child",
+          "name": "Enfant béni",
+          "effect": "Relance ses jets de progression (second résultat gardé)"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "wrecker",
+      "name": "Naufrageur",
+      "nameEn": "Wrecker",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hm",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "fishman",
+      "name": "Homme-poisson",
+      "nameEn": "Fishman",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hm",
+      "specialRules": [
+        {
+          "id": "mer_creature",
+          "name": "Créature des eaux",
+          "effect": "Immergé sans dommage ; eaux profondes : terrain difficile ; ignore les pénalités des rivières lentes et étangs"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "swamper",
+      "name": "Homme des marais",
+      "nameEn": "Swamper",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hm",
+      "specialRules": [
+        {
+          "id": "swamp_striders",
+          "name": "Marcheurs des marais",
+          "effect": "Aucune pénalité en marais"
+        },
+        {
+          "id": "marsh_born",
+          "name": "Nés des marais",
+          "effect": "Relancent les tests d'Initiative ratés en marais et sur les jetées glissantes"
+        },
+        {
+          "id": "herb_lore",
+          "name": "Herboristerie",
+          "effect": "Début de récupération, une figurine au contact récupère 1 PV sur 4+ (il ne bouge pas ce tour ; lui compris)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "he": {
+      "name": "Équipement des Héros",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Gourdin, masse ou bâton"
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre ou épée"
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "trident",
+          "cost": 15
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "net",
+          "cost": 5
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "scrimshaw_bauble",
+          "cost": 40
+        },
+        {
+          "item": "compass",
+          "cost": 45
+        },
+        {
+          "item": "telescope",
+          "cost": 75
+        },
+        {
+          "item": "shark_tooth_necklace",
+          "cost": 25,
+          "restrictedTo": [
+            "mutant_priest"
+          ]
+        },
+        {
+          "item": "stromfels_heart",
+          "cost": 40
+        }
+      ]
+    },
+    "hm": {
+      "name": "Équipement des hommes de main",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Gourdin ou masse"
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre ou épée"
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

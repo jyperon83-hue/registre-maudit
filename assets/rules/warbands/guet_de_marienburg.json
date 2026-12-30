@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "id": "guet_de_marienburg",
+  "name": "Guet de Marienburg",
+  "nameEn": "Watchmen",
+  "grade": "2b",
+  "tags": [
+    "humain",
+    "bien"
+  ],
+  "source": "Watchmen (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutiny/Watchmen.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Constabulaire : à choisir et noter (non contrôlé) ; la réquisition du véhicule est gratuite.",
+    "Carte de Marienburg et voiture du guet : règles absentes du PDF (TODO).",
+    "Pas de compétences spéciales dans ce PDF.",
+    "Tableau de compétences relu d'après la position des coches."
+  ],
+  "specialRules": [
+    {
+      "id": "constabulary",
+      "name": "Constabulaire",
+      "effect": "Au recrutement du Capitaine, choisir : Guet de la ville (une voiture du guet et deux chevaux réquisitionnés avant chaque bataille), Guet du fleuve (un bateau de rivière réquisitionné avant chaque bataille) ou Guet des marais (Héros et Gardes relancent les tests d'Initiative ratés sur chaussées, jetées, passerelles et marais)"
+    },
+    {
+      "id": "whistling",
+      "name": "Coups de sifflet",
+      "effect": "En phase de récupération : D3+1 Gardes armés d'un gourdin arrivent en D3 tours par un bord au hasard (hors test de déroute) ; on peut siffler à nouveau ensuite"
+    },
+    {
+      "id": "jurisdiction",
+      "name": "Juridiction",
+      "effect": "Un ennemi mis hors de combat au corps à corps est arrêté sur un 6 naturel au jet de blessure (sauf déroute) ; son équipement est confisqué"
+    },
+    {
+      "id": "interrogation",
+      "name": "Interrogatoire",
+      "effect": "Au lieu de chercher un objet rare, le chef interroge un Héros arrêté : test de Cd réussi, +1 point de campagne (l'autre bande -1) ; une fois par suspect"
+    },
+    {
+      "id": "fanatical",
+      "name": "Fanatiques",
+      "effect": "Un Héros du guet à 30 XP devient Chevalier de pureté : réussit automatiquement tous les tests de Cd"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "watch_captain",
+      "name": "Capitaine du guet",
+      "nameEn": "Watch Captain",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "sergeant",
+      "name": "Sergent",
+      "nameEn": "Sergeant",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "falconer",
+          "name": "Fauconnier",
+          "effect": "Peut utiliser un oiseau de chasse s'il a la compétence de dressage « Fauconnier »"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "private_sleuth",
+      "name": "Détective privé",
+      "nameEn": "Private Sleuth",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 55,
+      "startingXp": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "sl",
+      "skillLists": [
+        "combat",
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "scryer",
+          "name": "Voyant",
+          "effect": "Relance ses jets au corps à corps (second résultat gardé) ; s'il n'est pas hors de combat, deux dés d'exploration pour lui, au choix"
+        },
+        {
+          "id": "hypnotist",
+          "name": "Hypnotiseur",
+          "effect": "Début du corps à corps : un vivant au contact (non insensible à la psychologie) réussit un test de Cd ou est en transe (n'attaque pas, compte comme à terre) jusqu'à ce que l'un d'eux soit attaqué"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "rookie",
+      "name": "Bleu",
+      "nameEn": "Rookie",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "eq",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "watchman",
+      "name": "Garde",
+      "nameEn": "Officer (Watchman)",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "turnkey",
+      "name": "Geôlier",
+      "nameEn": "Turnkey",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "eq",
+      "specialRules": [
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "sewer_jack",
+      "name": "Garde des égouts",
+      "nameEn": "Sewer Jack",
+      "type": "henchman",
+      "min": 0,
+      "max": 4,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "eq",
+      "specialRules": [
+        {
+          "id": "immune_disease",
+          "name": "Insensible aux maladies",
+          "effect": "N'est affecté par aucune maladie"
+        },
+        {
+          "id": "tunnel_rat",
+          "name": "Rat des tunnels",
+          "effect": "Relance les tests de caractéristique dans les égouts et sous terre"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "eq": {
+      "name": "Équipement du guet",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "blunderbuss",
+          "cost": 30
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "lantern",
+          "cost": 10
+        },
+        {
+          "item": "falconry_glove",
+          "cost": 10,
+          "restrictedTo": [
+            "sergeant"
+          ]
+        },
+        {
+          "item": "hunting_bird",
+          "cost": 25,
+          "restrictedTo": [
+            "sergeant"
+          ]
+        },
+        {
+          "item": "wardog",
+          "cost": 25
+        },
+        {
+          "item": "watch_carriage",
+          "cost": 100
+        },
+        {
+          "item": "riverboat",
+          "cost": 100
+        }
+      ]
+    },
+    "sl": {
+      "name": "Équipement du détective",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3,
+          "note": "Masse ou bâton"
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "lock_picks",
+          "cost": 15
+        },
+        {
+          "item": "marienburg_map",
+          "cost": 20
+        }
+      ]
+    }
+  }
+}

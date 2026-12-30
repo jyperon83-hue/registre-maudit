@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "id": "mootlanders_militants",
+  "name": "Mootlanders militants",
+  "nameEn": "Militant Mootlanders",
+  "grade": "2b",
+  "tags": [
+    "halfling",
+    "bien"
+  ],
+  "source": "Militant Mootlanders (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutiny/Militiant%20Mootlanders.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 20,
+  "notes": [
+    "Gland magique : 100 co dans les listes, 250 co dans la description ; prix de la liste appliqué.",
+    "Tissu d'acier : règles absentes du PDF (TODO).",
+    "Tableau de compétences relu d'après la position des coches."
+  ],
+  "specialRules": [
+    {
+      "id": "woodland_striders",
+      "name": "Marcheurs des bois",
+      "effect": "Aucune pénalité en forêt"
+    },
+    {
+      "id": "short_shanks",
+      "name": "Courtes pattes",
+      "effect": "Montés sur plus grand qu'une mule ou une chèvre : -2\" de mouvement"
+    },
+    {
+      "id": "smooth_customers",
+      "name": "Clients habiles",
+      "effect": "Héros : +1 pour trouver les objets rares non réservés aux halflings"
+    },
+    {
+      "id": "spry",
+      "name": "Lestes",
+      "effect": "Peuvent courir ou charger en escaladant"
+    },
+    {
+      "id": "hired_halfling",
+      "name": "Francs-tireurs",
+      "effect": "Seulement des Ogres gardes du corps et des halflings"
+    }
+  ],
+  "specialSkills": {
+    "id": "halfling_rogue_special",
+    "name": "Compétences des halflings",
+    "skills": [
+      {
+        "id": "crude_belch",
+        "name": "Rot grossier",
+        "effect": "Contre tous les ennemis engagés au corps à corps : test de Cd raté, -1 pour toucher ce tour ; à nouveau quand un nouvel ennemi l'engage",
+        "restriction": null
+      },
+      {
+        "id": "stealthy_halfling",
+        "name": "Discret",
+        "effect": "Se cache même après avoir couru ; court à 8\" des ennemis s'il commence et finit caché",
+        "restriction": null
+      },
+      {
+        "id": "tea_leaf",
+        "name": "Voleur !",
+        "effect": "Après la bataille, tente de voler un objet : commun sur 2+ au D6, rare sur 2D6 supérieur à sa rareté ; raté, D6 : 6 pendu (retiré)",
+        "restriction": null
+      },
+      {
+        "id": "flan_eater",
+        "name": "Mangeur de flan",
+        "effect": "Apprend aussitôt une compétence de Combat ou de Force (une fois)",
+        "restriction": null
+      },
+      {
+        "id": "looter",
+        "name": "Pilleur",
+        "effect": "S'il met un ennemi hors de combat (sans l'être lui-même) : un trésor de plus pour sa bande",
+        "restriction": null
+      },
+      {
+        "id": "taunt_halfling",
+        "name": "Provocation",
+        "effect": "En phase de tir, au lieu de tirer : un ennemi en vue fait un test de Cd ; raté, il doit tenter d'aller au corps à corps avec lui à son prochain mouvement",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "burgermeister",
+      "name": "Bourgmestre",
+      "nameEn": "Burgermeister",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 5,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 2,
+        "Ld": 8
+      },
+      "equipmentList": "he",
+      "skillLists": [
+        "shooting",
+        "academic",
+        "speed",
+        "halfling_rogue_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "quartermaster",
+      "name": "Quartier-maître",
+      "nameEn": "Quartermaster",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "he",
+      "skillLists": [
+        "shooting",
+        "speed",
+        "halfling_rogue_special"
+      ],
+      "specialRules": [
+        {
+          "id": "long_shot",
+          "name": "Tir lointain",
+          "effect": "+2\" aux armes de jet, +4\" à la fronde"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "master_chef",
+      "name": "Maître chef",
+      "nameEn": "Chef",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 8,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 3,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "he",
+      "skillLists": [
+        "shooting",
+        "speed",
+        "halfling_rogue_special"
+      ],
+      "specialRules": [
+        {
+          "id": "hot_pot",
+          "name": "Ragoût",
+          "effect": "Avant chaque bataille, test de Cd réussi : soigne autant de blessures que l'écart +1, réparties entre les amis (jusqu'à leur maximum)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "raconteur",
+      "name": "Conteur",
+      "nameEn": "Raconteur",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 10,
+      "startingXp": 0,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "he",
+      "skillLists": [
+        "shooting",
+        "academic",
+        "speed",
+        "halfling_rogue_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "halfling_thief",
+      "name": "Voleur",
+      "nameEn": "Thief",
+      "type": "henchman",
+      "min": 0,
+      "max": 3,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hm",
+      "specialRules": [
+        {
+          "id": "uneasy_allies",
+          "name": "Alliés peu sûrs",
+          "effect": "Après chaque bataille, D6 : 1 un Voleur s'enfuit avec les trésors de la réserve, 2-5 rien, 6 les Voleurs ne comptent pas dans l'effectif pour la vente"
+        },
+        {
+          "id": "infiltration",
+          "name": "Infiltration",
+          "effect": "Comme la compétence skaven"
+        },
+        {
+          "id": "pick_locks",
+          "name": "Crochetage",
+          "effect": "Ouvre une porte verrouillée sur un test d'Initiative"
+        },
+        {
+          "id": "cutpurse",
+          "name": "Coupe-bourse",
+          "effect": "Un trésor de plus par Voleur présent et non mis hors de combat"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "cook",
+      "name": "Cuisinier",
+      "nameEn": "Cook",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 3,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "hm",
+      "specialRules": [
+        {
+          "id": "feast",
+          "name": "Festin",
+          "effect": "Une fournée de provisions avant chaque bataille ; après une victoire, chaque fournée mangée fait compter la bande une taille plus bas pour la vente (jamais sous 1-3)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "scout",
+      "name": "Éclaireur",
+      "nameEn": "Scout",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "hm",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "he": {
+      "name": "Équipement des Héros",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Gourdin ou masse"
+        },
+        {
+          "item": "axe",
+          "cost": 10,
+          "note": "Couperet (compte comme une hache)"
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Épée courte"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "trident",
+          "cost": 15,
+          "note": "Fourche (compte comme un trident)"
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15,
+          "note": "Ustensiles de cuisine (comptent comme des étoiles de lancer)"
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "steel_cloth",
+          "cost": 35
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10,
+          "note": "Marmite ou casque"
+        },
+        {
+          "item": "lock_picks",
+          "cost": 15
+        },
+        {
+          "item": "thiefs_cloak",
+          "cost": 15
+        },
+        {
+          "item": "hunting_arrows",
+          "cost": 35
+        },
+        {
+          "item": "wild_mountain_goat",
+          "cost": 85
+        },
+        {
+          "item": "magic_acorn",
+          "cost": 100
+        }
+      ]
+    },
+    "hm": {
+      "name": "Équipement des hommes de main",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Gourdin ou masse"
+        },
+        {
+          "item": "axe",
+          "cost": 10,
+          "note": "Couperet (compte comme une hache)"
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Épée courte"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10,
+          "note": "Marmite ou casque"
+        }
+      ]
+    }
+  }
+}
