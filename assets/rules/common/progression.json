@@ -204,19 +204,27 @@
       {
         "warband": "morts_vivants",
         "successor": "necromancer",
-        "text": "Le Nécromancien prend la tête de la bande ; sans Nécromancien, la bande s'effondre. Un Vampire acheté après la partie suivante reprend la tête, et le Nécromancien perd la capacité Chef."
+        "text": "Le Nécromancien prend la tête de la bande ; sans Nécromancien, la bande s'effondre. Un Vampire acheté après la partie suivante reprend la tête, et le Nécromancien perd la capacité Chef.",
+        "collapsesWithoutSuccessor": true,
+        "newLeader": {
+          "type": "vampire",
+          "afterGames": 1
+        }
       },
       {
         "warband": "soeurs_de_sigmar",
-        "text": "Le nouveau chef peut apprendre la magie au lieu de lancer sur la table de progression la première fois qu'il y a droit."
+        "text": "Le nouveau chef peut apprendre la magie au lieu de lancer sur la table de progression la première fois qu'il y a droit.",
+        "learnMagic": true
       },
       {
         "warband": "culte_des_possedes",
-        "text": "Le nouveau chef peut apprendre la magie au lieu de lancer sur la table de progression la première fois qu'il y a droit."
+        "text": "Le nouveau chef peut apprendre la magie au lieu de lancer sur la table de progression la première fois qu'il y a droit.",
+        "learnMagic": true
       },
       {
         "warband": "carnaval_du_chaos",
-        "text": "Le nouveau chef peut apprendre la magie au lieu de lancer sur la table de progression la première fois qu'il y a droit."
+        "text": "Le nouveau chef peut apprendre la magie au lieu de lancer sur la table de progression la première fois qu'il y a droit.",
+        "learnMagic": true
       },
       {
         "warband": "orques_noirs",
@@ -225,7 +233,20 @@
       },
       {
         "warband": "nordiques",
-        "text": "Le Wulfen ne peut jamais devenir le chef de la bande."
+        "text": "Le Wulfen ne peut jamais devenir le chef de la bande.",
+        "neverLeader": [
+          "wulfen"
+        ]
+      },
+      {
+        "warband": "hommes_lezards",
+        "source": "Town Cryer 11 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/lizardmen (consulté le 29 décembre 2026)",
+        "noSuccessor": true,
+        "newLeader": {
+          "type": "skink_priest",
+          "afterGames": 1
+        },
+        "text": "Si le Prêtre skink est tué, vous pouvez recruter un nouveau Prêtre skink, mais la bande doit d'abord jouer au moins une partie sans chef, le temps qu'il la rejoigne."
       }
     ]
   },

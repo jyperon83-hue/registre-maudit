@@ -66,6 +66,7 @@ enum ViolationCode {
   notEnoughWyrdstone,
   leaderPresent,
   wrongSuccessor,
+  newLeaderForbidden,
   promotionNotAllowed,
   invalidSkillListChoice,
 

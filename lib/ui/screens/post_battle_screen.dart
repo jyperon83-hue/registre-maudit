@@ -82,6 +82,10 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
     final standing = state.activeHeroes.length;
     final winner = game?.winnerId == warbandId;
     final candidates = engine.successionCandidates(state);
+    final ranking = engine.successionRanking(state);
+    final succession = engine.successionException(state);
+    final leaderType = def.heroes.firstWhere((h) => h.isLeader);
+    final leaderAbsent = engine.creation.currentLeader(state) == null;
     final sell = _sell.clamp(1, state.wyrdstone < 1 ? 1 : state.wyrdstone);
 
     Widget page(List<Widget> children) =>
@@ -222,8 +226,8 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
         ),
       ]),
       () => page([
-        // 6. Succession du chef.
-        if (candidates.isEmpty)
+        // 6. Succession du chef (progression.json > leaderSuccession).
+        if (!leaderAbsent)
           const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: Text(Strings.leaderPresentText))
         else ...[
           Padding(
@@ -231,25 +235,38 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
             child: Text(
               [
                 catalog.progression.leaderSuccession.text,
-                ?engine.successionException(state)?.text,
+                ?succession?.text,
+                if (engine.warbandCollapsed(state)) Strings.warbandCollapsed,
                 if (engine.successionTie(state)) Strings.successionTie,
+                if (ranking.isNotEmpty && leaderType.spellList != null)
+                  (succession?.learnMagic ?? false)
+                      ? Strings.successorMayLearnMagic(leaderType.name)
+                      : Strings.successorSpells(leaderType.name),
               ].join('\n\n'),
             ),
           ),
-          for (final w in candidates)
+          for (final w in ranking)
             ListTile(
+              enabled: candidates.contains(w),
               title: Text(name(w)),
-              subtitle: Text(Strings.ldXp(engine.progression.currentStat(state, w, Stat.ld) ?? 0, w.totalXp)),
-              trailing: FilledButton.tonal(
-                onPressed: () => runStep(
-                  context,
-                  ref,
-                  warbandId,
-                  (s) => engine.designateLeader(s, w.id),
-                  Strings.newLeader(name(w)),
-                ),
-                child: const Text(Strings.designateLeader),
+              subtitle: Text(
+                [
+                  Strings.ldXp(engine.progression.currentStat(state, w, Stat.ld) ?? 0, w.totalXp),
+                  if (!candidates.contains(w)) Strings.notSuccessor,
+                ].join('\n'),
               ),
+              trailing: candidates.contains(w)
+                  ? FilledButton.tonal(
+                      onPressed: () => runStep(
+                        context,
+                        ref,
+                        warbandId,
+                        (s) => engine.designateLeader(s, w.id),
+                        Strings.newLeader(name(w)),
+                      ),
+                      child: const Text(Strings.designateLeader),
+                    )
+                  : null,
             ),
         ],
       ]),

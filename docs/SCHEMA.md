@@ -193,7 +193,7 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 | `ladsGotTalent` | `{maxHeroes, skillListsToChoose, immediateHeroAdvance, rerollIfMaxHeroes}`. |
 | `statCapRule` | Texte de la règle des maximums raciaux. |
 | `underdogBonus[]` | `{min, max, xp}` : tranches contiguës à partir de 0, seule la dernière a `max: null`. |
-| `leaderSuccession` | Succession du chef (V2-2) : `{source, text, tieRoll, keepsSkillLists, usesLeaderEquipmentList, exceptions[]}`. Exception : `{warband, successor?, text}` ; `successor` est le type de Héros imposé (ex. Morts-vivants). |
+| `leaderSuccession` | Succession du chef (V2-2) : `{source, text, tieRoll, keepsSkillLists, usesLeaderEquipmentList, exceptions[]}`. Exception : `{warband, source?, successor?, collapsesWithoutSuccessor?, noSuccessor?, neverLeader?, learnMagic?, newLeader?, text}`. `successor` : type de Héros qui prend la tête en priorité (ex. Nécromancien) ; `collapsesWithoutSuccessor` : sans lui, la bande s'effondre ; `noSuccessor` : aucun Héros ne prend la tête, la bande attend `newLeader` ; `neverLeader` : types exclus (ex. Wulfen) ; `learnMagic` : le successeur peut apprendre un sort de la liste du chef d'origine au lieu de sa première progression ; `newLeader` `{type, afterGames}` : chef recrutable après `afterGames` parties depuis la mort du chef (ex. Vampire). Sans exception, aucun nouveau chef ne se recrute une fois la bande commencée. |
 | `warbandRating` | `{pointsPerWarrior, pointsPerLargeCreature, plusTotalXp}`. |
 | `characteristics` | Libellés français des 9 caractéristiques. |
 | `racialMaximums` | `{<race>: {name, M, WS, …, Ld}}`. |
@@ -254,7 +254,7 @@ Un effet (`TableEffect`) a un `type` et des champs selon ce type :
 - Liste d'équipement : pas d'objet en double ; `cost` ou `costMultiplier` renseigné.
 - Contraintes (Héros et hommes de main) : champs requis selon le `type` ; `units` seulement pour `maxNotMoreThan`, sans `unit`.
 - Sorts : la table D6 couvre 1 à 6 une seule fois ; identifiants uniques.
-- Après-partie : la table D66 des Héros et chaque jet secondaire couvrent toutes les valeurs du dé une seule fois ; champs requis selon le type d'effet ; `item` → catalogue (et `pair` seulement pour un objet vendu par paire) ; `reroll` → ids de la table ; `onlyFor`, `notFor`, `leaderSuccession.exceptions[].warband` → bandes de l'index ; `successor` → Héros de la bande ; un lieu par multiple de 2 à 6 dés ; tranches de malepierre et d'effectif contiguës ; une valeur d'or par tranche d'effectif.
+- Après-partie : la table D66 des Héros et chaque jet secondaire couvrent toutes les valeurs du dé une seule fois ; champs requis selon le type d'effet ; `item` → catalogue (et `pair` seulement pour un objet vendu par paire) ; `reroll` → ids de la table ; `onlyFor`, `notFor`, `leaderSuccession.exceptions[].warband` → bandes de l'index ; `successor`, `neverLeader`, `newLeader.type` → Héros de la bande, `newLeader.type` → type chef ; `collapsesWithoutSuccessor` demande `successor`, `noSuccessor` demande `newLeader`, `learnMagic` demande un chef avec une liste de sorts ; un lieu par multiple de 2 à 6 dés ; tranches de malepierre et d'effectif contiguës ; une valeur d'or par tranche d'effectif.
 - Progression : seuils strictement croissants ; tables 2D6 et seconds jets D6 complets et sans chevauchement ; champ requis selon `result` ; tranches d'outsider contiguës.
 
 ## Points à confirmer

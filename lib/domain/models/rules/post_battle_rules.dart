@@ -284,12 +284,40 @@ abstract class LeaderSuccessionRules with _$LeaderSuccessionRules {
   factory LeaderSuccessionRules.fromJson(Map<String, Object?> json) => _$LeaderSuccessionRulesFromJson(json);
 }
 
-/// Exception propre à une bande ; [successor] : type de Héros qui prend la
-/// tête, s'il est imposé.
+/// Exception propre à une bande.
+/// - [successor] : type de Héros qui prend la tête en priorité, s'il est
+///   imposé (ex. Nécromancien des Morts-vivants) ;
+/// - [collapsesWithoutSuccessor] : sans Héros de ce type, la bande
+///   s'effondre (aucun autre successeur) ;
+/// - [noSuccessor] : aucun Héros ne prend la tête, la bande attend un
+///   nouveau chef recruté ([newLeader]) ;
+/// - [neverLeader] : types qui ne peuvent jamais devenir chef ;
+/// - [learnMagic] : le nouveau chef peut apprendre la magie (liste de sorts
+///   du chef d'origine) au lieu de sa première progression ;
+/// - [newLeader] : type de chef qui peut être recruté après [NewLeaderRule.afterGames]
+///   parties jouées depuis la mort du chef, et reprend alors la tête.
 @freezed
 abstract class SuccessionException with _$SuccessionException {
-  const factory SuccessionException({required String warband, String? successor, required String text}) =
-      _SuccessionException;
+  const factory SuccessionException({
+    required String warband,
+    String? source,
+    String? successor,
+    @Default(false) bool collapsesWithoutSuccessor,
+    @Default(false) bool noSuccessor,
+    @Default([]) List<String> neverLeader,
+    @Default(false) bool learnMagic,
+    NewLeaderRule? newLeader,
+    required String text,
+  }) = _SuccessionException;
 
   factory SuccessionException.fromJson(Map<String, Object?> json) => _$SuccessionExceptionFromJson(json);
+}
+
+/// Nouveau chef recrutable après la mort du chef (ex. Vampire des
+/// Morts-vivants, Prêtre skink des Hommes-lézards).
+@freezed
+abstract class NewLeaderRule with _$NewLeaderRule {
+  const factory NewLeaderRule({required String type, required int afterGames}) = _NewLeaderRule;
+
+  factory NewLeaderRule.fromJson(Map<String, Object?> json) => _$NewLeaderRuleFromJson(json);
 }

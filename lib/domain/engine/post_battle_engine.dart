@@ -266,51 +266,93 @@ class PostBattleEngine {
   // ---------------------------------------------------------------------------
 
   /// Exception de la bande à la règle de succession, s'il y en a une.
-  SuccessionException? successionException(WarbandState state) =>
-      rules.progression.leaderSuccession.exceptions.where((e) => e.warband == state.typeId).firstOrNull;
+  SuccessionException? successionException(WarbandState state) => creation.succession.exception(state);
 
-  /// Successeurs possibles, le mieux placé d'abord (progression.json >
-  /// leaderSuccession : meilleur Commandement, puis le plus d'XP ; une
-  /// égalité se départage au D6 par le joueur). Si la bande impose un type
-  /// de successeur et en a un, seuls ceux-là.
-  List<WarriorState> successionCandidates(WarbandState state) {
+  int _ld(WarbandState state, WarriorState w) => progression.currentStat(state, w, Stat.ld) ?? 0;
+
+  /// Vrai si la bande s'effondre faute de successeur (ex. Morts-vivants sans
+  /// Nécromancien) : chef absent, exception `collapsesWithoutSuccessor` et
+  /// aucun Héros actif du type imposé.
+  bool warbandCollapsed(WarbandState state) {
+    if (creation.currentLeader(state) != null) return false;
+    final ex = successionException(state);
+    if (ex == null || !ex.collapsesWithoutSuccessor) return false;
+    return !state.activeHeroes.any((h) => h.typeId == ex.successor);
+  }
+
+  /// Héros qui peuvent prendre la tête, classés selon progression.json >
+  /// leaderSuccession (Livre de règles, Death of a leader) : meilleur
+  /// Commandement, puis le plus d'XP. Exceptions de bande : type imposé
+  /// en priorité (`successor`), types exclus (`neverLeader`), pas de
+  /// successeur (`noSuccessor`) ou bande effondrée. Vide si la bande a un
+  /// chef.
+  List<WarriorState> successionRanking(WarbandState state) {
     if (creation.currentLeader(state) != null) return const [];
-    var heroes = state.activeHeroes;
-    final forced = successionException(state)?.successor;
+    final ex = successionException(state);
+    if (ex != null && ex.noSuccessor) return const [];
+    if (warbandCollapsed(state)) return const [];
+    var heroes = state.activeHeroes.where((h) => !(ex?.neverLeader.contains(h.typeId) ?? false)).toList();
+    final forced = ex?.successor;
     if (forced != null && heroes.any((h) => h.typeId == forced)) {
       heroes = heroes.where((h) => h.typeId == forced).toList();
     }
-    int ld(WarriorState w) => progression.currentStat(state, w, Stat.ld) ?? 0;
-    return [...heroes]..sort((a, b) {
-      final byLd = ld(b).compareTo(ld(a));
+    return heroes..sort((a, b) {
+      final byLd = _ld(state, b).compareTo(_ld(state, a));
       return byLd != 0 ? byLd : b.totalXp.compareTo(a.totalXp);
     });
   }
 
-  /// Vrai si les deux premiers candidats sont à égalité (Cd et XP) : le
-  /// joueur les départage au D6.
-  bool successionTie(WarbandState state) {
-    final c = successionCandidates(state);
-    if (c.length < 2) return false;
-    int ld(WarriorState w) => progression.currentStat(state, w, Stat.ld) ?? 0;
-    return ld(c[0]) == ld(c[1]) && c[0].totalXp == c[1].totalXp;
+  /// Successeurs possibles : le premier du classement et ceux à égalité avec
+  /// lui (même Commandement et même XP). Plusieurs : le joueur les départage
+  /// au D6 (`tieRoll`), puis désigne le gagnant.
+  List<WarriorState> successionCandidates(WarbandState state) {
+    final ranking = successionRanking(state);
+    if (ranking.isEmpty) return const [];
+    final first = ranking.first;
+    return [
+      for (final w in ranking)
+        if (_ld(state, w) == _ld(state, first) && w.totalXp == first.totalXp) w,
+    ];
   }
 
-  /// Désigne [warriorId] chef de la bande, quand le chef est retiré.
+  /// Vrai si plusieurs Héros sont à égalité (Cd et XP) : le joueur les
+  /// départage au D6.
+  bool successionTie(WarbandState state) => successionCandidates(state).length > 1;
+
+  /// Désigne [warriorId] chef de la bande, quand le chef est retiré. Seul un
+  /// des [successionCandidates] est accepté.
   EngineResult designateLeader(WarbandState state, String warriorId) {
     if (creation.currentLeader(state) != null) {
       return _reject(ViolationCode.leaderPresent, 'La bande a déjà un chef.');
     }
-    final candidates = successionCandidates(state);
-    if (!candidates.any((w) => w.id == warriorId)) {
-      final forced = successionException(state);
-      return _reject(
-        ViolationCode.wrongSuccessor,
-        forced?.successor != null ? forced!.text : 'Seul un Héros encore dans la bande peut prendre sa tête.',
-      );
+    final ex = successionException(state);
+    if ((ex != null && ex.noSuccessor) || warbandCollapsed(state)) {
+      return _reject(ViolationCode.wrongSuccessor, ex!.text);
     }
-    return Accepted(state.copyWith(leaderId: warriorId));
+    final candidates = successionCandidates(state);
+    if (candidates.any((w) => w.id == warriorId)) return Accepted(state.copyWith(leaderId: warriorId));
+    final w = state.warrior(warriorId);
+    if (w != null && (ex?.neverLeader.contains(w.typeId) ?? false)) {
+      return _reject(ViolationCode.wrongSuccessor, ex!.text);
+    }
+    if (w != null &&
+        ex?.successor != null &&
+        w.typeId != ex!.successor &&
+        state.activeHeroes.any((h) => h.typeId == ex.successor)) {
+      return _reject(ViolationCode.wrongSuccessor, ex.text);
+    }
+    if (candidates.isEmpty) {
+      return _reject(ViolationCode.wrongSuccessor, 'Aucun Héros ne peut prendre la tête de la bande.');
+    }
+    return _reject(
+      ViolationCode.wrongSuccessor,
+      'Le Héros au meilleur Commandement (puis le plus d\'XP) prend la tête de la bande : '
+      '${candidates.map((c) => _name(state, c)).join(' ou ')}.',
+    );
   }
+
+  String _name(WarbandState state, WarriorState w) =>
+      w.name.isNotEmpty ? w.name : rules.warband(state.typeId)!.warrior(w.typeId)!.name;
 
   // ---------------------------------------------------------------------------
   // Application des effets

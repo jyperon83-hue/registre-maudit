@@ -573,19 +573,61 @@ void _checkSuccession(
       errors.add(RulesError(file, 'bande inconnue : « $id »', path: 'leaderSuccession.exceptions[$i].warband'));
       continue;
     }
-    final successor = exceptions[i]['successor'] as String?;
     final band = warbands.values.where((w) => w['id'] == id).firstOrNull;
-    if (successor != null && band != null) {
-      final heroes = (band['heroes']! as List).cast<JsonMap>().map((h) => h['id']).toSet();
-      if (!heroes.contains(successor)) {
+    if (band == null) continue;
+    final heroList = (band['heroes']! as List).cast<JsonMap>();
+    final heroes = heroList.map((h) => h['id']).toSet();
+    final ex = exceptions[i];
+    void hero(Object? type, String path) {
+      if (type != null && !heroes.contains(type)) {
+        errors.add(
+          RulesError(file, 'Héros inconnu dans « $id » : « $type »', path: 'leaderSuccession.exceptions[$i].$path'),
+        );
+      }
+    }
+
+    hero(ex['successor'], 'successor');
+    final never = ((ex['neverLeader'] as List?) ?? const []).cast<String>();
+    for (var j = 0; j < never.length; j++) {
+      hero(never[j], 'neverLeader[$j]');
+    }
+    if (ex['newLeader'] case final JsonMap n) {
+      final type = n['type'];
+      hero(type, 'newLeader.type');
+      // Le nouveau chef recruté est du type chef de la bande.
+      final leader = heroList.where((h) => h['isLeader'] == true).firstOrNull?['id'];
+      if (heroes.contains(type) && type != leader) {
         errors.add(
           RulesError(
             file,
-            'Héros inconnu dans « $id » : « $successor »',
-            path: 'leaderSuccession.exceptions[$i].successor',
+            '« $type » n\'est pas le chef de « $id »',
+            path: 'leaderSuccession.exceptions[$i].newLeader.type',
           ),
         );
       }
+    }
+    if (ex['collapsesWithoutSuccessor'] == true && ex['successor'] == null) {
+      errors.add(
+        RulesError(
+          file,
+          'collapsesWithoutSuccessor demande un successor',
+          path: 'leaderSuccession.exceptions[$i].collapsesWithoutSuccessor',
+        ),
+      );
+    }
+    if (ex['noSuccessor'] == true && ex['newLeader'] == null) {
+      errors.add(
+        RulesError(file, 'noSuccessor demande un newLeader', path: 'leaderSuccession.exceptions[$i].noSuccessor'),
+      );
+    }
+    if (ex['learnMagic'] == true && heroList.where((h) => h['isLeader'] == true).firstOrNull?['spellList'] == null) {
+      errors.add(
+        RulesError(
+          file,
+          'learnMagic : le chef de « $id » n\'a pas de liste de sorts',
+          path: 'leaderSuccession.exceptions[$i].learnMagic',
+        ),
+      );
     }
   }
 }

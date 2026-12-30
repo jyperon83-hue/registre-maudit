@@ -8,6 +8,7 @@ import 'package:mordheim_app/data/rules/rules_loader.dart';
 import 'package:mordheim_app/domain/engine/creation_actions.dart';
 import 'package:mordheim_app/domain/engine/creation_engine.dart';
 import 'package:mordheim_app/domain/engine/post_battle_engine.dart';
+import 'package:mordheim_app/domain/engine/progression_actions.dart';
 import 'package:mordheim_app/domain/engine/rule_violation.dart';
 import 'package:mordheim_app/domain/models/rules/post_battle_rules.dart';
 import 'package:mordheim_app/domain/models/rules/stat.dart';
@@ -261,6 +262,137 @@ void main() {
     test('chef présent : pas de succession', () {
       expect(engine.successionCandidates(band()), isEmpty);
       expect(codes(engine.designateLeader(band(), 'n')), [ViolationCode.leaderPresent]);
+    });
+
+    /// Bande [typeId] commencée avec les Héros [heroes] (id → type).
+    WarbandState started(String typeId, Map<String, String> heroes) {
+      var s = WarbandState(typeId: typeId, name: 'Test', startingGold: 2000);
+      for (final h in heroes.entries) {
+        s = accepted(
+          creation.apply(
+            s,
+            RecruitHero(id: h.key, typeId: h.value),
+            date: day,
+          ),
+        );
+      }
+      return accepted(creation.apply(s, const StartWarband(), date: day));
+    }
+
+    /// Ajoute [xp] points d'expérience à [id].
+    WarbandState xp(WarbandState s, String id, int xp) => s.copyWith(
+      heroes: [
+        for (final w in s.heroes)
+          w.id == id
+              ? w.copyWith(
+                  advances: [
+                    ...w.advances,
+                    Advance.experience(date: day, xp: xp),
+                  ],
+                )
+              : w,
+      ],
+    );
+
+    // Livre de règles (Death of a leader) : meilleur Commandement, puis le
+    // plus d'XP, puis un D6 saisi par le joueur.
+    test('le Héros au meilleur Commandement est imposé', () {
+      var s = started('skaven_eshin', {'chef': 'assassin_adept', 'n': 'night_runner', 'b': 'black_skaven'});
+      s = injure(xp(s, 'n', 20), 'chef', 11);
+      expect(engine.successionRanking(s).map((w) => w.id), ['b', 'n']);
+      expect(engine.successionCandidates(s).map((w) => w.id), ['b']);
+      expect(codes(engine.designateLeader(s, 'n')), [ViolationCode.wrongSuccessor]);
+      expect(accepted(engine.designateLeader(s, 'b')).leaderId, 'b');
+    });
+
+    test('égalité de Commandement : le plus d\'XP ; égalité parfaite : départage au D6', () {
+      var s = started('skaven_eshin', {'chef': 'assassin_adept', 'b1': 'black_skaven', 'b2': 'black_skaven'});
+      final dead = injure(s, 'chef', 11);
+      expect(engine.successionTie(dead), isTrue);
+      expect(engine.successionCandidates(dead).map((w) => w.id), unorderedEquals(['b1', 'b2']));
+      expect(accepted(engine.designateLeader(dead, 'b2')).leaderId, 'b2');
+      s = injure(xp(s, 'b2', 3), 'chef', 11);
+      expect(engine.successionTie(s), isFalse);
+      expect(engine.successionCandidates(s).map((w) => w.id), ['b2']);
+      expect(codes(engine.designateLeader(s, 'b1')), [ViolationCode.wrongSuccessor]);
+    });
+
+    test('Nordiques : le Wulfen ne devient jamais chef', () {
+      var s = started('nordiques', {'jarl': 'jarl', 'w': 'wulfen', 'b': 'berserker'});
+      s = injure(xp(s, 'w', 30), 'jarl', 11);
+      expect(engine.successionRanking(s).map((w) => w.id), ['b']);
+      expect(codes(engine.designateLeader(s, 'w')), [ViolationCode.wrongSuccessor]);
+    });
+
+    test('Morts-vivants : le Nécromancien, sinon la bande s\'effondre ; le Vampire racheté reprend la tête', () {
+      var s = started('morts_vivants', {'v': 'vampire', 'n': 'necromancer', 'd': 'dreg'});
+      s = injure(xp(s, 'd', 30), 'v', 11);
+      expect(engine.successionCandidates(s).map((w) => w.id), ['n']);
+      expect(codes(engine.designateLeader(s, 'd')), [ViolationCode.wrongSuccessor]);
+      final led = accepted(engine.designateLeader(s, 'n'));
+
+      // Le Vampire ne se rachète qu'après la partie suivante.
+      const vampire = RecruitHero(id: 'v2', typeId: 'vampire');
+      expect(codes(creation.apply(led, vampire, date: day, gameId: 'g')), [ViolationCode.newLeaderForbidden]);
+      final back = accepted(creation.apply(led, vampire, date: day, gameId: 'g2'));
+      expect(creation.currentLeader(back)!.id, 'v2', reason: 'le Nécromancien perd la capacité Chef');
+
+      final collapsed = injure(s, 'n', 11);
+      expect(engine.warbandCollapsed(collapsed), isTrue);
+      expect(engine.successionRanking(collapsed), isEmpty);
+      expect(codes(engine.designateLeader(collapsed, 'd')), [ViolationCode.wrongSuccessor]);
+    });
+
+    test('Hommes-lézards : pas de successeur, nouveau Prêtre skink après une partie sans chef', () {
+      var s = started('hommes_lezards', {'p': 'skink_priest', 'g': 'skink_great_crest'});
+      s = injure(s, 'p', 11);
+      expect(engine.successionRanking(s), isEmpty);
+      expect(codes(engine.designateLeader(s, 'g')), [ViolationCode.wrongSuccessor]);
+      const priest = RecruitHero(id: 'p2', typeId: 'skink_priest');
+      expect(codes(creation.apply(s, priest, date: day, gameId: 'g')), [ViolationCode.newLeaderForbidden]);
+      expect(creation.currentLeader(accepted(creation.apply(s, priest, date: day, gameId: 'g2')))!.id, 'p2');
+    });
+
+    test('règle générale : pas de nouveau chef recruté une fois la bande commencée', () {
+      final s = injure(started('skaven_eshin', {'chef': 'assassin_adept', 'b': 'black_skaven'}), 'chef', 11);
+      expect(
+        codes(
+          creation.apply(
+            s,
+            const RecruitHero(id: 'c2', typeId: 'assassin_adept'),
+            date: day,
+            gameId: 'g2',
+          ),
+        ),
+        [ViolationCode.newLeaderForbidden],
+      );
+    });
+
+    test('Culte des Possédés : le successeur peut apprendre la magie à sa première progression', () {
+      var s = started('culte_des_possedes', {'m': 'magister', 'u': 'mutant'});
+      s = accepted(engine.designateLeader(injure(s, 'm', 11), 'u'));
+      final u = s.warrior('u')!;
+      final list = engine.progression.spellList(s, u)!;
+      expect(list, engine.rules.spellLists['chaos_rituals']);
+      final learned = accepted(
+        engine.progression.apply(s, AddSpell(warriorId: 'u', spellId: list.spells.first.id, date: day)),
+      );
+      expect(engine.progression.spellList(learned, learned.warrior('u')!), engine.rules.spellLists['chaos_rituals']);
+
+      // Une autre progression d'abord : la magie n'est plus proposée.
+      final other = accepted(
+        engine.progression.apply(s, AddStatGain(warriorId: 'u', stat: Stat.ws, value: 1, date: day)),
+      );
+      expect(engine.progression.spellList(other, other.warrior('u')!), isNull);
+    });
+
+    test('chef lanceur de sorts sans exception : le successeur ne lance pas de sorts', () {
+      var s = started('amazones_mordheim', {
+        'p': 'priestess',
+        for (final h in engine.rules.warband('amazones_mordheim')!.heroes.where((h) => !h.isLeader).take(1)) 'h': h.id,
+      });
+      s = accepted(engine.designateLeader(injure(s, 'p', 11), 'h'));
+      expect(engine.progression.spellList(s, s.warrior('h')!), isNull);
     });
   });
 }

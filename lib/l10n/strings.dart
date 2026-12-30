@@ -275,6 +275,13 @@ abstract final class Strings {
   static const successionHint = 'Meilleur Commandement, puis le plus d\'XP ; égalité : départagez au D6.';
   static const successionTie = 'Égalité entre les premiers : lancez un D6 pour les départager.';
   static const designateLeader = 'Désigner chef';
+  static const warbandCollapsed = 'Sans successeur possible, la bande s\'effondre.';
+  static const notSuccessor = 'Ne peut pas prendre la tête (règle de succession).';
+  static String successorSpells(String leader) =>
+      'Le nouveau chef garde ses propres listes : il ne lance pas les sorts du chef d\'origine ($leader).';
+  static String successorMayLearnMagic(String leader) =>
+      'Il pourra choisir un sort de la liste du chef d\'origine ($leader) à sa première progression, '
+      'depuis sa fiche.';
   static String newLeader(String name) => 'Nouveau chef : $name';
   static String ldXp(int ld, int xp) => 'Cd $ld · $xp XP';
   static const openPostBattle = 'Après la partie (blessures, exploration…)';

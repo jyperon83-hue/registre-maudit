@@ -771,6 +771,53 @@ void main() {
     await closeApp(tester);
   });
 
+  testWidgets('retours de test : succession du chef imposée au meilleur Commandement', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 29);
+    // Chef mort pendant la partie en cours ; Skaven noir (Cd 6) et Coureur
+    // nocturne (Cd 4, plus d'XP).
+    await WarbandRepository(db).create(
+      'b',
+      WarbandState(
+        typeId: 'skaven_eshin',
+        name: 'Les Griffes',
+        startingGold: 500,
+        heroes: [
+          WarriorState(
+            id: 'chef',
+            typeId: 'assassin_adept',
+            name: 'Skrikk',
+            startingXp: 20,
+            advances: [Advance.retirement(date: day, gameId: 'g', reason: RetirementReason.dead)],
+          ),
+          const WarriorState(id: 'b1', typeId: 'black_skaven', name: 'Croc'),
+          const WarriorState(id: 'n', typeId: 'night_runner', name: 'Ombre', startingXp: 12),
+        ],
+        gold: [GoldEntry(date: day, kind: GoldKind.start, amount: 300)],
+      ),
+      createdAt: day,
+    );
+    final campaigns = CampaignRepository(db);
+    await campaigns.create(Campaign(id: 'c', name: 'Hiver', startDate: day), ['b']);
+    await campaigns.recordGame(
+      CampaignGame(id: 'g', campaignId: 'c', number: 1, date: day, warbandIds: const ['b']),
+      const [],
+    );
+    await pumpApp(tester, db);
+    await tapText(tester, 'Les Griffes');
+    await tapText(tester, Strings.openPostBattle);
+    for (var i = 0; i < 5; i++) {
+      await tapText(tester, Strings.next);
+    }
+    expect(find.text(Strings.stepOf(6, 6, Strings.stepSuccession)), findsOneWidget);
+    expect(find.text(Strings.designateLeader), findsOneWidget, reason: 'un seul Héros peut prendre la tête');
+    expect(find.textContaining(Strings.notSuccessor), findsOneWidget);
+    await tapText(tester, Strings.designateLeader);
+    expect((await WarbandRepository(db).load('b'))!.state.leaderId, 'b1');
+    expect(find.text(Strings.leaderPresentText), findsOneWidget);
+    await closeApp(tester);
+  });
+
   testWidgets('retours de test : l\'après-partie à la clôture garde or, malepierre et objets trouvés', (tester) async {
     final db = AppDatabase(NativeDatabase.memory());
     final day = DateTime(2026, 12, 29);

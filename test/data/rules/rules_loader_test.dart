@@ -354,6 +354,22 @@ void main() {
       expect(errors, contains(contains('bande inconnue : « elfes »')));
     });
 
+    test('succession du chef : types de Héros connus et exceptions cohérentes', () async {
+      source.editJson('common/progression.json', (j) {
+        final ex = ((j['leaderSuccession']! as Map)['exceptions']! as List).cast<Map<String, Object?>>();
+        ex.firstWhere((e) => e['warband'] == 'nordiques')['neverLeader'] = ['loup'];
+        ex.firstWhere((e) => e['warband'] == 'morts_vivants')['newLeader'] = {'type': 'necromancer', 'afterGames': 1};
+        ex.firstWhere((e) => e['warband'] == 'orques_noirs')['collapsesWithoutSuccessor'] = true;
+        ex.firstWhere((e) => e['warband'] == 'orques_noirs')['learnMagic'] = true;
+        ex.firstWhere((e) => e['warband'] == 'hommes_lezards').remove('newLeader');
+      });
+      final errors = await loadErrors(source);
+      expect(errors, contains(contains('Héros inconnu dans « nordiques » : « loup »')));
+      expect(errors, contains(contains('« necromancer » n\'est pas le chef de « morts_vivants »')));
+      expect(errors, contains(contains('learnMagic : le chef de « orques_noirs » n\'a pas de liste de sorts')));
+      expect(errors, contains(contains('noSuccessor demande un newLeader')));
+    });
+
     test('vente de malepierre : une valeur par tranche d\'effectif', () async {
       source.editJson('common/exploration.json', (j) {
         final rows = ((j['wyrdstoneSale']! as Map)['rows']! as List).cast<Map<String, Object?>>();

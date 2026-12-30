@@ -20,11 +20,13 @@ import '../models/warband/warband_state.dart';
 import 'creation_engine.dart';
 import 'progression_actions.dart';
 import 'rule_violation.dart';
+import 'succession.dart';
 
 class ProgressionEngine {
-  ProgressionEngine(this.rules);
+  ProgressionEngine(this.rules) : _succession = Succession(rules);
 
   final RulesCatalog rules;
+  final Succession _succession;
 
   ProgressionRules get _progression => rules.progression;
 
@@ -250,8 +252,27 @@ class ProgressionEngine {
   /// Liste de sorts du guerrier, `null` s'il n'en lance pas.
   SpellList? spellList(WarbandState state, WarriorState w) {
     if (!state.isHero(w.id)) return null;
-    final id = _def(state).warrior(w.typeId)!.spellList;
+    final id = _def(state).warrior(w.typeId)!.spellList ?? _learnedLeaderList(state, w);
     return id == null ? null : rules.spellLists[id];
+  }
+
+  /// Liste de sorts du chef d'origine, pour un successeur qui peut apprendre
+  /// la magie (progression.json > leaderSuccession, `learnMagic` : Sœurs de
+  /// Sigmar, Culte des Possédés, Carnaval du Chaos) : « au lieu de lancer sur
+  /// la table de progression la première fois qu'il y a droit ». Ouverte tant
+  /// que le successeur n'a saisi aucune progression depuis la mort du chef,
+  /// et gardée s'il a appris un sort.
+  String? _learnedLeaderList(WarbandState state, WarriorState w) {
+    final ex = _succession.exception(state);
+    if (ex == null || !ex.learnMagic || state.leaderId != w.id || w.isRetired) return null;
+    final leader = _succession.leaderType(state);
+    if (state.activeHeroes.any((h) => h.typeId == leader.id)) return null;
+    if (w.spells.isNotEmpty) return leader.spellList;
+    final death = _succession.leaderDeath(state);
+    final advanced = w.advances.any(
+      (a) => (a is StatGain || a is SkillGain || a is SpellGain) && (death == null || !a.date.isBefore(death.date)),
+    );
+    return advanced ? null : leader.spellList;
   }
 
   EngineResult _addSpell(WarbandDef def, WarbandState state, AddSpell action) {

@@ -140,6 +140,16 @@ Sources : mordheimer.pages.dev (pages Campaigns et Trading Post), citées dans c
 - **Fimirs** (grade 2b, « Lords of the Marsh ») : saisis depuis le PDF de Broheim. Manquent : la liste des Rituels de Dhar (supplément « Bazaar of Books ») pour le second sort du Draich (un seul sort de départ demandé, TODO) et la difficulté de la Brume mystique (TODO). Non contrôlés : Guerrier fimir comptant pour 2 figurines, « Monstrueux » aux blessures, une mutation par Héros. Grande créature (valeur de bande) non précisée : non cochée.
 - **Tri des bandes** : ordre alphabétique sans accents, tous grades mêlés.
 
+### Retours de test (30/12/2026) — succession du chef
+
+- **Successeur imposé** : seul le Héros au meilleur Commandement, puis au plus d'XP, peut être désigné (avant : n'importe quel Héros). En cas d'égalité parfaite, l'appli ne propose que les Héros à égalité ; le joueur les départage avec son D6. Les Héros qui manquent la prochaine partie (blessure) restent candidats, la règle ne les exclut pas.
+- **Nouveau chef recruté** : refusé une fois la bande commencée (« On ne peut pas recruter de nouveau chef »), sauf exception de bande. Avant, la limite ne comptait pas le chef mort et permettait d'en racheter un.
+- **Morts-vivants** : sans Nécromancien, la bande s'effondre (aucun successeur, l'appli le signale ; la bande n'est pas supprimée). Le Vampire se rachète « après la partie suivante » : compté comme au moins une partie différente de celle de la mort, rattachée à une saisie de la bande ou à la partie en cours. Le Vampire racheté reprend la tête (un Héros actif du type chef passe avant le chef désigné).
+- **Hommes-lézards** : règle trouvée dans Town Cryer 11 (mordheimer) : un nouveau Prêtre skink se recrute après au moins une partie sans chef. Interprétation : aucun autre Héros ne prend la tête entre-temps (`noSuccessor`), à confirmer.
+- **Apprendre la magie** (Sœurs de Sigmar, Culte des Possédés, Carnaval du Chaos) : le successeur peut prendre un sort de la liste du chef d'origine tant qu'il n'a saisi aucune autre progression depuis la mort du chef ; une fois un sort appris, il garde la liste.
+- **Chefs lanceurs de sorts sans règle de succession dans la source** : Amazones (2 listes), Rôdeurs nains, Fimirs (TODO). La règle générale s'applique : le successeur ne lance pas les sorts du chef d'origine (l'appli l'indique).
+- **Nordiques** : le Wulfen est maintenant exclu de la succession (avant : texte affiché seulement).
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

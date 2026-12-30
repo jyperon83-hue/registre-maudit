@@ -34,7 +34,21 @@
             "additionalProperties": false,
             "properties": {
               "warband": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+              "source": { "type": "string", "minLength": 1 },
               "successor": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+              "collapsesWithoutSuccessor": { "type": "boolean" },
+              "noSuccessor": { "type": "boolean" },
+              "neverLeader": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_]+$" } },
+              "learnMagic": { "type": "boolean" },
+              "newLeader": {
+                "type": "object",
+                "required": ["type", "afterGames"],
+                "additionalProperties": false,
+                "properties": {
+                  "type": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+                  "afterGames": { "type": "integer", "minimum": 1 }
+                }
+              },
               "text": { "type": "string", "minLength": 1 }
             }
           }

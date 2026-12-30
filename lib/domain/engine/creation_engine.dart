@@ -15,6 +15,7 @@ import '../models/warband/advance.dart';
 import '../models/warband/warband_state.dart';
 import 'creation_actions.dart';
 import 'rule_violation.dart';
+import 'succession.dart';
 
 /// Résultat d'une action : nouvel état ou refus motivé.
 sealed class EngineResult {
@@ -39,9 +40,12 @@ final class Rejected extends EngineResult {
 typedef _At = ({DateTime date, String? gameId});
 
 class CreationEngine {
-  CreationEngine(this.rules);
+  CreationEngine(this.rules) : succession = Succession(rules);
 
   final RulesCatalog rules;
+
+  /// Succession du chef (progression.json > leaderSuccession).
+  final Succession succession;
 
   /// Livre de règles : 6 Héros au maximum, chef compris.
   static const maxHeroes = 6;
@@ -220,6 +224,22 @@ class CreationEngine {
         if (type == null) return _unknownType(typeId);
         if (!type.isHero) return _wrongKind(type, expectedHero: true);
         if (state.warrior(id) != null) return _duplicateId(id);
+        // Livre de règles (Death of a leader) : on ne recrute pas de nouveau
+        // chef une fois la bande commencée, sauf exception de la bande
+        // (ex. Vampire des Morts-vivants, Prêtre skink des Hommes-lézards).
+        if (type.isLeader && !succession.canRecruitLeader(state, typeId, currentGame: at.gameId)) {
+          final rule = succession.exception(state)?.newLeader;
+          return Rejected([
+            RuleViolation(
+              ViolationCode.newLeaderForbidden,
+              rule?.type == typeId
+                  ? '${type.name} : il ne peut être recruté qu\'après ${rule!.afterGames} partie(s) jouée(s) depuis '
+                        'la mort du chef, et s\'il n\'y en a pas déjà un.'
+                  : 'On ne peut pas recruter de nouveau chef (${type.name}) : un Héros prend la tête de la bande '
+                        'après la partie.',
+            ),
+          ]);
+        }
         return Accepted(
           state.copyWith(
             heroes: [
@@ -547,10 +567,13 @@ class CreationEngine {
       if (state.heroes.any((h) => h.typeId == leader.id)) {
         // Chef mort ou renvoyé : un successeur se désigne après la partie
         // (V2-4, progression.json > leaderSuccession).
+        final ex = succession.exception(state);
         out.add(
           RuleViolation(
             ViolationCode.leaderRetired,
-            'Le chef de la bande (${leader.name}) est retiré : désignez son successeur (après la partie).',
+            ex != null && (ex.noSuccessor || ex.collapsesWithoutSuccessor)
+                ? 'Le chef de la bande (${leader.name}) est retiré. ${ex.text}'
+                : 'Le chef de la bande (${leader.name}) est retiré : désignez son successeur (après la partie).',
           ),
         );
       } else {
@@ -903,13 +926,18 @@ class CreationEngine {
 
   /// Chef actuel : le Héros désigné après une succession (V2-4), sinon le
   /// Héros actif du type chef ; `null` si la bande n'a plus de chef.
+  ///
+  /// Un Héros actif du type chef passe avant le Héros désigné : un nouveau
+  /// chef recruté reprend la tête (ex. Morts-vivants : le Vampire, et le
+  /// Nécromancien perd la capacité Chef).
   WarriorState? currentLeader(WarbandState state) {
-    if (state.leaderId case final id?) {
-      final w = state.activeHeroes.where((h) => h.id == id).firstOrNull;
-      if (w != null) return w;
-    }
     final leader = _def(state).heroes.firstWhere((h) => h.isLeader);
-    return state.activeHeroes.where((h) => h.typeId == leader.id).firstOrNull;
+    final byType = state.activeHeroes.where((h) => h.typeId == leader.id).firstOrNull;
+    if (byType != null) return byType;
+    if (state.leaderId case final id?) {
+      return state.activeHeroes.where((h) => h.id == id).firstOrNull;
+    }
+    return null;
   }
 
   /// Nombre de figurines actives (Héros + membres des groupes), sans les
