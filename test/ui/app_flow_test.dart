@@ -1260,4 +1260,42 @@ void main() {
     expect(button().onPressed, isNotNull);
     await closeApp(tester);
   });
+
+  testWidgets('retours de test : supprimer une bande par appui long ou par le menu de la feuille', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 30);
+    await WarbandRepository(db).create(
+      'a',
+      const WarbandState(typeId: 'skaven_eshin', name: 'Les Griffes', startingGold: 500),
+      createdAt: day,
+    );
+    await WarbandRepository(db).create(
+      'b',
+      const WarbandState(typeId: 'mercenaires_reikland', name: 'Les Loups', startingGold: 500),
+      createdAt: day,
+    );
+    await CampaignRepository(db).create(Campaign(id: 'c', name: 'Hiver', startDate: day), ['b']);
+    await pumpApp(tester, db);
+
+    // Appui long sur la liste : toujours possible.
+    await tester.longPress(find.text('Les Griffes'));
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.deleteWarbandConfirm('Les Griffes')), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, Strings.deleteWarband));
+    await tester.pumpAndSettle();
+    expect(find.text('Les Griffes'), findsNothing);
+
+    // Menu de la feuille : la confirmation prévient pour la campagne.
+    await tapText(tester, 'Les Loups');
+    await tester.tap(find.byKey(const Key('warbandMenu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(Strings.deleteWarband));
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.deleteWarbandConfirm('Les Loups', campaign: 'Hiver')), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, Strings.deleteWarband));
+    await tester.pumpAndSettle();
+    expect(find.text('Les Loups'), findsNothing);
+    expect(find.text(Strings.noWarband), findsOneWidget);
+    await closeApp(tester);
+  });
 }

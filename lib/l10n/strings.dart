@@ -20,8 +20,10 @@ abstract final class Strings {
   static const treasury = 'Trésor';
   static const about = 'À propos';
   static const deleteWarband = 'Supprimer la bande';
-  static String deleteWarbandConfirm(String name) =>
-      'Supprimer définitivement « $name » ? Cette action ne peut pas être annulée.';
+  static String deleteWarbandConfirm(String name, {String? campaign}) =>
+      'Supprimer définitivement « $name » ? Cette action ne peut pas être annulée.'
+      '${campaign == null ? '' : '\n\nElle est inscrite à la campagne « $campaign » : son historique dans '
+                'cette campagne (instantanés, parties jouées) sera aussi effacé.'}';
 
   // Création (F02)
   static const warbandType = 'Type de bande';

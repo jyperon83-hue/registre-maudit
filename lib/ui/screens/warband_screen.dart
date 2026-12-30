@@ -11,6 +11,7 @@ import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
 import '../state/settings.dart';
 import '../state/warband_editor.dart';
+import '../widgets/delete_warband.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import '../widgets/item_rules.dart';
@@ -210,6 +211,24 @@ class _WarbandView extends ConsumerWidget {
               });
             },
           ),
+          // Retours de test : suppression aussi depuis la feuille (en plus de
+          // l'appui long sur la liste des bandes).
+          if (!readOnly)
+            PopupMenuButton<String>(
+              key: const Key('warbandMenu'),
+              onSelected: (_) {
+                final stored = ref.read(warbandListProvider).value?.where((w) => w.id == warbandId).firstOrNull;
+                confirmDeleteWarband(
+                  context,
+                  ref,
+                  warbandId: warbandId,
+                  name: state.name,
+                  campaignId: stored?.campaignId,
+                  beforeDelete: () => Navigator.pop(context),
+                );
+              },
+              itemBuilder: (_) => const [PopupMenuItem(value: 'delete', child: Text(Strings.deleteWarband))],
+            ),
         ],
       ),
       body: ListView(

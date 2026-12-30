@@ -6,8 +6,8 @@ import '../../data/db/warband_repository.dart';
 import '../../data/rules/rules_providers.dart';
 import '../../l10n/strings.dart';
 import '../state/warband_editor.dart';
+import '../widgets/delete_warband.dart';
 import '../widgets/backup_flow.dart';
-import '../widgets/dialogs.dart';
 import '../state/campaigns.dart';
 import 'about_screen.dart';
 import 'create_warband_screen.dart';
@@ -101,15 +101,8 @@ class _WarbandCard extends ConsumerWidget {
         ),
         onTap: () =>
             Navigator.push(context, MaterialPageRoute<void>(builder: (_) => WarbandScreen(warbandId: warband.id))),
-        onLongPress: () async {
-          final ok = await confirmAction(
-            context,
-            title: Strings.deleteWarband,
-            message: Strings.deleteWarbandConfirm(state.name),
-            confirmLabel: Strings.deleteWarband,
-          );
-          if (ok) await ref.read(warbandRepositoryProvider).delete(warband.id);
-        },
+        onLongPress: () =>
+            confirmDeleteWarband(context, ref, warbandId: warband.id, name: state.name, campaignId: warband.campaignId),
       ),
     );
   }
