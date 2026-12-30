@@ -343,11 +343,10 @@ void main() {
       expect(codes(engine.designateLeader(collapsed, 'd')), [ViolationCode.wrongSuccessor]);
     });
 
-    test('Hommes-lézards : pas de successeur, nouveau Prêtre skink après une partie sans chef', () {
+    test('Hommes-lézards : intérim du meilleur Commandement, nouveau Prêtre skink après une partie', () {
       var s = started('hommes_lezards', {'p': 'skink_priest', 'g': 'skink_great_crest'});
-      s = injure(s, 'p', 11);
-      expect(engine.successionRanking(s), isEmpty);
-      expect(codes(engine.designateLeader(s, 'g')), [ViolationCode.wrongSuccessor]);
+      s = accepted(engine.designateLeader(injure(s, 'p', 11), 'g'));
+      expect(creation.currentLeader(s)!.id, 'g');
       const priest = RecruitHero(id: 'p2', typeId: 'skink_priest');
       expect(codes(creation.apply(s, priest, date: day, gameId: 'g')), [ViolationCode.newLeaderForbidden]);
       expect(creation.currentLeader(accepted(creation.apply(s, priest, date: day, gameId: 'g2')))!.id, 'p2');

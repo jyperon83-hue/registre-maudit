@@ -241,12 +241,11 @@
       {
         "warband": "hommes_lezards",
         "source": "Town Cryer 11 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/lizardmen (consulté le 29 décembre 2026)",
-        "noSuccessor": true,
         "newLeader": {
           "type": "skink_priest",
           "afterGames": 1
         },
-        "text": "Si le Prêtre skink est tué, vous pouvez recruter un nouveau Prêtre skink, mais la bande doit d'abord jouer au moins une partie sans chef, le temps qu'il la rejoigne."
+        "text": "Si le Prêtre skink est tué, vous pouvez recruter un nouveau Prêtre skink après au moins une partie, le temps qu'il rejoigne la bande ; il reprend alors la tête. Entre-temps, le Héros au meilleur Commandement mène la bande (règle générale)."
       }
     ]
   },

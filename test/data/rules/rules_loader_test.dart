@@ -361,7 +361,9 @@ void main() {
         ex.firstWhere((e) => e['warband'] == 'morts_vivants')['newLeader'] = {'type': 'necromancer', 'afterGames': 1};
         ex.firstWhere((e) => e['warband'] == 'orques_noirs')['collapsesWithoutSuccessor'] = true;
         ex.firstWhere((e) => e['warband'] == 'orques_noirs')['learnMagic'] = true;
-        ex.firstWhere((e) => e['warband'] == 'hommes_lezards').remove('newLeader');
+        ex.firstWhere((e) => e['warband'] == 'hommes_lezards')
+          ..remove('newLeader')
+          ..['noSuccessor'] = true;
       });
       final errors = await loadErrors(source);
       expect(errors, contains(contains('Héros inconnu dans « nordiques » : « loup »')));
