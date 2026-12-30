@@ -8,7 +8,7 @@
     "peau_verte",
     "mal"
   ],
-  "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/forest-goblins (consulté le 29 décembre 2026)",
+  "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/forest-goblins (consulté le 29 décembre 2026) ; profil du Chaman : Forest Goblins (supplément Lustria, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/lustria/Forest%20Goblins.pdf (consulté le 30 décembre 2026), choisi par l'utilisateur le 30 décembre 2026",
   "startingGold": 500,
   "minWarriors": 3,
   "maxWarriors": 20,
@@ -124,15 +124,15 @@
       "startingXp": 6,
       "race": "gobelin",
       "profile": {
-        "M": 4,
+        "M": 5,
         "WS": 2,
-        "BS": 3,
+        "BS": 2,
         "S": 3,
         "T": 3,
         "W": 1,
         "I": 4,
         "A": 1,
-        "Ld": 6
+        "Ld": 5
       },
       "equipmentList": "hero",
       "skillLists": [

@@ -233,10 +233,10 @@ Fournée 3, Mutiny in Marienburg (12 bandes) :
 - Correction : les sources des objets propres aux bandes 2b portaient deux dates de consultation ; une seule est gardée.
 
 Fournée 4, Karak Azgal (8), Sealed City (5 listes, la Garde de maison en 3 maisons → 7), Lustria (2), Karak Eight Peaks (2), Relics of the Crusades (6) :
-- **À valider avec toi** :
-  - Aventuriers de Karak Azgal : pas de chef fixe dans la source ; le Noble impérial est saisi comme chef (le vrai chef est tiré avant chaque bataille).
-  - Révolte des esclaves skavens (Karak Eight Peaks) : **non ajoutée** ; le scan ne donne ni l'effectif maximum ni le tableau de compétences (TODO). Il faudrait le PDF complet « Death Under The Eight Peaks ».
-  - Hommes-lézards et Gobelins forestiers de Lustria : **non dupliqués** ; mêmes coûts et profils que les listes 1b, sauf le profil du Chaman gobelin forestier (Lustria : M5 CC2 CT2 F3 E3 PV1 I4 A1 Cd5). Le Clan Pestilens de Lustria, lui, diffère (coûts, effectifs) : ajouté à part.
+- **Décisions de l'utilisateur (30 décembre 2026)** :
+  - Aventuriers de Karak Azgal : pas de chef fixe dans la source ; le Noble impérial est le chef (le vrai chef est tiré avant chaque bataille). **Confirmé.**
+  - Révolte des esclaves skavens (Karak Eight Peaks) : **non ajoutée** (le scan ne donne ni l'effectif maximum ni le tableau de compétences). **Confirmé.**
+  - Hommes-lézards et Gobelins forestiers de Lustria : **non dupliqués** ; mêmes coûts et profils que les listes 1b, sauf le profil du Chaman gobelin forestier. **Décidé** : la liste existante prend le profil de Lustria (M5 CC2 CT2 F3 E3 PV1 I4 A1 Cd5, au lieu de M4 CT3 Cd6), source citée dans le fichier. Le Clan Pestilens de Lustria, lui, diffère (coûts, effectifs) : ajouté à part.
 - **Schéma** : un Héros peut désormais avoir `xpMultiplier` et `largeCreature` (trolls de la Couvée de Ghurash).
 - **Prix différents entre la liste et la description** (prix de la liste appliqué) : armure de plates de la maison Baluardo (55 / 70 co), bâton électrique du clan Pristekk (10 / 15 co).
 - **Effectifs contradictoires** (fiche retenue) : guerriers des clans Pristekk (« 0-5 » / « nombre quelconque »), eunuques des Esclavagistes (0-3 / 0-5).
