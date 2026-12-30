@@ -436,7 +436,14 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
     String name,
   ) async {
     final table = engine.rules.injuries.heroes;
-    final roll = await _askRoll(context, title: Strings.injuryRoll(name), min: 11, max: 66, d66: true);
+    final roll = await _askRoll(
+      context,
+      title: Strings.injuryRoll(name),
+      min: 11,
+      max: 66,
+      d66: true,
+      describe: (r) => engine.lookup(table, r)?.name,
+    );
     if (roll == null || !context.mounted) return;
     final result = engine.lookup(table, roll)!;
     final resolver = _Resolver(context, engine, state);
@@ -596,6 +603,7 @@ class _Resolver {
             min: range.min,
             max: range.max,
             d66: e.roll == 'D66',
+            describe: (r) => engine.lookup(e.results, r)?.name,
           );
           if (roll == null) return null;
           final result = engine.lookup(e.results, roll)!;
@@ -649,6 +657,7 @@ class _Resolver {
                 min: 11,
                 max: 66,
                 d66: true,
+                describe: (r) => engine.lookup(engine.rules.injuries.heroes, r)?.name,
               );
               if (roll == null) return null;
               final r = engine.lookup(engine.rules.injuries.heroes, roll)!;
@@ -680,25 +689,30 @@ class _Resolver {
   }
 }
 
-/// Demande un résultat de dés entre [min] et [max] (D66 : dizaines et
-/// unités de 1 à 6).
+/// Demande un résultat de dés entre [min] et [max]. Un D66 se saisit en
+/// deux champs, un par dé (dizaines puis unités, chacun de 1 à 6) : un
+/// résultat impossible comme 17 ne peut pas être tapé. [describe] donne le
+/// nom du résultat dans la table, affiché avant la validation.
+/// Livre de règles : un D66 se lance avec deux D6, le premier pour les dizaines.
 Future<int?> _askRoll(
   BuildContext context, {
   required String title,
   required int min,
   required int max,
   bool d66 = false,
+  String? Function(int roll)? describe,
 }) => showDialog<int>(
   context: context,
-  builder: (context) => _RollDialog(title: title, min: min, max: max, d66: d66),
+  builder: (context) => _RollDialog(title: title, min: min, max: max, d66: d66, describe: describe),
 );
 
 class _RollDialog extends StatefulWidget {
-  const _RollDialog({required this.title, required this.min, required this.max, required this.d66});
+  const _RollDialog({required this.title, required this.min, required this.max, required this.d66, this.describe});
   final String title;
   final int min;
   final int max;
   final bool d66;
+  final String? Function(int roll)? describe;
 
   @override
   State<_RollDialog> createState() => _RollDialogState();
@@ -706,37 +720,77 @@ class _RollDialog extends StatefulWidget {
 
 class _RollDialogState extends State<_RollDialog> {
   final _controller = TextEditingController();
+  final _tens = TextEditingController();
+  final _units = TextEditingController();
 
   @override
   void dispose() {
     _controller.dispose();
+    _tens.dispose();
+    _units.dispose();
     super.dispose();
   }
 
-  bool _valid(int? v) =>
-      v != null && v >= widget.min && v <= widget.max && (!widget.d66 || (v % 10 >= 1 && v % 10 <= 6));
+  /// Un dé de D66 : un chiffre de 1 à 6.
+  static int? _die(TextEditingController c) {
+    final v = int.tryParse(c.text);
+    return v != null && v >= 1 && v <= 6 ? v : null;
+  }
+
+  /// Le résultat saisi, ou null s'il est incomplet ou hors limites.
+  int? get _value {
+    if (widget.d66) {
+      final t = _die(_tens), u = _die(_units);
+      return t == null || u == null ? null : t * 10 + u;
+    }
+    final v = int.tryParse(_controller.text);
+    return v != null && v >= widget.min && v <= widget.max ? v : null;
+  }
+
+  Widget _dieField(Key key, TextEditingController c, String label, {bool autofocus = false}) => TextField(
+    key: key,
+    controller: c,
+    autofocus: autofocus,
+    keyboardType: TextInputType.number,
+    inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[1-6]')), LengthLimitingTextInputFormatter(1)],
+    decoration: InputDecoration(labelText: label, helperText: Strings.d66DieRange),
+    onChanged: (_) => setState(() {}),
+  );
 
   @override
   Widget build(BuildContext context) {
-    final value = int.tryParse(_controller.text);
+    final value = _value;
+    final name = value == null ? null : widget.describe?.call(value);
     return AlertDialog(
       title: Text(widget.title),
-      content: TextField(
-        key: const Key('rollField'),
-        controller: _controller,
-        autofocus: true,
-        keyboardType: TextInputType.number,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        decoration: InputDecoration(
-          labelText: Strings.rollRange(widget.min, widget.max),
-          helperText: widget.d66 ? Strings.d66Hint : null,
-        ),
-        onChanged: (_) => setState(() {}),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (widget.d66) ...[
+            _dieField(const Key('d66Tens'), _tens, Strings.d66Tens, autofocus: true),
+            _dieField(const Key('d66Units'), _units, Strings.d66Units),
+          ] else
+            TextField(
+              key: const Key('rollField'),
+              controller: _controller,
+              autofocus: true,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              decoration: InputDecoration(labelText: Strings.rollRange(widget.min, widget.max)),
+              onChanged: (_) => setState(() {}),
+            ),
+          if (value != null && (widget.d66 || name != null))
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(Strings.d66Result(value, name), key: const Key('rollResult')),
+            ),
+        ],
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: const Text(Strings.cancel)),
         FilledButton(
-          onPressed: _valid(value) ? () => Navigator.pop(context, value) : null,
+          onPressed: value == null ? null : () => Navigator.pop(context, value),
           child: const Text(Strings.confirm),
         ),
       ],

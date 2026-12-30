@@ -736,16 +736,21 @@ void main() {
     // Blessure grave de Skrikk : D66 = 22, blessure à la jambe.
     await tester.tap(find.text(Strings.outOfAction).first);
     await tester.pumpAndSettle();
-    // Retours de test : 13 (dans « 11-15 ») est un D66 accepté ; 17 n'existe pas.
+    // Retours de test (point 8) : le D66 se saisit dé par dé. 1 puis 3 donne
+    // 13 (dans « 11-15 ») ; un 7 est refusé (17 n'existe pas sur un D66).
     FilledButton confirmButton() => tester.widget<FilledButton>(find.widgetWithText(FilledButton, Strings.confirm));
-    await tester.enterText(find.byKey(const Key('rollField')), '13');
+    await tester.enterText(find.byKey(const Key('d66Tens')), '1');
+    await tester.enterText(find.byKey(const Key('d66Units')), '3');
     await tester.pumpAndSettle();
     expect(confirmButton().onPressed, isNotNull);
-    await tester.enterText(find.byKey(const Key('rollField')), '17');
+    expect(find.textContaining(Strings.d66Result(13, null)), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('d66Units')), '7');
     await tester.pumpAndSettle();
     expect(confirmButton().onPressed, isNull);
-    await tester.enterText(find.byKey(const Key('rollField')), '22');
+    await tester.enterText(find.byKey(const Key('d66Tens')), '2');
+    await tester.enterText(find.byKey(const Key('d66Units')), '2');
     await tester.pumpAndSettle();
+    expect(find.text(Strings.d66Result(22, 'Blessure à la jambe')), findsOneWidget);
     await tapText(tester, Strings.confirm);
     expect(find.textContaining('Blessure à la jambe : -1 M'), findsOneWidget);
     await tapText(tester, Strings.applyResults);

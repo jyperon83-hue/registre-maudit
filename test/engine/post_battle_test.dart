@@ -181,6 +181,23 @@ void main() {
       });
     });
 
+    // Retours de test (point 8) : plusieurs blessures se cumulent, dans une même
+    // partie (blessures multiples) comme d'une partie à l'autre.
+    test('blessures cumulées : multiples dans une partie, puis à la partie suivante', () {
+      final before = band();
+      int? stat(WarbandState s, Stat st) => engine.progression.currentStat(s, s.warrior('chef')!, st);
+      // Partie 1 : blessures multiples (D6 = 2) → jambe (22) et poitrine (26).
+      var s = accepted(engine.applyHeroInjury(before, 'chef', [...leaf(22), ...leaf(26)], date: day, gameId: 'g1'));
+      // Partie 2 : nouvelle blessure à la jambe.
+      s = accepted(engine.applyHeroInjury(s, 'chef', leaf(22), date: day, gameId: 'g2'));
+      final injuries = s.warrior('chef')!.advances.whereType<Injury>().toList();
+      expect(injuries, hasLength(3));
+      expect(injuries.map((i) => i.gameId), ['g1', 'g1', 'g2']);
+      expect(stat(s, Stat.m), stat(before, Stat.m)! - 2);
+      expect(stat(s, Stat.t), stat(before, Stat.t)! - 1);
+      expect(s.warrior('chef')!.isRetired, isFalse);
+    });
+
     test('blessure profonde : D3 parties manquées, notées', () {
       final s = injure(band(), 'chef', 35, amount: 2);
       expect(s.warrior('chef')!.advances.whereType<Injury>().single.text, contains('Manque 2 partie(s).'));

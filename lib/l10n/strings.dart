@@ -258,7 +258,11 @@ abstract final class Strings {
   static const outOfAction = 'Hors de combat';
   static const noInjuryYet = 'Aucune blessure saisie pour cette partie.';
   static String injuryRoll(String name) => 'Blessure de $name : D66';
-  static const d66Hint = 'Dizaines puis unités, ex. 35.';
+  // Retours de test (point 8) : un D66 se saisit dé par dé, chacun de 1 à 6.
+  static const d66Tens = '1er dé (dizaines)';
+  static const d66Units = '2e dé (unités)';
+  static const d66DieRange = 'De 1 à 6';
+  static String d66Result(int roll, String? name) => 'Résultat : $roll${name == null ? '' : ' ($name)'}';
   static String rollFor(String roll, String source) => '$roll pour « $source »';
   static String rollRange(int min, int max) => 'Résultat de $min à $max';
   static const rerollResult = 'Ce résultat se relance (blessures multiples) : saisissez un nouveau jet.';
