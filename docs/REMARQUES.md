@@ -260,6 +260,8 @@ Fournée 4, Karak Azgal (8), Sealed City (5 listes, la Garde de maison en 3 mais
 - **Choix** : l'organisateur fait autorité. Une partie supprimée chez lui disparaît chez les joueurs (avec ses instantanés).
 - **Choix** : l'organisateur refuse une bande envoyée par un autre appareil que son propriétaire, et ne remplace jamais une de ses propres bandes.
 - **Sauvegarde** : une campagne partagée s'exporte comme une campagne locale (sans rôle, code ni adresse) ; ses bandes reçues sont importées comme des bandes ordinaires, modifiables.
+- **D2 (réseau)** : HTTP sur le réseau local (`lib/data/net/`), annonce mDNS (`bonsoir`, type `_registremaudit._tcp`), port 47474 ou un autre s'il est pris. **Choix** : le trafic n'est pas chiffré (HTTP en clair, `usesCleartextTraffic` sur Android, `NSAllowsLocalNetworking` sur iOS) ; il ne sort pas du réseau local et le code à 6 chiffres protège l'accès (5 essais faux par adresse, puis une minute de blocage). Les bandes échangées ne contiennent aucune donnée personnelle hors le nom de joueur saisi.
+- **D2** : sur un partage de connexion ou un Wi-Fi d'invités, l'annonce mDNS peut être bloquée : l'adresse affichée par l'organisateur se saisit alors à la main.
 - **Tests de migration** : les cibles intermédiaires v3 à v8 au départ de v1 ou v2 ne sont plus vérifiables (la table des campagnes est créée avec ses colonnes v9) ; les migrations vers v9 le restent.
 
 ## Publication (L6)
