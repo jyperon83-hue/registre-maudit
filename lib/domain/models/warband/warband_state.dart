@@ -170,7 +170,23 @@ abstract class OwnedItem with _$OwnedItem {
     /// Pour un objet dont le prix est un multiple (arme en gromril) : l'arme de
     /// base dont il est la version améliorée.
     String? baseItem,
+
+    /// Objet libre ([customId]) : nom saisi par le joueur (artefact, objet de
+    /// quête) ou nom d'une trouvaille hors catalogue (exploration).
+    String? name,
+
+    /// Objet libre : description saisie, ou texte de la trouvaille.
+    String? note,
   }) = _OwnedItem;
+
+  const OwnedItem._();
+
+  /// Id des objets libres : hors catalogue, gratuits, sans jet de rareté ni
+  /// liste d'équipement (retours de test du 30/12/2026).
+  static const customId = 'objet_libre';
+
+  /// Vrai pour un objet libre (artefact, objet de quête, trouvaille).
+  bool get isCustom => item == customId;
 
   factory OwnedItem.fromJson(Map<String, Object?> json) => _$OwnedItemFromJson(json);
 }
@@ -193,7 +209,11 @@ enum GoldKind {
   recruitment('Recrutement'),
 
   /// Correction saisie par le joueur.
-  adjustment('Ajustement');
+  adjustment('Ajustement'),
+
+  /// Exploration enregistrée pour une partie (montant 0) : une seule par
+  /// partie (retours de test du 30/12/2026).
+  exploration('Exploration');
 
   const GoldKind(this.label);
   final String label;

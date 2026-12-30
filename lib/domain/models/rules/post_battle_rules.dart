@@ -76,6 +76,9 @@ abstract class TableEffect with _$TableEffect {
     String? who,
     String? name,
     String? item,
+
+    /// Objet au prix multiple trouvé (arme en gromril) : son arme de base.
+    String? baseItem,
     @Default(false) bool pair,
     String? count,
 

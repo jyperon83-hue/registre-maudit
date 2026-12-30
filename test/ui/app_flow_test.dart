@@ -84,7 +84,12 @@ Future<void> tapText(WidgetTester tester, String text) async {
 
 /// Fait défiler la page jusqu'à [finder] (listes construites à la demande).
 Future<void> scrollTo(WidgetTester tester, Finder finder) async {
-  await tester.scrollUntilVisible(finder, 200, scrollable: find.byType(Scrollable).last);
+  try {
+    await tester.scrollUntilVisible(finder, 200, scrollable: find.byType(Scrollable).last);
+  } on StateError {
+    // Élément plus haut dans la page : défiler vers le haut.
+    await tester.scrollUntilVisible(finder, -200, scrollable: find.byType(Scrollable).last);
+  }
   await tester.pumpAndSettle();
 }
 
@@ -750,8 +755,13 @@ void main() {
     await tapText(tester, Strings.confirm);
     expect(find.textContaining('Dague : 1 × Dague (réserve)'), findsOneWidget);
     await tapText(tester, Strings.applyResults);
-    await tapText(tester, Strings.next);
+    // Exploration enregistrée : l'assistant passe seul à la vente.
     expect(find.text(Strings.wyrdstoneStock(2)), findsOneWidget);
+    // Une seule exploration par partie : la page ne propose plus la saisie.
+    await tapText(tester, Strings.previous);
+    expect(find.text(Strings.explorationDone), findsOneWidget);
+    expect(find.byKey(const Key('explorationDice')), findsNothing);
+    await tapText(tester, Strings.next);
 
     // Vente : 2 fragments, 4 figurines (tranche 4-6) → 55 co.
     await scrollTo(tester, find.byTooltip('Plus'));
@@ -859,7 +869,6 @@ void main() {
     await tester.pumpAndSettle();
     await tapText(tester, Strings.confirm);
     await tapText(tester, Strings.applyResults);
-    await tapText(tester, Strings.next);
     await tapText(tester, Strings.sellWyrdstone(1, 40));
     expect(find.text(Strings.wyrdstoneStock(1)), findsOneWidget);
     // Page 5 : la feuille de bande montre le trésor, la malepierre et la réserve.
@@ -878,7 +887,9 @@ void main() {
 
     // Après la clôture : rien n'est perdu, ni en base ni dans l'instantané.
     final stored = (await WarbandRepository(db).load('b'))!.state;
-    expect(stored.gold.map((g) => g.amount), [360, 40]);
+    // Début, exploration (ligne à 0 co qui la marque), vente.
+    expect(stored.gold.map((g) => g.amount), [360, 0, 40]);
+    expect(stored.gold[1].kind, GoldKind.exploration);
     expect(stored.wyrdstone, 1);
     expect(stored.stash.single.item.item, 'dagger');
     final snapshot = (await CampaignRepository(db).snapshotsOf('b')).last.state;
@@ -955,6 +966,40 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Parade : Quand l\'adversaire lance pour toucher'), findsOneWidget);
     await tester.pump(const Duration(seconds: 9));
+    await closeApp(tester);
+  });
+
+  testWidgets('retours de test : artefact / objet de quête saisi sur la fiche et dans la réserve', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 30);
+    await WarbandRepository(db).create(
+      'b',
+      WarbandState(
+        typeId: 'skaven_eshin',
+        name: 'Les Griffes',
+        startingGold: 500,
+        heroes: const [WarriorState(id: 'chef', typeId: 'assassin_adept', name: 'Skrikk')],
+        gold: [GoldEntry(date: day, kind: GoldKind.start, amount: 440)],
+      ),
+      createdAt: day,
+    );
+    await pumpApp(tester, db);
+    await tapText(tester, 'Les Griffes');
+    await tapText(tester, 'Skrikk');
+    await tapText(tester, Strings.addCustomItem);
+    await tester.enterText(find.byKey(const Key('customItemName')), 'Couronne de Némésis');
+    await tester.enterText(find.byKey(const Key('customItemNote')), 'Objet de quête de la campagne');
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.confirm);
+    expect(find.text('Couronne de Némésis'), findsOneWidget);
+    expect(find.text('${Strings.customItem} · Objet de quête de la campagne'), findsOneWidget);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+    // Feuille de bande : le nom, et la description au « ? ».
+    expect(find.byTooltip('Objet de quête de la campagne'), findsOneWidget);
+    final stored = (await WarbandRepository(db).load('b'))!.state;
+    expect(stored.heroes.single.equipment.single.name, 'Couronne de Némésis');
+    expect(stored.gold.single.amount, 440, reason: 'gratuit');
     await closeApp(tester);
   });
 }

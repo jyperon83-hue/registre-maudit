@@ -449,7 +449,8 @@
                 {
                   "type": "item",
                   "name": "Lance de cavalerie",
-                  "count": "1"
+                  "count": "1",
+                  "item": "lance"
                 }
               ]
             },
@@ -729,7 +730,8 @@
                 {
                   "type": "item",
                   "name": "Flasque de poudre noire de qualité",
-                  "count": "D3"
+                  "count": "D3",
+                  "item": "superior_blackpowder"
                 }
               ]
             },
@@ -805,9 +807,31 @@
               "name": "Boucliers ou rondaches",
               "effects": [
                 {
-                  "type": "item",
-                  "name": "Bouclier ou rondache",
-                  "count": "D3"
+                  "type": "choice",
+                  "options": [
+                    {
+                      "name": "Boucliers",
+                      "effects": [
+                        {
+                          "type": "item",
+                          "name": "Bouclier",
+                          "count": "D3",
+                          "item": "shield"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Rondaches",
+                      "effects": [
+                        {
+                          "type": "item",
+                          "name": "Rondache",
+                          "count": "D3",
+                          "item": "buckler"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
@@ -858,7 +882,8 @@
                 {
                   "type": "item",
                   "name": "Armure en ithilmar",
-                  "count": "1"
+                  "count": "1",
+                  "item": "ithilmar_armour"
                 }
               ]
             }
@@ -1191,7 +1216,8 @@
           "type": "item",
           "name": "Cape elfique",
           "count": "1",
-          "minRoll": 5
+          "minRoll": 5,
+          "item": "elven_cloak"
         },
         {
           "type": "item",
@@ -1259,7 +1285,9 @@
                 {
                   "type": "item",
                   "name": "Hache en gromril",
-                  "count": "1"
+                  "count": "1",
+                  "item": "gromril_weapon",
+                  "baseItem": "axe"
                 }
               ]
             },
@@ -1271,7 +1299,9 @@
                 {
                   "type": "item",
                   "name": "Marteau en gromril",
-                  "count": "1"
+                  "count": "1",
+                  "item": "gromril_weapon",
+                  "baseItem": "hammer"
                 }
               ]
             },
@@ -1283,7 +1313,9 @@
                 {
                   "type": "item",
                   "name": "Hache à deux mains en gromril",
-                  "count": "1"
+                  "count": "1",
+                  "item": "gromril_weapon",
+                  "baseItem": "double_handed"
                 }
               ]
             },

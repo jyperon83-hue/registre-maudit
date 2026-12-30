@@ -16,6 +16,7 @@ import '../../l10n/strings.dart';
 import '../../domain/models/campaign/campaign.dart';
 import '../state/campaigns.dart';
 import '../state/warband_editor.dart';
+import '../widgets/custom_item_dialog.dart';
 import '../widgets/advance_text.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
@@ -227,7 +228,9 @@ class WarriorScreen extends ConsumerWidget {
               ListTile(
                 title: Text(_itemLabel(catalog, owned)),
                 // Règles spéciales, avec leur description au « ? ».
-                subtitle: (catalog.equipment[owned.item]?.rules.isEmpty ?? true)
+                subtitle: owned.isCustom
+                    ? Text([Strings.customItem, ?owned.note].join(' · '))
+                    : (catalog.equipment[owned.item]?.rules.isEmpty ?? true)
                     ? null
                     : ItemRules(catalog: catalog, item: catalog.equipment[owned.item]!),
                 trailing: !editable
@@ -250,6 +253,15 @@ class WarriorScreen extends ConsumerWidget {
                       builder: (_) => EquipmentScreen(warbandId: warbandId, warriorId: w.id),
                     ),
                   ),
+                ),
+              ),
+            if (editable)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.auto_awesome_outlined),
+                  label: const Text(Strings.addCustomItem),
+                  onPressed: () => addCustomItem(context, ref, warbandId, warriorId: w.id),
                 ),
               ),
           ],
@@ -536,12 +548,7 @@ class WarriorScreen extends ConsumerWidget {
     henchmen: [for (final h in s.henchmen) h.id == id ? h.copyWith(name: name) : h],
   );
 
-  static String _itemLabel(RulesCatalog catalog, OwnedItem owned) {
-    final name = catalog.equipment[owned.item]?.name ?? owned.item;
-    if (owned.pair) return '$name (${Strings.pair})';
-    if (owned.baseItem case final base?) return '$name : ${catalog.equipment[base]?.name ?? base}';
-    return name;
-  }
+  static String _itemLabel(RulesCatalog catalog, OwnedItem owned) => itemLabel(catalog, owned);
 
   /// Statut affiché : « Actif », « Mort », « Renvoyé », ou pour un groupe
   /// « 2 actifs · 1 retiré ».
@@ -605,6 +612,30 @@ class WarriorScreen extends ConsumerWidget {
   ) async {
     if (!state.started) {
       await runAction(context, ref, warbandId, RemoveEquipment(warriorId: w.id, index: index), 'Retrait : $label');
+      return;
+    }
+    // Objet libre : sans prix, il va en réserve ou est simplement retiré.
+    if (w.equipment[index].isCustom) {
+      final keep = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text(Strings.removeItemTitle),
+          content: Text(label),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text(Strings.cancel)),
+            TextButton(onPressed: () => Navigator.pop(context, true), child: const Text(Strings.toStash)),
+            FilledButton(onPressed: () => Navigator.pop(context, false), child: const Text(Strings.discard)),
+          ],
+        ),
+      );
+      if (keep == null || !context.mounted) return;
+      await runAction(
+        context,
+        ref,
+        warbandId,
+        RemoveEquipment(warriorId: w.id, index: index, toStash: keep),
+        keep ? '${Strings.toStash} : $label' : '${Strings.discard} : $label',
+      );
       return;
     }
     final sale = -(engine.costOf(state, RemoveEquipment(warriorId: w.id, index: index)) ?? 0);

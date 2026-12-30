@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 
 import '../../domain/models/rules/equipment.dart';
 import '../../domain/models/rules/rules_catalog.dart';
+import '../../domain/models/warband/warband_state.dart';
+import '../../l10n/strings.dart';
 import 'skill_hint.dart';
 
 /// Description d'une règle d'objet : « Nom : texte » du glossaire, `null` si
@@ -13,6 +15,28 @@ import 'skill_hint.dart';
 String? ruleDescription(RulesCatalog catalog, String rule) {
   final r = catalog.itemRuleFor(rule);
   return r == null ? null : '${r.name} : ${r.text}';
+}
+
+/// Nom affiché d'un objet possédé : nom saisi d'un objet libre, sinon nom du
+/// catalogue, avec « (paire) » ou son arme de base (gromril).
+String itemLabel(RulesCatalog catalog, OwnedItem owned) {
+  if (owned.isCustom) return owned.name ?? Strings.customItem;
+  final name = catalog.equipment[owned.item]?.name ?? owned.item;
+  if (owned.pair) return '$name (${Strings.pair})';
+  if (owned.baseItem case final base?) return '$name : ${catalog.equipment[base]?.name ?? base}';
+  return name;
+}
+
+/// Objet possédé avec son « ? » : règles d'un objet du catalogue, ou
+/// description d'un objet libre.
+Widget ownedItemHint(RulesCatalog catalog, OwnedItem owned) {
+  if (owned.isCustom) {
+    final label = itemLabel(catalog, owned);
+    return owned.note == null
+        ? Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Text(label))
+        : SkillHint(name: label, effect: owned.note!);
+  }
+  return ItemHint(catalog: catalog, label: itemLabel(catalog, owned), item: catalog.equipment[owned.item]);
 }
 
 /// Les règles d'un objet, une par ligne, avec un « ? » pour celles que le

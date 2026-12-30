@@ -156,6 +156,9 @@ Sources : mordheimer.pages.dev (pages Campaigns et Trading Post), citées dans c
 - **Hallebarde** : la source (livre de règles) ne lui donne que « Deux mains » (+1 en Force). « Frappe en dernier » est la règle de l'arme à deux mains (+2 en Force), déjà saisie. Pas de changement des données.
 - « Frappe en premier » : la condition change selon l'arme (premier tour, quand il est chargé…) ; la description reste générale et renvoie au libellé de l'objet.
 - Eau bénite, relique sacrée, arcs et armure légère n'ont aucune règle saisie (`rules` vide) : à compléter si besoin.
+- **Exploration** : une seule par partie, marquée par une ligne « Exploration » à 0 co du journal d'or (`GoldKind.exploration`) ; « Annuler » juste après l'enregistrement la supprime. Après l'enregistrement, l'assistant passe seul à la vente.
+- **Objets trouvés** : tous arrivent maintenant dans la réserve. Reliés au catalogue : lance de cavalerie, armure en ithilmar, cape elfique, poudre noire de qualité (`superior_blackpowder`), haches et marteau en gromril (`gromril_weapon` sur l'arme de base, prix de base 4 × l'arme, livre de règles). Hors catalogue, ils deviennent des objets libres à leur nom (carte de Mordheim, porte-bonheur, gemmes, fioles d'Ombre pourpre, artefact magique, épée et dague ornées) : sans prix, à vendre par un ajustement d'or si la règle le permet. « D3 boucliers ou rondaches » : choix d'un seul type pour le lot (interprétation, la source ne dit pas si on peut mélanger).
+- **Artefact / objet de quête** : objet libre saisi (nom, description), gratuit, sans jet de rareté, hors liste d'équipement et hors limites d'armes, donné à un guerrier (fiche) ou mis en réserve (Trésor et réserve). Un seul exemplaire suffit pour un groupe. Base de données v7 (colonnes `name`, `note`).
 
 ## Publication (L6)
 

@@ -67,6 +67,8 @@ enum ViolationCode {
   leaderPresent,
   wrongSuccessor,
   newLeaderForbidden,
+  invalidCustomItem,
+  alreadyExplored,
   promotionNotAllowed,
   invalidSkillListChoice,
 

@@ -18,6 +18,7 @@ import 'generated/schema_v2.dart' as v2db;
 import 'generated/schema_v3.dart' as v3db;
 import 'generated/schema_v4.dart' as v4db;
 import 'generated/schema_v5.dart' as v5db;
+import 'generated/schema_v6.dart' as v6db;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -31,7 +32,23 @@ void main() {
     await db.close();
   });
 
-  for (final (from, to) in [(1, 3), (2, 3), (1, 4), (2, 4), (3, 4), (1, 5), (3, 5), (4, 5), (1, 6), (4, 6), (5, 6)]) {
+  // L'application migre toujours jusqu'à la dernière version. Une table créée
+  // par une étape (ex. la réserve en v5) l'est avec ses colonnes actuelles :
+  // les cibles intermédiaires postérieures ne sont donc plus vérifiables.
+  for (final (from, to) in [
+    (1, 3),
+    (2, 3),
+    (1, 4),
+    (2, 4),
+    (3, 4),
+    (5, 6),
+    (1, 7),
+    (2, 7),
+    (3, 7),
+    (4, 7),
+    (5, 7),
+    (6, 7),
+  ]) {
     test('v$from → v$to : le schéma migré est celui d\'une base neuve', () async {
       final connection = await verifier.startAt(from);
       final db = AppDatabase(connection);
@@ -138,6 +155,43 @@ void main() {
           ],
         ),
         stored.state.heroes.last,
+      ],
+    );
+    await repo.save('b', next);
+    expect((await repo.load('b'))!.state, next);
+    await db.close();
+  });
+
+  test('v6 → v7 : objets et réserve intacts ; objets libres ensuite enregistrés', () async {
+    final schema = await verifier.schemaAt(6);
+    final v6 = v6db.DatabaseAtV6(schema.newConnection());
+    for (final sql in [
+      "INSERT INTO warbands (id, type_id, name, starting_gold, created_at, status) "
+          "VALUES ('b', 'skaven_eshin', 'Les Griffes', 500, 1764806400, 'active')",
+      "INSERT INTO warriors VALUES ('chef', 'b', 'assassin_adept', 'Skrikk', 1, 1, 20, 0)",
+      "INSERT INTO warrior_items (warrior_id, position, item, pair) VALUES ('chef', 0, 'sword', 0)",
+      "INSERT INTO warband_stash (warband_id, position, item, pair, base_cost) VALUES ('b', 0, 'dagger', 0, 2)",
+    ]) {
+      await v6.customStatement(sql);
+    }
+    await v6.close();
+
+    final db = AppDatabase(schema.newConnection());
+    final repo = WarbandRepository(db);
+    final stored = (await repo.load('b'))!.state;
+    expect(stored.heroes.single.equipment.single, const OwnedItem(item: 'sword'));
+    expect(stored.stash.single.item, const OwnedItem(item: 'dagger'));
+    const artefact = OwnedItem(item: OwnedItem.customId, name: 'Couronne de Némésis', note: 'Objet de quête');
+    final next = stored.copyWith(
+      heroes: [
+        stored.heroes.single.copyWith(equipment: [...stored.heroes.single.equipment, artefact]),
+      ],
+      stash: [
+        ...stored.stash,
+        const StashedItem(
+          item: OwnedItem(item: OwnedItem.customId, name: 'Carte'),
+          baseCost: 0,
+        ),
       ],
     );
     await repo.save('b', next);

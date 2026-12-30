@@ -63,6 +63,10 @@ abstract class EquipmentItem with _$EquipmentItem {
     required EquipmentCategory category,
     int? cost,
     int? costBrace,
+
+    /// Objet sans prix fixe : multiple du prix de l'arme de base au comptoir
+    /// (ex. arme en gromril : 4).
+    int? costMultiplier,
     @Default(false) bool firstFree,
     int? range,
     String? strength,

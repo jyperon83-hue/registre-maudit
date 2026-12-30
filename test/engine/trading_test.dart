@@ -259,4 +259,46 @@ void main() {
       expect(ids(band('amazones_mordheim')), isNot(contains('starblade')));
     });
   });
+
+  // Retours de test (30/12/2026) : artefact ou objet de quête saisi par le
+  // joueur, gratuit, sans rareté ni liste d'équipement.
+  group('objets libres', () {
+    const custom = OwnedItem(item: OwnedItem.customId, name: 'Couronne de Némésis', note: 'Objet de quête');
+
+    test('donné à un guerrier : gratuit, hors liste et hors limites, même à la création', () {
+      final b = band();
+      final s = ok(b, [const AddCustomItem(warriorId: 'chef', name: ' Couronne de Némésis ', note: 'Objet de quête')]);
+      expect(s.warrior('chef')!.equipment.last, custom);
+      expect(engine.totalCost(s), engine.totalCost(b));
+      expect(engine.validate(s), engine.validate(b));
+      expect(refused(b, const AddCustomItem(warriorId: 'chef', name: '  ')), [ViolationCode.invalidCustomItem]);
+    });
+
+    test('réserve : seulement bande commencée ; retiré sans or, jamais vendu', () {
+      expect(refused(band(), const AddCustomItem(name: 'Carte')), [ViolationCode.warbandNotStarted]);
+      final s = ok(started(), [const AddCustomItem(name: 'Carte')]);
+      expect(s.stash.single.item.name, 'Carte');
+      expect(refused(s, const SellFromStash(0)), [ViolationCode.invalidCustomItem]);
+      final gone = ok(s, [const DiscardFromStash(0)]);
+      expect(gone.stash, isEmpty);
+      expect(gone.gold, s.gold);
+      expect(refused(ok(started(), [const BuyToStash(item: OwnedItem(item: 'dagger'))]), const DiscardFromStash(0)), [
+        ViolationCode.invalidCustomItem,
+      ]);
+    });
+
+    test('donné depuis la réserve à un groupe : un seul exemplaire ; retiré de l\'équipement sans or', () {
+      final s = ok(started(), [
+        const AddCustomItem(name: 'Couronne de Némésis', note: 'Objet de quête'),
+        const EquipFromStash(warriorId: 'v', index: 0),
+      ]);
+      expect(s.stash, isEmpty);
+      expect(s.warrior('v')!.equipment.last, custom);
+      final index = s.warrior('v')!.equipment.length - 1;
+      final removed = ok(s, [RemoveEquipment(warriorId: 'v', index: index)]);
+      expect(removed.gold, s.gold, reason: 'pas de vente');
+      final kept = ok(s, [RemoveEquipment(warriorId: 'v', index: index, toStash: true)]);
+      expect(kept.stash.single.item, custom);
+    });
+  });
 }

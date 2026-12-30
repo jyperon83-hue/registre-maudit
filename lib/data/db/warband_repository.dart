@@ -124,7 +124,7 @@ class WarbandRepository {
       startingXp: w.xp,
       equipment: [
         for (final i in items.where((i) => i.warriorId == w.id))
-          OwnedItem(item: i.item, pair: i.pair, baseItem: i.baseItem),
+          OwnedItem(item: i.item, pair: i.pair, baseItem: i.baseItem, name: i.name, note: i.note),
       ],
       options: [for (final o in options.where((o) => o.warriorId == w.id)) o.optionId],
       advances: [for (final a in advances.where((a) => a.warriorId == w.id)) _toAdvance(a)],
@@ -155,7 +155,7 @@ class WarbandRepository {
         stash: [
           for (final s in stash)
             StashedItem(
-              item: OwnedItem(item: s.item, pair: s.pair, baseItem: s.baseItem),
+              item: OwnedItem(item: s.item, pair: s.pair, baseItem: s.baseItem, name: s.name, note: s.note),
               baseCost: s.baseCost,
             ),
         ],
@@ -189,6 +189,8 @@ class WarbandRepository {
               item: s.item.item,
               pair: Value(s.item.pair),
               baseItem: Value(s.item.baseItem),
+              name: Value(s.item.name),
+              note: Value(s.item.note),
               baseCost: s.baseCost,
             ),
           );
@@ -219,6 +221,8 @@ class WarbandRepository {
                 item: item.item,
                 pair: Value(item.pair),
                 baseItem: Value(item.baseItem),
+                name: Value(item.name),
+                note: Value(item.note),
               ),
             );
       }

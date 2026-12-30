@@ -137,3 +137,21 @@ final class ReinstateWarrior extends CreationAction {
   const ReinstateWarrior(this.warriorId);
   final String warriorId;
 }
+
+/// Ajoute un objet libre (artefact, objet de quête) saisi par le joueur :
+/// gratuit, sans jet de rareté ni liste d'équipement (retours de test du
+/// 30/12/2026). Donné au guerrier [warriorId], ou mis en réserve s'il est
+/// `null` (bande commencée).
+final class AddCustomItem extends CreationAction {
+  const AddCustomItem({this.warriorId, required this.name, this.note = ''});
+  final String? warriorId;
+  final String name;
+  final String note;
+}
+
+/// Retire un objet libre de la réserve (perdu, donné, échangé) : il n'a pas
+/// de prix, donc rien n'est inscrit au journal d'or.
+final class DiscardFromStash extends CreationAction {
+  const DiscardFromStash(this.index);
+  final int index;
+}

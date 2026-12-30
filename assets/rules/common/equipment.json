@@ -203,7 +203,9 @@
       "rules": [
         "-1 supplémentaire à la sauvegarde",
         "Prix : multiple du prix de l'arme de base (voir liste de la bande)"
-      ]
+      ],
+      "costMultiplier": 4,
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026) : « 4 x Price »"
     },
     {
       "id": "ball_and_chain",
@@ -1745,7 +1747,8 @@
         "+1 en Initiative au corps à corps",
         "Trois fois le prix de l'arme normale"
       ],
-      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)",
+      "costMultiplier": 3
     },
     {
       "id": "elf_bow",

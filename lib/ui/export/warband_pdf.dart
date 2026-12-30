@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../widgets/item_rules.dart';
 import '../../domain/engine/creation_engine.dart';
 import '../../domain/engine/progression_engine.dart';
 import '../../domain/models/rules/rules_catalog.dart';
@@ -126,16 +127,8 @@ pw.Document buildWarbandDocument(RulesCatalog catalog, PdfFonts fonts, WarbandSh
   }
 
   String equipment(WarriorDef type, WarriorState w) {
-    if (type.equipmentList == null) return Strings.noEquipmentAllowed;
-    return [
-      for (final o in w.equipment)
-        switch (o) {
-          OwnedItem(pair: true) => '${catalog.equipment[o.item]?.name ?? o.item} (${Strings.pair})',
-          OwnedItem(baseItem: final b?) =>
-            '${catalog.equipment[o.item]?.name ?? o.item} : ${catalog.equipment[b]?.name ?? b}',
-          _ => catalog.equipment[o.item]?.name ?? o.item,
-        },
-    ].join(', ');
+    if (type.equipmentList == null && w.equipment.isEmpty) return Strings.noEquipmentAllowed;
+    return [for (final o in w.equipment) itemLabel(catalog, o)].join(', ');
   }
 
   /// Compétences, sorts, options et règles spéciales (noms seulement).

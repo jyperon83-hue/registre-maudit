@@ -485,17 +485,7 @@ class _Section extends ConsumerWidget {
                     if (kind.isNotEmpty) Text(kind),
                     // Équipement, avec ses règles spéciales au « ? ».
                     if (w.equipment.isNotEmpty)
-                      Wrap(
-                        spacing: 12,
-                        children: [
-                          for (final i in w.equipment)
-                            ItemHint(
-                              catalog: catalog,
-                              label: catalog.equipment[i.item]?.name ?? i.item,
-                              item: catalog.equipment[i.item],
-                            ),
-                        ],
-                      ),
+                      Wrap(spacing: 12, children: [for (final i in w.equipment) ownedItemHint(catalog, i)]),
                     // Compétences, avec leur effet au « ? » (retours de test).
                     if (w.skills.isNotEmpty)
                       Wrap(

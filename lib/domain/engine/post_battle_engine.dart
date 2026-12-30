@@ -207,13 +207,34 @@ class PostBattleEngine {
     String? gameId,
   }) {
     if (shards < 0) return _reject(ViolationCode.invalidRoll, 'Nombre de fragments invalide.');
+    // Livre de règles : la bande explore une fois après chaque partie. La
+    // ligne « exploration » du journal d'or (0 co) la marque.
+    if (explored(state, gameId)) {
+      return _reject(ViolationCode.alreadyExplored, 'L\'exploration de cette partie est déjà enregistrée.');
+    }
     return _applyEffects(
-      state.copyWith(wyrdstone: state.wyrdstone + shards),
+      state.copyWith(
+        wyrdstone: state.wyrdstone + shards,
+        gold: [
+          ...state.gold,
+          GoldEntry(
+            date: date,
+            gameId: gameId,
+            kind: GoldKind.exploration,
+            amount: 0,
+            label: shards == 0 ? 'Aucun fragment' : '$shards fragment(s) de malepierre',
+          ),
+        ],
+      ),
       effects,
       date: date,
       gameId: gameId,
     );
   }
+
+  /// Vrai si l'exploration de la partie [gameId] est déjà enregistrée.
+  bool explored(WarbandState state, String? gameId) =>
+      gameId != null && state.gold.any((e) => e.kind == GoldKind.exploration && e.gameId == gameId);
 
   /// Effets qu'aucune règle automatique n'applique (lieux d'exploration) :
   /// le joueur les reporte lui-même.
@@ -361,7 +382,8 @@ class PostBattleEngine {
   /// Vrai si le moteur applique lui-même cet effet.
   bool _isAutomatic(WarbandState state, TableEffect e, {required WarriorState? warrior}) => switch (e.type) {
     EffectType.gold || EffectType.shards => true,
-    EffectType.item => e.item != null && rules.equipment.containsKey(e.item),
+    // Objet du catalogue, ou objet libre (hors catalogue) : mis en réserve.
+    EffectType.item => true,
     EffectType.xp => warrior != null || (e.who == 'leader' && creation.currentLeader(state) != null),
     EffectType.dead ||
     EffectType.stat ||
@@ -415,20 +437,30 @@ class PostBattleEngine {
         case EffectType.shards:
           s = s.copyWith(wyrdstone: s.wyrdstone + r.amount!);
         case EffectType.item:
-          // Objet du catalogue trouvé : mis en réserve, au prix de base du
-          // comptoir. Un objet hors catalogue est noté par le joueur.
+          // Objet trouvé, mis en réserve : objet du catalogue au prix de base
+          // du comptoir (arme en gromril : multiple du prix de l'arme de base,
+          // Livre de règles « 4 x Price »), sinon objet libre au nom de la
+          // trouvaille, sans prix (retours de test du 30/12/2026).
+          final count = r.amount ?? int.tryParse(e.count ?? '1') ?? 1;
           final cat = e.item == null ? null : rules.equipment[e.item];
-          if (cat != null) {
-            final count = r.amount ?? int.tryParse(e.count ?? '1') ?? 1;
-            final item = OwnedItem(item: cat.id, pair: e.pair);
-            final base = (e.pair ? cat.costBrace : cat.cost) ?? 0;
-            s = s.copyWith(
-              stash: [
-                ...s.stash,
-                for (var i = 0; i < count; i++) StashedItem(item: item, baseCost: base),
-              ],
-            );
+          final OwnedItem item;
+          final int base;
+          if (cat == null) {
+            item = OwnedItem(item: OwnedItem.customId, name: e.name ?? r.source, note: r.text.isEmpty ? null : r.text);
+            base = 0;
+          } else if (e.baseItem != null && cat.costMultiplier != null) {
+            item = OwnedItem(item: cat.id, baseItem: e.baseItem);
+            base = cat.costMultiplier! * (rules.equipment[e.baseItem]?.cost ?? 0);
+          } else {
+            item = OwnedItem(item: cat.id, pair: e.pair);
+            base = (e.pair ? cat.costBrace : cat.cost) ?? 0;
           }
+          s = s.copyWith(
+            stash: [
+              ...s.stash,
+              for (var i = 0; i < count; i++) StashedItem(item: item, baseCost: base),
+            ],
+          );
         case EffectType.xp:
           final target = w ?? (e.who == 'leader' ? creation.currentLeader(s) : null);
           if (target == null) break;

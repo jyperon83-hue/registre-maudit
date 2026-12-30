@@ -233,6 +233,55 @@ void main() {
       expect(creation.treasury(s), creation.treasury(before) + 4);
     });
 
+    // Retours de test (30/12/2026) : une exploration par partie ; les objets
+    // trouvés arrivent tous dans la réserve.
+    test('une seule exploration par partie', () {
+      final s = accepted(engine.applyExploration(band(), shards: 1, date: day, gameId: 'g1'));
+      expect(engine.explored(s, 'g1'), isTrue);
+      expect(s.gold.last.kind, GoldKind.exploration);
+      expect(s.gold.last.amount, 0);
+      expect(codes(engine.applyExploration(s, shards: 1, date: day, gameId: 'g1')), [ViolationCode.alreadyExplored]);
+      expect(accepted(engine.applyExploration(s, shards: 2, date: day, gameId: 'g2')).wyrdstone, 3);
+    });
+
+    test('Forge naine (3 3 3 3 3 3) : la hache en gromril arrive en réserve, au prix du gromril', () {
+      final forge = engine.rules.exploration.locations.firstWhere((l) => l.id == 'forge_naine');
+      expect(engine.explore([3, 3, 3, 3, 3, 3]).outcome!.locations.single.id, 'forge_naine');
+      final axe = engine.lookup(forge.effects.single.results, 3)!;
+      final s = accepted(
+        engine.applyExploration(
+          band(),
+          shards: 0,
+          effects: [ResolvedEffect(axe.effects.single, source: axe.name)],
+          date: day,
+          gameId: 'g1',
+        ),
+      );
+      expect(s.stash.single.item, const OwnedItem(item: 'gromril_weapon', baseItem: 'axe'));
+      // Livre de règles : arme en gromril, 4 fois le prix de l'arme (hache 5 co).
+      expect(s.stash.single.baseCost, 20);
+      expect(engine.manualEffects(s, [ResolvedEffect(axe.effects.single, source: axe.name)]), isEmpty);
+    });
+
+    test('trouvaille hors catalogue : objet libre en réserve, à son nom', () {
+      final cart = engine.rules.exploration.locations.firstWhere((l) => l.id == 'charrette_renversee');
+      final ornate = engine.lookup(cart.effects.single.results, 5)!;
+      final s = accepted(
+        engine.applyExploration(
+          band(),
+          shards: 0,
+          effects: [ResolvedEffect(ornate.effects.single, source: ornate.name, text: ornate.text ?? '')],
+          date: day,
+          gameId: 'g1',
+        ),
+      );
+      final item = s.stash.single.item;
+      expect(item.isCustom, isTrue);
+      expect(item.name, 'Épée et dague ornées');
+      expect(item.note, contains('double du prix'));
+      expect(s.stash.single.baseCost, 0);
+    });
+
     test('vente : prix selon fragments et effectif actif', () {
       // 5 figurines : tranche 4-6.
       var s = band().copyWith(wyrdstone: 3);

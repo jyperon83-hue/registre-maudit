@@ -14,15 +14,13 @@ import '../../domain/models/rules/rules_catalog.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
 import '../state/warband_editor.dart';
+import '../widgets/custom_item_dialog.dart';
 import '../widgets/item_rules.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import '../widgets/trading_dialogs.dart';
 
-String _itemName(RulesCatalog catalog, OwnedItem item) {
-  final name = catalog.equipment[item.item]?.name ?? item.item;
-  return item.pair ? '$name (${Strings.pair})' : name;
-}
+String _itemName(RulesCatalog catalog, OwnedItem item) => itemLabel(catalog, item);
 
 String _warriorName(RulesCatalog catalog, WarbandState state, WarriorState w) =>
     w.name.isEmpty ? catalog.warband(state.typeId)!.warrior(w.typeId)!.name : w.name;
@@ -114,23 +112,38 @@ class TreasuryScreen extends ConsumerWidget {
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Prix de base : ${Strings.co(s.baseCost)}'),
+                    Text(
+                      s.item.isCustom
+                          ? [Strings.customItem, ?s.item.note].join(' · ')
+                          : 'Prix de base : ${Strings.co(s.baseCost)}',
+                    ),
                     if (catalog.equipment[s.item.item] case final item? when item.rules.isNotEmpty)
                       ItemRules(catalog: catalog, item: item),
                   ],
                 ),
                 trailing: PopupMenuButton<String>(
-                  onSelected: (choice) => choice == 'sell'
-                      ? runAction(
-                          context,
-                          ref,
-                          warbandId,
-                          SellFromStash(index),
-                          '${Strings.sell} : ${_itemName(catalog, s.item)}',
-                        )
-                      : _give(context, ref, engine, catalog, state, index),
+                  onSelected: (choice) => switch (choice) {
+                    'sell' => runAction(
+                      context,
+                      ref,
+                      warbandId,
+                      SellFromStash(index),
+                      '${Strings.sell} : ${_itemName(catalog, s.item)}',
+                    ),
+                    'discard' => runAction(
+                      context,
+                      ref,
+                      warbandId,
+                      DiscardFromStash(index),
+                      '${Strings.discard} : ${_itemName(catalog, s.item)}',
+                    ),
+                    _ => _give(context, ref, engine, catalog, state, index),
+                  },
                   itemBuilder: (_) => [
-                    PopupMenuItem(value: 'sell', child: Text(Strings.sellFor(engine.salePrice(s.baseCost)))),
+                    if (s.item.isCustom)
+                      const PopupMenuItem(value: 'discard', child: Text(Strings.discard))
+                    else
+                      PopupMenuItem(value: 'sell', child: Text(Strings.sellFor(engine.salePrice(s.baseCost)))),
                     const PopupMenuItem(value: 'give', child: Text(Strings.giveTo)),
                   ],
                 ),
@@ -144,6 +157,14 @@ class TreasuryScreen extends ConsumerWidget {
                   context,
                   MaterialPageRoute<void>(builder: (_) => TradingPostScreen(warbandId: warbandId)),
                 ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.auto_awesome_outlined),
+                label: const Text(Strings.addCustomItem),
+                onPressed: () => addCustomItem(context, ref, warbandId),
               ),
             ),
           ],

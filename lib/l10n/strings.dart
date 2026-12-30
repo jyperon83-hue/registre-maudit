@@ -275,6 +275,13 @@ abstract final class Strings {
   static const successionHint = 'Meilleur Commandement, puis le plus d\'XP ; égalité : départagez au D6.';
   static const successionTie = 'Égalité entre les premiers : lancez un D6 pour les départager.';
   static const designateLeader = 'Désigner chef';
+  static const customItem = 'Artefact / objet de quête';
+  static const addCustomItem = 'Ajouter un artefact / objet de quête';
+  static const customItemName = 'Nom de l\'objet';
+  static const customItemNote = 'Description (facultatif)';
+  static const customItemHint = 'Objet libre : gratuit, sans jet de rareté ni liste d\'équipement.';
+  static const discard = 'Retirer';
+  static const explorationDone = 'L\'exploration de cette partie est enregistrée : une seule par partie.';
   static const warbandCollapsed = 'Sans successeur possible, la bande s\'effondre.';
   static const notSuccessor = 'Ne peut pas prendre la tête (règle de succession).';
   static String successorSpells(String leader) =>

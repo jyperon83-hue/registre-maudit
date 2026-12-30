@@ -127,28 +127,33 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(Strings.explorationDiceCount(engine.explorationDice(standingHeroes: standing, winner: winner))),
-              Text(catalog.exploration.dice.text, style: theme.textTheme.bodySmall),
-              TextField(
-                key: const Key('explorationDice'),
-                controller: _dice,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[1-6 ]'))],
-                decoration: const InputDecoration(labelText: Strings.explorationDiceHint),
-                onChanged: (_) => setState(() {}),
-              ),
-              if (explored != null) ...[
-                const SizedBox(height: 8),
-                Text(Strings.explorationTotal(explored.total, explored.shards)),
-                if (explored.locations.isEmpty) const Text(Strings.noLocation),
-                for (final l in explored.locations)
-                  Card(
-                    child: ListTile(title: Text('${l.dice.join(' ')} : ${l.name}'), subtitle: Text(l.text)),
-                  ),
-                FilledButton.tonal(
-                  onPressed: () => _explore(context, engine, catalog, state, explored),
-                  child: const Text(Strings.recordExploration),
+              // Livre de règles : une exploration après chaque partie.
+              if (engine.explored(state, game?.id))
+                const Text(Strings.explorationDone)
+              else ...[
+                Text(Strings.explorationDiceCount(engine.explorationDice(standingHeroes: standing, winner: winner))),
+                Text(catalog.exploration.dice.text, style: theme.textTheme.bodySmall),
+                TextField(
+                  key: const Key('explorationDice'),
+                  controller: _dice,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[1-6 ]'))],
+                  decoration: const InputDecoration(labelText: Strings.explorationDiceHint),
+                  onChanged: (_) => setState(() {}),
                 ),
+                if (explored != null) ...[
+                  const SizedBox(height: 8),
+                  Text(Strings.explorationTotal(explored.total, explored.shards)),
+                  if (explored.locations.isEmpty) const Text(Strings.noLocation),
+                  for (final l in explored.locations)
+                    Card(
+                      child: ListTile(title: Text('${l.dice.join(' ')} : ${l.name}'), subtitle: Text(l.text)),
+                    ),
+                  FilledButton.tonal(
+                    onPressed: () => _explore(context, engine, catalog, state, explored),
+                    child: const Text(Strings.recordExploration),
+                  ),
+                ],
               ],
             ],
           ),
@@ -411,7 +416,13 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
         message: manual.map((e) => '• ${describeEffect(e, catalog)}').join('\n'),
       );
     }
-    if (done) setState(_dice.clear);
+    // Exploration enregistrée : étape suivante (une seule par partie).
+    if (done && mounted) {
+      setState(() {
+        _dice.clear();
+        _step++;
+      });
+    }
   }
 
   /// Récapitulatif avant application.

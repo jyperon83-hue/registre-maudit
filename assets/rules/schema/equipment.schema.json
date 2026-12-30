@@ -127,6 +127,10 @@
               "type": "string",
               "pattern": "^[a-z0-9_]+$"
             }
+          },
+          "costMultiplier": {
+            "type": "integer",
+            "minimum": 2
           }
         }
       }

@@ -145,6 +145,10 @@ class WarriorItems extends Table {
   TextColumn get item => text()();
   BoolColumn get pair => boolean().withDefault(const Constant(false))();
   TextColumn get baseItem => text().nullable()();
+
+  /// Objet libre (v7) : nom et description saisis.
+  TextColumn get name => text().nullable()();
+  TextColumn get note => text().nullable()();
 }
 
 /// Option payante d'un guerrier (mutation, bénédiction), dans l'ordre d'achat.
@@ -204,7 +208,7 @@ class FreeGames extends Table {
 
 /// Ligne du journal d'or d'une bande (V2-3), dans l'ordre de saisie.
 /// [kind] : nom d'un `GoldKind` (`start`, `income`, `sale`, `purchase`,
-/// `recruitment`, `adjustment`).
+/// `recruitment`, `adjustment`, `exploration`).
 @DataClassName('GoldEntryRow')
 class WarbandGold extends Table {
   TextColumn get warbandId => text().references(Warbands, #id, onDelete: KeyAction.cascade)();
@@ -227,6 +231,10 @@ class WarbandStash extends Table {
   TextColumn get item => text()();
   BoolColumn get pair => boolean().withDefault(const Constant(false))();
   TextColumn get baseItem => text().nullable()();
+
+  /// Objet libre (v7) : nom et description saisis.
+  TextColumn get name => text().nullable()();
+  TextColumn get note => text().nullable()();
   IntColumn get baseCost => integer()();
 
   @override
@@ -254,7 +262,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'bandes'));
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -286,6 +294,16 @@ class AppDatabase extends _$AppDatabase {
       if (from < 6 && to >= 6) {
         await m.addColumn(warbands, warbands.leaderId);
         await m.addColumn(warbands, warbands.wyrdstone);
+      }
+      // v7 : objets libres (artefacts, objets de quête, trouvailles).
+      if (from < 7 && to >= 7) {
+        await m.addColumn(warriorItems, warriorItems.name);
+        await m.addColumn(warriorItems, warriorItems.note);
+        // Avant v5, la réserve vient d'être créée avec ces colonnes.
+        if (from >= 5) {
+          await m.addColumn(warbandStash, warbandStash.name);
+          await m.addColumn(warbandStash, warbandStash.note);
+        }
       }
     },
     beforeOpen: (details) async {

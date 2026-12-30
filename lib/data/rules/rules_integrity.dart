@@ -40,8 +40,9 @@ List<RulesError> checkRulesIntegrity({
   final items = {
     for (final i in (equipment['items']! as List).cast<JsonMap>()) i['id']! as String: i['costBrace'] != null,
   };
-  _checkInjuries(injuries, _TableChecker(RulesLoader.injuriesFile, errors, items, warbandIds));
-  _checkExploration(exploration, _TableChecker(RulesLoader.explorationFile, errors, items, warbandIds));
+  final catalog = {for (final i in (equipment['items']! as List).cast<JsonMap>()) i['id']! as String: i};
+  _checkInjuries(injuries, _TableChecker(RulesLoader.injuriesFile, errors, items, warbandIds, catalog));
+  _checkExploration(exploration, _TableChecker(RulesLoader.explorationFile, errors, items, warbandIds, catalog));
   _checkSuccession(progression, warbands, warbandIds, errors);
   // Objets réservés à certaines bandes (V2-5) : chaque bande doit exister.
   final catalogItems = (equipment['items']! as List).cast<JsonMap>();
@@ -419,7 +420,10 @@ List<int> _faces(String roll) => roll == 'D66'
 /// Contrôles communs des tables : chaque valeur du dé apparaît une seule fois,
 /// objets du catalogue, bandes connues.
 class _TableChecker {
-  _TableChecker(this.file, this.errors, this.items, this.warbandIds);
+  _TableChecker(this.file, this.errors, this.items, this.warbandIds, this.catalog);
+
+  /// Objets du catalogue, par id.
+  final Map<String, JsonMap> catalog;
 
   final String file;
   final List<RulesError> errors;
@@ -471,6 +475,17 @@ class _TableChecker {
           error('$at.item', 'objet inconnu dans ${RulesLoader.equipmentFile} : « $id »');
         } else if (e['pair'] == true && items[id] != true) {
           error('$at.pair', '« $id » ne s\'achète pas par paire');
+        }
+      }
+      // Objet au prix multiple (gromril) : une arme de base du catalogue, de
+      // même catégorie et à prix fixe.
+      if (e['baseItem'] case final String base) {
+        final item = catalog[e['item']];
+        final baseItem = catalog[base];
+        if (item == null || item['costMultiplier'] == null) {
+          error('$at.baseItem', 'seul un objet à « costMultiplier » a une arme de base');
+        } else if (baseItem == null || baseItem['cost'] == null || baseItem['category'] != item['category']) {
+          error('$at.baseItem', 'arme de base invalide : « $base »');
         }
       }
       if (e['type'] == 'roll') {

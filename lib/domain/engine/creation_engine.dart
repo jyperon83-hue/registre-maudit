@@ -112,7 +112,7 @@ class CreationEngine {
 
   /// Action qui retire des figurines, des objets ou des options.
   static bool _isReduction(WarbandState state, CreationAction action) => switch (action) {
-    RemoveWarrior() || RemoveEquipment() || RemoveOption() || SellFromStash() => true,
+    RemoveWarrior() || RemoveEquipment() || RemoveOption() || SellFromStash() || DiscardFromStash() => true,
     SetGroupSize(:final warriorId, :final size) => size < (state.warrior(warriorId)?.size ?? 0),
     _ => false,
   };
@@ -176,6 +176,14 @@ class CreationEngine {
         if (!state.started) return _notStarted;
         if (index < 0 || index >= state.stash.length) return _noStashItem;
         final s = state.stash[index];
+        if (s.item.isCustom) {
+          return const Rejected([
+            RuleViolation(
+              ViolationCode.invalidCustomItem,
+              'Un objet libre n\'a pas de prix : retirez-le, et notez sa vente en ajustement d\'or.',
+            ),
+          ]);
+        }
         return Accepted(
           state.copyWith(
             stash: [...state.stash]..removeAt(index),
@@ -192,12 +200,14 @@ class CreationEngine {
         // Les nouveaux membres d'un groupe sont équipés comme les autres
         // (Livre de règles) : un exemplaire par figurine active.
         final wanted = state.stash[index].item;
+        // Un objet libre (artefact) se donne seul, même à un groupe.
+        final needed = wanted.isCustom ? 1 : w.activeSize;
         final matching = [
           index,
           for (var i = 0; i < state.stash.length; i++)
             if (i != index && state.stash[i].item == wanted) i,
-        ].take(w.activeSize).toSet();
-        if (matching.length < w.activeSize) {
+        ].take(needed).toSet();
+        if (matching.length < needed) {
           return Rejected([
             RuleViolation(
               ViolationCode.notEnoughStashItems,
@@ -337,6 +347,40 @@ class CreationEngine {
         }
         return Accepted(_replace(state, w.copyWith(equipment: [...w.equipment]..removeAt(index))));
 
+      case AddCustomItem(:final warriorId, :final name, :final note):
+        if (name.trim().isEmpty) {
+          return const Rejected([RuleViolation(ViolationCode.invalidCustomItem, 'Donnez un nom à l\'objet.')]);
+        }
+        final item = OwnedItem(
+          item: OwnedItem.customId,
+          name: name.trim(),
+          note: note.trim().isEmpty ? null : note.trim(),
+        );
+        if (warriorId == null) {
+          if (!state.started) return _notStarted;
+          return Accepted(
+            state.copyWith(
+              stash: [
+                ...state.stash,
+                StashedItem(item: item, baseCost: 0),
+              ],
+            ),
+          );
+        }
+        final w = state.warrior(warriorId);
+        if (w == null) return _unknownWarrior(warriorId);
+        if (_retired(def, w) case final r?) return r;
+        return Accepted(_replace(state, w.copyWith(equipment: [...w.equipment, item])));
+
+      case DiscardFromStash(:final index):
+        if (index < 0 || index >= state.stash.length) return _noStashItem;
+        if (!state.stash[index].item.isCustom) {
+          return const Rejected([
+            RuleViolation(ViolationCode.invalidCustomItem, 'Seul un objet libre se retire sans être vendu.'),
+          ]);
+        }
+        return Accepted(state.copyWith(stash: [...state.stash]..removeAt(index)));
+
       case AddOption(:final warriorId, :final optionId):
         final w = state.warrior(warriorId);
         if (w == null) return _unknownWarrior(warriorId);
@@ -432,6 +476,19 @@ class CreationEngine {
       case RemoveEquipment(:final warriorId, :final index, :final toStash):
         final old = before.warrior(warriorId)!;
         final removed = old.equipment[index];
+        // Objet libre : sans prix, il est mis en réserve ou simplement retiré.
+        if (removed.isCustom) {
+          return Accepted(
+            toStash
+                ? next.copyWith(
+                    stash: [
+                      ...next.stash,
+                      StashedItem(item: removed, baseCost: 0),
+                    ],
+                  )
+                : next,
+          );
+        }
         final basic = modelCost(def, old) - modelCost(def, next.warrior(warriorId)!);
         if (toStash) {
           // Livre de règles : l'équipement peut être gardé en réserve.
@@ -458,7 +515,14 @@ class CreationEngine {
           '${label(before.warrior(warriorId)!)} : la campagne a commencé, une option achetée ne se rend plus.',
         );
 
-      case ReinstateWarrior() || StartWarband() || AddGold() || BuyToStash() || SellFromStash() || EquipFromStash():
+      case ReinstateWarrior() ||
+          StartWarband() ||
+          AddGold() ||
+          BuyToStash() ||
+          SellFromStash() ||
+          EquipFromStash() ||
+          AddCustomItem() ||
+          DiscardFromStash():
         return Accepted(next);
     }
   }
@@ -534,7 +598,7 @@ class CreationEngine {
   }
 
   String _itemName(OwnedItem item) {
-    final name = rules.equipment[item.item]?.name ?? item.item;
+    final name = item.name ?? rules.equipment[item.item]?.name ?? item.item;
     return item.pair ? 'Paire de ${name.toLowerCase()}' : name;
   }
 
@@ -729,7 +793,11 @@ class CreationEngine {
     RuleViolation v(ViolationCode code, String message) => RuleViolation(code, '$label : $message', subject: w.id);
 
     final listId = type.equipmentList;
-    if (listId == null) return [v(ViolationCode.noEquipmentAllowed, 'ne peut porter aucun équipement.')];
+    if (listId == null) {
+      return w.equipment.every((o) => o.isCustom)
+          ? const []
+          : [v(ViolationCode.noEquipmentAllowed, 'ne peut porter aucun équipement.')];
+    }
     final list = def.equipmentLists[listId]!;
 
     final out = <RuleViolation>[];
@@ -737,6 +805,8 @@ class CreationEngine {
     var freeDaggerSeen = false;
     final missile = <String>[];
     for (final owned in w.equipment) {
+      // Objet libre (artefact, objet de quête) : hors liste et hors limites.
+      if (owned.isCustom) continue;
       final item = rules.equipment[owned.item];
       final entry = list.items.where((e) => e.item == owned.item).firstOrNull;
       final name = item?.name ?? owned.item;

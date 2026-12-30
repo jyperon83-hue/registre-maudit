@@ -292,6 +292,9 @@
           "items": {
             "$ref": "#/$defs/option"
           }
+        },
+        "baseItem": {
+          "$ref": "#/$defs/id"
         }
       }
     },

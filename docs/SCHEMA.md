@@ -163,6 +163,7 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 | `category` | `corps_a_corps`, `tir`, `poudre_noire`, `armure`, `divers` | oui | |
 | `cost` | entier ou `null` | oui | Prix de référence du comptoir commercial. |
 | `costBrace` | entier | non | Prix de référence de la paire. |
+| `costMultiplier` | entier ≥ 2 | non | Objet sans prix fixe : multiple du prix de l'arme de base au comptoir (arme en gromril : 4, livre de règles « 4 x Price » ; arme d'ithilmar : 3). Sert au prix de base d'une arme trouvée en exploration. |
 | `firstFree` | booléen | non | |
 | `range` | entier ou `null` | non | Portée en pas. |
 | `strength` | texte | non | Ex. « Utilisateur +1 », « 4 ». |
@@ -220,7 +221,7 @@ Un effet (`TableEffect`) a un `type` et des champs selon ce type :
 | `loseEquipment`, `captured`, `note` | | Équipement perdu, capturé, effet seulement noté. |
 | `xp` | `value`, `who?` | XP gagnés ; `who` : `leader` ou `heroes`. |
 | `gold`, `shards` | `roll`, `minRoll?` | Couronnes ou fragments (`D6x10`, `D3`…). `minRoll` : seulement sur un D6 ≥ cette valeur. |
-| `item` | `name`, `item?`, `pair?`, `count?`, `minRoll?` | Objet trouvé ; `item` : id du catalogue, absent si l'objet n'y est pas. |
+| `item` | `name`, `item?`, `baseItem?`, `pair?`, `count?`, `minRoll?` | Objet trouvé, mis en réserve ; `item` : id du catalogue, absent si l'objet n'y est pas (il devient alors un objet libre à son `name`). `baseItem` : arme de base d'un objet à `costMultiplier` (ex. hache en gromril : `gromril_weapon` sur `axe`). |
 | `roll` | `roll`, `results[]` | Jet secondaire et sa table. |
 | `choice` | `options[]` | Choix ou issue d'un test. Option : `{name, text?, effects[], onlyFor?, notFor?}` (ids de bandes). |
 | `explorationBonus` | `dice` | Dés d'exploration en plus. |

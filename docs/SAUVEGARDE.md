@@ -44,8 +44,9 @@ Une entrée `spell` porte `starting: true` pour un sort de départ (version 3).
 
 Depuis la version 4, `state` contient aussi :
 
-- `gold` : le journal d'or, dans l'ordre de saisie. Chaque ligne a `date`, `gameId` (partie de rattachement ou `null`), `kind` (`start`, `income`, `sale`, `purchase`, `recruitment` ou `adjustment`), `amount` (en couronnes, négatif pour une dépense) et `label`. Une bande dont le journal contient une ligne `start` est commencée : son trésor est la somme de `amount`.
+- `gold` : le journal d'or, dans l'ordre de saisie. Chaque ligne a `date`, `gameId` (partie de rattachement ou `null`), `kind` (`start`, `income`, `sale`, `purchase`, `recruitment`, `adjustment` ou `exploration` : exploration enregistrée pour la partie, montant 0), `amount` (en couronnes, négatif pour une dépense) et `label`. Une bande dont le journal contient une ligne `start` est commencée : son trésor est la somme de `amount`.
 - `stash` : la réserve, chaque objet avec `item` (même format que l'équipement) et `baseCost` (prix de base, dont la revente rend la moitié).
+- Objet libre (artefact, objet de quête, trouvaille hors catalogue) : `item` vaut `objet_libre`, avec `name` (nom saisi) et `note` (description, facultative). Son `baseCost` est 0 : il ne se vend pas, il se retire.
 
 Les deux sont absents, donc vides, dans les fichiers plus anciens.
 
