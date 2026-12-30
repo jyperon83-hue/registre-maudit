@@ -1010,6 +1010,90 @@
           "difficulty": 8
         }
       ]
+    },
+    "songs_of_sorrow": {
+      "name": "Chants de chagrin",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "sirens_call",
+          "name": "Appel de la sirène",
+          "difficulty": 10
+        },
+        {
+          "d6": 2,
+          "id": "march_of_sorrow",
+          "name": "Marche du chagrin",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "wraiths_dirge",
+          "name": "Complainte du spectre",
+          "difficulty": 9
+        },
+        {
+          "d6": 4,
+          "id": "lovers_lament",
+          "name": "Lamentation de l'amante",
+          "difficulty": 6
+        },
+        {
+          "d6": 5,
+          "id": "song_of_discord",
+          "name": "Chant de discorde",
+          "difficulty": 9
+        },
+        {
+          "d6": 6,
+          "id": "hymn_of_rebirth",
+          "name": "Hymne de renaissance",
+          "difficulty": 5
+        }
+      ]
+    },
+    "spells_of_the_lothern_sea": {
+      "name": "Sorts de la mer de Lothern",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "divination_of_shirath",
+          "name": "Divination de Shirath",
+          "difficulty": 6
+        },
+        {
+          "d6": 2,
+          "id": "shimmering_shield",
+          "name": "Bouclier chatoyant",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "statue_of_light",
+          "name": "Statue de lumière",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "mistress_of_the_deep",
+          "name": "Maîtresse des profondeurs",
+          "difficulty": 8
+        },
+        {
+          "d6": 5,
+          "id": "hunters_fury",
+          "name": "Furie du chasseur",
+          "difficulty": 9
+        },
+        {
+          "d6": 6,
+          "id": "silent_guardian",
+          "name": "Gardien silencieux",
+          "difficulty": 9
+        }
+      ]
     }
   }
 }

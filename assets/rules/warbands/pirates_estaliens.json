@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "id": "pirates_estaliens",
+  "name": "Corsaires estaliens",
+  "nameEn": "Estalian Corsairs",
+  "family": "pirates_humains",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "Human Pirates (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Human%20Pirates.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Compétences « pirates nouvelles » (colonne « Pirate » des tableaux) : définies dans les règles de campagne de Sartosa, absentes du PDF des bandes (TODO).",
+    "Tableaux de compétences relus d'après la position des croix (dessinées dans le PDF).",
+    "« Escrimeur expert » de départ : compétence à ajouter à la main."
+  ],
+  "specialRules": [
+    {
+      "id": "swabbies",
+      "name": "Mousses de pont",
+      "effect": "Recrutement spécial : Héros humains capturés, hommes de main humains perdus par l'ennemi, Traînards et Prisonniers de l'exploration (jets de Cd du Capitaine)"
+    },
+    {
+      "id": "succession",
+      "name": "Succession",
+      "effect": "Si le Capitaine meurt, un Second prend sa place comme pour une bande de Mercenaires"
+    },
+    {
+      "id": "hired_swords_pirates",
+      "name": "Épées à louer",
+      "effect": "Comme une bande de Mercenaires humains ; +20 co d'entretien si la bande a à la fois des Nains et des Elfes"
+    },
+    {
+      "id": "swivel_rare",
+      "name": "Les pierriers sont rares, moussaillon !",
+      "effect": "Sauf les Sartosiens, aucune bande de pirates ne commence une campagne avec un pierrier ; en partie unique, +2D6 co"
+    },
+    {
+      "id": "estalian",
+      "name": "Estaliens",
+      "effect": "Capitaine et Seconds commencent avec la compétence « Escrimeur expert » ; rapière et armure lourde ajoutées à la liste, arbalète retirée"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "captain",
+      "name": "Capitaine",
+      "nameEn": "Pirate Captain",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "pirate",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "Initiative 4 marquée comme corrigée sur le site."
+    },
+    {
+      "id": "mate",
+      "name": "Second",
+      "nameEn": "Ship's Mate",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "pirate",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "cabin_boy",
+      "name": "Mousse",
+      "nameEn": "Cabin Boy",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "pirate",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "crew",
+      "name": "Membre d'équipage",
+      "nameEn": "Crew",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "pirate",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "gunner",
+      "name": "Canonnier",
+      "nameEn": "Gunner",
+      "type": "henchman",
+      "min": 0,
+      "max": 7,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "gunner",
+      "specialRules": [
+        {
+          "id": "swivel_guns_dangerous",
+          "name": "Le pierrier, c'est dangereux !",
+          "effect": "Le canonnier qui porte un pierrier forme toujours un groupe à lui seul"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "notes": "Coût de 25 co marqué comme corrigé sur le site."
+    },
+    {
+      "id": "boatswain",
+      "name": "Maître d'équipage",
+      "nameEn": "Boatswain",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 32,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "pirate",
+      "specialRules": [
+        {
+          "id": "expert_riggers",
+          "name": "Gréeurs experts",
+          "effect": "Commence avec corde et grappin ; relance les tests d'Initiative pour sauter, descendre, charger en plongeant et escalader"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "swabbie",
+      "name": "Mousse de pont",
+      "nameEn": "Swabbie",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 0,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "swabbie",
+      "specialRules": [
+        {
+          "id": "not_hired",
+          "name": "Pas engagés",
+          "effect": "Recrutement spécial uniquement"
+        },
+        {
+          "id": "no_xp",
+          "name": "Sans expérience",
+          "effect": "Ne gagnent jamais d'expérience"
+        },
+        {
+          "id": "rabble",
+          "name": "Racaille",
+          "effect": "Équipement individuel, liste des mousses seulement ; jamais de magie"
+        },
+        {
+          "id": "got_away",
+          "name": "Ils se sont enfuis !",
+          "effect": "Si la bande fuit, les mousses déjà sortis de table sont perdus"
+        },
+        {
+          "id": "not_true_pirates",
+          "name": "Pas de vrais pirates",
+          "effect": "Ne comptent pas pour le test de déroute"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "unit": "crew",
+          "text": "Jamais plus de Mousses de pont que de membres d'équipage"
+        }
+      ]
+    }
+  ],
+  "equipmentLists": {
+    "pirate": {
+      "name": "Équipement des pirates",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "cat_o_nine_tails",
+          "cost": 8,
+          "restrictedTo": [
+            "captain",
+            "mate",
+            "cabin_boy"
+          ]
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "rapier",
+          "cost": 15
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 30,
+          "costBrace": 60
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "rope_and_hook",
+          "cost": 0,
+          "restrictedTo": [
+            "boatswain"
+          ],
+          "note": "Fourni aux Maîtres d'équipage, jamais vendu ni donné"
+        }
+      ]
+    },
+    "swabbie": {
+      "name": "Équipement des mousses de pont",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        }
+      ]
+    },
+    "gunner": {
+      "name": "Équipement des canonniers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "blunderbuss",
+          "cost": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 30,
+          "costBrace": 60
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "swivel_gun",
+          "cost": 65,
+          "note": "Un par bande ; jamais à la création en campagne (partie unique : +2D6 co)"
+        },
+        {
+          "item": "ball_shot",
+          "cost": 5
+        },
+        {
+          "item": "chain_shot",
+          "cost": 2
+        },
+        {
+          "item": "grape_shot",
+          "cost": 2
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    }
+  }
+}

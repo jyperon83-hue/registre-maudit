@@ -357,6 +357,90 @@
       "grade": "2b",
       "file": "warbands/forestiers_artois.json",
       "enabled": true
+    },
+    {
+      "id": "pirates_sartosiens",
+      "name": "Pirates sartosiens",
+      "grade": "2b",
+      "file": "warbands/pirates_sartosiens.json",
+      "enabled": true
+    },
+    {
+      "id": "pirates_estaliens",
+      "name": "Corsaires estaliens",
+      "grade": "2b",
+      "file": "warbands/pirates_estaliens.json",
+      "enabled": true
+    },
+    {
+      "id": "pirates_wastelanders",
+      "name": "Corsaires du Wasteland",
+      "grade": "2b",
+      "file": "warbands/pirates_wastelanders.json",
+      "enabled": true
+    },
+    {
+      "id": "pirates_bretonniens",
+      "name": "Boucaniers bretonniens",
+      "grade": "2b",
+      "file": "warbands/pirates_bretonniens.json",
+      "enabled": true
+    },
+    {
+      "id": "contrebandiers_arabeens",
+      "name": "Contrebandiers arabéens",
+      "grade": "2b",
+      "file": "warbands/contrebandiers_arabeens.json",
+      "enabled": true
+    },
+    {
+      "id": "pillards_de_khorne",
+      "name": "Pillards de Khorne",
+      "grade": "2b",
+      "file": "warbands/pillards_de_khorne.json",
+      "enabled": true
+    },
+    {
+      "id": "pirates_fantomes",
+      "name": "Pirates fantômes",
+      "grade": "2b",
+      "file": "warbands/pirates_fantomes.json",
+      "enabled": true
+    },
+    {
+      "id": "patrouille_de_lothern",
+      "name": "Patrouille maritime de Lothern",
+      "grade": "2b",
+      "file": "warbands/patrouille_de_lothern.json",
+      "enabled": true
+    },
+    {
+      "id": "orques_pirates",
+      "name": "Orques pirates",
+      "grade": "2b",
+      "file": "warbands/orques_pirates.json",
+      "enabled": true
+    },
+    {
+      "id": "orques_sauvages_sartosa",
+      "name": "Orques sauvages (Sartosa)",
+      "grade": "2b",
+      "file": "warbands/orques_sauvages_sartosa.json",
+      "enabled": true
+    },
+    {
+      "id": "pirates_mer_de_cathay",
+      "name": "Pirates de la mer de Cathay",
+      "grade": "2b",
+      "file": "warbands/pirates_mer_de_cathay.json",
+      "enabled": true
+    },
+    {
+      "id": "tueurs_pirates",
+      "name": "Tueurs pirates",
+      "grade": "2b",
+      "file": "warbands/tueurs_pirates.json",
+      "enabled": true
     }
   ]
 }

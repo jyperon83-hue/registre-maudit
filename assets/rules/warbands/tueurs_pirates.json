@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "id": "tueurs_pirates",
+  "name": "Tueurs pirates",
+  "nameEn": "Slayer Pirates",
+  "grade": "2b",
+  "tags": [
+    "nain",
+    "bien"
+  ],
+  "source": "Slayer Pirates (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Slayer%20Pirates.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Compétences « pirates » (colonne « Pirate ») : règles de campagne de Sartosa, absentes du PDF (TODO).",
+    "Pistolet nain et tromblon à deux canons : règles et rareté absentes du PDF (TODO).",
+    "Tueurs de trolls des mers : comptés comme hommes de main (« autant que voulu »).",
+    "Tableau de compétences relu d'après la position des croix."
+  ],
+  "specialRules": [
+    {
+      "id": "hard_to_kill",
+      "name": "Dur à tuer",
+      "effect": "Blessures : 1-2 à terre, 3-5 sonné, 6 hors de combat"
+    },
+    {
+      "id": "hard_head",
+      "name": "Tête dure",
+      "effect": "Ignore les règles spéciales des masses, gourdins…"
+    },
+    {
+      "id": "grudgebearers",
+      "name": "Rancuniers",
+      "effect": "Jamais de franc-tireur elfe"
+    },
+    {
+      "id": "davy_jones",
+      "name": "Rendez-vous chez Davy Jones !",
+      "effect": "Fuite volontaire : dés d'exploration divisés par deux (arrondi au supérieur)"
+    },
+    {
+      "id": "deathwish",
+      "name": "Désir de mort",
+      "effect": "Insensible à toute psychologie ; jamais de test quand il est seul (frénésie et stupidité comprises)"
+    },
+    {
+      "id": "not_a_toy",
+      "name": "Pas un jouet !",
+      "effect": "Jamais d'armure ni de magie (armes magiques permises)"
+    },
+    {
+      "id": "up_close",
+      "name": "De près",
+      "effect": "Tueurs ordinaires : armes de jet et pistolets seulement ; seuls les Canonniers et le Maître canonnier apprennent les compétences de Tir et utilisent armes de jet et à poudre"
+    },
+    {
+      "id": "swabbies_slayer",
+      "name": "Mousses de pont",
+      "effect": "Capturent des Mousses de pont : volontaires parmi les Marins d'eau douce, les autres deviennent des Thaggis"
+    }
+  ],
+  "specialSkills": {
+    "id": "slayer_pirate_special",
+    "name": "Compétences des tueurs",
+    "skills": [
+      {
+        "id": "death_wish",
+        "name": "Désir de mort",
+        "effect": "Insensible à toute psychologie ; jamais de test quand il est seul",
+        "restriction": "Marins d'eau douce et Canonniers seulement"
+      },
+      {
+        "id": "gloryseeker",
+        "name": "Chercheur de gloire",
+        "effect": "+1 A à chaque round contre un adversaire qui provoque la peur (une seule fois)",
+        "restriction": null
+      },
+      {
+        "id": "ferocious_charge",
+        "name": "Charge féroce",
+        "effect": "Double ses Attaques au tour où il charge, à -1 pour toucher",
+        "restriction": null
+      },
+      {
+        "id": "true_grit",
+        "name": "Vrai cran",
+        "effect": "Blessures : 1-3 à terre, 4-5 sonné, 6 hors de combat",
+        "restriction": null
+      },
+      {
+        "id": "thick_skull",
+        "name": "Crâne épais",
+        "effect": "Sauvegarde de 3+ contre « Sonné » : réussie, il est à terre",
+        "restriction": null
+      },
+      {
+        "id": "leviathan_slayer",
+        "name": "Tueur de léviathans",
+        "effect": "Blesse toujours sur 5+ ; s'il blesse sur 4+ ou moins, coup critique sur 5+ naturel",
+        "restriction": "Corps à corps seulement"
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "slayer_captain",
+      "name": "Capitaine tueur",
+      "nameEn": "Slayer Captain",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 85,
+      "startingXp": 20,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 5,
+        "BS": 4,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "pir",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "slayer_pirate_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "master_gunner",
+      "name": "Maître canonnier",
+      "nameEn": "Master Gunner",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 10,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "gun",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "slayer_pirate_special"
+      ],
+      "specialRules": [
+        {
+          "id": "expert_weaponsmith",
+          "name": "Armurier expert",
+          "effect": "Tant qu'il est dans la bande et déployé : +3\" aux pistolets (tous) et +6\" aux tromblons (tous)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "dwarf_mate",
+      "name": "Second nain",
+      "nameEn": "Dwarf Mate",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 8,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 5,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "pir",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "strength",
+        "slayer_pirate_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "sea_trollslayer",
+      "name": "Tueur de trolls des mers",
+      "nameEn": "Sea Trollslayer",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "pir",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      },
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "gunner",
+      "name": "Canonnier",
+      "nameEn": "Gunner",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "gun",
+      "specialRules": [
+        {
+          "id": "skittish",
+          "name": "Craintif",
+          "effect": "Pas de Désir de mort : psychologie normale ; avec « Le gars a du talent », doit d'abord apprendre Désir de mort"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "landlubber",
+      "name": "Marin d'eau douce",
+      "nameEn": "Landlubber",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "pir",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      },
+      "specialRules": [
+        {
+          "id": "skittish",
+          "name": "Craintif",
+          "effect": "Pas de Désir de mort : psychologie normale ; avec « Le gars a du talent », doit d'abord apprendre Désir de mort"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "thaggi",
+      "name": "Thaggi",
+      "nameEn": "Thaggi",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 0,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "th",
+      "specialRules": [
+        {
+          "id": "not_hired",
+          "name": "Pas engagés",
+          "effect": "Recrutement spécial (règles des Mousses de pont)"
+        },
+        {
+          "id": "never_xp",
+          "name": "Sans expérience",
+          "effect": "Ne gagnent jamais d'expérience"
+        },
+        {
+          "id": "rabble",
+          "name": "Racaille",
+          "effect": "Équipement différent pour chacun ; jamais de magie"
+        },
+        {
+          "id": "got_away",
+          "name": "Kruk, ils se sont enfuis !",
+          "effect": "Si la bande fuit, les Thaggis déjà sortis de table sont perdus"
+        },
+        {
+          "id": "not_true_dwarves",
+          "name": "Pas de vrais nains",
+          "effect": "Ne comptent pas pour le test de déroute"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "units": [
+            "sea_trollslayer",
+            "gunner",
+            "landlubber"
+          ],
+          "text": "Jamais plus de Thaggis que d'autres hommes de main"
+        }
+      ]
+    }
+  ],
+  "equipmentLists": {
+    "pir": {
+      "name": "Équipement des pirates",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "cat_o_nine_tails",
+          "cost": 8,
+          "restrictedTo": [
+            "slayer_captain",
+            "master_gunner",
+            "dwarf_mate"
+          ]
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "dwarf_axe",
+          "cost": 15,
+          "note": "Rare 9"
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "dwarven_pistol",
+          "cost": 30,
+          "costBrace": 60
+        },
+        {
+          "item": "javelins",
+          "cost": 5,
+          "note": "Harpon"
+        },
+        {
+          "item": "throwing_axe",
+          "cost": 15
+        },
+        {
+          "item": "rope_and_hook",
+          "cost": 5,
+          "restrictedTo": [
+            "slayer_captain",
+            "master_gunner",
+            "dwarf_mate"
+          ]
+        }
+      ]
+    },
+    "gun": {
+      "name": "Équipement des canonniers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 30,
+          "costBrace": 60
+        },
+        {
+          "item": "dwarven_pistol",
+          "cost": 30,
+          "costBrace": 60
+        },
+        {
+          "item": "javelins",
+          "cost": 5,
+          "note": "Harpon"
+        },
+        {
+          "item": "throwing_axe",
+          "cost": 15
+        },
+        {
+          "item": "blunderbuss",
+          "cost": 30
+        },
+        {
+          "item": "double_barrelled_blunderbuss",
+          "cost": 60,
+          "restrictedTo": [
+            "slayer_captain",
+            "master_gunner",
+            "dwarf_mate"
+          ]
+        }
+      ]
+    },
+    "th": {
+      "name": "Équipement des thaggis",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "javelins",
+          "cost": 5,
+          "note": "Harpon"
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 1,
+  "id": "pirates_mer_de_cathay",
+  "name": "Pirates de la mer de Cathay",
+  "nameEn": "Pirates of the Cathayan Sea",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "Pirates of the Cathayan Sea (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Pirates%20of%20the%20Cathayan%20Sea.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Compétences « pirates » (colonne « Pirate ») : règles de campagne de Sartosa, absentes du PDF (TODO).",
+    "Moine dragon : remplace un Shanghaïeur (non contrôlé) ; aucune pénalité à mains nues, +1 A à mains nues ; jamais d'armure.",
+    "Nouvel équipement de Border Town Burning : achetable après la création par toute bande de Cathay.",
+    "Tableau de compétences relu d'après la position des croix (dessinées dans le PDF)."
+  ],
+  "specialRules": [
+    {
+      "id": "swabbies_cathay",
+      "name": "Mousses de pont",
+      "effect": "Capturent des Mousses de pont : volontaires parmi les Matelots, les autres deviennent des Chiens de cale"
+    },
+    {
+      "id": "swivel_rare_cathay",
+      "name": "Les pierriers sont rares, Lao Xiong !",
+      "effect": "Jamais de pierrier à la création en campagne ; en partie unique, +2D6 co"
+    },
+    {
+      "id": "stranger",
+      "name": "Étrangers en terre étrangère",
+      "effect": "Dans une campagne du Vieux Monde (Mordheim, Albion, Sylvanie, Sartosa), lancent deux dés pour l'ordre de déploiement et gardent le plus bas (une boussole annule ce malus)"
+    },
+    {
+      "id": "succession_cathay",
+      "name": "Succession",
+      "effect": "Si le Seigneur déchu meurt, un Shanghaïeur prend sa place comme un Champion de Mercenaires"
+    }
+  ],
+  "specialSkills": {
+    "id": "cathay_pirate_special",
+    "name": "Compétences des pirates de Cathay",
+    "skills": [
+      {
+        "id": "angel_of_the_sword",
+        "name": "Ange de l'épée",
+        "effect": "Avec un katana, à chaque round (déclaré avant l'Initiative) : une attaque de plus, ou relance de sa parade",
+        "restriction": null
+      },
+      {
+        "id": "knowledge_of_shadows",
+        "name": "Science des ombres",
+        "effect": "En chargeant un ennemi qui ne le voyait pas au début du tour : +1 pour toucher et +1 aux jets de blessure",
+        "restriction": null
+      },
+      {
+        "id": "art_of_silent_death",
+        "name": "Art de la mort silencieuse",
+        "effect": "Mains nues sans pénalité, coups critiques sur 5 ou 6, attaque comme avec deux armes ; au début d'un round, peut tenir une arme dans une main (sans le critique sur 5+)",
+        "restriction": null
+      },
+      {
+        "id": "monk_weaponry",
+        "name": "Armes de moine",
+        "effect": "Peut utiliser les armes de la liste des moines et apprendre « Concentration d'énergie »",
+        "restriction": null
+      },
+      {
+        "id": "energy_focus",
+        "name": "Concentration d'énergie",
+        "effect": "À mains nues, peut réduire ses Attaques de 1 pour gagner +1 en Force (autant de fois qu'il veut)",
+        "restriction": "Moines dragons (ou avec Armes de moine)"
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "disgraced_warlord",
+      "name": "Seigneur déchu",
+      "nameEn": "Disgraced Warlord",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "pir",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed",
+        "cathay_pirate_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "shanghaier",
+      "name": "Shanghaïeur",
+      "nameEn": "Shanghai'er",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "pir",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "cathay_pirate_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "dragon_monk",
+      "name": "Moine dragon",
+      "nameEn": "Dragon Monk",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 55,
+      "startingXp": 15,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "monk",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed",
+        "cathay_pirate_special"
+      ],
+      "specialRules": [
+        {
+          "id": "art_of_silent_death_rule",
+          "name": "Art de la mort silencieuse",
+          "effect": "À mains nues, coup critique sur 5 ou 6 (avec un bâton, seulement ses attaques à mains nues)"
+        },
+        {
+          "id": "unarmed",
+          "name": "Mains nues",
+          "effect": "Aucune pénalité à mains nues, +1 A"
+        },
+        {
+          "id": "distaste_for_poison",
+          "name": "Dégoût du poison",
+          "effect": "Jamais de poison ni de venin"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "litter_bearer",
+      "name": "Porteur de litière",
+      "nameEn": "Litter Bearer",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "pir",
+      "skillLists": [
+        "combat",
+        "speed",
+        "cathay_pirate_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "deck_hand",
+      "name": "Matelot",
+      "nameEn": "Deck Hand",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "pir",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "gunner",
+      "name": "Canonnier",
+      "nameEn": "Gunner",
+      "type": "henchman",
+      "min": 0,
+      "max": 7,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "gun",
+      "specialRules": [
+        {
+          "id": "swivel_dangerous",
+          "name": "Le pierrier, c'est dangereux, Lao Xiong !",
+          "effect": "Le Canonnier au pierrier est toujours seul dans son groupe (un pierrier par bande)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "martial_artist",
+      "name": "Artiste martial",
+      "nameEn": "Martial Artist",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "pir",
+      "specialRules": [
+        {
+          "id": "agile",
+          "name": "Agile",
+          "effect": "Comme avec corde et grappin ; relance les tests d'Initiative ratés pour sauter, descendre, plonger et grimper"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "floordog",
+      "name": "Chien de cale",
+      "nameEn": "Floordog",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 0,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "floor",
+      "specialRules": [
+        {
+          "id": "not_hired",
+          "name": "Pas engagés",
+          "effect": "Recrutement spécial (règles des Mousses de pont)"
+        },
+        {
+          "id": "never_xp",
+          "name": "Sans expérience",
+          "effect": "Ne gagnent jamais d'expérience"
+        },
+        {
+          "id": "rabble",
+          "name": "Racaille",
+          "effect": "Équipement différent pour chacun ; jamais de magie"
+        },
+        {
+          "id": "got_away",
+          "name": "Wokao, ils se sont enfuis !",
+          "effect": "Si la bande fuit, les Chiens de cale déjà sortis de table sont perdus"
+        },
+        {
+          "id": "not_true_pirates",
+          "name": "Pas de vrais pirates",
+          "effect": "Ne comptent pas pour le test de déroute"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "unit": "deck_hand",
+          "text": "Jamais plus de Chiens de cale que de Matelots"
+        }
+      ]
+    }
+  ],
+  "equipmentLists": {
+    "pir": {
+      "name": "Équipement des pirates",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "cat_o_nine_tails",
+          "cost": 8,
+          "restrictedTo": [
+            "disgraced_warlord",
+            "shanghaier",
+            "dragon_monk",
+            "litter_bearer"
+          ]
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "katana",
+          "cost": 20,
+          "restrictedTo": [
+            "disgraced_warlord",
+            "shanghaier",
+            "dragon_monk",
+            "litter_bearer"
+          ]
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15,
+          "note": "Étoiles ou couteaux de lancer"
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 30,
+          "costBrace": 60
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "cathayan_plate",
+          "cost": 120
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "floor": {
+      "name": "Équipement des chiens de cale",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        }
+      ]
+    },
+    "gun": {
+      "name": "Équipement des canonniers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "blunderbuss",
+          "cost": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 30,
+          "costBrace": 60
+        },
+        {
+          "item": "cathayan_candles",
+          "cost": 25,
+          "note": "25 + D6 co"
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "swivel_gun",
+          "cost": 65,
+          "note": "Un par bande ; jamais à la création en campagne (partie unique : +2D6 co)"
+        },
+        {
+          "item": "ball_shot",
+          "cost": 5
+        },
+        {
+          "item": "chain_shot",
+          "cost": 2
+        },
+        {
+          "item": "grape_shot",
+          "cost": 2
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    },
+    "monk": {
+      "name": "Équipement des moines",
+      "items": [
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "fighting_staff",
+          "cost": 15
+        },
+        {
+          "item": "katana",
+          "cost": 20
+        },
+        {
+          "item": "chain_sticks",
+          "cost": 20
+        },
+        {
+          "item": "fish_hook_shot",
+          "cost": 10
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 10,
+          "note": "Étoiles de lancer"
+        }
+      ]
+    }
+  }
+}

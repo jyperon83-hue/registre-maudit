@@ -762,7 +762,9 @@
         "hommes_lezards",
         "amazones_mordheim",
         "nordiques",
-        "gladiateurs"
+        "gladiateurs",
+        "pillards_de_khorne",
+        "tueurs_pirates"
       ],
       "rarityNote": "Commun pour les Hommes-lézards, les Amazones (Mordheim), les Explorateurs nordiques et les Gladiateurs seulement.",
       "rarity": "commun",
@@ -1354,7 +1356,17 @@
       "cost": 8,
       "strength": "Utilisateur -1",
       "warbands": [
-        "pirates"
+        "pirates",
+        "pirates_sartosiens",
+        "pirates_estaliens",
+        "pirates_wastelanders",
+        "pirates_bretonniens",
+        "contrebandiers_arabeens",
+        "pirates_fantomes",
+        "patrouille_de_lothern",
+        "orques_pirates",
+        "pirates_mer_de_cathay",
+        "tueurs_pirates"
       ],
       "rarity": "commun",
       "rules": [
@@ -1370,7 +1382,17 @@
       "cost": 8,
       "strength": "Utilisateur",
       "warbands": [
-        "pirates"
+        "pirates",
+        "pirates_sartosiens",
+        "pirates_estaliens",
+        "pirates_wastelanders",
+        "pirates_bretonniens",
+        "contrebandiers_arabeens",
+        "pirates_fantomes",
+        "pillards_de_khorne",
+        "orques_pirates",
+        "pirates_mer_de_cathay",
+        "tueurs_pirates"
       ],
       "rarityNote": "Héros pirates seulement.",
       "rarity": "commun",
@@ -1389,7 +1411,17 @@
       "range": 6,
       "strength": "Utilisateur -1",
       "warbands": [
-        "pirates"
+        "pirates",
+        "pirates_sartosiens",
+        "pirates_estaliens",
+        "pirates_wastelanders",
+        "pirates_bretonniens",
+        "contrebandiers_arabeens",
+        "pirates_fantomes",
+        "patrouille_de_lothern",
+        "orques_pirates",
+        "pirates_mer_de_cathay",
+        "tueurs_pirates"
       ],
       "rarity": "commun",
       "rules": [
@@ -1404,7 +1436,12 @@
       "category": "poudre_noire",
       "cost": 65,
       "warbands": [
-        "pirates"
+        "pirates",
+        "pirates_sartosiens",
+        "pirates_estaliens",
+        "pirates_wastelanders",
+        "pirates_bretonniens",
+        "pirates_mer_de_cathay"
       ],
       "rarityNote": "Canonniers pirates seulement, un par bande.",
       "rarity": 8,
@@ -1424,7 +1461,12 @@
       "category": "divers",
       "cost": 5,
       "warbands": [
-        "pirates"
+        "pirates",
+        "pirates_sartosiens",
+        "pirates_estaliens",
+        "pirates_wastelanders",
+        "pirates_bretonniens",
+        "pirates_mer_de_cathay"
       ],
       "rarityNote": "Rareté non précisée par la source (munition de la liste des canonniers).",
       "rarity": null,
@@ -1441,7 +1483,12 @@
       "category": "divers",
       "cost": 2,
       "warbands": [
-        "pirates"
+        "pirates",
+        "pirates_sartosiens",
+        "pirates_estaliens",
+        "pirates_wastelanders",
+        "pirates_bretonniens",
+        "pirates_mer_de_cathay"
       ],
       "rarityNote": "Rareté non précisée par la source (munition de la liste des canonniers).",
       "rarity": null,
@@ -1458,7 +1505,12 @@
       "category": "divers",
       "cost": 2,
       "warbands": [
-        "pirates"
+        "pirates",
+        "pirates_sartosiens",
+        "pirates_estaliens",
+        "pirates_wastelanders",
+        "pirates_bretonniens",
+        "pirates_mer_de_cathay"
       ],
       "rarityNote": "Rareté non précisée par la source (munition de la liste des canonniers).",
       "rarity": null,
@@ -2154,6 +2206,208 @@
         "Parade"
       ],
       "source": "Woodsmen de Artois (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Woodsmen%20de%20Artois.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "cursed_pistol",
+      "name": "Pistolet maudit",
+      "category": "poudre_noire",
+      "cost": 5,
+      "range": 6,
+      "strength": "4",
+      "costBrace": 10,
+      "warbands": [
+        "pirates_fantomes"
+      ],
+      "rarityNote": "Bande des Pirates fantômes seulement ; les fantômes peuvent en acheter après la création au prix normal.",
+      "rarity": "commun",
+      "rules": [
+        "Préparer le tir (un tour sur deux ; à chaque tour avec une paire)",
+        "Sauvegarde -2",
+        "Corps à corps : +1 A de F4 à -2 au premier tour (deux avec une paire), touche sur 6 naturel seulement, parable",
+        "Visée maudite : touche seulement sur 6 naturel, sans aucun modificateur ; jamais d'enrayement ; seulement sur une cible visible non cachée",
+        "Inhumain : aucune poudre spéciale ni balle d'argent ; jamais utilisé par un vivant"
+      ],
+      "source": "Ghost Pirates (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Ghost%20Pirates.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "hellblade",
+      "name": "Lame infernale",
+      "category": "corps_a_corps",
+      "cost": 35,
+      "strength": "Utilisateur +1",
+      "warbands": [
+        "pillards_de_khorne"
+      ],
+      "rarityNote": "Bandes de Khorne seulement.",
+      "rarity": 8,
+      "rules": [
+        "Chercheuse d'âmes : +1 pour toucher (pas contre les morts-vivants ni les démons)",
+        "Deux mains : ni bouclier, ni rondache, ni autre arme au corps à corps (bouclier : +1 contre les tirs)",
+        "Mortelle : coup critique sur 5 ou 6 (pas s'il faut 5+ pour blesser)",
+        "Magique ; jamais en gromril ni en ithilmar"
+      ],
+      "source": "Khorne Raiders (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Khorne%20Raiders.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "booma_pistol",
+      "name": "Pistolet boum",
+      "category": "poudre_noire",
+      "cost": 20,
+      "strength": "5",
+      "costBrace": 40,
+      "warbands": [
+        "orques_pirates"
+      ],
+      "rarityNote": "Peaux-vertes seulement.",
+      "rarity": "commun",
+      "rules": [
+        "Instable : au corps à corps, enrayement sur 1 naturel ; au tir, sur « Incident » du dé d'artillerie ; s'il explose, touche de F5 sur le tireur",
+        "Préparer le tir (un tour sur deux ; à chaque tour avec une paire)",
+        "Corps à corps : +1 A de F5 (deux au premier tour avec une paire), parable",
+        "Portée variable : dé d'artillerie à chaque tir (pas de second jet d'enrayement sur un 1 pour toucher)",
+        "Jamais de poudre de qualité supérieure (poudre raffinée permise)"
+      ],
+      "source": "Orc Pirates & Savage Orcs (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Orc%20Pirates%20%26%20Savage%20Orcs.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "fire_bomb",
+      "name": "Bombe incendiaire",
+      "category": "divers",
+      "cost": 35,
+      "warbands": [
+        "orques_pirates"
+      ],
+      "rarityNote": "Rareté et règles non données par la source (TODO) ; l'Enjuneer la cherche avec une rareté de 5.",
+      "rarity": null,
+      "rules": [],
+      "source": "Orc Pirates & Savage Orcs (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Orc%20Pirates%20%26%20Savage%20Orcs.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "katana",
+      "name": "Katana",
+      "category": "corps_a_corps",
+      "cost": 20,
+      "strength": "Utilisateur +1",
+      "warbands": [
+        "pirates_mer_de_cathay"
+      ],
+      "rarity": 10,
+      "rules": [
+        "Deux mains : ni bouclier, ni rondache, ni autre arme au corps à corps (bouclier : +1 contre les tirs)",
+        "Parade"
+      ],
+      "source": "Border Town Burning ; Pirates of the Cathayan Sea (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Pirates%20of%20the%20Cathayan%20Sea.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "cathayan_candles",
+      "name": "Chandelles de Cathay",
+      "category": "tir",
+      "cost": 25,
+      "range": 6,
+      "strength": "3",
+      "warbands": [
+        "pirates_mer_de_cathay"
+      ],
+      "rarityNote": "Prix au comptoir : 25 + D6 co.",
+      "rarity": 9,
+      "rules": [
+        "Arme de jet : pas de pénalité de portée ni de mouvement",
+        "Embrasement : sur 5+ au D6, la cible prend feu (4+ en phase de récupération pour s'éteindre, sinon touche de F4 et ne fait que bouger ; un allié au contact peut l'aider sur 4+)"
+      ],
+      "source": "Border Town Burning ; Pirates of the Cathayan Sea (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Pirates%20of%20the%20Cathayan%20Sea.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "chain_sticks",
+      "name": "Nunchakus",
+      "category": "corps_a_corps",
+      "cost": 20,
+      "strength": "Utilisateur",
+      "warbands": [
+        "pirates_mer_de_cathay"
+      ],
+      "rarity": 7,
+      "rules": [
+        "Déluge : +2 A au premier tour de chaque corps à corps",
+        "Comptent ensuite comme deux armes de corps à corps"
+      ],
+      "source": "Border Town Burning ; Pirates of the Cathayan Sea (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Pirates%20of%20the%20Cathayan%20Sea.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "fish_hook_shot",
+      "name": "Hameçon de jet",
+      "category": "tir",
+      "cost": 10,
+      "range": 3,
+      "strength": "3",
+      "warbands": [
+        "pirates_mer_de_cathay"
+      ],
+      "rarity": 7,
+      "rules": [
+        "Arme de jet : pas de pénalité de portée ni de mouvement",
+        "Précis : peut viser un ennemi engagé au corps à corps",
+        "Faire tomber : au lieu de blesser, touche puis test de Force réussi : l'ennemi est à terre"
+      ],
+      "source": "Border Town Burning ; Pirates of the Cathayan Sea (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Pirates%20of%20the%20Cathayan%20Sea.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "cathayan_plate",
+      "name": "Armure de plates de Cathay",
+      "category": "armure",
+      "cost": 120,
+      "warbands": [
+        "pirates_mer_de_cathay"
+      ],
+      "rarity": 11,
+      "rules": [
+        "Sauvegarde de base de 4+",
+        "Avec un bouclier : -1 en Mouvement"
+      ],
+      "source": "Border Town Burning ; Pirates of the Cathayan Sea (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Pirates%20of%20the%20Cathayan%20Sea.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "fighting_staff",
+      "name": "Bâton de combat (Cathay)",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur",
+      "warbands": [
+        "pirates_mer_de_cathay"
+      ],
+      "rarity": "commun",
+      "rules": [
+        "Équilibré : +1 en Initiative au corps à corps",
+        "Parade",
+        "Style libre : n'exige pas toujours deux mains, sans autre arme ni bouclier ; se combine avec les attaques à mains nues des moines"
+      ],
+      "source": "Border Town Burning ; Pirates of the Cathayan Sea (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Pirates%20of%20the%20Cathayan%20Sea.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "dwarven_pistol",
+      "name": "Pistolet nain",
+      "category": "poudre_noire",
+      "cost": 30,
+      "costBrace": 60,
+      "warbands": [
+        "tueurs_pirates"
+      ],
+      "rarityNote": "Règles et rareté non données par la source (TODO).",
+      "rarity": null,
+      "rules": [],
+      "source": "Slayer Pirates (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Slayer%20Pirates.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "double_barrelled_blunderbuss",
+      "name": "Tromblon à deux canons",
+      "category": "poudre_noire",
+      "cost": 60,
+      "warbands": [
+        "tueurs_pirates"
+      ],
+      "rarityNote": "Héros seulement ; règles et rareté non données par la source (TODO).",
+      "rarity": null,
+      "rules": [],
+      "source": "Slayer Pirates (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Slayer%20Pirates.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
     }
   ],
   "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026).",

@@ -65,7 +65,7 @@ void main() {
     expect(catalog.equipment['dagger']!.rarity, const Rarity.common());
     expect(catalog.equipment['pistol']!.rarity.level, 8);
     expect(catalog.equipment['holy_relic']!.rarity.level, 8); // Rare 8 (V2-2, Trading Post)
-    // Rareté inconnue : seulement les objets des bandes du grade 1b dont la
+    // Rareté inconnue : seulement les objets des bandes des grades 1b et 2b dont la
     // source ne donne pas la rareté (docs/REMARQUES.md), chacun expliqué.
     final unknown = catalog.equipment.values.where((i) => i.rarity.isUnknown);
     expect(
@@ -75,6 +75,8 @@ void main() {
         'ball_shot', 'chain_shot', 'grape_shot', // munitions des Pirates
         for (final s in ['orc', 'undead', 'empire', 'chaos', 'skink', 'witch_elf']) 'pit_style_$s', // Gladiateurs
         'skeleton_chariot', // Gardiens des tombes : 0-1 par bande
+        'fire_bomb', // Orques pirates (grade 2b) : TODO
+        'dwarven_pistol', 'double_barrelled_blunderbuss', // Tueurs pirates (grade 2b) : TODO
       },
     );
     for (final i in unknown) {

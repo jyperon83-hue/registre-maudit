@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "id": "orques_pirates",
+  "name": "Orques pirates",
+  "nameEn": "Orc Pirates",
+  "family": "horde_orque_sartosa",
+  "grade": "2b",
+  "tags": [
+    "peau_verte",
+    "mal"
+  ],
+  "source": "Orc Pirates & Savage Orcs (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Orc%20Pirates%20%26%20Savage%20Orcs.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 20,
+  "notes": [
+    "Variante de la Horde orque (Da Mob) : mêmes règles sauf les changements de Sartosa.",
+    "Squig des mers : Mouvement « 2D6-1 » sur terre, saisi à 2D6 (règle affichée).",
+    "Bombe incendiaire : règles et rareté absentes de la source (TODO)."
+  ],
+  "specialRules": [
+    {
+      "id": "distasteful_company",
+      "name": "Mauvaise compagnie",
+      "effect": "Recrute seulement Gladiateurs, Gardes du corps ogres ou Sorciers"
+    },
+    {
+      "id": "animosity",
+      "name": "Animosité",
+      "effect": "Les hommes de main peuvent agir de façon imprévisible en début de tour"
+    },
+    {
+      "id": "not_orcs",
+      "name": "Pas des Orques",
+      "effect": "Gobelins et Squigs comptent pour une demi-figurine aux tests de déroute"
+    },
+    {
+      "id": "pressganging",
+      "name": "Enrôlement de force",
+      "effect": "Les captifs volontaires perdent race et profil et rejoignent les Boys orques ; les autres deviennent des Mousses (race et profil gardés, règles des Mousses gobelins)"
+    }
+  ],
+  "specialSkills": {
+    "id": "orc_special",
+    "name": "Compétences orques",
+    "skills": [
+      {
+        "id": "ard_ead",
+        "name": "Tête dure",
+        "effect": "3+ (2+ avec casque) pour ignorer un résultat sonné",
+        "restriction": null
+      },
+      {
+        "id": "waaagh",
+        "name": "Waaagh !",
+        "effect": "+D3\" à la portée de charge",
+        "restriction": null
+      },
+      {
+        "id": "ere_we_go",
+        "name": "On y va !",
+        "effect": "Ignore la peur en charge",
+        "restriction": null
+      },
+      {
+        "id": "da_cunnin_plan",
+        "name": "Le plan rusé",
+        "effect": "La bande relance les tests de déroute ratés",
+        "restriction": "Chef uniquement"
+      },
+      {
+        "id": "well_ard",
+        "name": "Bien dur",
+        "effect": "+1 aux sauvegardes d'armure",
+        "restriction": null
+      },
+      {
+        "id": "eadbasher",
+        "name": "Cogne-tête",
+        "effect": "Ses résultats « à terre » au corps à corps deviennent « sonné »",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "orc_boss",
+      "name": "Chef orque",
+      "nameEn": "Orc Boss",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 80,
+      "startingXp": 20,
+      "race": "orque",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "orc",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "orc_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "goblin_enjuneer",
+      "name": "Enjuneer gobelin",
+      "nameEn": "Goblin Enjuneer",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "gob",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "glass_ceiling",
+          "name": "Plafond de verre",
+          "effect": "Jamais chef de la bande"
+        },
+        {
+          "id": "booma_tweaker",
+          "name": "Bricoleur de boum",
+          "effect": "Quand il participe, relance une fois la portée d'un pistolet boum (sauf « Incident »)"
+        },
+        {
+          "id": "mad_bomba",
+          "name": "Bombardier fou",
+          "effect": "Cherche une bombe incendiaire avec une rareté de 5"
+        },
+        {
+          "id": "waaagh_skill",
+          "name": "Waaagh !",
+          "effect": "Peut apprendre la compétence orque « Waaagh ! »"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "Remplace le Chaman orque."
+    },
+    {
+      "id": "big_un",
+      "name": "Grand orque",
+      "nameEn": "Orc Big 'Un",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 15,
+      "race": "orque",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "orc",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "orc_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "orc_boy",
+      "name": "Boy orque",
+      "nameEn": "Orc Boy",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "orque",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "orc",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "goblin_swabbie",
+      "name": "Mousse gobelin",
+      "nameEn": "Goblin Swabbie",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 12,
+      "startingXp": 0,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "gob",
+      "specialRules": [
+        {
+          "id": "under_der_thumb",
+          "name": "Sous la botte",
+          "effect": "Pas d'animosité"
+        },
+        {
+          "id": "spendible",
+          "name": "Sacrifiables",
+          "effect": "Les Orques peuvent tirer dans un combat où ne se trouvent que des Mousses et des ennemis (touches réparties au hasard)"
+        },
+        {
+          "id": "never_xp",
+          "name": "Sans expérience",
+          "effect": "Ne gagnent jamais d'expérience"
+        },
+        {
+          "id": "rabble",
+          "name": "Racaille",
+          "effect": "Équipement différent pour chacun, de la liste des mousses ; jamais de magie"
+        },
+        {
+          "id": "got_away",
+          "name": "Ils se sont enfuis !",
+          "effect": "Si la bande fuit, les Mousses déjà sortis de table sont perdus"
+        },
+        {
+          "id": "not_true_pirates",
+          "name": "Pas de vrais pirates",
+          "effect": "Ne comptent pas pour le test de déroute"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "notes": "Remplace les Guerriers gobelins."
+    },
+    {
+      "id": "cave_squig",
+      "name": "Squig des mers",
+      "nameEn": "Sea Squig",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "gobelin",
+      "profile": {
+        "M": "2D6",
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "minderz",
+          "name": "Gardiens",
+          "effect": "Doit rester à 6\" d'un Guerrier gobelin"
+        },
+        {
+          "id": "squig_move",
+          "name": "Mouvement erratique",
+          "effect": "Se déplace de 2D6\", ne court ni ne déclare de charge"
+        },
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "sea_squig",
+          "name": "Squig des mers",
+          "effect": "Sur terre, 2D6-1\" ; dans l'eau, nage de 2D6\" sans pénalité (pas aquatique) ; ne s'emballe pas à 12\" d'un Gobelin avec un chat à neuf queues"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "unit": "goblin_swabbie",
+          "text": "Jamais plus de Squigs que de Mousses gobelins"
+        }
+      ]
+    },
+    {
+      "id": "troll",
+      "name": "Troll des mers",
+      "nameEn": "Sea Troll",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 200,
+      "startingXp": 0,
+      "race": "orque",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 1,
+        "S": 5,
+        "T": 4,
+        "W": 3,
+        "I": 1,
+        "A": 3,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité"
+        },
+        {
+          "id": "regeneration",
+          "name": "Régénération",
+          "effect": "Ignore une blessure sur 4+, sauf le feu"
+        },
+        {
+          "id": "dumb_monster",
+          "name": "Monstre stupide",
+          "effect": "Ne gagne pas d'expérience, n'apprend pas de compétence"
+        },
+        {
+          "id": "always_hungry",
+          "name": "Toujours affamé",
+          "effect": "Entretien de 15 co par partie"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "aquatic",
+          "name": "Aquatique",
+          "effect": "Aucune pénalité dans l'eau"
+        },
+        {
+          "id": "slimy",
+          "name": "Visqueux",
+          "effect": "-1 pour le toucher au corps à corps (6 naturel touche toujours)"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "orc": {
+      "name": "Équipement des orques",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5,
+          "note": "Hache de bataille"
+        },
+        {
+          "item": "cat_o_nine_tails",
+          "cost": 8,
+          "restrictedTo": [
+            "orc_boss",
+            "big_un",
+            "goblin_enjuneer"
+          ]
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "booma_pistol",
+          "cost": 20,
+          "costBrace": 40
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 7
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "gob": {
+      "name": "Équipement des mousses gobelins",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "cat_o_nine_tails",
+          "cost": 8,
+          "restrictedTo": [
+            "goblin_enjuneer"
+          ]
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30,
+          "restrictedTo": [
+            "goblin_enjuneer"
+          ]
+        },
+        {
+          "item": "booma_pistol",
+          "cost": 20,
+          "costBrace": 40,
+          "restrictedTo": [
+            "goblin_enjuneer"
+          ]
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 7
+        },
+        {
+          "item": "fire_bomb",
+          "cost": 35,
+          "restrictedTo": [
+            "goblin_enjuneer"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "id": "pillards_de_khorne",
+  "name": "Pillards de Khorne",
+  "nameEn": "Khorne Raiders",
+  "grade": "2b",
+  "tags": [
+    "humain",
+    "chaos",
+    "mal"
+  ],
+  "source": "Khorne Raiders (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Khorne%20Raiders.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Compétences « pirates » (colonne « Pirate ») : règles de campagne de Sartosa, absentes du PDF (TODO).",
+    "Tableau de compétences relu d'après la position des croix ; ligne des Quartiers-maîtres d'après les décalages du texte."
+  ],
+  "specialRules": [
+    {
+      "id": "skinners",
+      "name": "Écorcheurs",
+      "effect": "Capturent comme des pirates : volontaires parmi les Pillards ; sinon, pas de Mousse de pont, la bande gagne 1D3 cuirs endurcis gratuits"
+    },
+    {
+      "id": "magic_bah",
+      "name": "La magie ? Bah !",
+      "effect": "Jamais de magie ni de franc-tireur lanceur de sorts ; objets magiques trouvés permis. Sinon, mêmes francs-tireurs que les Possédés"
+    }
+  ],
+  "specialSkills": {
+    "id": "khorne_raider_special",
+    "name": "Compétences des pillards de Khorne",
+    "skills": [
+      {
+        "id": "mutant",
+        "name": "Mutant",
+        "effect": "Peut acheter une mutation de la liste des Possédés",
+        "restriction": "Une seule fois"
+      },
+      {
+        "id": "blood_of_khorne",
+        "name": "Sang de Khorne",
+        "effect": "Ignore les effets des sorts et prières sur 4+",
+        "restriction": null
+      },
+      {
+        "id": "berserker",
+        "name": "Berserker",
+        "effect": "En charge, double ses Attaques de base au premier round ; doit charger tout ennemi à portée ; insensible à la psychologie en charge, chargé ou au corps à corps (pas s'il est frénétique)",
+        "restriction": null
+      },
+      {
+        "id": "massive_muscles",
+        "name": "Muscles énormes",
+        "effect": "Peut porter une arme à deux mains dans chaque main ; s'il perd une main, peut la remplacer par une arme à deux mains (25 co) au lieu d'une main crochet",
+        "restriction": "Quartier-maître seulement"
+      },
+      {
+        "id": "stromfels_boon",
+        "name": "Bienfait de Stromfel",
+        "effect": "Aquatique : aucune pénalité ni noyade dans l'eau",
+        "restriction": null
+      },
+      {
+        "id": "master_tanner",
+        "name": "Maître tanneur",
+        "effect": "En sacrifiant un Mousse de pont, gagne 1D3+1 cuirs endurcis ou une cape de cuir (+1 à la sauvegarde, avec toute armure, sauf autre cape)",
+        "restriction": null
+      },
+      {
+        "id": "rite_of_combat",
+        "name": "Rite du combat",
+        "effect": "+1 XP par ennemi debout qu'il met hors de combat au corps à corps ; il charge en premier et sa cible est réservée (sauf Berserkers et Garçons cannibales frénétiques)",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "dread_captain",
+      "name": "Capitaine de terreur",
+      "nameEn": "Dread Captain",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "pir",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed",
+        "khorne_raider_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "quartermaster",
+      "name": "Quartier-maître",
+      "nameEn": "Quartermaster",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 60,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 2,
+        "Ld": 7
+      },
+      "equipmentList": "mad",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "khorne_raider_special"
+      ],
+      "specialRules": [
+        {
+          "id": "massive_swing",
+          "name": "Moulinet",
+          "effect": "Porte une arme à deux mains (hallebarde, arme à deux mains) d'une main, et une arme à une main dans l'autre"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "cannibal_boy",
+      "name": "Garçon cannibale",
+      "nameEn": "Cannibal Boy",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "pir",
+      "skillLists": [
+        "combat",
+        "speed",
+        "khorne_raider_special"
+      ],
+      "specialRules": [
+        {
+          "id": "frenzy",
+          "name": "Frénésie",
+          "effect": "Sujet à la frénésie"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "plunderer",
+      "name": "Pillard",
+      "nameEn": "Plunderer",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "pir",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "madbrain",
+      "name": "Cerveau fêlé",
+      "nameEn": "Madbrain",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "mad",
+      "specialRules": [
+        {
+          "id": "immune_psy_mad",
+          "name": "Insensible à la psychologie",
+          "effect": "Réussit tous ses tests de Cd ; jamais chef"
+        },
+        {
+          "id": "reckless",
+          "name": "Téméraire",
+          "effect": "+1 à ses jets de blessure au corps à corps ; ses adversaires ont aussi +1 contre lui"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "flayerkin",
+      "name": "Écorché",
+      "nameEn": "Flayerkin",
+      "type": "henchman",
+      "min": 0,
+      "max": 3,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "mad",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "corps_a_corps",
+          "tir",
+          "poudre_noire"
+        ]
+      },
+      "specialRules": [
+        {
+          "id": "hooks",
+          "name": "Crochets",
+          "effect": "Une attaque supplémentaire comme avec une seconde arme, sans bonus ni pénalité ; aucune autre arme"
+        },
+        {
+          "id": "climbing",
+          "name": "Grimpeur",
+          "effect": "Compte toujours comme ayant corde et grappin"
+        },
+        {
+          "id": "chain_spine",
+          "name": "Échine de chaînes",
+          "effect": "En haut d'un dénivelé, à 1\" du bord : les alliés juste en dessous (ou à 1\" en haut) comptent comme ayant corde et grappin, même s'il est à terre, sonné ou hors de combat"
+        },
+        {
+          "id": "mindless",
+          "name": "Sans esprit",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "pir": {
+      "name": "Équipement des pirates",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "cat_o_nine_tails",
+          "cost": 8,
+          "restrictedTo": [
+            "dread_captain",
+            "quartermaster",
+            "cannibal_boy"
+          ]
+        },
+        {
+          "item": "steel_whip",
+          "cost": 15,
+          "restrictedTo": [
+            "dread_captain",
+            "quartermaster",
+            "cannibal_boy"
+          ]
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "hellblade",
+          "cost": 35,
+          "restrictedTo": [
+            "dread_captain"
+          ]
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15
+        },
+        {
+          "item": "throwing_axe",
+          "cost": 15
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "javelins",
+          "cost": 5,
+          "note": "Harpon"
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "rope_and_hook",
+          "cost": 5,
+          "restrictedTo": [
+            "dread_captain",
+            "quartermaster",
+            "cannibal_boy"
+          ]
+        }
+      ]
+    },
+    "mad": {
+      "name": "Équipement des cerveaux fêlés",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "hellblade",
+          "cost": 35
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5,
+          "restrictedTo": [
+            "quartermaster",
+            "flayerkin"
+          ]
+        },
+        {
+          "item": "helmet",
+          "cost": 10,
+          "restrictedTo": [
+            "quartermaster",
+            "flayerkin"
+          ]
+        },
+        {
+          "item": "light_armour",
+          "cost": 20,
+          "restrictedTo": [
+            "quartermaster",
+            "flayerkin"
+          ]
+        }
+      ]
+    }
+  }
+}

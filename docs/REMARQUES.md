@@ -200,6 +200,19 @@ Fournée 1, Mousillon (10 bandes) :
 - Forestiers d'Artois : sorts de départ du Frère non précisés (TODO).
 - Skaven de Pestilens (Mousillon) : liste distincte de celle de Lustrie (grade 1b) ; nouvel Encensoir de peste.
 
+Fournée 2, Sartosa (13 bandes) :
+- **Compétences « Pirate »** (colonne « Pirate » des tableaux) : elles sont dans les règles de campagne de Sartosa, absentes des PDF publiés (TODO) ; colonne omise des listes de compétences.
+- **Mousses de pont** (Chiens de cale, Thaggis, Mousses gobelins, recrues de Lothern) : recrutement spécial des règles de campagne ; saisis à 0 co (TODO), sans XP.
+- Tableaux de compétences : les croix sont dessinées dans les PDF de Sartosa ; relues d'après leur position.
+- Pirates humains (Sartosa, Estalie, Wastelands, Bretonnie) : quatre listes séparées, d'après la liste de pirates du grade 1b et les variantes du PDF.
+- Pirates fantômes : pistolet maudit et chants de douleur saisis depuis le PDF.
+- Pillards de Khorne : tableau des Quartiers-maîtres reconstitué d'après la position du texte (Combat, Force, Vitesse, Spéciales).
+- Patrouille de Lothern : honneurs à prix fixe ; sorts de départ du Mage des brumes non précisés (TODO) ; prix des recrues (TODO).
+- Orques pirates : bombe incendiaire de l'Enjuneer sans règles ni rareté (TODO) ; Squig des mers « 2D6-1 » sur terre (règle affichée).
+- Orques sauvages (Sartosa) : la hache de jet reprend l'objet commun (rareté inconnue, TODO déjà noté) ; le PDF la donne Rare 5. Le texte de discussion des auteurs n'est pas saisi.
+- Pirates de la mer de Cathay : équipement de Border Town Burning (katana, chandelles, nunchakus, hameçon, plates, bâton) réservé à la bande.
+- Tueurs pirates : pistolet nain et tromblon à deux canons sans règles ni rareté (TODO) ; Tueurs de trolls des mers comptés comme hommes de main.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

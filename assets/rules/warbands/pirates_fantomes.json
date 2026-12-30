@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "id": "pirates_fantomes",
+  "name": "Pirates fantômes",
+  "nameEn": "Ghost Pirates",
+  "grade": "2b",
+  "tags": [
+    "mort_vivant",
+    "mal"
+  ],
+  "source": "Ghost Pirates (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Ghost%20Pirates.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Compétences « pirates » (colonne « Pirate ») : règles de campagne de Sartosa, absentes du PDF (TODO).",
+    "Chanteuse de la mer : remplace un Fantôme hurlant ou un Second squelette (non contrôlé).",
+    "Objets trouvés : sur 5+ au D6, utilisables par les éthérés comme les autres ; sinon par les non-éthérés seulement (à noter sur la feuille).",
+    "Équipement acheté après la création : double prix pour les éthérés (non calculé).",
+    "Tableau de compétences relu d'après la position des croix (dessinées dans le PDF)."
+  ],
+  "specialRules": [
+    {
+      "id": "swabbies_ghost",
+      "name": "Mousses de pont",
+      "effect": "Capturent selon les règles des Mousses de pont : volontaires dans l'équipage (Maudits), les autres deviennent des Noyés"
+    },
+    {
+      "id": "ethereal",
+      "name": "Éthéré",
+      "effect": "Sauvegarde de 4+ non modifiable contre toutes les attaques (pas avec Esquive ni Pas de côté, sans effet contre la magie, le gromril, l'ithilmar et les balles d'argent) ; test de Cd au mouvement pour traverser décors et eau (s'il commence son tour dedans, nouveau test, raté : hors de combat) ; objets achetés après la création au double du prix"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [
+    "songs_of_sorrow"
+  ],
+  "heroes": [
+    {
+      "id": "ghost_captain",
+      "name": "Capitaine fantôme",
+      "nameEn": "Ghost Captain",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 90,
+      "startingXp": 20,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "gh",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "ethereal",
+          "name": "Éthéré",
+          "effect": "Sauvegarde de 4+ non modifiable contre toutes les attaques (pas avec Esquive ni Pas de côté, sans effet contre la magie, le gromril, l'ithilmar et les balles d'argent) ; test de Cd au mouvement pour traverser décors et eau (s'il commence son tour dedans, nouveau test, raté : hors de combat) ; objets achetés après la création au double du prix"
+        },
+        {
+          "id": "undead",
+          "name": "Mort-vivant",
+          "effect": "Insensible au poison et à la psychologie, provoque la peur"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "screaming_ghost",
+      "name": "Fantôme hurlant",
+      "nameEn": "Screaming Ghost",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "gh",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "ethereal",
+          "name": "Éthéré",
+          "effect": "Sauvegarde de 4+ non modifiable contre toutes les attaques (pas avec Esquive ni Pas de côté, sans effet contre la magie, le gromril, l'ithilmar et les balles d'argent) ; test de Cd au mouvement pour traverser décors et eau (s'il commence son tour dedans, nouveau test, raté : hors de combat) ; objets achetés après la création au double du prix"
+        },
+        {
+          "id": "undead",
+          "name": "Mort-vivant",
+          "effect": "Insensible au poison et à la psychologie, provoque la peur"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "skeleton_mate",
+      "name": "Second squelette",
+      "nameEn": "Skeleton Mate",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "sk",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "undead",
+          "name": "Mort-vivant",
+          "effect": "Insensible au poison et à la psychologie, provoque la peur"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "sea_singer",
+      "name": "Chanteuse de la mer",
+      "nameEn": "Sea Singer",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 2,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "bl",
+      "skillLists": [
+        "academic",
+        "speed"
+      ],
+      "spellList": "songs_of_sorrow",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "wizard",
+          "name": "Sorcière",
+          "effect": "Un sort des Chants de chagrin"
+        },
+        {
+          "id": "beauty_of_the_sea",
+          "name": "Beauté de la mer",
+          "effect": "Un ennemi mâle non animal doit réussir un test de Cd pour la charger ; chargé par elle, il ne riposte qu'après un test de Cd réussi au début de la phase de corps à corps ; peur pour les figurines féminines"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "cursed",
+      "name": "Maudit",
+      "nameEn": "The Cursed",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "gh",
+      "specialRules": [
+        {
+          "id": "living",
+          "name": "Vivant",
+          "effect": "Ne compte pas comme mort-vivant"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "gibbet",
+      "name": "Pendu",
+      "nameEn": "Gibbet",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "bl",
+      "specialRules": [
+        {
+          "id": "undead",
+          "name": "Mort-vivant",
+          "effect": "Insensible au poison et à la psychologie, provoque la peur"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "no_brain",
+          "name": "Sans cervelle",
+          "effect": "Ne gagne jamais d'expérience"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "iron_cage",
+          "name": "Cage de fer",
+          "effect": "Sauvegarde de 5+ comme une armure lourde, jamais perdue"
+        },
+        {
+          "id": "sink",
+          "name": "Coule",
+          "effect": "Coule dans l'eau : fond en terrain difficile, -2 pour toucher et être touché ; insensible à la noyade"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "bloated",
+      "name": "Noyé",
+      "nameEn": "Bloated",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 0,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 1,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "bl",
+      "specialRules": [
+        {
+          "id": "special_recruitment",
+          "name": "Recrutement spécial",
+          "effect": "Prisonniers capturés de force (règles des Mousses de pont)"
+        },
+        {
+          "id": "unarmed",
+          "name": "Sans arme",
+          "effect": "Une attaque à mains nues sans pénalité ; armé, il lui faut deux armes pour l'attaque supplémentaire"
+        },
+        {
+          "id": "undead",
+          "name": "Mort-vivant",
+          "effect": "Insensible au poison et à la psychologie, provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "no_brain",
+          "name": "Sans cervelle",
+          "effect": "Ne gagne jamais d'expérience"
+        },
+        {
+          "id": "squishy",
+          "name": "Spongieux",
+          "effect": "Ne traite pas « Sonné » comme « À terre »"
+        },
+        {
+          "id": "dead_mans_float",
+          "name": "Flottaison du noyé",
+          "effect": "Dans l'eau, se déplace de 4\" sans pénalité (charge comprise)"
+        },
+        {
+          "id": "weak_magic",
+          "name": "Magie faible",
+          "effect": "Si la bande fuit, les Noyés déjà sortis de table sont perdus"
+        },
+        {
+          "id": "plenty_more",
+          "name": "Il y en aura d'autres",
+          "effect": "Ne comptent pas pour le test de déroute"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "unit": "cursed",
+          "text": "Jamais plus de Noyés que de Maudits"
+        }
+      ]
+    }
+  ],
+  "equipmentLists": {
+    "gh": {
+      "name": "Équipement des fantômes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "cat_o_nine_tails",
+          "cost": 8,
+          "restrictedTo": [
+            "ghost_captain",
+            "screaming_ghost",
+            "skeleton_mate",
+            "sea_singer"
+          ]
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "cursed_pistol",
+          "cost": 5,
+          "costBrace": 10,
+          "restrictedTo": [
+            "ghost_captain",
+            "screaming_ghost"
+          ],
+          "note": "Fantômes seulement"
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 30,
+          "costBrace": 60
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    },
+    "sk": {
+      "name": "Équipement des squelettes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "cursed_pistol",
+          "cost": 5,
+          "costBrace": 10
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "blunderbuss",
+          "cost": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 30,
+          "costBrace": 60
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    },
+    "bl": {
+      "name": "Équipement des noyés",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "cursed_pistol",
+          "cost": 5,
+          "costBrace": 10
+        }
+      ]
+    }
+  }
+}

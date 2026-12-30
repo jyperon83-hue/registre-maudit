@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "id": "contrebandiers_arabeens",
+  "name": "Contrebandiers arabéens",
+  "nameEn": "Araby Smugglers",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "Araby Smugglers (supplément Sartosa, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sartosa/Araby%20Smugglers.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Compétences « pirates » (colonne « Pirate ») : règles de campagne de Sartosa, absentes du PDF (TODO).",
+    "Effectif : 15 membres d'équipage au plus ; les Esclaves capturés peuvent le dépasser temporairement (non contrôlé).",
+    "Tableau de compétences relu d'après la position des croix (dessinées dans le PDF)."
+  ],
+  "specialRules": [
+    {
+      "id": "slavers",
+      "name": "Négriers",
+      "effect": "Un Héros ou homme de main capturé qui rejoint la bande de son plein gré devient Membre d'équipage, de force un Esclave (pas un Mousse de pont) ; après la partie, chaque Esclave peut être vendu 2D6 co ; avec des Esclaves, l'effectif peut dépasser 15 jusqu'à la vente"
+    }
+  ],
+  "specialSkills": {
+    "id": "araby_smuggler_special",
+    "name": "Compétences des contrebandiers",
+    "skills": [
+      {
+        "id": "hit_and_run",
+        "name": "Frapper et fuir",
+        "effect": "Peut courir et tirer, à -2 pour toucher au lieu de -1 pour le mouvement",
+        "restriction": null
+      },
+      {
+        "id": "slave_driver",
+        "name": "Garde-chiourme",
+        "effect": "Avec un chat à neuf queues (ou fouet), les Esclaves à 4\" réussissent tous leurs tests de Cd ; pas au corps à corps",
+        "restriction": null
+      },
+      {
+        "id": "pious_fury",
+        "name": "Fureur pieuse",
+        "effect": "Hait les Skavens, les Morts-vivants, les bandes du Chaos (Possédés, Carnaval, Pillards de Khorne, Maraudeurs) et tous leurs membres ; jamais d'alcool ni de drogue",
+        "restriction": null
+      },
+      {
+        "id": "pawnbroker",
+        "name": "Prêteur sur gages",
+        "effect": "S'il n'a pas été mis hors de combat : +2D6 co par objet vendu (jusqu'à sa pleine valeur)",
+        "restriction": "Marchand seulement"
+      },
+      {
+        "id": "black_market",
+        "name": "Marché noir",
+        "effect": "Choisit 6 objets numérotés de 1 à 6 (liste de la bande ou de la campagne) ; après la partie, s'il n'a pas été mis hors de combat, D6 au lieu de chercher : achète l'objet tiré au prix de base, sans jet de rareté ; un objet de plus à chaque progression",
+        "restriction": "Marchand seulement"
+      },
+      {
+        "id": "man_of_the_world",
+        "name": "Homme du monde",
+        "effect": "S'il n'a pas été mis hors de combat, peut tenter d'acheter n'importe quel objet d'une campagne ou d'une autre bande (rareté normale) ; un seul exemplaire de chaque",
+        "restriction": "Marchand seulement"
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "rais",
+      "name": "Raïs",
+      "nameEn": "Rais",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "cor",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed",
+        "araby_smuggler_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "mate",
+      "name": "Second",
+      "nameEn": "Mate",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "cor",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "araby_smuggler_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "merchant",
+      "name": "Marchand",
+      "nameEn": "Merchant",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "cor",
+      "skillLists": [
+        "academic",
+        "speed",
+        "araby_smuggler_special"
+      ],
+      "specialRules": [
+        {
+          "id": "fine_craftsmanship",
+          "name": "Travail de qualité",
+          "effect": "Une fois par tour, relance un de ses jets ; s'il n'est pas hors de combat, lance deux dés d'exploration et en garde un"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "crew",
+      "name": "Membre d'équipage",
+      "nameEn": "Crew",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "cor",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "janissary",
+      "name": "Janissaire",
+      "nameEn": "Janissary",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "jan",
+      "specialRules": [
+        {
+          "id": "not_pirates",
+          "name": "Pas des pirates",
+          "effect": "N'utilisent pas le Cd du chef ; promus, jamais de compétence « pirate » ni de commandement"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "slave",
+      "name": "Esclave",
+      "nameEn": "Slave",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "slv",
+      "specialRules": [
+        {
+          "id": "life_of_slavery",
+          "name": "Vie d'esclave",
+          "effect": "Gagne de l'XP ; s'il obtient « Le gars a du talent », il est exécuté et retiré, le groupe relance sa progression"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "cor": {
+      "name": "Équipement des corsaires",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true,
+          "note": "Jambiya"
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5,
+          "note": "Katar"
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "cat_o_nine_tails",
+          "cost": 8,
+          "restrictedTo": [
+            "rais",
+            "mate",
+            "merchant"
+          ]
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Cimeterre"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    },
+    "jan": {
+      "name": "Équipement des janissaires",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true,
+          "note": "Jambiya"
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5,
+          "note": "Katar"
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Cimeterre"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    },
+    "slv": {
+      "name": "Équipement des esclaves",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true,
+          "note": "Jambiya"
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5,
+          "note": "Katar"
+        },
+        {
+          "item": "boat_hook",
+          "cost": 8
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "note": "Sabre"
+        },
+        {
+          "item": "belaying_pins",
+          "cost": 3
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        }
+      ]
+    }
+  }
+}

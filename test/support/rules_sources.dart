@@ -95,6 +95,18 @@ const grade2bWarbands = {
   'skaven_pestilens_mousillon',
   'elfes_sylvains_arden',
   'forestiers_artois',
+  'pirates_sartosiens',
+  'pirates_estaliens',
+  'pirates_wastelanders',
+  'pirates_bretonniens',
+  'contrebandiers_arabeens',
+  'pirates_fantomes',
+  'pillards_de_khorne',
+  'patrouille_de_lothern',
+  'orques_pirates',
+  'orques_sauvages_sartosa',
+  'pirates_mer_de_cathay',
+  'tueurs_pirates',
 };
 
 /// Bandes hors des grades prévus, ajoutées à la demande (retours de test) :
@@ -112,4 +124,5 @@ const startingSpellsUnknown = {
   'liche_priest',
   'prophet',
   'friar',
+  'mist_mage',
 };
