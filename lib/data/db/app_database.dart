@@ -36,6 +36,13 @@ class Warbands extends Table {
   /// Fragments de malepierre gardés (V2-4).
   IntColumn get wyrdstone => integer().withDefault(const Constant(0))();
 
+  /// Lot D (campagne partagée) : propriétaire d'une bande reçue d'un autre
+  /// téléphone (nom du joueur), en lecture seule. `null` : bande du joueur.
+  TextColumn get owner => text().nullable()();
+
+  /// Lot D : appareil propriétaire d'une bande reçue (identifiant).
+  TextColumn get ownerDevice => text().nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -50,6 +57,20 @@ class Campaigns extends Table {
 
   /// `ongoing` ou `finished`.
   TextColumn get status => text().withDefault(const Constant('ongoing'))();
+
+  /// Lot D : `host` (organisateur) ou `member` (joueur) d'une campagne
+  /// partagée en réseau local ; `null` pour une campagne locale.
+  TextColumn get sharedRole => text().nullable()();
+
+  /// Lot D : code de la campagne partagée (6 chiffres).
+  TextColumn get shareCode => text().nullable()();
+
+  /// Lot D : adresse de l'organisateur (`hôte:port`), pour un joueur.
+  TextColumn get hostAddress => text().nullable()();
+
+  /// Lot D : version de la campagne partagée (incrémentée par l'organisateur
+  /// à chaque changement, dernière reçue pour un joueur).
+  IntColumn get syncVersion => integer().withDefault(const Constant(0))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -81,6 +102,10 @@ class CampaignGames extends Table {
 class CampaignGameWarbands extends Table {
   TextColumn get gameId => text().references(CampaignGames, #id, onDelete: KeyAction.cascade)();
   TextColumn get warbandId => text().references(Warbands, #id, onDelete: KeyAction.cascade)();
+
+  /// Lot D : date à laquelle la bande a terminé son après-partie et l'a
+  /// envoyée ; la partie partagée se clôture quand toutes l'ont fait.
+  DateTimeColumn get reportedAt => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {gameId, warbandId};
@@ -271,7 +296,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'bandes'));
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -320,6 +345,21 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(warriors, warriors.hirePrice);
         // Avant v5, le journal d'or vient d'être créé avec cette colonne.
         if (from >= 5) await m.addColumn(warbandGold, warbandGold.warriorId);
+      }
+      // v9 (lot D) : campagne partagée en réseau local. Les tables existantes
+      // reçoivent leurs nouvelles colonnes (aucune n'est créée plus haut avec).
+      if (from < 9 && to >= 9) {
+        if (from >= 1) {
+          await m.addColumn(warbands, warbands.owner);
+          await m.addColumn(warbands, warbands.ownerDevice);
+        }
+        if (from >= 3) {
+          await m.addColumn(campaigns, campaigns.sharedRole);
+          await m.addColumn(campaigns, campaigns.shareCode);
+          await m.addColumn(campaigns, campaigns.hostAddress);
+          await m.addColumn(campaigns, campaigns.syncVersion);
+          await m.addColumn(campaignGameWarbands, campaignGameWarbands.reportedAt);
+        }
       }
     },
     beforeOpen: (details) async {

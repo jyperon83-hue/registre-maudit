@@ -70,8 +70,8 @@ Une campagne exporte deux sortes de bandes :
 
 ## Campagne, parties et instantanés
 
-- `campaign` : `id`, `name`, `startDate`, `notes`, `status` (`ongoing` ou `finished`).
-- `games[]` : `id`, `campaignId`, `number`, `date`, `warbandIds` (bandes engagées), `winnerId` (ou `null`), `closedAt` (`null` pour une partie en cours : elle reste en cours après l'import).
+- `campaign` : `id`, `name`, `startDate`, `notes`, `status` (`ongoing` ou `finished`). Les champs de campagne partagée (lot D : `sharedRole`, `shareCode`, `hostAddress`, `syncVersion`) sont écrits vides : une campagne partagée se sauvegarde et s'importe comme une campagne locale, ses bandes reçues comme des bandes ordinaires.
+- `games[]` : `id`, `campaignId`, `number`, `date`, `warbandIds` (bandes engagées), `winnerId` (ou `null`), `closedAt` (`null` pour une partie en cours : elle reste en cours après l'import). `reported` (lot D, facultatif) : bandes qui ont terminé leur après-partie dans une campagne partagée.
 - `snapshots[]` : `warbandId`, `campaignId`, `gameId` (`null` pour la création), `gameNumber` (0 = création), `date`, `rating` (valeur de bande enregistrée), `state` (état figé de la bande).
 
 ## Contrôles à l'import

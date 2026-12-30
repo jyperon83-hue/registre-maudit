@@ -109,7 +109,13 @@ class CampaignRepository {
     for (final id in game.warbandIds) {
       await db
           .into(db.campaignGameWarbands)
-          .insert(CampaignGameWarbandsCompanion.insert(gameId: game.id, warbandId: id));
+          .insert(
+            CampaignGameWarbandsCompanion.insert(
+              gameId: game.id,
+              warbandId: id,
+              reportedAt: Value(game.reported.contains(id) ? game.closedAt ?? game.date : null),
+            ),
+          );
     }
   }
 
@@ -198,6 +204,10 @@ class CampaignRepository {
               for (final l in links)
                 if (l.gameId == g.id) l.warbandId,
             ],
+            reported: [
+              for (final l in links)
+                if (l.gameId == g.id && l.reportedAt != null) l.warbandId,
+            ],
           ),
       ],
       snapshots: [for (final s in snapshotRows) _toSnapshot(s)],
@@ -222,6 +232,10 @@ class CampaignRepository {
           warbandIds: [
             for (final l in links)
               if (l.gameId == g.id) l.warbandId,
+          ],
+          reported: [
+            for (final l in links)
+              if (l.gameId == g.id && l.reportedAt != null) l.warbandId,
           ],
         ),
     ];
@@ -251,6 +265,10 @@ class CampaignRepository {
     startDate: c.startDate,
     notes: Value(c.notes),
     status: Value(c.status.name),
+    sharedRole: Value(c.sharedRole?.name),
+    shareCode: Value(c.shareCode),
+    hostAddress: Value(c.hostAddress),
+    syncVersion: Value(c.syncVersion),
   );
 
   static Campaign _toCampaign(CampaignRow r) => Campaign(
@@ -259,6 +277,10 @@ class CampaignRepository {
     startDate: r.startDate,
     notes: r.notes,
     status: CampaignStatus.values.byName(r.status),
+    sharedRole: r.sharedRole == null ? null : SharedRole.values.byName(r.sharedRole!),
+    shareCode: r.shareCode,
+    hostAddress: r.hostAddress,
+    syncVersion: r.syncVersion,
   );
 
   static WarbandSnapshot _toSnapshot(WarbandSnapshotRow r) => WarbandSnapshot(

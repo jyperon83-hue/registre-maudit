@@ -51,7 +51,10 @@ class BackupRepository {
     return BackupFile(
       kind: BackupKind.campaign,
       exportedAt: now ?? DateTime.now(),
-      campaign: data.campaign,
+      // Lot D : une campagne partagée se sauvegarde comme une campagne locale
+      // (sans rôle, code ni adresse) ; ses bandes reçues deviennent des bandes
+      // ordinaires à l'import.
+      campaign: data.campaign.copyWith(sharedRole: null, shareCode: null, hostAddress: null, syncVersion: 0),
       warbands: warbands,
       games: data.games,
       snapshots: data.snapshots,

@@ -254,6 +254,14 @@ Fournée 4, Karak Azgal (8), Sealed City (5 listes, la Garde de maison en 3 mais
 - Relics of the Crusades : prix en dinars comptés comme des couronnes ; Tribus arabes en 3 tribus avec le domaine d'études du Lettré en option (Occultisme : sorts de départ non précisés, TODO ; compétences sacrées non saisies) ; francs-tireurs Crimashin et Saint homme ajoutés ; l'Éclair en chaîne des lames de malepierre est à noter à la main.
 - Correction : URL des sources Sealed City et Lustria (« downloads » en double) ; la bande des Gobelins de la nuit de Karak Azgal a l'identifiant `gobelins_de_la_nuit_karak_azgal`.
 
+## Lot D : campagne partagée en réseau local (30 décembre 2026)
+
+- **D1 (base et synchronisation)** : base v9. Une bande reçue d'un autre téléphone est une bande ordinaire avec `owner`/`ownerDevice`, en lecture seule, absente de l'onglet Bandes. Le paquet de l'organisateur (`SyncBundle`) remplace parties et liste des bandes engagées chez le joueur ; les instantanés ne sont qu'ajoutés (jamais modifiés) ; une bande du joueur n'est jamais écrasée par le paquet, même si l'organisateur en a une version plus ancienne.
+- **Choix** : l'organisateur fait autorité. Une partie supprimée chez lui disparaît chez les joueurs (avec ses instantanés).
+- **Choix** : l'organisateur refuse une bande envoyée par un autre appareil que son propriétaire, et ne remplace jamais une de ses propres bandes.
+- **Sauvegarde** : une campagne partagée s'exporte comme une campagne locale (sans rôle, code ni adresse) ; ses bandes reçues sont importées comme des bandes ordinaires, modifiables.
+- **Tests de migration** : les cibles intermédiaires v3 à v8 au départ de v1 ou v2 ne sont plus vérifiables (la table des campagnes est créée avec ses colonnes v9) ; les migrations vers v9 le restent.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

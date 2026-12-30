@@ -19,6 +19,15 @@ enum CampaignStatus {
   final String label;
 }
 
+/// Rôle du téléphone dans une campagne partagée en réseau local (lot D).
+enum SharedRole {
+  /// Organisateur : garde la référence de la campagne et la sert.
+  host,
+
+  /// Joueur connecté à la campagne d'un organisateur.
+  member,
+}
+
 /// Une campagne (F14).
 @freezed
 abstract class Campaign with _$Campaign {
@@ -28,9 +37,25 @@ abstract class Campaign with _$Campaign {
     required DateTime startDate,
     @Default('') String notes,
     @Default(CampaignStatus.ongoing) CampaignStatus status,
+
+    /// Lot D : rôle dans une campagne partagée ; `null` pour une campagne locale.
+    SharedRole? sharedRole,
+
+    /// Lot D : code à 6 chiffres demandé pour rejoindre la campagne partagée.
+    String? shareCode,
+
+    /// Lot D : adresse de l'organisateur (`hôte:port`), pour un joueur.
+    String? hostAddress,
+
+    /// Lot D : version de la campagne partagée (voir `SyncBundle.version`).
+    @Default(0) int syncVersion,
   }) = _Campaign;
 
+  const Campaign._();
+
   factory Campaign.fromJson(Map<String, Object?> json) => _$CampaignFromJson(json);
+
+  bool get isShared => sharedRole != null;
 }
 
 /// Une partie de campagne (F15).
@@ -56,6 +81,10 @@ abstract class CampaignGame with _$CampaignGame {
 
     /// Date de clôture ; `null` tant que la partie est en cours.
     DateTime? closedAt,
+
+    /// Lot D : bandes engagées qui ont terminé leur après-partie et l'ont
+    /// envoyée. Une partie partagée se clôture quand toutes l'ont fait.
+    @Default(<String>[]) List<String> reported,
   }) = _CampaignGame;
 
   const CampaignGame._();

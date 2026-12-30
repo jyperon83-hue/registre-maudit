@@ -7,6 +7,7 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordheim_app/data/db/app_database.dart';
+import 'package:mordheim_app/data/db/campaign_repository.dart';
 import 'package:mordheim_app/data/db/warband_repository.dart';
 import 'package:mordheim_app/domain/models/rules/stat.dart';
 import 'package:mordheim_app/domain/models/warband/advance.dart';
@@ -20,6 +21,7 @@ import 'generated/schema_v4.dart' as v4db;
 import 'generated/schema_v5.dart' as v5db;
 import 'generated/schema_v6.dart' as v6db;
 import 'generated/schema_v7.dart' as v7db;
+import 'generated/schema_v8.dart' as v8db;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -36,22 +38,24 @@ void main() {
   // L'application migre toujours jusqu'à la dernière version. Une table créée
   // par une étape (ex. la réserve en v5) l'est avec ses colonnes actuelles :
   // les cibles intermédiaires postérieures ne sont donc plus vérifiables.
+  // Les campagnes (v3) ont reçu des colonnes en v9 : une migration qui les crée
+  // n'est vérifiable que vers v9.
   for (final (from, to) in [
-    (1, 3),
-    (2, 3),
-    (1, 4),
-    (2, 4),
     (3, 4),
     (5, 6),
     (5, 7),
     (6, 7),
-    (1, 8),
-    (2, 8),
     (3, 8),
     (4, 8),
     (5, 8),
     (6, 8),
     (7, 8),
+    (1, 9),
+    (2, 9),
+    (3, 9),
+    (5, 9),
+    (7, 9),
+    (8, 9),
   ]) {
     test('v$from → v$to : le schéma migré est celui d\'une base neuve', () async {
       final connection = await verifier.startAt(from);
@@ -234,6 +238,33 @@ void main() {
     );
     await repo.save('b', next);
     expect((await repo.load('b'))!.state, next);
+    await db.close();
+  });
+
+  test('v8 → v9 : bande, campagne et partie intactes, locales ; campagne partagée ensuite', () async {
+    final schema = await verifier.schemaAt(8);
+    final v8 = v8db.DatabaseAtV8(schema.newConnection());
+    for (final sql in [
+      "INSERT INTO campaigns (id, name, start_date, notes, status) VALUES ('c', 'Mordheim', 1764806400, '', 'ongoing')",
+      "INSERT INTO warbands (id, type_id, name, starting_gold, created_at, status, campaign_id) "
+          "VALUES ('b', 'skaven_eshin', 'Les Griffes', 500, 1764806400, 'active', 'c')",
+      "INSERT INTO warriors (id, warband_id, type_id, name, is_hero, size, xp, position) "
+          "VALUES ('chef', 'b', 'assassin_adept', 'Skrikk', 1, 1, 20, 0)",
+      "INSERT INTO campaign_games (id, campaign_id, number, date) VALUES ('g', 'c', 1, 1764806400)",
+      "INSERT INTO campaign_game_warbands (game_id, warband_id) VALUES ('g', 'b')",
+    ]) {
+      await v8.customStatement(sql);
+    }
+    await v8.close();
+
+    final db = AppDatabase(schema.newConnection());
+    final stored = (await WarbandRepository(db).load('b'))!;
+    expect(stored.state.heroes.single.name, 'Skrikk');
+    expect(stored.owner, isNull); // bande du joueur, pas une copie reçue
+    final data = (await CampaignRepository(db).load('c'))!;
+    expect(data.campaign.sharedRole, isNull);
+    expect(data.games.single.warbandIds, ['b']);
+    expect(data.games.single.reported, isEmpty);
     await db.close();
   });
 

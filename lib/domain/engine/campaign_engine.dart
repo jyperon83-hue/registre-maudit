@@ -101,4 +101,15 @@ class CampaignEngine {
   /// Nombre de parties jouées (clôturées) par chaque bande.
   int gamesPlayed(String warbandId, List<CampaignGame> games) =>
       games.where((g) => g.isClosed && g.warbandIds.contains(warbandId)).length;
+
+  /// Campagne partagée (lot D, SPEC §6.4) : bandes engagées dont l'après-partie
+  /// n'est pas encore reçue.
+  List<String> awaitingReport(CampaignGame game) => [
+    for (final id in game.warbandIds)
+      if (!game.reported.contains(id)) id,
+  ];
+
+  /// Campagne partagée : l'organisateur clôture la partie d'office quand toutes
+  /// les bandes engagées ont rendu leur après-partie.
+  bool readyToClose(CampaignGame game) => !game.isClosed && awaitingReport(game).isEmpty;
 }

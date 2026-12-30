@@ -13,38 +13,64 @@ import 'app_database.dart';
 /// Bande enregistrée : son identifiant, sa date de création, sa campagne et
 /// son état.
 class StoredWarband {
-  const StoredWarband({required this.id, required this.createdAt, required this.state, this.campaignId});
+  const StoredWarband({
+    required this.id,
+    required this.createdAt,
+    required this.state,
+    this.campaignId,
+    this.owner,
+    this.ownerDevice,
+  });
   final String id;
   final DateTime createdAt;
   final WarbandState state;
 
   /// Campagne de rattachement (F14), facultative.
   final String? campaignId;
+
+  /// Lot D : joueur propriétaire d'une bande reçue d'un autre téléphone, en
+  /// lecture seule. `null` : bande du joueur de ce téléphone.
+  final String? owner;
+
+  /// Lot D : appareil propriétaire d'une bande reçue.
+  final String? ownerDevice;
+
+  /// Copie reçue d'un autre joueur : consultable, jamais modifiable ici.
+  bool get isRemote => ownerDevice != null;
 }
 
 class WarbandRepository {
   WarbandRepository(this.db);
   final AppDatabase db;
 
-  /// Enregistre une nouvelle bande.
-  Future<void> create(String id, WarbandState state, {DateTime? createdAt, String? campaignId}) =>
-      db.transaction(() async {
-        await db
-            .into(db.warbands)
-            .insert(
-              WarbandsCompanion.insert(
-                id: id,
-                typeId: state.typeId,
-                name: state.name,
-                startingGold: state.startingGold,
-                createdAt: createdAt ?? DateTime.now(),
-                campaignId: Value(campaignId),
-                leaderId: Value(state.leaderId),
-                wyrdstone: Value(state.wyrdstone),
-              ),
-            );
-        await _writeWarriors(id, state);
-      });
+  /// Enregistre une nouvelle bande ([owner] et [ownerDevice] : copie reçue
+  /// d'un autre joueur, lot D).
+  Future<void> create(
+    String id,
+    WarbandState state, {
+    DateTime? createdAt,
+    String? campaignId,
+    String? owner,
+    String? ownerDevice,
+  }) => db.transaction(() async {
+    await db
+        .into(db.warbands)
+        .insert(
+          WarbandsCompanion.insert(
+            id: id,
+            typeId: state.typeId,
+            name: state.name,
+            startingGold: state.startingGold,
+            createdAt: createdAt ?? DateTime.now(),
+            campaignId: Value(campaignId),
+            leaderId: Value(state.leaderId),
+            wyrdstone: Value(state.wyrdstone),
+            owner: Value(owner),
+            ownerDevice: Value(ownerDevice),
+          ),
+        );
+    await _writeWarriors(id, state);
+  });
 
   /// Remplace l'état enregistré d'une bande (sans toucher à sa campagne).
   Future<void> save(String id, WarbandState state) => db.transaction(() async {
@@ -72,11 +98,12 @@ class WarbandRepository {
     return row == null ? null : _read(row);
   }
 
-  /// Bandes actives, de la plus récente à la plus ancienne, mises à jour à
-  /// chaque modification.
+  /// Bandes actives du joueur, de la plus récente à la plus ancienne, mises à
+  /// jour à chaque modification. Les copies reçues d'autres joueurs (lot D)
+  /// n'y figurent pas : elles se consultent depuis leur campagne.
   Stream<List<StoredWarband>> watchAll() {
     final query = db.select(db.warbands)
-      ..where((w) => w.status.equals('active'))
+      ..where((w) => w.status.equals('active') & w.ownerDevice.isNull())
       ..orderBy([(w) => OrderingTerm.desc(w.createdAt)]);
     // Toute écriture sur les tables liées relance la lecture.
     return query.watch().asyncMap((rows) => Future.wait(rows.map(_read)));
@@ -135,6 +162,8 @@ class WarbandRepository {
       id: row.id,
       createdAt: row.createdAt,
       campaignId: row.campaignId,
+      owner: row.owner,
+      ownerDevice: row.ownerDevice,
       state: WarbandState(
         typeId: row.typeId,
         name: row.name,
