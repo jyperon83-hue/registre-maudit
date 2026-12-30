@@ -288,9 +288,15 @@ class PostBattleEngine {
 
   /// Livre de règles, « Hired Swords » : l'entretien est payé après chaque
   /// bataille, la première comprise. Francs-tireurs actifs dont l'entretien
-  /// de la partie [gameId] n'est pas encore payé.
-  List<WarriorState> upkeepDue(WarbandState state, String? gameId) =>
-      state.activeHiredSwords.where((w) => !upkeepPaid(state, w.id, gameId)).toList();
+  /// de la partie [gameId] n'est pas encore payé ; ceux engagés après cette
+  /// partie n'y ont pas combattu et ne paient pas.
+  List<WarriorState> upkeepDue(WarbandState state, String? gameId) => state.activeHiredSwords
+      .where((w) => !upkeepPaid(state, w.id, gameId) && !_hiredDuring(state, w.id, gameId))
+      .toList();
+
+  bool _hiredDuring(WarbandState state, String warriorId, String? gameId) =>
+      gameId != null &&
+      state.gold.any((e) => e.kind == GoldKind.recruitment && e.warriorId == warriorId && e.gameId == gameId);
 
   /// Vrai si l'entretien de [warriorId] est déjà inscrit pour la partie.
   bool upkeepPaid(WarbandState state, String warriorId, String? gameId) =>

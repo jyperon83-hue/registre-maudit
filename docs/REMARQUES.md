@@ -164,6 +164,18 @@ Sources : mordheimer.pages.dev (pages Campaigns et Trading Post), citées dans c
 - **Thème** : sombre noir et vert « malepierre » par défaut, clair au choix (accueil, réglage gardé dans `settings.json` du dossier de l'application, hors de la base et hors des sauvegardes). Couleurs seulement : aucun logo, police ni illustration Games Workshop. Le PDF reste noir sur blanc.
 - **Accueil** : nouvel onglet « Accueil » (titre, « Reprendre » vers la partie en cours ou la dernière bande ouverte, accès aux bandes, nouvelle bande, campagnes, parties libres d'une bande, import, thème, À propos). La mention « non officielle » reste en bas de l'écran principal. Pas de numéro de version affiché (aucun paquet pour le lire) : à ajouter en L6.
 
+### Retours de test (30/12/2026) — lot B : francs-tireurs
+
+- **Données** : 72 francs-tireurs dans `common/hired_swords.json` (Broheim, pages « Hired Swords » des grades 1a, 1b et 2b ; profils et valeurs vérifiés contre les tableaux de la source), plus 8 listes de sorts nouvelles dans `spells.json`. Runes de compagnon (`journeyman_runes`) : la source ne numérote pas ; numéros D6 dans l'ordre de la source (interprétation).
+- **Qui peut engager** : par étiquettes de bande (`tags`), choix d'interprétation à relire : Mercenaires (3 listes) humain/mercenaires/bien ; Possédés, Carnaval : humain/chaos/mal ; Hommes-bêtes : homme_bete/chaos/mal ; Fimirs : chaos/mal ; Nordiques : humain/nordique ; Bandits, Pirates : humain ; Gladiateurs : aucune ; Hommes-lézards : homme_lezard ; Mootlanders : halfling/bien ; Morts-vivants, Gardiens : mort_vivant/mal ; Elfes noirs : elfe/mal ; Guerriers fantômes : elfe/bien ; autres bandes humaines : humain/bien. « Mercenaires » au sens strict désigne les 3 listes de mercenaires.
+- **TODO** (données absentes de la source) : compétences spéciales de l'Éclaireur (pathfinder) ; prières de départ du Prêtre guerrier et du Prêtre d'Ulric ; Porteur de lanterne gobelin (« May be Hired: ? », personne ne peut l'engager) ; règles spéciales du Fossoyeur.
+- **Non engageables** faute de bande correspondante : Golem d'os, Éclaireur hobgobelin. Race non renseignée (pas de maximum racial) : Rat-ogre, Golem d'os, Centaure du Chaos, Hobgobelin, Gnoblar ninja, Furie du Chaos.
+- **Entretien** payé après chaque partie (étape 5 de l'après-partie), sauf la partie où il a été engagé ; refusé si l'or manque (on peut le laisser partir). Entretien non payé en or (malepierre du Rat-ogre, trésors du prospecteur) : enregistré à 0 co avec la note de la source, à régler à la main.
+- **Prix variables** (« prix à négocier », etc.) : saisis par le joueur à l'engagement. Variantes de prix selon la race, l'étiquette ou la bande appliquées automatiquement.
+- **Valeur de bande** : valeur du franc-tireur (`rating`) + son XP ; un franc-tireur qui compte comme Héros : 5 + XP.
+- **Non contrôlés** (texte affiché seulement) : exception Maître d'armes de l'Assassin impérial ; Guerrier fantôme et francs-tireurs mauvais ; Hobgobelin et francs-tireurs peaux-vertes ; Répurgateur et lanceurs de sorts ; Gnoblar ninja et peur.
+- Équipement fourni : fixe (pas d'achat ni d'option), objets libres permis. Blessures : D6 comme un homme de main (interprétation, sauf règle propre affichée). Base de données v8, sauvegarde version 6.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

@@ -24,6 +24,7 @@ import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import 'experience_screen.dart';
+import 'hire_sword_screen.dart';
 import 'treasury_screen.dart';
 import 'warband_screen.dart';
 
@@ -117,6 +118,17 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
               child: const Text(Strings.outOfAction),
             ),
           ),
+        // Livre de règles, « Hired Swords » : un franc-tireur hors de combat
+        // lance 1D6 comme un homme de main.
+        for (final w in state.activeHiredSwords)
+          ListTile(
+            title: Text(name(w)),
+            subtitle: const Text(Strings.hiredSword),
+            trailing: OutlinedButton(
+              onPressed: () => _henchmen(context, engine, w, name(w)),
+              child: const Text(Strings.outOfAction),
+            ),
+          ),
       ]),
       // Expérience : le formulaire de saisie, dans la page.
       () => ExperienceScreen(warbandId: warbandId, embedded: true, onSaved: () => setState(() => _step++)),
@@ -203,7 +215,85 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
         ),
       ]),
       () => page([
-        // 5. Achats et recrutement : écrans existants.
+        // 5. Entretien des francs-tireurs (lot B), puis achats et
+        // recrutement : écrans existants.
+        if (state.hiredSwords.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+            child: Text(Strings.upkeepTitle, style: theme.textTheme.titleMedium),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+            child: Text(Strings.upkeepExplain, style: theme.textTheme.bodySmall),
+          ),
+          if (engine.upkeepDue(state, game?.id).isEmpty) const ListTile(title: Text(Strings.noUpkeepDue)),
+          for (final w in engine.upkeepDue(state, game?.id))
+            Builder(
+              builder: (context) {
+                final hs = catalog.hiredSwords[w.typeId]!;
+                // Départ et paiement passent par une confirmation (SPEC §4).
+                Future<void> release() async {
+                  final ok = await confirmAction(
+                    context,
+                    title: '${Strings.releaseHiredSword} : ${name(w)} ?',
+                    message: hs.leavesAfterBattle ? Strings.leavesAfterBattle : Strings.upkeepExplain,
+                    confirmLabel: Strings.releaseHiredSword,
+                  );
+                  if (!ok || !context.mounted) return;
+                  await runStep(
+                    context,
+                    ref,
+                    warbandId,
+                    (s) => engine.releaseHiredSword(s, w.id, date: DateTime.now(), gameId: game?.id),
+                    '${Strings.releaseHiredSword} : ${name(w)}',
+                  );
+                }
+
+                if (hs.leavesAfterBattle) {
+                  return ListTile(
+                    title: Text(name(w)),
+                    subtitle: const Text(Strings.leavesAfterBattle),
+                    trailing: FilledButton.tonal(onPressed: release, child: const Text(Strings.releaseHiredSword)),
+                  );
+                }
+                final upkeep = engine.creation.upkeep(state, hs);
+                return ListTile(
+                  title: Text(name(w)),
+                  subtitle: Text('${Strings.upkeepTitle} : ${Strings.upkeepLabel(upkeep, hs.upkeepNote)}'),
+                  trailing: Wrap(
+                    spacing: 4,
+                    children: [
+                      FilledButton.tonal(
+                        onPressed: () async {
+                          final ok = await confirmAction(
+                            context,
+                            title: '${Strings.upkeepTitle} : ${name(w)} ?',
+                            message: '${Strings.total} : ${Strings.upkeepLabel(upkeep, hs.upkeepNote)}',
+                            confirmLabel: Strings.payUpkeep,
+                          );
+                          if (!ok || !context.mounted) return;
+                          await runStep(
+                            context,
+                            ref,
+                            warbandId,
+                            (s) => engine.payUpkeep(s, w.id, date: DateTime.now(), gameId: game?.id),
+                            '${Strings.upkeepPaid} : ${name(w)}',
+                          );
+                        },
+                        child: const Text(Strings.payUpkeep),
+                      ),
+                      IconButton(
+                        tooltip: Strings.releaseHiredSword,
+                        icon: const Icon(Icons.logout),
+                        onPressed: release,
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          const Divider(),
+        ],
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Wrap(
@@ -216,6 +306,14 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(builder: (_) => TreasuryScreen(warbandId: warbandId)),
+                ),
+              ),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.handshake_outlined),
+                label: const Text(Strings.hireSword),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => HireSwordScreen(warbandId: warbandId)),
                 ),
               ),
               OutlinedButton.icon(

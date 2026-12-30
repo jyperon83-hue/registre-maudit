@@ -232,7 +232,8 @@ void main() {
 
   group('entretien après la partie', () {
     test('payé après chaque partie, une seule fois', () {
-      final s = ok(mercs(), [const StartWarband(), const HireSword(id: 'o', typeId: 'ogre_bodyguard')]);
+      // Engagé à la création : il paie dès la première partie.
+      final s = ok(mercs(), [const HireSword(id: 'o', typeId: 'ogre_bodyguard'), const StartWarband()]);
       expect(post.upkeepDue(s, 'g1').map((w) => w.id), ['o']);
       final paid = accepted(post.payUpkeep(s, 'o', date: day, gameId: 'g1'));
       expect(paid.gold.last.kind, GoldKind.upkeep);
@@ -241,6 +242,14 @@ void main() {
       expect(post.upkeepDue(paid, 'g1'), isEmpty);
       expect(rejected(post.payUpkeep(paid, 'o', date: day, gameId: 'g1')), [ViolationCode.upkeepAlreadyPaid]);
       expect(post.upkeepDue(paid, 'g2').map((w) => w.id), ['o']);
+    });
+
+    test('engagé après la partie : pas d\'entretien pour cette partie', () {
+      // ok() rattache les actions à la partie g1.
+      final s = ok(mercs(), [const StartWarband(), const HireSword(id: 'o', typeId: 'ogre_bodyguard')]);
+      expect(s.gold.last.warriorId, 'o');
+      expect(post.upkeepDue(s, 'g1'), isEmpty);
+      expect(post.upkeepDue(s, 'g2').map((w) => w.id), ['o']);
     });
 
     test('trésor insuffisant : refusé, il part', () {

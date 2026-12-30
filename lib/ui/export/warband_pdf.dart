@@ -127,6 +127,13 @@ pw.Document buildWarbandDocument(RulesCatalog catalog, PdfFonts fonts, WarbandSh
   }
 
   String equipment(WarriorDef type, WarriorState w) {
+    // Franc-tireur : équipement fourni par sa fiche, plus ses objets libres.
+    if (catalog.hiredSwords[type.id] case final hs? when state.isHiredSword(w.id)) {
+      return [
+        for (final id in hs.equipment) catalog.equipment[id]?.name ?? id,
+        for (final o in w.equipment) itemLabel(catalog, o),
+      ].join(', ');
+    }
     if (type.equipmentList == null && w.equipment.isEmpty) return Strings.noEquipmentAllowed;
     return [for (final o in w.equipment) itemLabel(catalog, o)].join(', ');
   }
@@ -283,6 +290,10 @@ pw.Document buildWarbandDocument(RulesCatalog catalog, PdfFonts fonts, WarbandSh
         table(Strings.heroes, state.activeHeroes, heroes: true),
         pw.SizedBox(height: 10),
         table(Strings.henchmen, state.henchmen.where((w) => !w.isRetired).toList(), heroes: false),
+        if (state.activeHiredSwords.isNotEmpty) ...[
+          pw.SizedBox(height: 10),
+          table(Strings.hiredSwords, state.activeHiredSwords, heroes: true),
+        ],
         pw.SizedBox(height: 6),
         text(
           'Profil courant : profil de base + gains saisis (en gras).'

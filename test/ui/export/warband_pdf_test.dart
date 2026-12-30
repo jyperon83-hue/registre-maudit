@@ -73,7 +73,21 @@ WarbandState fullWarband(WarbandDef def) {
     );
     models += size;
   }
-  return state.copyWith(henchmen: henchmen);
+  // Deux francs-tireurs que la bande peut engager (lot B).
+  final hired = catalog.hiredSwordsFor(def).take(2);
+  return state.copyWith(
+    henchmen: henchmen,
+    hiredSwords: [
+      for (final (i, h) in hired.indexed)
+        WarriorState(
+          id: 'f$i',
+          typeId: h.id,
+          name: 'Franc-tireur $i',
+          hirePrice: h.hireCost,
+          advances: [Advance.experience(date: day, xp: 5)],
+        ),
+    ],
+  );
 }
 
 Future<int> pageCount(WarbandSheet sheet) async {

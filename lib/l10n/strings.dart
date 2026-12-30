@@ -253,7 +253,7 @@ abstract final class Strings {
   static const stepExperience = '2. Expérience';
   static const stepExploration = '3. Exploration';
   static const stepSale = '4. Vente de la malepierre';
-  static const stepPurchases = '5. Achats et recrutement';
+  static const stepPurchases = '5. Entretien, achats et recrutement';
   static const stepSuccession = '6. Succession du chef';
   static const outOfAction = 'Hors de combat';
   static const noInjuryYet = 'Aucune blessure saisie pour cette partie.';
@@ -351,6 +351,33 @@ abstract final class Strings {
   static const recruitRoll = 'Résultat des 2D6';
   static const cannotRefund = 'Campagne commencée : l\'or n\'est plus rendu.';
   static String treasuryNow(int gold) => 'Trésor : $gold co';
+
+  // Francs-tireurs (lot B).
+  static const hiredSwords = 'Francs-tireurs';
+  static const noHiredSword = 'Aucun franc-tireur.';
+  static const hireSword = 'Engager un franc-tireur';
+  static const hire = 'Engager';
+  static const hiredSword = 'Franc-tireur';
+  static const hiredSwordRules = 'Règles des francs-tireurs';
+  static const showAllHiredSwords = 'Afficher aussi ceux que la bande ne peut pas engager';
+  static const noHiredSwordShown = 'Aucun franc-tireur pour ces grades.';
+  static const hirePriceLabel = 'Prix payé (co)';
+  static const providedEquipment = 'Équipement fourni';
+  static const companions = 'Montures et compagnons';
+  static const hiredBy = 'Qui peut l\'engager';
+  static const source = 'Source';
+  static const missingData = 'Donnée manquante';
+  static const upkeepTitle = 'Entretien des francs-tireurs';
+  static const upkeepExplain =
+      'Livre de règles : l\'entretien est payé après chaque bataille, la première comprise. S\'il n\'est pas payé, '
+      'le franc-tireur part et son expérience est perdue.';
+  static const payUpkeep = 'Payer';
+  static const releaseHiredSword = 'Le laisser partir';
+  static const upkeepPaid = 'Entretien payé';
+  static const leavesAfterBattle = 'Engagé pour une seule bataille : il quitte la bande.';
+  static const noUpkeepDue = 'Aucun entretien à payer.';
+  static String upkeepLabel(int? gold, String? note) => gold == null ? (note ?? 'aucun') : '$gold co';
+  static String hireLine(String hire, String upkeep) => 'Engagement $hire · entretien $upkeep';
 
   static String co(int gold) => '$gold co';
   static String xp(int xp) => '$xp XP';

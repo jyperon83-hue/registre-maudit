@@ -1025,6 +1025,90 @@ void main() {
     await closeApp(tester);
   });
 
+  testWidgets('retours de test : engager un franc-tireur, sa fiche, pas d\'achat d\'équipement', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 30);
+    await WarbandRepository(db).create(
+      'b',
+      const WarbandState(
+        typeId: 'mercenaires_reikland',
+        name: 'Les Loups',
+        startingGold: 500,
+        heroes: [WarriorState(id: 'chef', typeId: 'captain', name: 'Hans')],
+      ),
+      createdAt: day,
+    );
+    await pumpApp(tester, db);
+    await tapText(tester, 'Les Loups');
+    expect(find.text(Strings.noHiredSword), findsOneWidget);
+    await tapText(tester, Strings.hireSword);
+    // Les Skavens seuls peuvent engager le Rat-ogre : masqué par défaut.
+    expect(find.text('Rat-ogre du clan Skryre'), findsNothing);
+    await tapText(tester, 'Garde du corps ogre');
+    expect(find.textContaining('Peur'), findsWidgets);
+    await tapText(tester, Strings.hire);
+    await tester.enterText(find.widgetWithText(TextField, Strings.optionalName), 'Grok');
+    await tester.pumpAndSettle();
+    expect(find.text('${Strings.total} : ${Strings.co(80)}'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, Strings.hire).last);
+    await tester.pumpAndSettle();
+    // Retour à la feuille : le franc-tireur, hors des Héros.
+    await scrollTo(tester, find.text('Grok'));
+    expect(find.text('Grok'), findsOneWidget);
+    final stored = (await WarbandRepository(db).load('b'))!.state;
+    expect(stored.hiredSwords.single.hirePrice, 80);
+    expect(stored.heroes, hasLength(1));
+    await tapText(tester, 'Grok');
+    expect(find.text(Strings.hiredSword), findsWidgets);
+    expect(find.text(Strings.buyEquipment), findsNothing);
+    await scrollTo(tester, find.text(Strings.hiredBy));
+    expect(find.text('Toute bande sauf Skavens.'), findsOneWidget);
+    await closeApp(tester);
+  });
+
+  testWidgets('retours de test : entretien d\'un franc-tireur après la partie', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 30);
+    await WarbandRepository(db).create(
+      'b',
+      WarbandState(
+        typeId: 'mercenaires_reikland',
+        name: 'Les Loups',
+        startingGold: 500,
+        heroes: const [WarriorState(id: 'chef', typeId: 'captain', name: 'Hans')],
+        hiredSwords: const [WarriorState(id: 'o', typeId: 'ogre_bodyguard', name: 'Grok', hirePrice: 80)],
+        gold: [GoldEntry(date: day, kind: GoldKind.start, amount: 100)],
+      ),
+      createdAt: day,
+    );
+    final campaigns = CampaignRepository(db);
+    await campaigns.create(Campaign(id: 'c', name: 'Hiver', startDate: day), ['b']);
+    await campaigns.recordGame(
+      CampaignGame(id: 'g', campaignId: 'c', number: 1, date: day, warbandIds: const ['b']),
+      const [],
+    );
+    await pumpApp(tester, db);
+    await tapText(tester, 'Les Loups');
+    await tapText(tester, Strings.openPostBattle);
+    // Le franc-tireur est proposé aux blessures (D6 comme un homme de main).
+    expect(find.text('Grok'), findsOneWidget);
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.text(Strings.next));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text(Strings.upkeepTitle), findsOneWidget);
+    expect(find.text('${Strings.upkeepTitle} : ${Strings.co(30)}'), findsOneWidget);
+    await tapText(tester, Strings.payUpkeep);
+    await tester.tap(find.widgetWithText(FilledButton, Strings.payUpkeep).last);
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.noUpkeepDue), findsOneWidget);
+    final stored = (await WarbandRepository(db).load('b'))!.state;
+    expect(stored.gold.last.kind, GoldKind.upkeep);
+    expect(stored.gold.last.amount, -30);
+    expect(stored.gold.last.gameId, 'g');
+    await closeApp(tester);
+  });
+
   testWidgets('retours de test : accueil, « Reprendre » et thème clair ou sombre', (tester) async {
     final db = AppDatabase(NativeDatabase.memory());
     final day = DateTime(2026, 12, 30);

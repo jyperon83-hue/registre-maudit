@@ -461,8 +461,24 @@ class CreationEngine {
       case HireSword(:final id):
         // Livre de règles, « Hired Swords » : le prix d'engagement est payé
         // à l'embauche, l'entretien après chaque bataille.
+        // L'id du franc-tireur dans la ligne : engagé après une partie, il
+        // ne paie pas l'entretien de cette partie (PostBattleEngine.upkeepDue).
         final w = next.warrior(id)!;
-        return pay(GoldKind.recruitment, -(w.hirePrice ?? 0), label(w));
+        return Accepted(
+          next.copyWith(
+            gold: [
+              ...next.gold,
+              GoldEntry(
+                date: at.date,
+                gameId: at.gameId,
+                kind: GoldKind.recruitment,
+                amount: -(w.hirePrice ?? 0),
+                label: label(w),
+                warriorId: w.id,
+              ),
+            ],
+          ),
+        );
 
       case SetGroupSize(:final warriorId, :final size, :final recruitRoll):
         final old = before.warrior(warriorId)!;
@@ -1022,12 +1038,13 @@ class CreationEngine {
 
   /// Coût d'un Héros, ou d'un groupe entier (coût d'une figurine × taille),
   /// figurines retirées comprises : leur or reste dépensé (SPEC §2.5).
-  int warriorCost(WarbandState state, WarriorState w) => modelCost(_def(state), w) * w.size;
+  /// Franc-tireur : prix d'engagement payé.
+  int warriorCost(WarbandState state, WarriorState w) =>
+      state.isHiredSword(w.id) ? w.hirePrice ?? 0 : modelCost(_def(state), w) * w.size;
 
   /// Total dépensé pour la bande.
   int totalCost(WarbandState state) =>
-      state.allWarriors.fold(0, (sum, w) => sum + warriorCost(state, w)) +
-      state.hiredSwords.fold(0, (sum, w) => sum + (w.hirePrice ?? 0));
+      [...state.allWarriors, ...state.hiredSwords].fold(0, (sum, w) => sum + warriorCost(state, w));
 
   /// Prix d'engagement d'un franc-tireur pour cette bande : celui de sa fiche,
   /// ou d'une variante qui s'applique (ex. Mendiant : 15 co pour une bande

@@ -21,6 +21,7 @@ import '../widgets/advance_text.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import '../widgets/trading_dialogs.dart';
+import '../widgets/hired_sword_details.dart';
 import '../widgets/item_rules.dart';
 import 'equipment_screen.dart';
 import 'progression_dialogs.dart';
@@ -60,6 +61,9 @@ class WarriorScreen extends ConsumerWidget {
     // Un homme de main promu (« Le gars a du talent ») est rangé parmi les
     // Héros, avec son type d'origine.
     final isHero = state.isHero(w.id);
+    // Franc-tireur (lot B) : fiche de common/hired_swords.json.
+    final hired = state.isHiredSword(w.id);
+    final hs = hired ? catalog.hiredSwords[w.typeId] : null;
     final skillLists = progression.allowedSkillLists(state, w);
     final spellList = progression.spellList(state, w);
     final theme = Theme.of(context);
@@ -109,7 +113,9 @@ class WarriorScreen extends ConsumerWidget {
             title: Text(type.name),
             subtitle: Text(
               [
-                if (!isHero)
+                if (hired)
+                  Strings.hiredSword
+                else if (!isHero)
                   'Homme de main'
                 else if (w.promotion != null)
                   Strings.promotedHero
@@ -119,7 +125,9 @@ class WarriorScreen extends ConsumerWidget {
               ].join(' · '),
             ),
             trailing: Text(
-              w.size > 1
+              hired
+                  ? Strings.co(engine.warriorCost(state, w))
+                  : w.size > 1
                   ? '${Strings.co(modelCost)} × ${w.size}\n= ${Strings.co(modelCost * w.size)}'
                   : Strings.co(modelCost),
               textAlign: TextAlign.end,
@@ -208,7 +216,7 @@ class WarriorScreen extends ConsumerWidget {
             ),
           ],
 
-          if (!isHero) ...[
+          if (!isHero && !hired) ...[
             header(Strings.groupSize),
             if (!editable)
               ListTile(
@@ -219,8 +227,18 @@ class WarriorScreen extends ConsumerWidget {
               _GroupSize(warbandId: warbandId, warrior: w, type: type),
           ],
 
+          // Fiche du franc-tireur : prix, équipement fourni, compétences,
+          // règles, montures, bandes autorisées et source.
+          if (hs != null) ...[
+            header(Strings.hiredSword),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: HiredSwordDetails(catalog: catalog, hs: hs, showProfile: false),
+            ),
+          ],
+
           header(Strings.equipment),
-          if (type.equipmentList == null)
+          if (type.equipmentList == null && !hired)
             const ListTile(title: Text(Strings.noEquipmentAllowed))
           else ...[
             if (w.equipment.isEmpty) const ListTile(title: Text(Strings.noEquipment)),
@@ -241,7 +259,9 @@ class WarriorScreen extends ConsumerWidget {
                         onPressed: () => _removeItem(context, ref, engine, state, w, index, _itemLabel(catalog, owned)),
                       ),
               ),
-            if (editable)
+            // Livre de règles, « Hired Swords » : pas d'achat d'équipement
+            // pour un franc-tireur.
+            if (editable && !hired)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: OutlinedButton.icon(
@@ -303,7 +323,7 @@ class WarriorScreen extends ConsumerWidget {
               ),
           ],
 
-          if (isHero) ...[
+          if (isHero || hired) ...[
             header(Strings.skills),
             if (w.skills.isEmpty) const ListTile(title: Text(Strings.noSkill)),
             for (final skill in w.skills)
@@ -362,11 +382,11 @@ class WarriorScreen extends ConsumerWidget {
             ],
           ],
 
-          if (type.specialRules.isNotEmpty) ...[
+          if (type.specialRules.isNotEmpty && !hired) ...[
             header(Strings.specialRules),
             for (final rule in type.specialRules) ListTile(title: Text(rule.name), subtitle: Text(rule.effect)),
           ],
-          if (type.notes case final notes?) ...[header(Strings.notes), ListTile(title: Text(notes))],
+          if (type.notes case final notes? when !hired) ...[header(Strings.notes), ListTile(title: Text(notes))],
 
           // Historique de progression (F13), le plus récent d'abord. La
           // dernière opération s'annule depuis la feuille de bande.

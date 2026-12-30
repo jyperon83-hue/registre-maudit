@@ -19,6 +19,7 @@ import 'free_games_screen.dart';
 import 'post_battle_screen.dart';
 import 'treasury_screen.dart';
 import 'progression_dialogs.dart';
+import 'hire_sword_screen.dart';
 import 'recruit_screen.dart';
 import '../export/warband_pdf.dart';
 import '../state/campaigns.dart';
@@ -392,12 +393,25 @@ class _WarbandView extends ConsumerWidget {
             heroes: false,
             frozen: readOnly ? state : null,
           ),
+          // Francs-tireurs (lot B) : hors des limites de la bande.
+          _Section(
+            title: Strings.hiredSwords,
+            empty: Strings.noHiredSword,
+            warriors: state.activeHiredSwords,
+            warbandId: warbandId,
+            def: def,
+            data: data,
+            buttonLabel: Strings.hireSword,
+            heroes: null,
+            hire: true,
+            frozen: readOnly ? state : null,
+          ),
           // Morts et renvoyés (F07) : leur fiche reste consultable.
-          if (state.allWarriors.any((w) => w.isRetired))
+          if ([...state.allWarriors, ...state.hiredSwords].any((w) => w.isRetired))
             _Section(
               title: Strings.retiredSection,
               empty: '',
-              warriors: state.allWarriors.where((w) => w.isRetired).toList(),
+              warriors: [...state.allWarriors, ...state.hiredSwords].where((w) => w.isRetired).toList(),
               warbandId: warbandId,
               def: def,
               data: data,
@@ -439,6 +453,7 @@ class _Section extends ConsumerWidget {
     required this.data,
     required this.buttonLabel,
     required this.heroes,
+    this.hire = false,
     this.frozen,
   });
 
@@ -452,8 +467,11 @@ class _Section extends ConsumerWidget {
   /// `null` : pas de bouton de recrutement (section des retirés).
   final String? buttonLabel;
 
-  /// `null` : section mêlant Héros et groupes (retirés).
+  /// `null` : section mêlant Héros et groupes (retirés), ou francs-tireurs.
   final bool? heroes;
+
+  /// Section des francs-tireurs : le bouton ouvre l'écran d'engagement.
+  final bool hire;
 
   /// État figé (instantané) : lecture seule.
   final WarbandState? frozen;
@@ -474,12 +492,14 @@ class _Section extends ConsumerWidget {
           Builder(
             builder: (context) {
               final type = def.warrior(w.typeId)!;
-              final group = !data.state.isHero(w.id);
+              final hired = data.state.isHiredSword(w.id);
+              final group = !data.state.isHero(w.id) && !hired;
               // Un groupe compte ses membres actifs ; ses retirés sont
               // signalés à part (leur coût reste dans le total).
               final size = !group ? '' : '${w.isRetired ? w.size : w.activeSize} × ';
               final kind = [
                 if (w.name.isNotEmpty || group) '$size${type.name}',
+                if (hired) Strings.hiredSword,
                 if (type.gainsXp) Strings.xp(w.totalXp),
                 if (w.retiredCount > 0 && !w.isRetired) Strings.retiredMembers(w.retiredCount),
                 if (w.isRetired) _retiredLabel(w),
@@ -525,7 +545,9 @@ class _Section extends ConsumerWidget {
                 final label = await Navigator.push<String>(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => RecruitScreen(warbandId: warbandId, heroes: heroes!),
+                    builder: (_) => hire
+                        ? HireSwordScreen(warbandId: warbandId)
+                        : RecruitScreen(warbandId: warbandId, heroes: heroes!),
                   ),
                 );
                 if (label != null && context.mounted) showUndoSnack(context, ref, warbandId, label);

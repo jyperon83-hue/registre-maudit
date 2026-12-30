@@ -52,12 +52,19 @@ class _ExperienceScreenState extends ConsumerState<ExperienceScreen> {
     final game = ref.watch(openGameProvider(widget.warbandId));
     final date = game?.date ?? _date;
     final alreadyEntered =
-        game != null && state.allWarriors.any((w) => w.advances.any((a) => a is ExperienceGain && a.gameId == game.id));
+        game != null &&
+        [
+          ...state.allWarriors,
+          ...state.hiredSwords,
+        ].any((w) => w.advances.any((a) => a is ExperienceGain && a.gameId == game.id));
     final theme = Theme.of(context);
 
     Widget line(WarriorState w) {
       final type = def.warrior(w.typeId)!;
-      final title = [if (!state.isHero(w.id)) '${w.activeSize} ×', w.name.isEmpty ? type.name : w.name].join(' ');
+      final title = [
+        if (!state.advancesAsHero(w.id)) '${w.activeSize} ×',
+        w.name.isEmpty ? type.name : w.name,
+      ].join(' ');
       if (!type.gainsXp) {
         return ListTile(enabled: false, title: Text(title), subtitle: const Text(Strings.noExperienceGain));
       }
@@ -143,6 +150,9 @@ class _ExperienceScreenState extends ConsumerState<ExperienceScreen> {
         for (final w in state.activeHeroes) line(w),
         if (state.henchmen.any((w) => !w.isRetired)) const Divider(),
         for (final w in state.henchmen.where((w) => !w.isRetired)) line(w),
+        // Francs-tireurs (lot B) : expérience comme les hommes de main.
+        if (state.activeHiredSwords.isNotEmpty) const Divider(),
+        for (final w in state.activeHiredSwords) line(w),
         if (widget.embedded)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
