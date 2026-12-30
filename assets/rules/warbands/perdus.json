@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "id": "perdus",
+  "name": "Les Perdus",
+  "nameEn": "The Lost",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "The Lost (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/The%20Lost.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 18,
+  "notes": [
+    "Chef : les Barons élisent leur chef ; saisir le chef comme « Baron (chef) » et les autres comme « Baron » (1 à 3 Barons en tout).",
+    "XP de départ d'un Baron : 15 + D6 ; saisie à 15, ajouter le D6 tiré comme gain d'XP.",
+    "Pièges : la source renvoie à des « règles spéciales » absentes du PDF (TODO).",
+    "Manteaux-gris : « jusqu'à cinq » dans le choix des guerriers, « 0-2 » dans leur entrée ; 5 retenu (à confirmer)."
+  ],
+  "specialRules": [],
+  "specialSkills": {
+    "id": "lost_special",
+    "name": "Compétences des Perdus",
+    "skills": [
+      {
+        "id": "expert_explorer",
+        "name": "Explorateur expert",
+        "effect": "Modifie un dé d'exploration de +1 ou -1",
+        "restriction": null
+      },
+      {
+        "id": "wall_runner",
+        "name": "Coureur de murs",
+        "effect": "Escalade les parois sans test d'Initiative",
+        "restriction": null
+      },
+      {
+        "id": "trap_master",
+        "name": "Maître des pièges",
+        "effect": "Peut poser des pièges (règles spéciales de la bande)",
+        "restriction": null
+      },
+      {
+        "id": "silent_strike",
+        "name": "Frappe silencieuse",
+        "effect": "Tire en restant caché sans révéler sa position",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "baron_leader",
+      "name": "Baron (chef)",
+      "nameEn": "Baron",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 55,
+      "startingXp": 15,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "lost",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "lost_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "mob_mentality",
+          "name": "Mentalité de meute",
+          "effect": "+1 Cd par autre membre de la bande à 3\" ou moins (+3 au plus)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "baron",
+      "name": "Baron",
+      "nameEn": "Baron",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 55,
+      "startingXp": 15,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "lost",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "lost_special"
+      ],
+      "specialRules": [
+        {
+          "id": "mob_mentality",
+          "name": "Mentalité de meute",
+          "effect": "+1 Cd par autre membre de la bande à 3\" ou moins (+3 au plus)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "elder",
+      "name": "Ancien",
+      "nameEn": "Elder",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "lost",
+      "skillLists": [
+        "academic",
+        "lost_special"
+      ],
+      "specialRules": [
+        {
+          "id": "advisor",
+          "name": "Conseiller",
+          "effect": "Un Héros à 6\" peut relancer un dé par tour"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "greenjack",
+      "name": "Jeune vert",
+      "nameEn": "Greenjack",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": "lost",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "scavenger",
+      "name": "Charognard",
+      "nameEn": "Scavenger",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": "lost",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "greycoat",
+      "name": "Manteau-gris",
+      "nameEn": "Greycoat",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "grey",
+      "specialRules": [
+        {
+          "id": "trap_masters",
+          "name": "Maîtres des pièges",
+          "effect": "Peuvent poser des pièges"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "mummer",
+      "name": "Mime",
+      "nameEn": "Mummer",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 2,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "lost",
+      "specialRules": [
+        {
+          "id": "brutes",
+          "name": "Brutes",
+          "effect": "Relancent tout résultat « Le gars a du talent »"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "lost": {
+      "name": "Équipement des Perdus",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "sword",
+          "cost": 10,
+          "restrictedTo": [
+            "baron_leader",
+            "baron",
+            "elder",
+            "greenjack"
+          ]
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        }
+      ]
+    },
+    "grey": {
+      "name": "Équipement des Manteaux-gris",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        }
+      ]
+    }
+  }
+}

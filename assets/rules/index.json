@@ -287,6 +287,76 @@
       "grade": "2b",
       "file": "warbands/fimirs.json",
       "enabled": true
+    },
+    {
+      "id": "dragons_de_sang",
+      "name": "Dragons de sang",
+      "grade": "2b",
+      "file": "warbands/dragons_de_sang.json",
+      "enabled": true
+    },
+    {
+      "id": "brigands_bretonniens",
+      "name": "Brigands bretonniens",
+      "grade": "2b",
+      "file": "warbands/brigands_bretonniens.json",
+      "enabled": true
+    },
+    {
+      "id": "chevaliers_errants",
+      "name": "Chevaliers errants bretonniens",
+      "grade": "2b",
+      "file": "warbands/chevaliers_errants.json",
+      "enabled": true
+    },
+    {
+      "id": "corsaires_elfes_noirs",
+      "name": "Corsaires elfes noirs",
+      "grade": "2b",
+      "file": "warbands/corsaires_elfes_noirs.json",
+      "enabled": true
+    },
+    {
+      "id": "perdus",
+      "name": "Les Perdus",
+      "grade": "2b",
+      "file": "warbands/perdus.json",
+      "enabled": true
+    },
+    {
+      "id": "necrarques",
+      "name": "Nécrarques",
+      "grade": "2b",
+      "file": "warbands/necrarques.json",
+      "enabled": true
+    },
+    {
+      "id": "skaven_pestilens_mousillon",
+      "name": "Skaven du clan Pestilens (Mousillon)",
+      "grade": "2b",
+      "file": "warbands/skaven_pestilens_mousillon.json",
+      "enabled": true
+    },
+    {
+      "id": "elfes_sylvains_arden",
+      "name": "Elfes sylvains d'Arden",
+      "grade": "2b",
+      "file": "warbands/elfes_sylvains_arden.json",
+      "enabled": true
+    },
+    {
+      "id": "disciples_de_maldred",
+      "name": "Disciples de Maldred",
+      "grade": "2b",
+      "file": "warbands/disciples_de_maldred.json",
+      "enabled": true
+    },
+    {
+      "id": "forestiers_artois",
+      "name": "Forestiers d'Artois",
+      "grade": "2b",
+      "file": "warbands/forestiers_artois.json",
+      "enabled": true
     }
   ]
 }

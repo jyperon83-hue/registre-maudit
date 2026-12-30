@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "id": "necrarques",
+  "name": "Nécrarques",
+  "nameEn": "Necrarchs",
+  "grade": "2b",
+  "tags": [
+    "mort_vivant",
+    "mal"
+  ],
+  "source": "Necrarchs (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Necrarchs.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Banshee : CT et I « - » dans la source, saisies à 0.",
+    "Squelettes : une seule arme à la fois (non contrôlé)."
+  ],
+  "specialRules": [],
+  "specialSkills": null,
+  "spellLists": [
+    "necromancy"
+  ],
+  "heroes": [
+    {
+      "id": "nosferatu",
+      "name": "Nosferatu",
+      "nameEn": "Nosferatu",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 125,
+      "startingXp": 20,
+      "race": "vampire",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 4,
+        "W": 2,
+        "I": 5,
+        "A": 2,
+        "Ld": 9
+      },
+      "equipmentList": "nos",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "spellList": "necromancy",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Commence avec un sort de nécromancie tiré au hasard"
+        },
+        {
+          "id": "necrolore",
+          "name": "Nécrosavoir",
+          "effect": "Peut acheter des capacités de Nécrosavoir"
+        },
+        {
+          "id": "tattered_mind",
+          "name": "Esprit en lambeaux",
+          "effect": "Seul ou blessé sans jet de blessure : se déplace de 2D6\" au hasard puis folie (0-3 stupidité, 4-6 frénésie) jusqu'à la fin de la phase de corps à corps suivante, sans lancer de sorts"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "necrolore",
+        "min": 0
+      },
+      "notes": "Ne porte jamais d'armure."
+    },
+    {
+      "id": "abomination",
+      "name": "Abomination",
+      "nameEn": "Abomination",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 55,
+      "startingXp": 8,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 4,
+        "A": 2,
+        "Ld": 8
+      },
+      "equipmentList": null,
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "unnatural_life",
+          "name": "Vie contre nature",
+          "effect": "Compte comme vivante"
+        },
+        {
+          "id": "natural_weapons",
+          "name": "Armes naturelles",
+          "effect": "Aucune arme : crocs, serres ou lames, sans pénalité au combat"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "defiled",
+      "name": "Souillé",
+      "nameEn": "Defiled",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "dfl",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "absolute_faith",
+          "name": "Foi absolue",
+          "effect": "Utilise le Cd du Nosferatu tant qu'il le voit"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "banshee",
+      "name": "Banshee",
+      "nameEn": "Banshee",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 45,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 0,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 0,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "ethereal",
+          "name": "Éthérée",
+          "effect": "Traverse figurines et petits obstacles ; seuls les murs pleins l'arrêtent"
+        },
+        {
+          "id": "cold_steel",
+          "name": "Acier froid",
+          "effect": "Seules les armes de fer ou d'acier la blessent, à -1 pour toucher (armes bénites et magiques normalement) ; hors de combat, elle retourne au royaume des esprits"
+        },
+        {
+          "id": "wailing",
+          "name": "Hurlement",
+          "effect": "Au lieu d'attaquer : portée 4\", F3 (augmente avec la Force), touche avec sa CC avant tout combat, sans sauvegarde d'armure ni parade"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "skeleton",
+      "name": "Squelette",
+      "nameEn": "Skeleton Warrior",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 17,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 0,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 1,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "dfl",
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "no_brain",
+          "name": "Sans cervelle",
+          "effect": "Ne gagne jamais d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "wight",
+      "name": "Revenant",
+      "nameEn": "Wight",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 50,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "dfl",
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "chill_touch",
+          "name": "Toucher glacé",
+          "effect": "Chaque touche donne -1 CC à l'adversaire (cumulable) tant que le combat dure ; à CC 0, il est à terre"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "nos": {
+      "name": "Équipement du Nosferatu",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3,
+          "note": "Masse ou marteau"
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "rapier",
+          "cost": 15
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 25,
+          "costBrace": 50
+        },
+        {
+          "item": "crossbow_pistol",
+          "cost": 35,
+          "costBrace": 70
+        }
+      ]
+    },
+    "dfl": {
+      "name": "Équipement des Souillés",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3,
+          "note": "Masse ou marteau"
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "short_bow",
+          "cost": 5,
+          "restrictedTo": [
+            "defiled"
+          ]
+        },
+        {
+          "item": "bow",
+          "cost": 10,
+          "restrictedTo": [
+            "defiled"
+          ]
+        }
+      ]
+    }
+  },
+  "purchasableOptions": {
+    "necrolore": {
+      "name": "Nécrosavoir",
+      "pricing": "first_normal_then_double",
+      "pricingNote": "Au lieu de chercher un objet rare, le Nosferatu peut acheter une capacité permanente : le prix indiqué pour la première, le double ensuite. Chaque capacité une seule fois.",
+      "items": [
+        {
+          "id": "kin_hatred",
+          "name": "Haine des siens",
+          "cost": 25,
+          "effect": "Hait les autres vampires ; coup critique sur 5 ou 6 contre eux au corps à corps"
+        },
+        {
+          "id": "eternal_study",
+          "name": "Étude éternelle",
+          "cost": 25,
+          "effect": "Sauvegarde de 4+ contre Esprit en lambeaux"
+        },
+        {
+          "id": "necromantic_flood",
+          "name": "Flot nécromantique",
+          "cost": 20,
+          "effect": "Une fois par partie, relance un test de difficulté raté"
+        },
+        {
+          "id": "corpus_paella",
+          "name": "Corpus Paella",
+          "cost": 20,
+          "effect": "Un Squelette, Revenant, Souillé ou Abomination à terre à 6\" se relève et agit normalement ce tour"
+        },
+        {
+          "id": "bone_wizard",
+          "name": "Sorcier des os",
+          "cost": 30,
+          "effect": "Ajoute D3-1 Squelettes à la bande pour la prochaine partie (comptent pour la déroute)"
+        },
+        {
+          "id": "imbuing_the_undead",
+          "name": "Animer les morts",
+          "cost": 30,
+          "effect": "Une fois par partie, Danse macabre de Vanhel : un type de mort-vivant (Souillés compris) charge ou fait une marche (double M)"
+        }
+      ]
+    }
+  }
+}

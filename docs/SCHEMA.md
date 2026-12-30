@@ -71,7 +71,7 @@ Schéma : `schema/warband.schema.json`.
 | `source` | texte | oui | Publication d'origine. |
 | `startingGold` | entier ≥ 1 | oui | Budget de départ en co (500 par défaut, 600 pour Marienburg). |
 | `minWarriors`, `maxWarriors` | entier ≥ 1 | oui | Effectif minimum et maximum. `min ≤ max`. |
-| `maxWarriorsModifiers[]` | `{ifHas, add}` | non | L'effectif maximum augmente de `add` si la bande contient le guerrier `ifHas` (ex. Char de la peste : +2). |
+| `maxWarriorsModifiers[]` | `{ifHas, add}` | non | L'effectif maximum augmente de `add` si la bande contient le guerrier `ifHas`, ou un guerrier qui a l'option achetable `ifHas` (ex. Char de la peste : +2 ; Don d'Abhorash : +1). |
 | `notes[]` | texte | non | Remarques sur les données (valeurs incertaines…). |
 | `specialRules[]` | règle spéciale | oui | Règles de la bande. Peut être vide. |
 | `specialSkills` | liste de compétences avec `id`, ou `null` | oui | Liste de compétences propre à la bande. Son `id` est utilisable dans `skillLists`. |
@@ -127,7 +127,7 @@ Mêmes champs que le Héros (contraintes comprises), sauf `isLeader`, `skillList
 | `type` | Champs requis | Sens |
 | --- | --- | --- |
 | `requires` | `unit` | Ce type exige la présence du guerrier `unit` dans la bande. |
-| `maxPerUnits` | `ratio`, `races[]` | Au plus `ratio` de ce type par guerrier des races indiquées. |
+| `maxPerUnits` | `ratio`, et `races[]` ou `unit` ou `units[]` | Au plus `ratio` de ce type par guerrier des races indiquées, ou par guerrier des types `unit`/`units[]` (lot C, ex. 0-4 Hommes d'armes par Chevalier). |
 | `maxNotMoreThan` | `unit` ou `units[]` | Jamais plus de ce type que de guerriers `unit`. Avec `units[]` (au moins 2 types, jamais avec `unit`), les effectifs des types listés s'additionnent (V2-5). |
 
 ### Profil
@@ -286,7 +286,7 @@ Source : pages « Hired Swords » de mordheimer.pages.dev (Core, 1a, 1b, 1c, 2a)
 
 - Index : identifiants uniques ; `id` et `grade` identiques à ceux du fichier de la bande.
 - Bande : `minWarriors ≤ maxWarriors` ; exactement un type de Héros chef, avec `min` = `max` = 1 ; identifiants de guerriers uniques ; `min ≤ max` et `groupMin ≤ groupMax` ; profil simple complet.
-- Références : `race` → `racialMaximums` ; `equipmentList` → `equipmentLists` ; `item` et `excludeItems` → catalogue d'équipement ; `skillLists` → listes standard ou de la bande ; `spellList` → `spellLists` de la bande ; `spellLists` → `common/spells.json` ; `options.list` → `purchasableOptions` ; `restrictedTo`, `ifHas`, `unit` et `units` → guerriers de la bande ; `warbands` des objets → bandes de l'index ; `ladsGotTalentSkillLists` → listes standard.
+- Références : `race` → `racialMaximums` ; `equipmentList` → `equipmentLists` ; `item` et `excludeItems` → catalogue d'équipement ; `skillLists` → listes standard ou de la bande ; `spellList` → `spellLists` de la bande ; `spellLists` → `common/spells.json` ; `options.list` → `purchasableOptions` ; `restrictedTo`, `unit` et `units` → guerriers de la bande ; `ifHas` → guerriers ou options achetables de la bande ; `warbands` des objets → bandes de l'index ; `ladsGotTalentSkillLists` → listes standard.
 - Liste d'équipement : pas d'objet en double ; `cost` ou `costMultiplier` renseigné.
 - Contraintes (Héros et hommes de main) : champs requis selon le `type` ; `units` seulement pour `maxNotMoreThan`, sans `unit`.
 - Sorts : la table D6 couvre 1 à 6 une seule fois ; identifiants uniques.

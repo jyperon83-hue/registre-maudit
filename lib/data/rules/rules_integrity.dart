@@ -326,6 +326,10 @@ class _WarbandChecker {
   late final henchmen = (json['henchmen']! as List).cast<JsonMap>();
   late final equipmentLists = (json['equipmentLists']! as JsonMap).cast<String, JsonMap>();
   late final options = ((json['purchasableOptions'] as JsonMap?) ?? const {}).keys.toSet();
+  late final optionItemIds = {
+    for (final list in ((json['purchasableOptions'] as JsonMap?) ?? const {}).values)
+      for (final item in ((list as JsonMap)['items'] as List? ?? const []).cast<JsonMap>()) item['id'],
+  };
   late final warriorIds = {...heroes, ...henchmen}.map((w) => w['id']! as String).toSet();
   late final bandSkillLists = {
     ...skillListIds,
@@ -355,7 +359,8 @@ class _WarbandChecker {
       if (!spellListIds.contains(s)) error('spellLists', 'liste de sorts inconnue : « $s »');
     }
     (json['maxWarriorsModifiers'] as List? ?? const []).cast<JsonMap>().asMap().forEach((i, m) {
-      _warriorRef('maxWarriorsModifiers[$i].ifHas', m['ifHas']);
+      // Un guerrier de la bande, ou une option achetable (ex. Don d'Abhorash, Dragons de sang).
+      if (!optionItemIds.contains(m['ifHas'])) _warriorRef('maxWarriorsModifiers[$i].ifHas', m['ifHas']);
     });
 
     for (var i = 0; i < heroes.length; i++) {
@@ -453,12 +458,14 @@ class _WarbandChecker {
     final units = (c['units'] as List?)?.cast<String>();
     if (units != null) {
       // Plusieurs types additionnés (V2-5, ex. Écuyers des Bretonniens).
-      if (type != 'maxNotMoreThan') error('$path.units', '« units » ne vaut que pour « maxNotMoreThan »');
+      if (type != 'maxNotMoreThan' && type != 'maxPerUnits') {
+        error('$path.units', '« units » ne vaut que pour « maxNotMoreThan » et « maxPerUnits »');
+      }
       if (c['unit'] != null) error(path, '« unit » et « units » ne vont pas ensemble');
       for (var i = 0; i < units.length; i++) {
         _warriorRef('$path.units[$i]', units[i]);
       }
-    } else if ((type == 'requires' || type == 'maxNotMoreThan')) {
+    } else if (type == 'requires' || type == 'maxNotMoreThan' || (type == 'maxPerUnits' && c['races'] == null)) {
       if (c['unit'] == null) {
         error(path, 'la contrainte « $type » exige le champ « unit »');
       } else {
@@ -466,8 +473,9 @@ class _WarbandChecker {
       }
     }
     if (type == 'maxPerUnits') {
-      if (c['ratio'] == null || c['races'] == null) {
-        error(path, 'la contrainte « maxPerUnits » exige « ratio » et « races »');
+      if (c['ratio'] == null) error(path, 'la contrainte « maxPerUnits » exige « ratio »');
+      if (c['races'] != null && (c['unit'] != null || units != null)) {
+        error(path, 'la contrainte « maxPerUnits » compte des races ou des guerriers, pas les deux');
       }
       for (final r in (c['races'] as List? ?? const []).cast<String>()) {
         if (!races.contains(r)) error('$path.races', 'race inconnue : « $r »');

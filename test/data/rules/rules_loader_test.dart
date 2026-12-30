@@ -176,7 +176,7 @@ void main() {
         await loadErrors(source),
         unorderedEquals([
           'warbands/bretonniens.json, heroes[2].constraints[0].units[1] : guerrier inconnu dans cette bande : « dragon »',
-          'warbands/bretonniens.json, heroes[2].constraints[1].units : « units » ne vaut que pour « maxNotMoreThan »',
+          'warbands/bretonniens.json, heroes[2].constraints[1].units : « units » ne vaut que pour « maxNotMoreThan » et « maxPerUnits »',
           'warbands/bretonniens.json, heroes[2].constraints[1] : « unit » et « units » ne vont pas ensemble',
         ]),
       );

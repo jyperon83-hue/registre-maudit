@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "id": "skaven_pestilens_mousillon",
+  "name": "Skaven du clan Pestilens (Mousillon)",
+  "nameEn": "Skaven of Clan Pestilens",
+  "grade": "2b",
+  "tags": [
+    "skaven",
+    "mal"
+  ],
+  "source": "Skaven of Clan Pestilens (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Skaven%20of%20Clan%20Pestilens.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 20,
+  "notes": [
+    "Les Skavens comptent en jetons de malepierre (wt), traités comme des couronnes d'or.",
+    "Résistant de départ : à ajouter comme compétence à la création (non automatique)."
+  ],
+  "specialRules": [],
+  "specialSkills": {
+    "id": "pestilens_mou_special",
+    "name": "Compétences du clan Pestilens",
+    "skills": [
+      {
+        "id": "cloud_of_flies",
+        "name": "Nuée de mouches",
+        "effect": "Les figurines en contact ont -1 pour toucher (sauf Héros et Moines de Pestilens, morts-vivants et fidèles de Nurgle)",
+        "restriction": null
+      },
+      {
+        "id": "numb",
+        "name": "Engourdi",
+        "effect": "Traite « Sonné » comme « À terre »",
+        "restriction": null
+      },
+      {
+        "id": "frenzy_skill",
+        "name": "Frénésie",
+        "effect": "Sujet à la frénésie",
+        "restriction": null
+      },
+      {
+        "id": "resilient_skill",
+        "name": "Résistant",
+        "effect": "Comme la compétence de Force",
+        "restriction": null
+      },
+      {
+        "id": "rotten_body",
+        "name": "Corps pourrissant",
+        "effect": "Provoque la peur",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "plague_priest",
+      "name": "Prêtre de la peste",
+      "nameEn": "Plague Priest",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 65,
+      "startingXp": 20,
+      "race": "skaven_pestilens",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "pest",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "pestilens_mou_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "frenzy",
+          "name": "Frénésie",
+          "effect": "Sujet à la frénésie"
+        },
+        {
+          "id": "resilient",
+          "name": "Résistant",
+          "effect": "Commence avec la compétence de Force « Résistant »"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "plague_champion",
+      "name": "Champion de la peste",
+      "nameEn": "Plague Champion",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 11,
+      "race": "skaven_pestilens",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "pest",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "pestilens_mou_special"
+      ],
+      "specialRules": [
+        {
+          "id": "frenzy",
+          "name": "Frénésie",
+          "effect": "Sujet à la frénésie"
+        },
+        {
+          "id": "resilient",
+          "name": "Résistant",
+          "effect": "Commence avec la compétence de Force « Résistant »"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "monk_initiate",
+      "name": "Moine initié",
+      "nameEn": "Monk Initiate",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "skaven_pestilens",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "rat",
+      "skillLists": [
+        "combat",
+        "speed",
+        "pestilens_mou_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "plague_monk",
+      "name": "Moine de la peste",
+      "nameEn": "Plague Monk",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "skaven_pestilens",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "rat",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "plague_rat",
+      "name": "Rat pesteux",
+      "nameEn": "Plague Rat",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 2,
+        "BS": 0,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "plague_infested",
+          "name": "Infesté",
+          "effect": "Ses attaques comptent comme enduites de lotus noir"
+        },
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "slave",
+      "name": "Esclave",
+      "nameEn": "Skaven Slave",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": "rat",
+      "specialRules": [
+        {
+          "id": "abused",
+          "name": "Maltraité",
+          "effect": "Ne gagne jamais d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "pest": {
+      "name": "Équipement du clan Pestilens",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Bâton"
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "plague_censer",
+          "cost": 100
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "warplock_pistol",
+          "cost": 35,
+          "costBrace": 70
+        }
+      ]
+    },
+    "rat": {
+      "name": "Équipement des guerriers des clans",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Gourdin ou bâton"
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "flail",
+          "cost": 15,
+          "restrictedTo": [
+            "plague_monk",
+            "monk_initiate"
+          ]
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        }
+      ]
+    }
+  }
+}

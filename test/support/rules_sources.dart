@@ -83,8 +83,23 @@ const grade1bWarbands = {
   'ostermarkers',
 };
 
-/// Bandes hors des grades prévus, ajoutées à la demande (retours de test).
-const extraWarbands = {'fimirs'};
+/// Bandes du grade 2b (lot C, PDF de Broheim), hors des Fimirs.
+const grade2bWarbands = {
+  'dragons_de_sang',
+  'brigands_bretonniens',
+  'chevaliers_errants',
+  'corsaires_elfes_noirs',
+  'disciples_de_maldred',
+  'perdus',
+  'necrarques',
+  'skaven_pestilens_mousillon',
+  'elfes_sylvains_arden',
+  'forestiers_artois',
+};
+
+/// Bandes hors des grades prévus, ajoutées à la demande (retours de test) :
+/// Fimirs, puis tout le grade 2b (lot C).
+const extraWarbands = {'fimirs', ...grade2bWarbands};
 
 /// Lanceurs de sorts dont la source ne donne pas les sorts de départ (TODO
 /// listés dans docs/REMARQUES.md).
@@ -95,4 +110,6 @@ const startingSpellsUnknown = {
   'shadow_weaver',
   'pestilens_sorcerer',
   'liche_priest',
+  'prophet',
+  'friar',
 };

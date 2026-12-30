@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "id": "elfes_sylvains_arden",
+  "name": "Elfes sylvains d'Arden",
+  "nameEn": "Wood Elves of Arden",
+  "grade": "2b",
+  "tags": [
+    "elfe",
+    "bien"
+  ],
+  "source": "Wood Elves of Arden (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Wood%20Elves%20of%20Arden.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Furet du lierre : M « - » dans la source, saisi à 0 ; il reste au contact de son gardien (un Héros elfe)."
+  ],
+  "specialRules": [],
+  "specialSkills": {
+    "id": "arden_special",
+    "name": "Compétences des Elfes sylvains",
+    "skills": [
+      {
+        "id": "fey",
+        "name": "Féerique",
+        "effect": "Sauvegarde de 4+ contre la magie hostile",
+        "restriction": null
+      },
+      {
+        "id": "elven_luck",
+        "name": "Chance elfique",
+        "effect": "Une fois par partie, relance un jet raté",
+        "restriction": null
+      },
+      {
+        "id": "excellent_sight",
+        "name": "Vue perçante",
+        "effect": "Repère les ennemis cachés à 2 × I pas",
+        "restriction": null
+      },
+      {
+        "id": "seeker",
+        "name": "Chercheur",
+        "effect": "Modifie un dé d'exploration de +1 ou -1",
+        "restriction": "Un seul Héros elfe peut avoir cette compétence"
+      },
+      {
+        "id": "infiltration",
+        "name": "Infiltration",
+        "effect": "Déployé en dernier, n'importe où hors de vue de l'ennemi ; si les deux camps en ont, D6, le plus bas se déploie en premier",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "woodland_incantations"
+  ],
+  "heroes": [
+    {
+      "id": "protector",
+      "name": "Protecteur de la chasse",
+      "nameEn": "Protector of the Hunt",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 5,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "we",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed",
+        "arden_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "elder_scout",
+      "name": "Éclaireur ancien",
+      "nameEn": "Elder Scout",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 12,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "sc",
+      "skillLists": [
+        "combat",
+        "speed",
+        "arden_special"
+      ],
+      "specialRules": [
+        {
+          "id": "sniper",
+          "name": "Tireur embusqué",
+          "effect": "Tire en restant caché ; ensuite, sur 5+ au D6, personne ne voit d'où vient la flèche"
+        },
+        {
+          "id": "camouflage",
+          "name": "Camouflage",
+          "effect": "Caché : chaque ennemi doit réussir un test d'I de plus pour le repérer"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "forest_mage",
+      "name": "Mage sylvain",
+      "nameEn": "Forest Mage",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 55,
+      "startingXp": 12,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "we",
+      "skillLists": [
+        "shooting",
+        "academic",
+        "speed",
+        "arden_special"
+      ],
+      "spellList": "woodland_incantations",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Un sort des Incantations sylvestres tiré au hasard"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "glade_guard",
+      "name": "Garde sylvestre",
+      "nameEn": "Glade Guard",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "we",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "scout",
+      "name": "Éclaireur",
+      "nameEn": "Scout",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "sc",
+      "specialRules": [
+        {
+          "id": "crossfire",
+          "name": "Feux croisés",
+          "effect": "+1 au jet de blessure si plusieurs Éclaireurs tirent sur la même cible"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "ivy_ferret",
+      "name": "Furet du lierre",
+      "nameEn": "Ivy Ferret",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 0,
+        "WS": 3,
+        "BS": 0,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "running_about",
+          "name": "Toujours en mouvement",
+          "effect": "Ne peut pas être attaqué directement : sur 6 au D6, une touche sur son gardien le touche ; il se cache alors pour le reste du combat"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "spirit",
+          "name": "Esprit",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "poison_teeth",
+          "name": "Dents venimeuses",
+          "effect": "Comme le lotus noir ; attaque à chaque round où son gardien le peut"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "we": {
+      "name": "Équipement des Elfes sylvains",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "ithilmar_weapon",
+          "cost": null,
+          "costMultiplier": 2,
+          "note": "2 fois le prix de l'arme ; « * » sans explication dans la source"
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "ithilmar_armour",
+          "cost": 60,
+          "note": "« * » sans explication dans la source"
+        },
+        {
+          "item": "elven_cloak",
+          "cost": 75
+        },
+        {
+          "item": "elven_wine",
+          "cost": 50
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "elf_bow",
+          "cost": 35
+        }
+      ]
+    },
+    "sc": {
+      "name": "Équipement des éclaireurs",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "ithilmar_weapon",
+          "cost": null,
+          "costMultiplier": 2,
+          "note": "2 fois le prix de l'arme ; « * » sans explication dans la source"
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "ithilmar_armour",
+          "cost": 60,
+          "note": "« * » sans explication dans la source"
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "elf_bow",
+          "cost": 35
+        },
+        {
+          "item": "elven_cloak",
+          "cost": 75
+        },
+        {
+          "item": "elven_wine",
+          "cost": 50
+        },
+        {
+          "item": "hunting_arrows",
+          "cost": 35
+        }
+      ]
+    }
+  }
+}

@@ -246,6 +246,14 @@
           "afterGames": 1
         },
         "text": "Si le Prêtre skink est tué, vous pouvez recruter un nouveau Prêtre skink après au moins une partie, le temps qu'il rejoigne la bande ; il reprend alors la tête. Entre-temps, le Héros au meilleur Commandement mène la bande (règle générale)."
+      },
+      {
+        "warband": "brigands_bretonniens",
+        "text": "Le chef doit provoquer la peur : le successeur est d'abord choisi parmi les Héros qui provoquent la peur (Horriblement balafré, Effrayant) ; sinon choix normal, et le nouveau chef doit prendre la compétence « Effrayant » à sa prochaine compétence (un Héros sans compétences de Force ne peut donc pas être choisi)."
+      },
+      {
+        "warband": "disciples_de_maldred",
+        "text": "Un Chevalier corrompu devient toujours chef avant un Chevalier non corrompu si le Prophète périt, et gagne alors Influence corruptrice."
       }
     ]
   },
@@ -547,6 +555,7 @@
   },
   "racialMaximumsNote": "Maximums raciaux : https://mordheimer.pages.dev/docs/campaigns/experience (consulté le 29 décembre 2026). Saurus : la source indique « 4+1 » en Attaques ; 4 est retenu.",
   "racesWithoutMaximums": {
-    "animal": "Animal ou créature sans maximums publiés"
+    "animal": "Animal ou créature sans maximums publiés",
+    "mort_vivant": "Mort-vivant (Revenant, Garde des tombes…) : maximums non publiés par la source"
   }
 }

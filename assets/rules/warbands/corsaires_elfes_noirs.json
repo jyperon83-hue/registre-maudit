@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "id": "corsaires_elfes_noirs",
+  "name": "Corsaires elfes noirs",
+  "nameEn": "Dark Elf Corsairs",
+  "grade": "2b",
+  "tags": [
+    "elfe",
+    "mal"
+  ],
+  "source": "Dark Elf Corsairs (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Dark%20Elf%20Corsairs.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Spécialistes : engagés comme francs-tireurs propres à la bande (gratuits, une partie, sans XP). L'impôt de la moitié des gains et l'amende ne sont pas calculés : à saisir en ajustement d'or.",
+    "Sorcière (Spécialiste) : la source dit « Magie noire, Town Cryer 12 » ; liste des Elfes noirs retenue."
+  ],
+  "specialRules": [],
+  "specialSkills": {
+    "id": "corsair_special",
+    "name": "Compétences des corsaires",
+    "skills": [
+      {
+        "id": "fey_quickness",
+        "name": "Vivacité féerique",
+        "effect": "Évite une attaque de corps à corps ou de tir sur 6 ; avec Esquive ou Pas de côté, 4+ dans le domaine concerné",
+        "restriction": null
+      },
+      {
+        "id": "furious_charge",
+        "name": "Charge furieuse",
+        "effect": "+1 Attaque quand il charge",
+        "restriction": null
+      },
+      {
+        "id": "excellent_sight",
+        "name": "Vue perçante",
+        "effect": "Repère les ennemis cachés deux fois plus loin",
+        "restriction": null
+      },
+      {
+        "id": "looting",
+        "name": "Pillage",
+        "effect": "Une fois par partie, pille un personnage à terre ou sonné : un objet tiré au hasard (pas les dagues)",
+        "restriction": null
+      },
+      {
+        "id": "infiltration",
+        "name": "Infiltration",
+        "effect": "Déployé en dernier, n'importe où hors de vue de l'ennemi ; si les deux camps en ont, D6, le plus bas se déploie en premier",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "captain",
+      "name": "Capitaine",
+      "nameEn": "Captain",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 5,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "rv",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed",
+        "corsair_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "hardened",
+          "name": "Endurci",
+          "effect": "Insensible à la peur"
+        },
+        {
+          "id": "slaver",
+          "name": "Négrier",
+          "effect": "Un ennemi capturé ne peut qu'être vendu comme esclave"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "reaver",
+      "name": "Pillard",
+      "nameEn": "Reaver",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 12,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "rv",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "corsair_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "blood_blade",
+      "name": "Lame de sang",
+      "nameEn": "Blood Blade",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 30,
+      "startingXp": 8,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "rv",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "corsair_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "corsair",
+      "name": "Corsaire",
+      "nameEn": "Corsair",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "rv",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir",
+          "poudre_noire"
+        ]
+      },
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "shade",
+      "name": "Ombre",
+      "nameEn": "Shade",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "sh",
+      "specialRules": [
+        {
+          "id": "elite",
+          "name": "Élite",
+          "effect": "Ne deviennent jamais des Héros (« Le gars a du talent »)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "rv": {
+      "name": "Équipement des Pillards",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "sea_dragon_cloak",
+          "cost": 50
+        },
+        {
+          "item": "repeater_crossbow",
+          "cost": 35
+        }
+      ]
+    },
+    "sh": {
+      "name": "Équipement des Ombres",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "repeater_crossbow",
+          "cost": 35
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        }
+      ]
+    }
+  }
+}

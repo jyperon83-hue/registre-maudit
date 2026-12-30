@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "id": "brigands_bretonniens",
+  "name": "Brigands bretonniens",
+  "nameEn": "Bretonnian Brigands",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "Bretonnian Brigands (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Bretonnian%20Brigands.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Liste des brigands : la dague n'est pas indiquée « première gratuite » dans la source (seulement chez les braconniers).",
+    "Cheval, cheval de guerre, caparaçon et flèches de chasse : prix de départ seulement ; ensuite, prix du comptoir (non contrôlé)."
+  ],
+  "specialRules": [
+    {
+      "id": "look_out",
+      "name": "Attention, derrière toi !",
+      "effect": "Un guerrier qui tente de repérer un membre caché de la bande (pas les francs-tireurs) a -1 en Initiative"
+    },
+    {
+      "id": "low_character",
+      "name": "Gens de peu",
+      "effect": "N'engagent aucun franc-tireur noble, chevaleresque ou représentant de la loi (Rôdeur elfe, Franc-lance)"
+    },
+    {
+      "id": "the_boss",
+      "name": "Le patron",
+      "effect": "Le chef doit provoquer la peur (voir la succession)"
+    }
+  ],
+  "specialSkills": {
+    "id": "knights_feats",
+    "name": "Exploits de chevalier",
+    "skills": [
+      {
+        "id": "combat_charge",
+        "name": "Charge de combat",
+        "effect": "+1 A et +1 CC quand il charge",
+        "restriction": null
+      },
+      {
+        "id": "lancer",
+        "name": "Lancier",
+        "effect": "Monté seulement, pas avec Charge de combat : si son premier adversaire subit une blessure non sauvegardée, sans riposte, il poursuit sa charge de 4\" et peut charger un ennemi à 2\" de cette ligne (il compte comme chargeant au round suivant)",
+        "restriction": null
+      },
+      {
+        "id": "sword_master",
+        "name": "Maître d'épée",
+        "effect": "Avec une épée, peut parer en relançant à égalité ou plus",
+        "restriction": null
+      },
+      {
+        "id": "armour_specialist",
+        "name": "Spécialiste de l'armure",
+        "effect": "Avec armure lourde et bouclier : pas de pénalité de mouvement, sauvegarde jamais pire que 5+ à cause de la Force ; pas à cheval",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "scarface",
+      "name": "Balafré",
+      "nameEn": "Scarface",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "brig",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "horribly_scarred",
+          "name": "Horriblement balafré",
+          "effect": "Provoque la peur"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "fallen_noble",
+      "name": "Noble déchu",
+      "nameEn": "Fallen Noble",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "brig",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed",
+        "knights_feats"
+      ],
+      "specialRules": [
+        {
+          "id": "old_connections",
+          "name": "Vieilles relations",
+          "effect": "+1 aux jets de rareté"
+        },
+        {
+          "id": "knights_feats",
+          "name": "Exploits de chevalier",
+          "effect": "Peut choisir dans la liste des Exploits de chevalier"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "hard_man",
+      "name": "Dur à cuire",
+      "nameEn": "Hard Man",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "brig",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "green_jack",
+      "name": "Jeune vert",
+      "nameEn": "Green Jack",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "poach",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "brigand",
+      "name": "Brigand",
+      "nameEn": "Brigand",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "brig",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "poacher",
+      "name": "Braconnier",
+      "nameEn": "Poacher",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "poach",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "brig": {
+      "name": "Équipement des brigands",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50,
+          "restrictedTo": [
+            "scarface",
+            "fallen_noble",
+            "hard_man"
+          ]
+        },
+        {
+          "item": "barding",
+          "cost": 60,
+          "restrictedTo": [
+            "scarface",
+            "fallen_noble",
+            "hard_man"
+          ],
+          "note": "Prix de départ seulement (ensuite, prix du comptoir)"
+        },
+        {
+          "item": "rapier",
+          "cost": 15,
+          "restrictedTo": [
+            "fallen_noble"
+          ]
+        },
+        {
+          "item": "halberd",
+          "cost": 10,
+          "restrictedTo": [
+            "fallen_noble"
+          ]
+        },
+        {
+          "item": "lance",
+          "cost": 40,
+          "restrictedTo": [
+            "fallen_noble"
+          ]
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25,
+          "restrictedTo": [
+            "scarface",
+            "fallen_noble",
+            "hard_man"
+          ]
+        },
+        {
+          "item": "riding_horse",
+          "cost": 30,
+          "restrictedTo": [
+            "scarface",
+            "fallen_noble",
+            "hard_man"
+          ],
+          "note": "Prix de départ seulement (ensuite, prix du comptoir)"
+        },
+        {
+          "item": "warhorse",
+          "cost": 60,
+          "restrictedTo": [
+            "scarface",
+            "fallen_noble",
+            "hard_man"
+          ],
+          "note": "Prix de départ seulement (ensuite, prix du comptoir)"
+        }
+      ]
+    },
+    "poach": {
+      "name": "Équipement des braconniers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "hunting_arrows",
+          "cost": 25,
+          "note": "Prix de départ seulement (ensuite, prix du comptoir)"
+        }
+      ]
+    }
+  }
+}

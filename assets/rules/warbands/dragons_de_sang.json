@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "id": "dragons_de_sang",
+  "name": "Dragons de sang",
+  "nameEn": "Blood Dragons",
+  "grade": "2b",
+  "tags": [
+    "mort_vivant",
+    "mal"
+  ],
+  "source": "Blood Dragons (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Blood%20Dragons.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "maxWarriorsModifiers": [
+    {
+      "ifHas": "gift_of_abhorash",
+      "add": 1
+    }
+  ],
+  "notes": [
+    "Avertissement de la source : bande jugée trop puissante ; elle conseille de ne pas l'utiliser ou de limiter les capacités de lignée à une par Vampire (non contrôlé).",
+    "Capacités de lignée : Furie rouge et Force du dragon changent le profil ; saisir le gain à la main (journal de progression)."
+  ],
+  "specialRules": [
+    {
+      "id": "summoner",
+      "name": "Invocateur",
+      "effect": "Quand le Vampire est hors de combat, chaque mort-vivant de la bande fait un test de Cd à chaque tour ; raté, il est aussi hors de combat"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "vampire",
+      "name": "Vampire",
+      "nameEn": "Vampire",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 110,
+      "startingXp": 20,
+      "race": "vampire",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 4,
+        "W": 2,
+        "I": 5,
+        "A": 2,
+        "Ld": 9
+      },
+      "equipmentList": "bd",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "summoner",
+          "name": "Invocateur",
+          "effect": "Voir les règles de la bande"
+        },
+        {
+          "id": "bloodline",
+          "name": "Capacités de lignée",
+          "effect": "Peut commencer avec une ou plusieurs capacités de lignée"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "bloodline",
+        "min": 0
+      }
+    },
+    {
+      "id": "wight",
+      "name": "Revenant",
+      "nameEn": "Wight",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 80,
+      "startingXp": 8,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "bd",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "killing_blow",
+          "name": "Coup mortel",
+          "effect": "Sur un 6 naturel pour toucher, blesse automatiquement, sans parade ; sauvegardes permises"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "dreg",
+      "name": "Dreg",
+      "nameEn": "Dreg",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "und",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "skeleton",
+      "name": "Squelette",
+      "nameEn": "Skeleton Warrior",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "und",
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "slow",
+          "name": "Lent",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "no_brain",
+          "name": "Sans cervelle",
+          "effect": "Ne gagne jamais d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "grave_guard",
+      "name": "Garde des tombes",
+      "nameEn": "Grave Guard",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 50,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "und",
+      "specialRules": [
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "slow",
+          "name": "Lent",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "killing_blow",
+          "name": "Coup mortel",
+          "effect": "Sur un 6 naturel pour toucher, blesse automatiquement, sans parade ; sauvegardes permises"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "unit": "skeleton",
+          "text": "Jamais plus de Gardes des tombes que de Squelettes"
+        }
+      ]
+    },
+    {
+      "id": "hell_hound",
+      "name": "Chien des enfers",
+      "nameEn": "Hell Hound",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 8,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "bd": {
+      "name": "Équipement des Dragons de sang",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "warhorse",
+          "cost": 80,
+          "restrictedTo": [
+            "vampire"
+          ]
+        },
+        {
+          "item": "barding",
+          "cost": 40,
+          "restrictedTo": [
+            "vampire"
+          ]
+        }
+      ]
+    },
+    "und": {
+      "name": "Équipement des guerriers morts-vivants",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        }
+      ]
+    }
+  },
+  "purchasableOptions": {
+    "bloodline": {
+      "name": "Capacités de lignée",
+      "pricing": "first_normal_then_double",
+      "pricingNote": "Choisies à la création du Vampire : la première à son prix, chaque suivante au double. Par la suite, une capacité peut remplacer une nouvelle compétence (sans coût).",
+      "items": [
+        {
+          "id": "red_fury",
+          "name": "Furie rouge",
+          "cost": 30,
+          "effect": "+1 Attaque à son profil"
+        },
+        {
+          "id": "killing_blow_bl",
+          "name": "Coup mortel",
+          "cost": 30,
+          "effect": "Sur un 6 naturel pour toucher, blesse automatiquement, sans parade ; sauvegardes permises"
+        },
+        {
+          "id": "blood_lust",
+          "name": "Soif de sang",
+          "cost": 50,
+          "effect": "Sujet à la frénésie"
+        },
+        {
+          "id": "master_strike",
+          "name": "Frappe de maître",
+          "cost": 40,
+          "effect": "Coup critique sur 5 ou 6"
+        },
+        {
+          "id": "curse_of_the_undead",
+          "name": "Malédiction des morts-vivants",
+          "cost": 50,
+          "effect": "Hors de combat : après la partie, sur 5+ au D6, récupère toutes ses blessures et ne jette pas sur la table des blessures graves"
+        },
+        {
+          "id": "strength_of_the_dragon",
+          "name": "Force du dragon",
+          "cost": 40,
+          "effect": "+1 en Force"
+        },
+        {
+          "id": "gift_of_abhorash",
+          "name": "Don d'Abhorash",
+          "cost": 30,
+          "effect": "+1 à l'effectif maximum de la bande"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "id": "forestiers_artois",
+  "name": "Forestiers d'Artois",
+  "nameEn": "Woodsmen de Artois",
+  "grade": "2b",
+  "tags": [
+    "humain",
+    "bien"
+  ],
+  "source": "Woodsmen de Artois (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Woodsmen%20de%20Artois.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Frère : prières de Taal (Town Cryer 11) ; la source ne dit pas combien au départ (TODO).",
+    "Chiens de chasse en surnombre (plus que de Trappeurs) : ne combattent pas mais comptent dans l'effectif (non contrôlé)."
+  ],
+  "specialRules": [],
+  "specialSkills": {
+    "id": "woodsmen_special",
+    "name": "Compétences des forestiers",
+    "skills": [
+      {
+        "id": "staff_master",
+        "name": "Maître du bâton",
+        "effect": "Avec un bâton de combat, peut parer toutes les attaques d'un adversaire",
+        "restriction": null
+      },
+      {
+        "id": "bull_rush",
+        "name": "Charge de taureau",
+        "effect": "En charge, au lieu de ses attaques : un jet pour toucher à +1, sans jet pour blesser ; touché, l'adversaire est à terre",
+        "restriction": null
+      },
+      {
+        "id": "forager",
+        "name": "Fourrageur",
+        "effect": "Ne compte pas dans l'effectif pour calculer les revenus",
+        "restriction": null
+      },
+      {
+        "id": "infiltration",
+        "name": "Infiltration",
+        "effect": "Placé après l'adversaire, n'importe où hors de vue et à plus de 12\" de tout ennemi ; si les deux camps en ont, D6, le plus bas se place en premier",
+        "restriction": null
+      },
+      {
+        "id": "sniper",
+        "name": "Tireur embusqué",
+        "effect": "Caché, peut tirer ou prier en restant caché ; si la cible n'est pas hors de combat, elle et ceux à 2\" font un test d'I pour le repérer",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "prayers_of_taal"
+  ],
+  "heroes": [
+    {
+      "id": "chief",
+      "name": "Chef",
+      "nameEn": "Chief",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "wd",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed",
+        "woodsmen_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "hunter",
+      "name": "Chasseur",
+      "nameEn": "Hunter",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "wd",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "woodsmen_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "friar",
+      "name": "Frère",
+      "nameEn": "Friar",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "wd",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed",
+        "woodsmen_special"
+      ],
+      "spellList": "prayers_of_taal",
+      "specialRules": [
+        {
+          "id": "priest",
+          "name": "Prêtre de Taal",
+          "effect": "Récite les prières de Taal (Town Cryer 11)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "cub",
+      "name": "Louveteau",
+      "nameEn": "Cub",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "wd",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "woodsmen_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "woodsman",
+      "name": "Forestier",
+      "nameEn": "Woodsman",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "wd",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "bowman",
+      "name": "Archer",
+      "nameEn": "Bowman",
+      "type": "henchman",
+      "min": 0,
+      "max": 7,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "wd",
+      "specialRules": [
+        {
+          "id": "expert_shot",
+          "name": "Tireur expert",
+          "effect": "Ignore les malus de couvert à l'arc et à l'arc long"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "trapper",
+      "name": "Trappeur",
+      "nameEn": "Trapper",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "wd",
+      "specialRules": [
+        {
+          "id": "set_traps",
+          "name": "Pièges",
+          "effect": "Un tour sans rien faire d'autre : pion au contact ; une figurine qui passe à 2\" le déclenche sur 3+ (touche de F4, sauf le Trappeur) ; pion retiré ensuite"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "hunting_hound",
+      "name": "Chien de chasse",
+      "nameEn": "Hunting Hound",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "dog_handler",
+          "name": "Maître-chien",
+          "effect": "Pas plus de Chiens que de Trappeurs"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "unit": "trapper",
+          "text": "Pas plus de Chiens de chasse que de Trappeurs"
+        }
+      ]
+    }
+  ],
+  "equipmentLists": {
+    "wd": {
+      "name": "Équipement des forestiers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "quarterstaff",
+          "cost": 15
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15
+        }
+      ]
+    }
+  }
+}

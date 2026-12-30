@@ -4775,6 +4775,285 @@
         }
       ],
       "gainsXp": true
+    },
+    {
+      "id": "corsair_assassin",
+      "name": "Assassin (Spécialiste)",
+      "nameEn": "Assassin",
+      "grade": "2b",
+      "source": "Dark Elf Corsairs (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Dark%20Elf%20Corsairs.pdf (consulté le 30 décembre 2026)",
+      "hireCost": 0,
+      "upkeep": null,
+      "upkeepNote": "La bande paie la moitié de ses gains en or (arrondie au supérieur) ; s'il lui arrive malheur, amende de 90 co en plus. Bande endettée : aucune autre dépense, et plus de Spécialiste, jusqu'au remboursement.",
+      "rating": 10,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 5,
+        "BS": 5,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 7,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "corsaires_elfes_noirs"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Corsaires elfes noirs seulement : un seul Spécialiste par partie, jamais le même deux raids de suite."
+      },
+      "excludes": [
+        "corsair_sorceress",
+        "corsair_beastmaster",
+        "corsair_witch_elf"
+      ],
+      "equipment": [
+        "dark_elf_blade",
+        "dagger",
+        "repeater_crossbow",
+        "dark_venom",
+        "light_armour",
+        "elven_cloak"
+      ],
+      "equipmentNote": "Comme le franc-tireur Assassin elfe noir (Town Cryer 12) ; cape sombre (compte comme une cape elfique).",
+      "skillLists": [],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Allié provisoire",
+          "effect": "Membre ordinaire de la bande pendant la partie (déroute, Cd du Capitaine) ; +10 points de valeur de bande ; participe à l'exploration s'il a survécu, puis repart"
+        },
+        {
+          "id": "r2",
+          "name": "Très demandé",
+          "effect": "Ne gagne pas d'expérience ; équipé exactement comme indiqué"
+        },
+        {
+          "id": "r3",
+          "name": "Tueur parfait",
+          "effect": "Toutes ses attaques ont -1 supplémentaire à la sauvegarde"
+        },
+        {
+          "id": "r4",
+          "name": "Haine ancestrale",
+          "effect": "Hait les Hauts Elfes"
+        }
+      ],
+      "gainsXp": false,
+      "leavesAfterBattle": true
+    },
+    {
+      "id": "corsair_sorceress",
+      "name": "Sorcière (Spécialiste)",
+      "nameEn": "Sorceress",
+      "grade": "2b",
+      "source": "Dark Elf Corsairs (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Dark%20Elf%20Corsairs.pdf (consulté le 30 décembre 2026)",
+      "hireCost": 0,
+      "upkeep": null,
+      "upkeepNote": "La bande paie la moitié de ses gains en or (arrondie au supérieur) ; s'il lui arrive malheur, amende de 70 co en plus. Bande endettée : aucune autre dépense, et plus de Spécialiste, jusqu'au remboursement.",
+      "rating": 10,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "corsaires_elfes_noirs"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Corsaires elfes noirs seulement : un seul Spécialiste par partie, jamais le même deux raids de suite."
+      },
+      "excludes": [
+        "corsair_assassin",
+        "corsair_beastmaster",
+        "corsair_witch_elf"
+      ],
+      "equipment": [
+        "dark_elf_blade",
+        "dagger"
+      ],
+      "skillLists": [],
+      "spellList": "dark_elf_magic",
+      "startingSpells": 2,
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Allié provisoire",
+          "effect": "Membre ordinaire de la bande pendant la partie (déroute, Cd du Capitaine) ; +10 points de valeur de bande ; participe à l'exploration s'il a survécu, puis repart"
+        },
+        {
+          "id": "r2",
+          "name": "Très demandé",
+          "effect": "Ne gagne pas d'expérience ; équipé exactement comme indiqué"
+        },
+        {
+          "id": "r3",
+          "name": "Sorcière",
+          "effect": "Lance des sorts de Magie noire (Town Cryer 12) : deux sorts tirés au hasard"
+        }
+      ],
+      "gainsXp": false,
+      "leavesAfterBattle": true
+    },
+    {
+      "id": "corsair_beastmaster",
+      "name": "Maître des bêtes (Spécialiste)",
+      "nameEn": "Beastmaster",
+      "grade": "2b",
+      "source": "Dark Elf Corsairs (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Dark%20Elf%20Corsairs.pdf (consulté le 30 décembre 2026)",
+      "hireCost": 0,
+      "upkeep": null,
+      "upkeepNote": "La bande paie la moitié de ses gains en or (arrondie au supérieur) ; s'il lui arrive malheur, amende de 110 co en plus. Bande endettée : aucune autre dépense, et plus de Spécialiste, jusqu'au remboursement.",
+      "rating": 10,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "corsaires_elfes_noirs"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Corsaires elfes noirs seulement : un seul Spécialiste par partie, jamais le même deux raids de suite."
+      },
+      "excludes": [
+        "corsair_assassin",
+        "corsair_sorceress",
+        "corsair_witch_elf"
+      ],
+      "equipment": [
+        "light_armour",
+        "dark_elf_blade",
+        "beastlash"
+      ],
+      "skillLists": [],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Allié provisoire",
+          "effect": "Membre ordinaire de la bande pendant la partie (déroute, Cd du Capitaine) ; +10 points de valeur de bande ; participe à l'exploration s'il a survécu, puis repart"
+        },
+        {
+          "id": "r2",
+          "name": "Très demandé",
+          "effect": "Ne gagne pas d'expérience ; équipé exactement comme indiqué"
+        }
+      ],
+      "companions": [
+        {
+          "name": "Molosse sang-froid",
+          "profile": {
+            "M": 6,
+            "WS": 3,
+            "BS": 0,
+            "S": 4,
+            "T": 4,
+            "W": 1,
+            "I": 1,
+            "A": 1,
+            "Ld": 4
+          },
+          "note": "Deux molosses : peur, stupidité, utilisent le Cd du maître à 6\", sauvegarde de 6+ non modifiable"
+        }
+      ],
+      "gainsXp": false,
+      "leavesAfterBattle": true
+    },
+    {
+      "id": "corsair_witch_elf",
+      "name": "Elfe sorcière (Spécialiste)",
+      "nameEn": "Witch Elf",
+      "grade": "2b",
+      "source": "Dark Elf Corsairs (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Dark%20Elf%20Corsairs.pdf (consulté le 30 décembre 2026)",
+      "hireCost": 0,
+      "upkeep": null,
+      "upkeepNote": "La bande paie la moitié de ses gains en or (arrondie au supérieur) ; s'il lui arrive malheur, amende de 50 co en plus. Bande endettée : aucune autre dépense, et plus de Spécialiste, jusqu'au remboursement.",
+      "rating": 10,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "corsaires_elfes_noirs"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Corsaires elfes noirs seulement : un seul Spécialiste par partie, jamais le même deux raids de suite."
+      },
+      "excludes": [
+        "corsair_assassin",
+        "corsair_sorceress",
+        "corsair_beastmaster"
+      ],
+      "equipment": [
+        "dark_elf_blade",
+        "dark_venom"
+      ],
+      "equipmentNote": "Deux lames elfes noires enduites de venin noir.",
+      "skillLists": [],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Allié provisoire",
+          "effect": "Membre ordinaire de la bande pendant la partie (déroute, Cd du Capitaine) ; +10 points de valeur de bande ; participe à l'exploration s'il a survécu, puis repart"
+        },
+        {
+          "id": "r2",
+          "name": "Très demandé",
+          "effect": "Ne gagne pas d'expérience ; équipé exactement comme indiqué"
+        },
+        {
+          "id": "r3",
+          "name": "Drogues",
+          "effect": "Sujette à la frénésie"
+        },
+        {
+          "id": "r4",
+          "name": "Arts martiaux",
+          "effect": "Sauvegarde de 5+ contre toutes les blessures"
+        }
+      ],
+      "gainsXp": false,
+      "leavesAfterBattle": true
     }
   ]
 }

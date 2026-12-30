@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "id": "disciples_de_maldred",
+  "name": "Disciples de Maldred",
+  "nameEn": "Disciples of Maldred",
+  "grade": "2b",
+  "tags": [
+    "humain",
+    "chaos",
+    "mal"
+  ],
+  "source": "Disciples of Maldred (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Disciples%20of%20Maldred.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 13,
+  "notes": [
+    "Dons de Tzeentch : le joueur lance 2D6 au lieu de choisir une compétence et choisit le don tiré dans la liste. Les effets sur le profil se saisissent à la main.",
+    "Chevaliers : Exploits de chevalier seulement s'ils ne sont pas corrompus ; Dons de Tzeentch seulement une fois corrompus (l'état corrompu n'est pas suivi : noter-le sur le guerrier).",
+    "Écuyer : un par Chevalier ; à la mort de son Chevalier, il devient Chevalier (récupère son armure) : à saisir à la main.",
+    "Mercenaires : liste du livre de règles avant la première partie ; ensuite seulement les listes des Écuyers ou des Hommes d'armes (non contrôlé). Mouvement de 3 : valeur de la source.",
+    "Hommes d'armes : épée à 5 co dans la source."
+  ],
+  "specialRules": [
+    {
+      "id": "corruption",
+      "name": "Corruption",
+      "effect": "Après chaque partie, chaque Chevalier non corrompu fait un test de Cd (+1 s'il a mis un ennemi hors de combat) ; raté, il est corrompu et jette sur les Dons de Tzeentch ; double 1, il quitte la bande avec son Écuyer"
+    }
+  ],
+  "specialSkills": {
+    "id": "knights_feats_maldred",
+    "name": "Exploits de chevalier",
+    "skills": [
+      {
+        "id": "combat_charge",
+        "name": "Charge de combat",
+        "effect": "+1 A et +1 CC quand il charge",
+        "restriction": null
+      },
+      {
+        "id": "lancer",
+        "name": "Lancier",
+        "effect": "Monté seulement, pas avec Charge de combat : si son premier adversaire subit une blessure non sauvegardée, sans riposte, il poursuit sa charge de 4\" et peut charger un ennemi à 2\" de cette ligne (il compte comme chargeant au round suivant)",
+        "restriction": null
+      },
+      {
+        "id": "sword_master",
+        "name": "Maître d'épée",
+        "effect": "Avec une épée, peut parer en relançant à égalité ou plus",
+        "restriction": null
+      },
+      {
+        "id": "armour_specialist",
+        "name": "Spécialiste de l'armure",
+        "effect": "Avec armure lourde et bouclier : pas de pénalité de mouvement, sauvegarde jamais pire que 5+ à cause de la Force ; pas à cheval",
+        "restriction": null
+      }
+    ]
+  },
+  "extraSkillLists": {
+    "tzeentch_gifts": {
+      "name": "Dons de Tzeentch",
+      "skills": [
+        {
+          "id": "masters_foresight",
+          "name": "2-3 : Prescience du maître",
+          "effect": "Relance un dé par partie (pas pendant l'après-partie) ; +1 au prochain jet sur cette table (une fois)",
+          "restriction": null
+        },
+        {
+          "id": "unfit",
+          "name": "4 : Indigne",
+          "effect": "-1 CC permanent",
+          "restriction": null
+        },
+        {
+          "id": "twisted_fate",
+          "name": "5 : Destin tordu",
+          "effect": "Mis hors de combat sans mourir : relance la blessure et applique aussi le second résultat, pendant D6 parties",
+          "restriction": null
+        },
+        {
+          "id": "silence",
+          "name": "6-8 : Silence",
+          "effect": "Rien ne se passe",
+          "restriction": null
+        },
+        {
+          "id": "tzeentch_temperament",
+          "name": "9 : Humeur de Tzeentch",
+          "effect": "Avant chaque partie, D6 : pair -1 I et CC, impair +1 I et CC",
+          "restriction": null
+        },
+        {
+          "id": "energy_surge",
+          "name": "10 : Afflux d'énergie",
+          "effect": "+1 à une caractéristique tirée au hasard (10 au plus, peut dépasser le maximum racial ; une fois par caractéristique)",
+          "restriction": null
+        },
+        {
+          "id": "mutation_gift",
+          "name": "11 : Mutation",
+          "effect": "Une mutation tirée au hasard (livre de règles p. 76), à payer ; sinon, pour la prochaine partie seulement",
+          "restriction": null
+        },
+        {
+          "id": "chaos_armour",
+          "name": "12 : Armure du Chaos",
+          "effect": "Sauvegarde de 3+ (bouclier compris), sans pénalité de mouvement ni gêne pour lancer des sorts ; soudée au guerrier",
+          "restriction": null
+        }
+      ]
+    }
+  },
+  "spellLists": [
+    "chaos_rituals"
+  ],
+  "heroes": [
+    {
+      "id": "prophet",
+      "name": "Prophète du faux Graal",
+      "nameEn": "Prophet of the False Grail",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 80,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "dis",
+      "skillLists": [
+        "combat",
+        "academic",
+        "speed",
+        "tzeentch_gifts"
+      ],
+      "spellList": "chaos_rituals",
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Lance des Rituels du Chaos"
+        },
+        {
+          "id": "corrupting_influence",
+          "name": "Influence corruptrice",
+          "effect": "Les Chevaliers non corrompus testent la corruption après chaque partie"
+        },
+        {
+          "id": "masters_gift",
+          "name": "Don du maître",
+          "effect": "Au lieu d'une compétence, peut jeter sur les Dons de Tzeentch"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "questing_knight",
+      "name": "Chevalier de la quête",
+      "nameEn": "Questing Knight",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 65,
+      "startingXp": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "dis",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "knights_feats_maldred",
+        "tzeentch_gifts"
+      ],
+      "specialRules": [
+        {
+          "id": "knights_virtue",
+          "name": "Vertu chevaleresque",
+          "effect": "Non corrompu : pas de test quand il est seul"
+        },
+        {
+          "id": "corruption",
+          "name": "Corruption",
+          "effect": "Voir les règles de la bande"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "squire",
+      "name": "Écuyer",
+      "nameEn": "Squire",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 15,
+      "startingXp": 4,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "sq",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "oath_of_servitude",
+          "name": "Serment de servitude",
+          "effect": "Suit un Chevalier ; corrompu si son Chevalier l'est"
+        },
+        {
+          "id": "lords_footsteps",
+          "name": "Dans les pas de son seigneur",
+          "effect": "Devient Chevalier à la mort du sien"
+        }
+      ],
+      "gainsXp": true,
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "unit": "questing_knight",
+          "text": "Jamais plus d'Écuyers que de Chevaliers"
+        }
+      ]
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "mercenary_guard",
+      "name": "Garde mercenaire",
+      "nameEn": "Mercenary Guard",
+      "type": "henchman",
+      "min": 0,
+      "max": 6,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "merc",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "man_at_arms",
+      "name": "Homme d'armes",
+      "nameEn": "Man-at-Arms",
+      "type": "henchman",
+      "min": 0,
+      "max": 8,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "maa",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "constraints": [
+        {
+          "type": "maxPerUnits",
+          "ratio": 4,
+          "text": "0 à 4 Hommes d'armes par Chevalier",
+          "unit": "questing_knight"
+        }
+      ]
+    }
+  ],
+  "equipmentLists": {
+    "dis": {
+      "name": "Équipement des Disciples de Maldred",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3,
+          "note": "Masse ou marteau"
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5,
+          "note": "Hache de bataille"
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "lance",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 40
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "warhorse",
+          "cost": 80
+        },
+        {
+          "item": "barding",
+          "cost": 40
+        }
+      ]
+    },
+    "sq": {
+      "name": "Équipement des écuyers",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "riding_horse",
+          "cost": 30
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        }
+      ]
+    },
+    "maa": {
+      "name": "Équipement des hommes d'armes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "sword",
+          "cost": 5
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "merc": {
+      "name": "Équipement des mercenaires (livre de règles)",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 25,
+          "costBrace": 50
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

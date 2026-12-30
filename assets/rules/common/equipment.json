@@ -970,7 +970,8 @@
       "category": "divers",
       "cost": 50,
       "warbands": [
-        "elfes_noirs"
+        "elfes_noirs",
+        "corsaires_elfes_noirs"
       ],
       "rarityNote": "Prix au comptoir : 50 + 2D6 co.",
       "rarity": 10,
@@ -1782,7 +1783,8 @@
       "category": "divers",
       "cost": 50,
       "warbands": [
-        "guerriers_fantomes"
+        "guerriers_fantomes",
+        "elfes_sylvains_arden"
       ],
       "rarityNote": "Prix au comptoir : 50 + 3D6 co.",
       "rarity": 10,
@@ -2118,6 +2120,40 @@
         "Si le Héros n'a pas été mis hors de combat, test de Cd après la partie : réussi, relance d'un dé d'exploration (une seule fois)"
       ],
       "source": "Opulent Goods, Mordheim Annual 2002 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "plague_censer",
+      "name": "Encensoir de peste",
+      "category": "corps_a_corps",
+      "cost": 75,
+      "strength": "Utilisateur +2",
+      "warbands": [
+        "skaven_pestilens_mousillon"
+      ],
+      "rarityNote": "Prix au comptoir : 75 + 5D6 co (wt).",
+      "rarity": 12,
+      "rules": [
+        "Lourd : +2 en Force au premier round seulement",
+        "Deux mains : ni bouclier, ni rondache, ni autre arme au corps à corps (bouclier : +1 contre les tirs)",
+        "Brouillard de mort : -1 pour toucher au tir contre le porteur ; fin de chaque phase de corps à corps, D6 par figurine en contact, sur 6 une blessure sans sauvegarde d'armure (porteurs immunisés)"
+      ],
+      "source": "Skaven of Clan Pestilens (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Skaven%20of%20Clan%20Pestilens.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "quarterstaff",
+      "name": "Bâton de combat",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur +1",
+      "warbands": [
+        "forestiers_artois"
+      ],
+      "rarity": "commun",
+      "rules": [
+        "Deux mains : ni bouclier, ni rondache, ni autre arme au corps à corps (bouclier : +1 contre les tirs)",
+        "Parade"
+      ],
+      "source": "Woodsmen de Artois (supplément Mousillon, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mousillon/Woodsmen%20de%20Artois.pdf (consulté le 30 décembre 2026) (consulté le 29 décembre 2026)"
     }
   ],
   "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026).",

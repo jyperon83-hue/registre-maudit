@@ -69,7 +69,7 @@
         "properties": {
           "ifHas": {
             "$ref": "#/$defs/id",
-            "description": "Id d'un guerrier de la bande."
+            "description": "Id d'un guerrier de la bande ou d'une option achetable."
           },
           "add": {
             "type": "integer"

@@ -968,6 +968,48 @@
           "difficulty": 8
         }
       ]
+    },
+    "woodland_incantations": {
+      "name": "Incantations sylvestres",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "song_of_thorns",
+          "name": "Chant des épines",
+          "difficulty": 8
+        },
+        {
+          "d6": 2,
+          "id": "murmuring_of_the_wind",
+          "name": "Murmure du vent",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "rain_song",
+          "name": "Chant de la pluie",
+          "difficulty": 9
+        },
+        {
+          "d6": 4,
+          "id": "feral_infatuation",
+          "name": "Chant d'apaisement des bêtes",
+          "difficulty": 8
+        },
+        {
+          "d6": 5,
+          "id": "song_of_the_sun",
+          "name": "Chant du soleil",
+          "difficulty": 6
+        },
+        {
+          "d6": 6,
+          "id": "eagles_cry",
+          "name": "Cri de l'aigle",
+          "difficulty": 8
+        }
+      ]
     }
   }
 }

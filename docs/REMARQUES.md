@@ -176,6 +176,30 @@ Sources : mordheimer.pages.dev (pages Campaigns et Trading Post), citées dans c
 - **Non contrôlés** (texte affiché seulement) : exception Maître d'armes de l'Assassin impérial ; Guerrier fantôme et francs-tireurs mauvais ; Hobgobelin et francs-tireurs peaux-vertes ; Répurgateur et lanceurs de sorts ; Gnoblar ninja et peur.
 - Équipement fourni : fixe (pas d'achat ni d'option), objets libres permis. Blessures : D6 comme un homme de main (interprétation, sauf règle propre affichée). Base de données v8, sauvegarde version 6.
 
+### Retours de test (30/12/2026) — lot C : bandes du grade 2b
+
+Source : les PDF des suppléments sur Broheim (page « Warbands », grade 2b), cités dans `source` de chaque bande. Chaque bande garde ses remarques de données dans `notes` (affichées avec la liste). Choix communs :
+
+- **Chef élu** (Chevaliers errants, Perdus) : la source n'a pas de type chef ; un type « … (chef) » au même profil et au même coût, plus les autres du même type.
+- **XP de départ aléatoire** (D6+7, 15+D6) : la partie fixe est saisie, le joueur ajoute son D6 comme gain d'XP. Les seuils franchis ainsi ne donnent pas de progression quand la source le dit.
+- **Caractéristique « - »** dans la source : saisie à 0 (Banshee, Furet du lierre).
+- **Prix de départ seulement** (« *Starting Price Only ») : prix de la liste à la création, noté sur l'objet, non contrôlé ensuite.
+- **Compétence de départ** (ex. Résistant des Prêtres de Pestilens) : règle spéciale affichée, compétence à ajouter à la main.
+- **Capacités achetables avec effet sur le profil** (lignée des Dragons de sang, Dons de Tzeentch) : texte seulement ; le gain se saisit au journal de progression.
+- **Francs-tireurs propres à une bande** (Spécialistes des Corsaires elfes noirs) : ajoutés à `hired_swords.json`, réservés à la bande. L'impôt de la moitié des gains et l'amende ne sont pas calculés (ajustement d'or).
+- **Restrictions de francs-tireurs** écrites dans une bande (Chevaliers errants, Brigands) : non contrôlées.
+- **Moteur** : `maxWarriorsModifiers.ifHas` accepte une option achetée (Don d'Abhorash) ; la contrainte `maxPerUnits` compte aussi un type de guerrier (0-4 Hommes d'armes par Chevalier).
+- **Nouvelle race** `mort_vivant` (Revenants, Gardes des tombes, Abominations…) sans maximums publiés.
+
+Fournée 1, Mousillon (10 bandes) :
+- Dragons de sang : avertissement de la source (bande trop forte, conseil d'une capacité de lignée par Vampire) recopié dans les notes.
+- Brigands bretonniens : dague non gratuite dans la liste des brigands (source) ; succession « le chef doit provoquer la peur » en texte.
+- Disciples de Maldred : sorts de départ du Prophète non précisés (TODO) ; épée à 5 co chez les Hommes d'armes et Mouvement 3 des Gardes mercenaires (valeurs de la source) ; état « corrompu » des Chevaliers non suivi.
+- Les Perdus : pièges renvoyés à des « règles spéciales » absentes du PDF (TODO) ; Manteaux-gris « jusqu'à 5 » ou « 0-2 » selon le paragraphe, 5 retenu.
+- Elfes sylvains d'Arden : « * » sans explication sur l'arme et l'armure d'ithilmar.
+- Forestiers d'Artois : sorts de départ du Frère non précisés (TODO).
+- Skaven de Pestilens (Mousillon) : liste distincte de celle de Lustrie (grade 1b) ; nouvel Encensoir de peste.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

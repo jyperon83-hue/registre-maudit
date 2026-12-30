@@ -840,7 +840,15 @@ class CreationEngine {
                 [
                   for (final u in c.units ?? [c.unit!]) _typeCount(state, def.warrior(u)!),
                 ].fold(0, (a, b) => a + b),
-          ConstraintType.maxPerUnits => count <= c.ratio! * _raceCount(def, state, c.races!),
+          // Par race (ex. Ostlanders) ou par type de guerrier (lot C, ex. 0-4 Hommes d'armes par Chevalier).
+          ConstraintType.maxPerUnits =>
+            count <=
+                c.ratio! *
+                    (c.races != null
+                        ? _raceCount(def, state, c.races!)
+                        : [
+                            for (final u in c.units ?? [c.unit!]) _typeCount(state, def.warrior(u)!),
+                          ].fold(0, (a, b) => a + b)),
         };
         if (!ok) out.add(RuleViolation(ViolationCode.constraint, '${type.name} : ${c.text}.', subject: type.id));
       }
@@ -1145,7 +1153,8 @@ class CreationEngine {
   int maxWarriors(WarbandState state) {
     final def = _def(state);
     final base = def.maxWarriorsModifiers.fold(def.maxWarriors, (max, m) {
-      final has = state.activeWarriors.any((w) => w.typeId == m.ifHas);
+      // Un guerrier du type, ou une option achetée (ex. Don d'Abhorash, Dragons de sang : +1).
+      final has = state.activeWarriors.any((w) => w.typeId == m.ifHas || w.options.contains(m.ifHas));
       return has ? max + m.add : max;
     });
     // Fiche du franc-tireur (ex. Éclaireur halfling, Cuisinier : +1).
