@@ -4,6 +4,10 @@
   "name": "Fimirs (Seigneurs du Marais)",
   "nameEn": "Lords of the Marsh",
   "grade": "2b",
+  "tags": [
+    "chaos",
+    "mal"
+  ],
   "source": "Lords of the Marsh (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutinyinmarienburg/Lords%20Of%20The%20Marsh.pdf (consulté le 29 décembre 2026)",
   "startingGold": 500,
   "minWarriors": 3,

@@ -4,6 +4,10 @@
   "name": "Ostermarkers",
   "nameEn": "Ostermarkers",
   "grade": "1b",
+  "tags": [
+    "humain",
+    "bien"
+  ],
   "source": "Fanatic Online 19 — https://www.broheim.net/downloads/fo/19TheLeagueOfOstermark.pdf (consulté le 29 décembre 2026) ; liste des Mercenaires du livre de règles (p. 48)",
   "startingGold": 500,
   "minWarriors": 3,

@@ -4,6 +4,10 @@
   "name": "Mootlanders",
   "nameEn": "Mootlanders",
   "grade": "1b",
+  "tags": [
+    "halfling",
+    "bien"
+  ],
   "source": "Citadel Journal 36 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/mootlanders (consulté le 29 décembre 2026)",
   "startingGold": 500,
   "minWarriors": 3,

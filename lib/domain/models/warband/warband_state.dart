@@ -43,6 +43,10 @@ abstract class WarbandState with _$WarbandState {
 
     /// Fragments de malepierre gardés, non vendus (V2-4).
     @Default(0) int wyrdstone,
+
+    /// Francs-tireurs engagés (lot B, common/hired_swords.json). Ils ne
+    /// comptent ni dans [allWarriors] ni dans les limites de la bande.
+    @Default([]) List<WarriorState> hiredSwords,
   }) = _WarbandState;
 
   const WarbandState._();
@@ -52,7 +56,19 @@ abstract class WarbandState with _$WarbandState {
   /// Héros puis groupes d'hommes de main.
   List<WarriorState> get allWarriors => [...heroes, ...henchmen];
 
-  WarriorState? warrior(String id) => allWarriors.where((w) => w.id == id).firstOrNull;
+  /// Guerrier, groupe ou franc-tireur d'id [id].
+  WarriorState? warrior(String id) =>
+      allWarriors.where((w) => w.id == id).firstOrNull ?? hiredSwords.where((w) => w.id == id).firstOrNull;
+
+  /// Vrai si [id] est un franc-tireur.
+  bool isHiredSword(String id) => hiredSwords.any((w) => w.id == id);
+
+  /// Vrai si [id] progresse comme un Héros : un Héros, ou un franc-tireur
+  /// (Livre de règles, « Hired Swords » : table de progression des Héros).
+  bool advancesAsHero(String id) => isHero(id) || isHiredSword(id);
+
+  /// Francs-tireurs encore dans la bande.
+  List<WarriorState> get activeHiredSwords => hiredSwords.where((w) => !w.isRetired).toList();
 
   /// Vrai si [id] est un Héros, y compris un homme de main promu par « Le
   /// gars a du talent » (son type reste celui d'un homme de main).
@@ -107,6 +123,9 @@ abstract class WarriorState with _$WarriorState {
 
     /// Journal de progression, du plus ancien au plus récent (F13).
     @Default([]) List<Advance> advances,
+
+    /// Prix d'engagement payé, pour un franc-tireur (lot B).
+    int? hirePrice,
   }) = _WarriorState;
 
   const WarriorState._();
@@ -205,8 +224,12 @@ enum GoldKind {
   /// Achat d'équipement ou d'option.
   purchase('Achat'),
 
-  /// Recrutement de Héros ou d'hommes de main.
+  /// Recrutement de Héros ou d'hommes de main, engagement d'un franc-tireur.
   recruitment('Recrutement'),
+
+  /// Entretien d'un franc-tireur après la partie (lot B) ; [GoldEntry.warriorId]
+  /// dit lequel.
+  upkeep('Entretien'),
 
   /// Correction saisie par le joueur.
   adjustment('Ajustement'),
@@ -233,6 +256,9 @@ abstract class GoldEntry with _$GoldEntry {
 
     /// Description (ex. « Épée — Hans »).
     @Default('') String label,
+
+    /// Guerrier concerné, pour l'entretien d'un franc-tireur (lot B).
+    String? warriorId,
   }) = _GoldEntry;
 
   factory GoldEntry.fromJson(Map<String, Object?> json) => _$GoldEntryFromJson(json);

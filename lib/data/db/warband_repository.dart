@@ -128,6 +128,7 @@ class WarbandRepository {
       ],
       options: [for (final o in options.where((o) => o.warriorId == w.id)) o.optionId],
       advances: [for (final a in advances.where((a) => a.warriorId == w.id)) _toAdvance(a)],
+      hirePrice: w.hirePrice,
     );
 
     return StoredWarband(
@@ -141,7 +142,8 @@ class WarbandRepository {
         leaderId: row.leaderId,
         wyrdstone: row.wyrdstone,
         heroes: [for (final w in warriors.where((w) => w.isHero)) toState(w)],
-        henchmen: [for (final w in warriors.where((w) => !w.isHero)) toState(w)],
+        henchmen: [for (final w in warriors.where((w) => !w.isHero && !w.hiredSword)) toState(w)],
+        hiredSwords: [for (final w in warriors.where((w) => w.hiredSword)) toState(w)],
         gold: [
           for (final g in gold)
             GoldEntry(
@@ -150,6 +152,7 @@ class WarbandRepository {
               kind: GoldKind.values.byName(g.kind),
               amount: g.amount,
               label: g.label,
+              warriorId: g.warriorId,
             ),
         ],
         stash: [
@@ -176,6 +179,7 @@ class WarbandRepository {
               kind: g.kind.name,
               amount: g.amount,
               label: Value(g.label),
+              warriorId: Value(g.warriorId),
             ),
           );
     }
@@ -196,7 +200,11 @@ class WarbandRepository {
           );
     }
     var position = 0;
-    for (final (w, isHero) in [for (final h in state.heroes) (h, true), for (final h in state.henchmen) (h, false)]) {
+    for (final (w, isHero, hired) in [
+      for (final h in state.heroes) (h, true, false),
+      for (final h in state.henchmen) (h, false, false),
+      for (final h in state.hiredSwords) (h, false, true),
+    ]) {
       await db
           .into(db.warriors)
           .insert(
@@ -209,6 +217,8 @@ class WarbandRepository {
               size: w.size,
               xp: w.startingXp,
               position: position++,
+              hiredSword: Value(hired),
+              hirePrice: Value(w.hirePrice),
             ),
           );
       for (final (i, item) in w.equipment.indexed) {

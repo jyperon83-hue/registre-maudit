@@ -9,6 +9,7 @@
     "id",
     "name",
     "grade",
+    "tags",
     "source",
     "startingGold",
     "minWarriors",
@@ -223,6 +224,14 @@
           }
         }
       }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "description": "Étiquettes de la bande (hired_swords.json > tags) : bandes qui peuvent engager chaque franc-tireur."
     }
   },
   "$defs": {

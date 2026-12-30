@@ -22,6 +22,17 @@ final class RecruitHenchmen extends CreationAction {
   final String name;
 }
 
+/// Engager un franc-tireur (lot B, common/hired_swords.json). Le prix est
+/// celui de sa fiche (selon la bande) ; [price] le remplace quand il varie
+/// (ex. Ninja : 70 + 3D6 co) ou ne se paie pas en or (0).
+final class HireSword extends CreationAction {
+  const HireSword({required this.id, required this.typeId, this.name = '', this.price});
+  final String id;
+  final String typeId;
+  final String name;
+  final int? price;
+}
+
 /// Ajouter ou retirer des membres d'un groupe d'hommes de main (F04).
 final class SetGroupSize extends CreationAction {
   const SetGroupSize({required this.warriorId, required this.size, this.recruitRoll});

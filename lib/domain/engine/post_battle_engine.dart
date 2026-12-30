@@ -283,6 +283,86 @@ class PostBattleEngine {
   }
 
   // ---------------------------------------------------------------------------
+  // Francs-tireurs : entretien (lot B)
+  // ---------------------------------------------------------------------------
+
+  /// Livre de règles, « Hired Swords » : l'entretien est payé après chaque
+  /// bataille, la première comprise. Francs-tireurs actifs dont l'entretien
+  /// de la partie [gameId] n'est pas encore payé.
+  List<WarriorState> upkeepDue(WarbandState state, String? gameId) =>
+      state.activeHiredSwords.where((w) => !upkeepPaid(state, w.id, gameId)).toList();
+
+  /// Vrai si l'entretien de [warriorId] est déjà inscrit pour la partie.
+  bool upkeepPaid(WarbandState state, String warriorId, String? gameId) =>
+      gameId != null &&
+      state.gold.any((e) => e.kind == GoldKind.upkeep && e.warriorId == warriorId && e.gameId == gameId);
+
+  /// Paie l'entretien d'un franc-tireur (montant de sa fiche selon la bande,
+  /// `CreationEngine.upkeep`). Refusé si le trésor ne suffit pas : il faut
+  /// alors le laisser partir ([releaseHiredSword]). Un entretien qui ne se
+  /// paie pas en or (malepierre, trésor) est inscrit pour 0 co, le joueur le
+  /// règle lui-même.
+  EngineResult payUpkeep(WarbandState state, String warriorId, {required DateTime date, String? gameId}) {
+    final w = state.warrior(warriorId);
+    if (w == null) return _reject(ViolationCode.unknownWarrior, 'Guerrier introuvable : « $warriorId ».');
+    final hs = rules.hiredSwords[w.typeId];
+    if (!state.isHiredSword(w.id) || hs == null) {
+      return _reject(ViolationCode.notAHiredSword, 'Ce guerrier n\'est pas un franc-tireur.');
+    }
+    if (w.isRetired) return _reject(ViolationCode.warriorRetired, '${_name(state, w)} a déjà quitté la bande.');
+    if (upkeepPaid(state, w.id, gameId)) {
+      return _reject(ViolationCode.upkeepAlreadyPaid, 'L\'entretien de ${_name(state, w)} est déjà payé.');
+    }
+    final amount = creation.upkeep(state, hs) ?? 0;
+    final gold = creation.treasury(state);
+    if (amount > gold) {
+      return _reject(
+        ViolationCode.negativeTreasury,
+        '${_name(state, w)} : entretien de $amount co, le trésor n\'a que $gold co. S\'il n\'est pas payé, il part.',
+      );
+    }
+    final note = amount == 0 && hs.upkeepNote != null ? ' (${hs.upkeepNote})' : '';
+    return Accepted(
+      state.copyWith(
+        gold: [
+          ...state.gold,
+          GoldEntry(
+            date: date,
+            gameId: gameId,
+            kind: GoldKind.upkeep,
+            amount: -amount,
+            label: '${_name(state, w)}$note',
+            warriorId: w.id,
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Le franc-tireur quitte la bande : entretien non payé (son expérience
+  /// est perdue avec lui) ou engagé pour une seule bataille
+  /// (`leavesAfterBattle`).
+  EngineResult releaseHiredSword(WarbandState state, String warriorId, {required DateTime date, String? gameId}) {
+    final w = state.warrior(warriorId);
+    if (w == null) return _reject(ViolationCode.unknownWarrior, 'Guerrier introuvable : « $warriorId ».');
+    if (!state.isHiredSword(w.id)) {
+      return _reject(ViolationCode.notAHiredSword, 'Ce guerrier n\'est pas un franc-tireur.');
+    }
+    if (w.isRetired) return _reject(ViolationCode.warriorRetired, '${_name(state, w)} a déjà quitté la bande.');
+    return Accepted(
+      _replace(
+        state,
+        w.copyWith(
+          advances: [
+            ...w.advances,
+            Advance.retirement(date: date, gameId: gameId, reason: RetirementReason.dismissed),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
   // Succession du chef
   // ---------------------------------------------------------------------------
 
@@ -504,6 +584,7 @@ class PostBattleEngine {
   static WarbandState _replace(WarbandState state, WarriorState w) => state.copyWith(
     heroes: [for (final h in state.heroes) h.id == w.id ? w : h],
     henchmen: [for (final h in state.henchmen) h.id == w.id ? w : h],
+    hiredSwords: [for (final h in state.hiredSwords) h.id == w.id ? w : h],
   );
 
   static Rejected _reject(ViolationCode code, String message) => Rejected([RuleViolation(code, message)]);

@@ -4,6 +4,10 @@
   "name": "Rôdeurs nains",
   "nameEn": "Dwarf Rangers",
   "grade": "1b",
+  "tags": [
+    "nain",
+    "bien"
+  ],
   "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/dwarf-rangers (consulté le 29 décembre 2026)",
   "startingGold": 500,
   "minWarriors": 3,

@@ -62,7 +62,7 @@ class ProgressionEngine {
     if (w == null) return _unknownWarrior(action.warriorId);
     final type = def.warrior(w.typeId)!;
     if (w.isRetired) return Rejected([_error(ViolationCode.warriorRetired, w, type, 'est déjà retiré de la bande.')]);
-    if (action.count < 1 || action.count > w.activeSize || (state.isHero(w.id) && action.count != 1)) {
+    if (action.count < 1 || action.count > w.activeSize || (state.advancesAsHero(w.id) && action.count != 1)) {
       return Rejected([
         _error(
           ViolationCode.invalidRetirement,
@@ -156,7 +156,7 @@ class ProgressionEngine {
     // d'une caractéristique pour un homme de main. Avertissement seulement.
     final cap = _progression.henchmanMaxIncreasePerStat;
     final total = (w.statGains[stat] ?? 0) + action.value;
-    if (!state.isHero(w.id) && total > cap) {
+    if (!state.advancesAsHero(w.id) && total > cap) {
       warnings.add(
         _error(
           ViolationCode.henchmanStatLimit,
@@ -197,10 +197,10 @@ class ProgressionEngine {
   // ---------------------------------------------------------------------------
 
   /// Listes de compétences dans lesquelles ce guerrier peut choisir : celles
-  /// de son type pour un Héros, celles choisies à la promotion pour un homme
-  /// de main promu, aucune pour un homme de main.
+  /// de son type pour un Héros ou un franc-tireur (sa fiche), celles choisies
+  /// à la promotion pour un homme de main promu, aucune pour un homme de main.
   List<String> allowedSkillLists(WarbandState state, WarriorState w) {
-    if (!state.isHero(w.id)) return const [];
+    if (!state.advancesAsHero(w.id)) return const [];
     if (w.promotion case final promotion?) return promotion.skillLists;
     return _def(state).warrior(w.typeId)!.skillLists;
   }
@@ -210,7 +210,7 @@ class ProgressionEngine {
     if (w == null) return _unknownWarrior(action.warriorId);
     final type = def.warrior(w.typeId)!;
     if (_retired(w, type) case final r?) return r;
-    if (!state.isHero(w.id)) {
+    if (!state.advancesAsHero(w.id)) {
       return Rejected([_error(ViolationCode.notAHero, w, type, 'seuls les Héros apprennent des compétences.')]);
     }
 
@@ -251,7 +251,7 @@ class ProgressionEngine {
 
   /// Liste de sorts du guerrier, `null` s'il n'en lance pas.
   SpellList? spellList(WarbandState state, WarriorState w) {
-    if (!state.isHero(w.id)) return null;
+    if (!state.advancesAsHero(w.id)) return null;
     final id = _def(state).warrior(w.typeId)!.spellList ?? _learnedLeaderList(state, w);
     return id == null ? null : rules.spellLists[id];
   }
@@ -430,7 +430,11 @@ class ProgressionEngine {
 
   static WarbandState _append(WarbandState state, String id, Advance advance) {
     WarriorState add(WarriorState w) => w.id == id ? w.copyWith(advances: [...w.advances, advance]) : w;
-    return state.copyWith(heroes: state.heroes.map(add).toList(), henchmen: state.henchmen.map(add).toList());
+    return state.copyWith(
+      heroes: state.heroes.map(add).toList(),
+      henchmen: state.henchmen.map(add).toList(),
+      hiredSwords: state.hiredSwords.map(add).toList(),
+    );
   }
 
   static RuleViolation _error(ViolationCode code, WarriorState w, WarriorDef type, String message) {

@@ -4,6 +4,10 @@
   "name": "Ostlanders",
   "nameEn": "Ostlanders",
   "grade": "1a",
+  "tags": [
+    "humain",
+    "bien"
+  ],
   "source": "Town Cryer 11",
   "startingGold": 500,
   "minWarriors": 3,

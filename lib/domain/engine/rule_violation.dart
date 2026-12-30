@@ -72,6 +72,14 @@ enum ViolationCode {
   promotionNotAllowed,
   invalidSkillListChoice,
 
+  // Francs-tireurs (lot B).
+  hiredSwordNotAllowed,
+  hiredSwordDuplicate,
+  hiredSwordExcluded,
+  hiredSwordEquipment,
+  upkeepAlreadyPaid,
+  notAHiredSword,
+
   // Statut des guerriers (F07, SPEC §2.5 : mort ou renvoyé).
   warriorRetired,
   invalidRetirement,

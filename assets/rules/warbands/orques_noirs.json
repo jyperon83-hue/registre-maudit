@@ -4,6 +4,10 @@
   "name": "Orques noirs",
   "nameEn": "Black Orcs",
   "grade": "1b",
+  "tags": [
+    "peau_verte",
+    "mal"
+  ],
   "source": "Nemesis Crown — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/black-orcs (consulté le 29 décembre 2026)",
   "startingGold": 500,
   "minWarriors": 3,

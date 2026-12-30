@@ -5,6 +5,11 @@
   "nameEn": "Mercenaries (Reikland)",
   "family": "mercenaires",
   "grade": "core",
+  "tags": [
+    "humain",
+    "mercenaires",
+    "bien"
+  ],
   "source": "Livre de règles Mordheim",
   "startingGold": 500,
   "minWarriors": 3,

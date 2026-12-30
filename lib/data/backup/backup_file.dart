@@ -83,7 +83,9 @@ class BackupFile {
   /// perdre le trésor.
   /// Version 5 : blessures graves (`injury`) au journal, chef désigné
   /// (`leaderId`) et malepierre gardée (`wyrdstone`) (V2-4).
-  static const version = 5;
+  /// Version 6 : francs-tireurs (`hiredSwords`, `hirePrice`) et entretien
+  /// (`upkeep`, `warriorId` du journal d'or) (lot B).
+  static const version = 6;
 
   final BackupKind kind;
   final DateTime exportedAt;
@@ -241,7 +243,7 @@ class BackupFile {
           if (!catalog.equipment.containsKey(id)) unknown('objet inconnu', id);
         }
       }
-      for (final w in state.allWarriors) {
+      for (final w in [...state.allWarriors, ...state.hiredSwords]) {
         final type = def.warrior(w.typeId);
         if (type == null) {
           unknown('type de guerrier inconnu', w.typeId);
@@ -283,8 +285,8 @@ class BackupFile {
     games: {for (final g in games) g.id},
     freeGames: {for (final g in freeGames) g.id},
     warriors: {
-      for (final w in warbands) ...w.state.allWarriors.map((x) => x.id),
-      for (final s in snapshots) ...s.state.allWarriors.map((x) => x.id),
+      for (final w in warbands) ...[...w.state.allWarriors, ...w.state.hiredSwords].map((x) => x.id),
+      for (final s in snapshots) ...[...s.state.allWarriors, ...s.state.hiredSwords].map((x) => x.id),
     },
   );
 
@@ -312,7 +314,8 @@ class BackupFile {
     WarbandState state(WarbandState s) => s.copyWith(
       heroes: [for (final w in s.heroes) warrior(w)],
       henchmen: [for (final w in s.henchmen) warrior(w)],
-      gold: [for (final g in s.gold) g.copyWith(gameId: idOrNull(g.gameId))],
+      hiredSwords: [for (final w in s.hiredSwords) warrior(w)],
+      gold: [for (final g in s.gold) g.copyWith(gameId: idOrNull(g.gameId), warriorId: idOrNull(g.warriorId))],
       leaderId: idOrNull(s.leaderId),
     );
 

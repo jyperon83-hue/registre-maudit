@@ -9,6 +9,7 @@
 // Les valeurs propres à chaque bande viennent des fichiers JSON.
 
 import '../models/rules/equipment.dart';
+import '../models/rules/hired_sword.dart';
 import '../models/rules/rules_catalog.dart';
 import '../models/rules/warband_def.dart';
 import '../models/warband/advance.dart';
@@ -196,6 +197,7 @@ class CreationEngine {
         final w = state.warrior(warriorId);
         if (w == null) return _unknownWarrior(warriorId);
         if (_retired(def, w) case final r?) return r;
+        if (_hiredSwordEquipment(def, state, w) case final r?) return r;
         if (index < 0 || index >= state.stash.length) return _noStashItem;
         // Les nouveaux membres d'un groupe sont équipés comme les autres
         // (Livre de règles) : un exemplaire par figurine active.
@@ -259,6 +261,38 @@ class CreationEngine {
           ),
         );
 
+      case HireSword(:final id, :final typeId, :final name, :final price):
+        final hs = rules.hiredSwords[typeId];
+        if (hs == null) return _unknownType(typeId);
+        if (state.warrior(id) != null) return _duplicateId(id);
+        // Fiche du franc-tireur : bandes qui peuvent l'engager.
+        if (!hs.hiredBy.allows(def)) {
+          return Rejected([
+            RuleViolation(
+              ViolationCode.hiredSwordNotAllowed,
+              '${hs.name} ne peut pas être engagé par cette bande (${hs.hiredBy.text})',
+              subject: hs.id,
+            ),
+          ]);
+        }
+        if (price != null && price < 0) {
+          return const Rejected([RuleViolation(ViolationCode.invalidValue, 'Le prix ne peut pas être négatif.')]);
+        }
+        return Accepted(
+          state.copyWith(
+            hiredSwords: [
+              ...state.hiredSwords,
+              WarriorState(
+                id: id,
+                typeId: typeId,
+                name: name,
+                startingXp: hs.startingXp,
+                hirePrice: price ?? hireCost(state, hs),
+              ),
+            ],
+          ),
+        );
+
       case RecruitHenchmen(:final id, :final typeId, :final size, :final name):
         final type = def.warrior(typeId);
         if (type == null) return _unknownType(typeId);
@@ -278,7 +312,9 @@ class CreationEngine {
         if (w == null) return _unknownWarrior(warriorId);
         // Un homme de main promu Héros (« Le gars a du talent ») n'est plus un
         // groupe : il est rangé parmi les Héros.
-        if (state.isHero(w.id)) return _wrongKind(def.warrior(w.typeId)!, expectedHero: false);
+        if (state.isHero(w.id) || state.isHiredSword(w.id)) {
+          return _wrongKind(def.warrior(w.typeId)!, expectedHero: false);
+        }
         // Les membres retirés restent achetés : on ne peut rendre que l'or
         // des membres encore actifs.
         if (size < w.retiredCount) {
@@ -310,6 +346,7 @@ class CreationEngine {
           state.copyWith(
             heroes: state.heroes.where((w) => w.id != warriorId).toList(),
             henchmen: state.henchmen.where((w) => w.id != warriorId).toList(),
+            hiredSwords: state.hiredSwords.where((w) => w.id != warriorId).toList(),
           ),
         );
 
@@ -332,6 +369,7 @@ class CreationEngine {
         final w = state.warrior(warriorId);
         if (w == null) return _unknownWarrior(warriorId);
         if (_retired(def, w) case final r?) return r;
+        if (_hiredSwordEquipment(def, state, w) case final r?) return r;
         return Accepted(_replace(state, w.copyWith(equipment: [...w.equipment, item])));
 
       case RemoveEquipment(:final warriorId, :final index):
@@ -385,6 +423,7 @@ class CreationEngine {
         final w = state.warrior(warriorId);
         if (w == null) return _unknownWarrior(warriorId);
         if (_retired(def, w) case final r?) return r;
+        if (_hiredSwordEquipment(def, state, w) case final r?) return r;
         return Accepted(_replace(state, w.copyWith(options: [...w.options, optionId])));
 
       case RemoveOption(:final warriorId, :final optionId):
@@ -418,6 +457,12 @@ class CreationEngine {
       case RecruitHero(:final id) || RecruitHenchmen(:final id):
         final w = next.warrior(id)!;
         return pay(GoldKind.recruitment, -warriorCost(next, w), label(w));
+
+      case HireSword(:final id):
+        // Livre de règles, « Hired Swords » : le prix d'engagement est payé
+        // à l'embauche, l'entretien après chaque bataille.
+        final w = next.warrior(id)!;
+        return pay(GoldKind.recruitment, -(w.hirePrice ?? 0), label(w));
 
       case SetGroupSize(:final warriorId, :final size, :final recruitRoll):
         final old = before.warrior(warriorId)!;
@@ -694,8 +739,9 @@ class CreationEngine {
     final def = _def(state);
     final out = <RuleViolation>[];
 
-    // Livre de règles : 6 Héros au maximum, chef compris.
-    final heroes = state.activeHeroes.length;
+    // Livre de règles : 6 Héros au maximum, chef compris. Un franc-tireur qui
+    // remplace un Héros (`countsAsHero`) en fait partie.
+    final heroes = state.activeHeroes.length + _heroLikeHiredSwords(state).length;
     if (heroes > maxHeroes) {
       out.add(
         RuleViolation(ViolationCode.tooManyHeroes, '$maxHeroes Héros au maximum, chef compris (actuellement $heroes).'),
@@ -748,6 +794,7 @@ class CreationEngine {
     }
 
     out.addAll(_constraintViolations(def, state));
+    out.addAll(_hiredSwordViolations(def, state));
 
     // L'équipement d'un guerrier retiré ne compte plus.
     for (final w in state.activeWarriors) {
@@ -978,7 +1025,68 @@ class CreationEngine {
   int warriorCost(WarbandState state, WarriorState w) => modelCost(_def(state), w) * w.size;
 
   /// Total dépensé pour la bande.
-  int totalCost(WarbandState state) => state.allWarriors.fold(0, (sum, w) => sum + warriorCost(state, w));
+  int totalCost(WarbandState state) =>
+      state.allWarriors.fold(0, (sum, w) => sum + warriorCost(state, w)) +
+      state.hiredSwords.fold(0, (sum, w) => sum + (w.hirePrice ?? 0));
+
+  /// Prix d'engagement d'un franc-tireur pour cette bande : celui de sa fiche,
+  /// ou d'une variante qui s'applique (ex. Mendiant : 15 co pour une bande
+  /// maléfique) ; 0 s'il ne se paie pas en or.
+  int hireCost(WarbandState state, HiredSwordDef hs) {
+    for (final v in hs.costVariants) {
+      if (v.hireCost != null && _variantApplies(state, v)) return v.hireCost!;
+    }
+    return hs.hireCost ?? 0;
+  }
+
+  /// Entretien d'un franc-tireur après une bataille, selon la bande (ex.
+  /// Tueur de trolls : 20 co au lieu de 10 dans une bande avec des Elfes) ;
+  /// `null` s'il n'en paie pas en or.
+  int? upkeep(WarbandState state, HiredSwordDef hs) {
+    for (final v in hs.costVariants) {
+      if (v.upkeep != null && _variantApplies(state, v)) return v.upkeep;
+    }
+    return hs.upkeep;
+  }
+
+  bool _variantApplies(WarbandState state, CostVariant v) {
+    final def = _def(state);
+    if (v.ifWarbands case final ids? when ids.contains(def.id)) return true;
+    if (v.ifTags case final tags? when def.tags.any(tags.contains)) return true;
+    if (v.ifRace case final race?) {
+      return [...state.activeWarriors, ...state.activeHiredSwords].any((w) => def.warrior(w.typeId)?.race == race);
+    }
+    return false;
+  }
+
+  /// Francs-tireurs actifs qui remplacent un Héros (`countsAsHero`).
+  List<WarriorState> _heroLikeHiredSwords(WarbandState state) =>
+      state.activeHiredSwords.where((w) => rules.hiredSwords[w.typeId]?.countsAsHero ?? false).toList();
+
+  /// Livre de règles, « Hired Swords » : un seul franc-tireur de chaque type ;
+  /// fiches : francs-tireurs incompatibles (`excludes`).
+  List<RuleViolation> _hiredSwordViolations(WarbandDef def, WarbandState state) {
+    final out = <RuleViolation>[];
+    final active = state.activeHiredSwords;
+    final types = active.map((w) => w.typeId).toList();
+    for (final typeId in types.toSet()) {
+      final hs = rules.hiredSwords[typeId];
+      if (hs == null) continue;
+      if (types.where((t) => t == typeId).length > 1) {
+        out.add(RuleViolation(ViolationCode.hiredSwordDuplicate, '${hs.name} : un seul par bande.', subject: typeId));
+      }
+      for (final other in hs.excludes.where(types.contains)) {
+        out.add(
+          RuleViolation(
+            ViolationCode.hiredSwordExcluded,
+            '${hs.name} ne rejoint jamais une bande qui a un ${rules.hiredSwords[other]?.name ?? other}.',
+            subject: typeId,
+          ),
+        );
+      }
+    }
+    return out;
+  }
 
   /// Objets proposés au comptoir à cette bande : tout le catalogue (livre de
   /// règles : « The chart lists all the equipment available »), sauf les
@@ -1012,16 +1120,19 @@ class CreationEngine {
 
   /// Nombre de figurines actives (Héros + membres des groupes), sans les
   /// morts ni les renvoyés.
-  int modelCount(WarbandState state) => state.allWarriors.fold(0, (sum, w) => sum + w.activeSize);
+  int modelCount(WarbandState state) =>
+      state.allWarriors.fold(0, (sum, w) => sum + w.activeSize) + _heroLikeHiredSwords(state).length;
 
   /// Effectif maximum, augmenté par `maxWarriorsModifiers` (ex. +2 avec un
   /// Char de la peste).
   int maxWarriors(WarbandState state) {
     final def = _def(state);
-    return def.maxWarriorsModifiers.fold(def.maxWarriors, (max, m) {
+    final base = def.maxWarriorsModifiers.fold(def.maxWarriors, (max, m) {
       final has = state.activeWarriors.any((w) => w.typeId == m.ifHas);
       return has ? max + m.add : max;
     });
+    // Fiche du franc-tireur (ex. Éclaireur halfling, Cuisinier : +1).
+    return state.activeHiredSwords.fold(base, (max, w) => max + (rules.hiredSwords[w.typeId]?.warbandSizeBonus ?? 0));
   }
 
   /// Valeur de bande (F12, Livre de règles) : 5 points par guerrier, 20 par
@@ -1031,11 +1142,18 @@ class CreationEngine {
   int rating(WarbandState state) {
     final def = _def(state);
     final r = rules.progression.warbandRating;
-    return state.allWarriors.fold(0, (sum, w) {
+    final warriors = state.allWarriors.fold(0, (sum, w) {
       final type = def.warrior(w.typeId)!;
       final perModel =
           (type.largeCreature ? r.pointsPerLargeCreature : r.pointsPerWarrior) + (r.plusTotalXp ? w.totalXp : 0);
       return sum + perModel * w.activeSize;
+    });
+    // Fiche du franc-tireur : « +N points, plus 1 point par point
+    // d'expérience » ; sans valeur donnée (Héros de remplacement), comme un
+    // Héros.
+    return state.activeHiredSwords.fold(warriors, (sum, w) {
+      final hs = rules.hiredSwords[w.typeId];
+      return sum + (hs?.rating ?? r.pointsPerWarrior) + w.totalXp;
     });
   }
 
@@ -1072,7 +1190,21 @@ class CreationEngine {
   static WarbandState _replace(WarbandState state, WarriorState w) => state.copyWith(
     heroes: [for (final h in state.heroes) h.id == w.id ? w : h],
     henchmen: [for (final h in state.henchmen) h.id == w.id ? w : h],
+    hiredSwords: [for (final h in state.hiredSwords) h.id == w.id ? w : h],
   );
+
+  /// Livre de règles, « Hired Swords » : on ne peut ni acheter ni vendre
+  /// l'équipement d'un franc-tireur (sauf l'Assassin impérial, Maître
+  /// d'armes : voir REMARQUES). Les objets libres restent possibles.
+  static Rejected? _hiredSwordEquipment(WarbandDef def, WarbandState state, WarriorState w) => state.isHiredSword(w.id)
+      ? Rejected([
+          RuleViolation(
+            ViolationCode.hiredSwordEquipment,
+            '${_label(w, def.warrior(w.typeId)!)} : on ne peut ni acheter ni vendre l\'équipement d\'un franc-tireur.',
+            subject: w.id,
+          ),
+        ])
+      : null;
 
   static Rejected _unknownType(String typeId) =>
       Rejected([RuleViolation(ViolationCode.unknownWarriorType, 'Type de guerrier inconnu : « $typeId ».')]);

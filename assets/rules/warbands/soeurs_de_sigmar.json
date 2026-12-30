@@ -4,6 +4,10 @@
   "name": "Sœurs de Sigmar",
   "nameEn": "Sisters of Sigmar",
   "grade": "core",
+  "tags": [
+    "humain",
+    "bien"
+  ],
   "source": "Livre de règles Mordheim",
   "startingGold": 500,
   "minWarriors": 3,

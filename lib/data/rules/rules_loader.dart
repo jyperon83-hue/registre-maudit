@@ -11,6 +11,7 @@
 import 'dart:convert';
 
 import '../../domain/models/rules/equipment.dart';
+import '../../domain/models/rules/hired_sword.dart';
 import '../../domain/models/rules/post_battle_rules.dart';
 import '../../domain/models/rules/progression_rules.dart';
 import '../../domain/models/rules/rules_catalog.dart';
@@ -73,6 +74,7 @@ class RulesLoader {
   static const injuriesFile = 'common/injuries.json';
   static const explorationFile = 'common/exploration.json';
   static const tradingFile = 'common/trading.json';
+  static const hiredSwordsFile = 'common/hired_swords.json';
 
   /// Charge et valide toutes les données. Lève [RulesLoadException] si un
   /// fichier est absent, mal formé, non conforme à son schéma ou incohérent.
@@ -99,6 +101,7 @@ class RulesLoader {
     final injuries = await readValid(injuriesFile, 'injuries');
     final exploration = await readValid(explorationFile, 'exploration');
     final trading = await readValid(tradingFile, 'trading');
+    final hiredSwords = await readValid(hiredSwordsFile, 'hired_swords');
 
     // Bandes activées dans l'index (les autres restent dans le dépôt sans être
     // chargées, SPEC §7).
@@ -125,11 +128,13 @@ class RulesLoader {
         injuries: injuries!,
         exploration: exploration!,
         trading: trading!,
+        hiredSwords: hiredSwords!,
         warbands: warbandJson,
       ),
     );
     if (errors.isNotEmpty) throw RulesLoadException(errors);
 
+    final hired = HiredSwordRules.fromJson(hiredSwords);
     return RulesCatalog(
       warbands: [for (final json in warbandJson.values) WarbandDef.fromJson(json)],
       equipment: {
@@ -152,6 +157,9 @@ class RulesLoader {
         for (final r in (equipment['specialRules'] as List? ?? const []).cast<Map<String, Object?>>())
           ItemRule.fromJson(r),
       ],
+      hiredSwords: hired.hiredSwords,
+      hiredSwordRules: hired.rules,
+      warbandTags: hired.tags,
     );
   }
 
@@ -166,6 +174,7 @@ class RulesLoader {
       'injuries',
       'exploration',
       'trading',
+      'hired_swords',
     ];
     return {
       for (final name in names) name: JsonSchemaValidator.fromString(await source.read('schema/$name.schema.json')),

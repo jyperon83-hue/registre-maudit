@@ -39,6 +39,11 @@ enum WarriorKind {
   hero,
   @JsonValue('henchman')
   henchman,
+
+  /// Franc-tireur (common/hired_swords.json), jamais lu dans un fichier de
+  /// bande : type construit par [RulesCatalog] (`HiredSwordDef.asWarrior`).
+  @JsonValue('hiredSword')
+  hiredSword,
 }
 
 @freezed
@@ -51,6 +56,10 @@ abstract class WarbandDef with _$WarbandDef {
     /// Regroupe les variantes d'une même bande (ex. `mercenaires`).
     String? family,
     required Grade grade,
+
+    /// Étiquettes de la bande (humain, bien, chaos…) : bandes qui peuvent
+    /// engager chaque franc-tireur (common/hired_swords.json > hiredBy).
+    @Default([]) List<String> tags,
     required String source,
 
     /// Livre de règles : 500 co par défaut, surchargé par la bande.
@@ -70,16 +79,24 @@ abstract class WarbandDef with _$WarbandDef {
     required List<WarriorDef> henchmen,
     required Map<String, EquipmentList> equipmentLists,
     @Default({}) Map<String, OptionList> purchasableOptions,
+
+    /// Types de tous les francs-tireurs, ajoutés par [RulesCatalog] (pas dans
+    /// le fichier) pour que [warrior] les trouve. Engager un franc-tireur
+    /// reste contrôlé par le moteur (bandes autorisées).
+    @JsonKey(includeFromJson: false, includeToJson: false) @Default([]) List<WarriorDef> hiredSwordTypes,
   }) = _WarbandDef;
 
   const WarbandDef._();
 
   factory WarbandDef.fromJson(Map<String, Object?> json) => _$WarbandDefFromJson(json);
 
-  /// Tous les types de guerriers, Héros d'abord.
+  /// Tous les types de guerriers de la bande, Héros d'abord (sans les
+  /// francs-tireurs).
   List<WarriorDef> get allWarriors => [...heroes, ...henchmen];
 
-  WarriorDef? warrior(String id) => allWarriors.where((w) => w.id == id).firstOrNull;
+  /// Type d'un guerrier de la bande ou d'un franc-tireur.
+  WarriorDef? warrior(String id) =>
+      allWarriors.where((w) => w.id == id).firstOrNull ?? hiredSwordTypes.where((w) => w.id == id).firstOrNull;
 }
 
 /// Type de guerrier (Héros ou homme de main).

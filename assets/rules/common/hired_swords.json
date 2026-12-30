@@ -1,0 +1,4780 @@
+{
+  "schemaVersion": 1,
+  "source": "mordheimer.pages.dev, Hired Swords (https://mordheimer.pages.dev/docs/campaigns/hired-swords/), consulté le 30 décembre 2026",
+  "note": "Textes résumés en français. Les bandes autorisées se déduisent des étiquettes des bandes (tags) et de hiredBy.",
+  "rules": {
+    "source": "Livre de règles, « Hired Swords » ; https://mordheimer.pages.dev/docs/campaigns/hired-swords",
+    "text": [
+      "Recrutés à la création de la bande ou après une partie, en payant le prix d'engagement.",
+      "Ne comptent ni dans l'effectif maximum ni dans les Héros, et ne changent pas les revenus de la malepierre.",
+      "Un seul de chaque type par bande ; on ne peut ni acheter ni vendre leur équipement.",
+      "Leur Commandement ne sert pas aux tests de déroute.",
+      "Entretien payé après chaque bataille, première comprise ; s'il n'est pas payé, le franc-tireur part et son expérience est perdue.",
+      "Mis hors de combat : 1D6 comme un homme de main (1-2 perdu, 3-6 survit).",
+      "Gagnent de l'expérience comme les hommes de main, mais progressent sur la table des Héros, avec les compétences de leur fiche."
+    ]
+  },
+  "tags": {
+    "humain": "Bande humaine",
+    "elfe": "Bande elfe",
+    "nain": "Bande naine",
+    "halfling": "Bande halfling",
+    "homme_lezard": "Hommes-lézards",
+    "skaven": "Bande skaven",
+    "mort_vivant": "Bande de morts-vivants",
+    "peau_verte": "Bande de peaux-vertes (Orques et Gobelins)",
+    "homme_bete": "Hommes-bêtes",
+    "nordique": "Bande nordique",
+    "mercenaires": "Mercenaires (Reikland, Middenheim, Marienburg)",
+    "bien": "Bande « du bien » (alignement d'ordre)",
+    "mal": "Bande « maléfique »",
+    "chaos": "Bande vouée au Chaos"
+  },
+  "hiredSwords": [
+    {
+      "id": "dwarf_troll_slayer",
+      "name": "Tueur de trolls nain",
+      "nameEn": "Dwarf Troll Slayer",
+      "grade": "core",
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/core",
+      "hireCost": 25,
+      "upkeep": 10,
+      "rating": 12,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg",
+          "chasseurs_de_sorcieres"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires et Chasseurs de sorcières. Une bande avec des Elfes paie 20 co d'entretien au lieu de 10."
+      },
+      "costVariants": [
+        {
+          "text": "Bande avec des Elfes",
+          "upkeep": 20,
+          "ifRace": "elfe"
+        }
+      ],
+      "equipment": [
+        "axe",
+        "axe"
+      ],
+      "equipmentNote": "Deux haches ou une hache à deux mains (au choix du joueur qui l'engage).",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "skillNote": "Ou une compétence propre aux Tueurs de trolls.",
+      "specialSkills": [
+        {
+          "id": "dwarf_troll_slayer_1",
+          "name": "Charge féroce",
+          "effect": "Double ses Attaques au tour où il charge, à -1 pour toucher",
+          "restriction": null
+        },
+        {
+          "id": "dwarf_troll_slayer_2",
+          "name": "Tueur de monstres",
+          "effect": "Blesse toujours sur 4+, quelle que soit l'Endurance, sauf si sa Force donne mieux",
+          "restriction": null
+        },
+        {
+          "id": "dwarf_troll_slayer_3",
+          "name": "Berserker",
+          "effect": "+1 pour toucher au tour où il charge",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Vœu de mort",
+          "effect": "Immunisé à toute psychologie ; jamais de test « seul au combat »"
+        },
+        {
+          "id": "r2",
+          "name": "Dur à tuer",
+          "effect": "Hors de combat seulement sur 6 au jet de blessure ; 5 : sonné"
+        },
+        {
+          "id": "r3",
+          "name": "Tête dure",
+          "effect": "Ignore la règle spéciale « Assommer » des masses, gourdins…"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "elf_ranger",
+      "name": "Rôdeur elfe",
+      "nameEn": "Elf Ranger",
+      "grade": "core",
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/core",
+      "hireCost": 40,
+      "upkeep": 20,
+      "rating": 12,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 5,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg",
+          "chasseurs_de_sorcieres"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires et Chasseurs de sorcières. Une bande avec des Nains paie 40 co d'entretien au lieu de 20."
+      },
+      "costVariants": [
+        {
+          "text": "Bande avec des Nains",
+          "upkeep": 40,
+          "ifRace": "nain"
+        }
+      ],
+      "equipment": [
+        "elf_bow",
+        "sword",
+        "elven_cloak"
+      ],
+      "skillLists": [
+        "shooting",
+        "speed"
+      ],
+      "skillNote": "Ou une compétence propre aux Rôdeurs elfes (par l'expérience seulement).",
+      "specialSkills": [
+        {
+          "id": "elf_ranger_1",
+          "name": "Fey",
+          "effect": "Les sorts hostiles ne l'affectent pas sur 4+ (D6)",
+          "restriction": null
+        },
+        {
+          "id": "elf_ranger_2",
+          "name": "Chance",
+          "effect": "Une fois par partie, relance un de ses propres jets de dé",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Chercheur",
+          "effect": "À l'exploration, modifie un dé de -1 ou +1"
+        },
+        {
+          "id": "r2",
+          "name": "Vue perçante",
+          "effect": "Repère les ennemis cachés à deux fois son Initiative en pas"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "freelancer",
+      "name": "Franc-lance",
+      "nameEn": "Freelancer",
+      "grade": "core",
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/core",
+      "hireCost": 50,
+      "upkeep": 20,
+      "rating": 21,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg",
+          "chasseurs_de_sorcieres"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires et Chasseurs de sorcières."
+      },
+      "equipment": [
+        "heavy_armour",
+        "shield",
+        "lance",
+        "sword"
+      ],
+      "equipmentNote": "Avec les règles de montures, il monte un destrier (compétence Monter un destrier) : sauvegarde 3+ monté, 4+ à pied.",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [],
+      "companions": [
+        {
+          "name": "Destrier",
+          "profile": {
+            "M": 8,
+            "WS": 3,
+            "BS": 0,
+            "S": 3,
+            "T": 3,
+            "W": 1,
+            "I": 3,
+            "A": 1,
+            "Ld": 5
+          },
+          "note": "Règles optionnelles de montures"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "halfling_scout",
+      "name": "Éclaireur halfling",
+      "nameEn": "Halfling Scout",
+      "grade": "core",
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/core",
+      "hireCost": 15,
+      "upkeep": 5,
+      "rating": 5,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "skaven",
+          "mort_vivant"
+        ],
+        "exceptWarbands": [
+          "culte_des_possedes"
+        ],
+        "text": "Toute bande sauf Skavens, Morts-vivants et Possédés."
+      },
+      "equipment": [
+        "bow",
+        "dagger",
+        "helmet"
+      ],
+      "equipmentNote": "Le casque est une marmite (compte comme un casque).",
+      "skillLists": [
+        "speed",
+        "shooting"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Cuisinier",
+          "effect": "Effectif maximum de la bande +1 (pas le nombre de Héros)"
+        }
+      ],
+      "gainsXp": true,
+      "warbandSizeBonus": 1
+    },
+    {
+      "id": "ogre_bodyguard",
+      "name": "Garde du corps ogre",
+      "nameEn": "Ogre Bodyguard",
+      "grade": "core",
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/core",
+      "hireCost": 80,
+      "upkeep": 30,
+      "rating": 25,
+      "race": "ogre",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 2,
+        "S": 4,
+        "T": 4,
+        "W": 3,
+        "I": 3,
+        "A": 2,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "skaven"
+        ],
+        "exceptWarbands": [],
+        "text": "Toute bande sauf Skavens."
+      },
+      "equipment": [
+        "light_armour"
+      ],
+      "equipmentNote": "Deux armes parmi épée, hache et gourdin (au choix), ou une arme à deux mains.",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "r2",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": true
+    },
+    {
+      "id": "pit_fighter",
+      "name": "Gladiateur",
+      "nameEn": "Pit Fighter",
+      "grade": "core",
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/core",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 22,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 4,
+        "A": 2,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "mort_vivant",
+          "skaven"
+        ],
+        "exceptWarbands": [],
+        "text": "Toute bande sauf Morts-vivants et Skavens."
+      },
+      "equipment": [
+        "morning_star",
+        "spiked_gauntlet",
+        "helmet"
+      ],
+      "equipmentNote": "Le gantelet à pointes compte comme une arme de base supplémentaire et une rondache.",
+      "skillLists": [
+        "combat",
+        "speed",
+        "strength"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "warlock",
+      "name": "Sorcier",
+      "nameEn": "Warlock",
+      "grade": "core",
+      "source": "Livre de règles ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/core",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 16,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [
+          "chasseurs_de_sorcieres",
+          "soeurs_de_sigmar"
+        ],
+        "text": "Toute bande sauf Chasseurs de sorcières et Sœurs de Sigmar."
+      },
+      "equipment": [],
+      "equipmentNote": "Un bâton.",
+      "skillLists": [
+        "academic"
+      ],
+      "skillNote": "Ou un nouveau sort tiré sur la Magie mineure.",
+      "spellList": "lesser_magic",
+      "startingSpells": 2,
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Sorcier",
+          "effect": "Deux sorts tirés sur la Magie mineure"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "arabian_merchant",
+      "name": "Marchand arabéen",
+      "nameEn": "Arabian Merchant",
+      "grade": "1a",
+      "source": "Town Cryer 22 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1a",
+      "hireCost": 20,
+      "upkeep": 10,
+      "rating": 10,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "bien"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande du bien (Mercenaires, Nains, Chasseurs de sorcières, Pilleurs de tombes…)."
+      },
+      "equipment": [
+        "sword"
+      ],
+      "equipmentNote": "Cimeterre (compte comme une épée).",
+      "skillLists": [
+        "academic"
+      ],
+      "specialSkills": [
+        {
+          "id": "arabian_merchant_1",
+          "name": "Tailleur de pierre",
+          "effect": "À la vente de la malepierre, 1D6 : 1-2 perd 2D6 co, 3-5 gagne 2D6 co, 6 gagne 3D6 co",
+          "restriction": null
+        },
+        {
+          "id": "arabian_merchant_2",
+          "name": "Gardien",
+          "effect": "Obtient un garde du corps qui reste à 1\" de lui et intercepte tirs et charges ; ni XP ni entretien",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Marchandage",
+          "effect": "A la compétence Marchandage"
+        },
+        {
+          "id": "r2",
+          "name": "Prêteur sur gages",
+          "effect": "S'il n'a pas été mis hors de combat : +2D6 co par objet vendu (jusqu'à sa pleine valeur)"
+        },
+        {
+          "id": "r3",
+          "name": "Trafiquant",
+          "effect": "Après la partie, s'il n'a pas été mis hors de combat : visite un marché (Marché noir, Marchandises étrangères ou Receleur) et lance 1D6 sur sa table"
+        }
+      ],
+      "companions": [
+        {
+          "name": "Garde du corps",
+          "profile": {
+            "M": 4,
+            "WS": 4,
+            "BS": 2,
+            "S": 4,
+            "T": 3,
+            "W": 1,
+            "I": 3,
+            "A": 1,
+            "Ld": 8
+          },
+          "note": "Compétence Gardien : épée, armure légère, bouclier et casque"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "beast_hunter",
+      "name": "Chasseur de bêtes",
+      "nameEn": "Beast Hunter",
+      "grade": "1a",
+      "source": "Town Cryer 28 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1a",
+      "hireCost": 35,
+      "upkeep": 15,
+      "rating": 18,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 4,
+        "A": 2,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "skaven",
+          "homme_bete",
+          "mort_vivant",
+          "peau_verte"
+        ],
+        "exceptWarbands": [
+          "culte_des_possedes",
+          "carnaval_du_chaos"
+        ],
+        "text": "Toute bande sauf Skavens, Hommes-bêtes, Morts-vivants, Orques et Gobelins, Possédés et Carnaval du Chaos."
+      },
+      "equipment": [
+        "axe",
+        "axe",
+        "throwing_axe",
+        "light_armour"
+      ],
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Vengeance",
+          "effect": "Hait tous les Hommes-bêtes ; aucun entretien pour une bataille contre des Hommes-bêtes"
+        },
+        {
+          "id": "r2",
+          "name": "Trophées",
+          "effect": "Provoque la peur chez tous les Hommes-bêtes"
+        },
+        {
+          "id": "r3",
+          "name": "Prédateur",
+          "effect": "Bataille hors de Mordheim contre des Hommes-bêtes : se déploie après les deux bandes, caché, hors de la zone ennemie"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "highwayman",
+      "name": "Bandit de grand chemin",
+      "nameEn": "Highwayman",
+      "grade": "1a",
+      "source": "Town Cryer 26 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1a",
+      "hireCost": 35,
+      "upkeep": 20,
+      "rating": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [
+          "soeurs_de_sigmar",
+          "chasseurs_de_sorcieres",
+          "guerriers_fantomes"
+        ],
+        "text": "Toute bande sauf Sœurs de Sigmar, Chasseurs de sorcières et Elfes du bien ; jamais avec un Garde des routes."
+      },
+      "excludes": [
+        "roadwarden"
+      ],
+      "equipment": [
+        "dagger",
+        "pistol",
+        "rapier"
+      ],
+      "equipmentNote": "Une paire de pistolets ; une cape (compte comme une rondache au corps à corps). Avec les règles de montures, monte un cheval : 6+ monté, aucune sauvegarde à pied.",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "skillNote": "Et Cavalerie.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Pistolier expert",
+          "effect": "Combine les compétences Pistolier et Tireur d'élite"
+        },
+        {
+          "id": "r2",
+          "name": "Cavalier expert",
+          "effect": "Monté, compte comme immobile pour tirer"
+        },
+        {
+          "id": "r3",
+          "name": "Sans scrupules",
+          "effect": "Fin de partie, 1D6 : sur 1, la bande perd un trésor"
+        }
+      ],
+      "companions": [
+        {
+          "name": "Cheval",
+          "profile": {
+            "M": 8,
+            "WS": 0,
+            "BS": 0,
+            "S": 3,
+            "T": 3,
+            "W": 1,
+            "I": 3,
+            "A": 0,
+            "Ld": 5
+          },
+          "note": "Règles optionnelles de montures"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "imperial_assassin",
+      "name": "Assassin impérial",
+      "nameEn": "Imperial Assassin",
+      "grade": "1a",
+      "source": "Mordheim Annual 2002 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1a",
+      "hireCost": 40,
+      "upkeep": 20,
+      "rating": 22,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 2,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "peau_verte",
+          "skaven"
+        ],
+        "exceptWarbands": [
+          "chasseurs_de_sorcieres",
+          "soeurs_de_sigmar"
+        ],
+        "text": "Toute bande sauf Chasseurs de sorcières, Sœurs de Sigmar, Orques et Gobelins, Skavens."
+      },
+      "equipment": [
+        "sword",
+        "dagger",
+        "throwing_knives",
+        "crossbow_pistol"
+      ],
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "skillNote": "Plus Charge irrésistible (Force) et ses compétences d'Assassin.",
+      "specialSkills": [
+        {
+          "id": "imperial_assassin_1",
+          "name": "Poignardeur",
+          "effect": "Peut charger un ennemi qu'il ne voit pas ; +1 pour toucher et +1 aux blessures au premier round",
+          "restriction": null
+        },
+        {
+          "id": "imperial_assassin_2",
+          "name": "Caché dans l'ombre",
+          "effect": "À 1\" d'un mur ou obstacle, il faut un test d'Initiative pour le charger ou lui tirer dessus",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Empoisonneur",
+          "effect": "Chaque partie, ses armes sont enduites de Lotus noir ou de Venin noir (au choix), gratuitement"
+        },
+        {
+          "id": "r2",
+          "name": "Maître d'armes",
+          "effect": "On peut lui acheter des armes, qu'il garde ; jamais d'arme à poudre noire"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "roadwarden",
+      "name": "Garde des routes",
+      "nameEn": "Roadwarden",
+      "grade": "1a",
+      "source": "Town Cryer 26 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1a",
+      "hireCost": 40,
+      "upkeep": 20,
+      "rating": 22,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "bien"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande du bien (Chasseurs de sorcières, Sœurs de Sigmar, Nains, Mercenaires…) ; jamais avec un Bandit de grand chemin."
+      },
+      "excludes": [
+        "highwayman"
+      ],
+      "equipment": [
+        "crossbow",
+        "dagger",
+        "heavy_armour"
+      ],
+      "equipmentNote": "Marteau de cavalier, trois torches. Avec les règles de montures, monte un cheval : 4+ monté, 5+ à pied.",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength"
+      ],
+      "skillNote": "Et Cavalerie.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Cavalier expert",
+          "effect": "Monté, a la compétence Agile et aucun malus pour tirer après mouvement"
+        },
+        {
+          "id": "r2",
+          "name": "Tireur mortel",
+          "effect": "Combine Tireur d'élite et Œil d'aigle"
+        },
+        {
+          "id": "r3",
+          "name": "Inflexible",
+          "effect": "Relance un test de peur raté ; immunisé à la règle « seul au combat »"
+        }
+      ],
+      "companions": [
+        {
+          "name": "Cheval",
+          "profile": {
+            "M": 8,
+            "WS": 0,
+            "BS": 0,
+            "S": 3,
+            "T": 3,
+            "W": 1,
+            "I": 3,
+            "A": 0,
+            "Ld": 5
+          },
+          "note": "Règles optionnelles de montures"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "tilean_marksman",
+      "name": "Tireur tiléen",
+      "nameEn": "Tilean Marksman",
+      "grade": "1a",
+      "source": "Mordheim Annual 2002 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1a",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 16,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "skaven",
+          "peau_verte",
+          "mort_vivant"
+        ],
+        "exceptWarbands": [],
+        "text": "Toute bande sauf Skavens, Orques et Morts-vivants."
+      },
+      "equipment": [
+        "light_armour",
+        "sword",
+        "dagger",
+        "crossbow"
+      ],
+      "skillLists": [
+        "shooting"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Main sûre",
+          "effect": "Ignore le malus de longue portée avec son arbalète"
+        },
+        {
+          "id": "r2",
+          "name": "Coup d'œil",
+          "effect": "Ignore le malus de couvert avec son arbalète"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "bard",
+      "name": "Barde",
+      "nameEn": "Bard",
+      "grade": "1b",
+      "source": "Town Cryer 13 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 20,
+      "upkeep": 10,
+      "rating": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg",
+          "soeurs_de_sigmar",
+          "chasseurs_de_sorcieres"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires, Sœurs de Sigmar et Chasseurs de sorcières."
+      },
+      "equipment": [
+        "sword",
+        "dagger",
+        "light_armour"
+      ],
+      "skillLists": [
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Chanteur",
+          "effect": "Les figurines amies à 6\" relancent un test de Cd raté avec +1 en Cd, test de déroute compris"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "big_game_hunter",
+      "name": "Chasseur de gros gibier",
+      "nameEn": "Big Game Hunter",
+      "grade": "1b",
+      "source": "Town Cryer 13 (Lustrie) ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 40,
+      "upkeep": 18,
+      "rating": 16,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "humain"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande humaine."
+      },
+      "equipment": [
+        "sword",
+        "dagger",
+        "net",
+        "light_armour",
+        "hunting_rifle"
+      ],
+      "equipmentNote": "Fusil de chasse (comme un long fusil du Hochland).",
+      "skillLists": [
+        "shooting",
+        "academic"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Pièges",
+          "effect": "Place jusqu'à 6 pièges après son déploiement ; une figurine à 3\" lance 1D6 : sur 4-6, une touche de Force égale au dé"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "black_orc_overseer",
+      "name": "Surveillant orque noir",
+      "nameEn": "Black Orc Overseer",
+      "grade": "1b",
+      "source": "Nemesis Crown ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 60,
+      "upkeep": 40,
+      "rating": 15,
+      "race": "orque_noir",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "peau_verte"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande de peaux-vertes."
+      },
+      "equipment": [
+        "heavy_armour",
+        "helmet"
+      ],
+      "equipmentNote": "Deux haches ou une arme à deux mains (au choix).",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed"
+      ],
+      "skillNote": "La publication d'origine ne donne pas ses compétences ; le site recommande celles des Orques noirs.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "J'ai dit : silence !",
+          "effect": "Les Orques et Gobelins à 6\" ne subissent pas l'animosité"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "bounty_hunter",
+      "name": "Chasseur de primes",
+      "nameEn": "Bounty Hunter",
+      "grade": "1b",
+      "source": "Town Cryer 13 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 40,
+      "upkeep": 15,
+      "rating": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "mort_vivant",
+          "skaven",
+          "peau_verte"
+        ],
+        "exceptWarbands": [
+          "culte_des_possedes"
+        ],
+        "text": "Toute bande sauf Possédés, Morts-vivants, Skavens et Orques."
+      },
+      "equipment": [
+        "sword",
+        "dagger",
+        "pistol",
+        "crossbow",
+        "heavy_armour",
+        "helmet",
+        "rope_and_hook"
+      ],
+      "equipmentNote": "Et une lanterne.",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Capture",
+          "effect": "Désigne un Héros ennemi : +1 pour le toucher ; s'il le met hors de combat et que sa bande gagne, la bande reçoit la moitié de la valeur du Héros et lui +1D3 XP ; le Héros est capturé"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "chameleon_skink",
+      "name": "Skink caméléon",
+      "nameEn": "Chameleon Skink",
+      "grade": "1b",
+      "source": "Town Cryer 12 (Lustrie) ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 70,
+      "upkeep": 12,
+      "rating": 16,
+      "race": "skink",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 2,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "homme_lezard"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Hommes-lézards seulement."
+      },
+      "equipment": [
+        "dagger",
+        "blowpipe",
+        "buckler"
+      ],
+      "equipmentNote": "Sarbacane à fléchettes empoisonnées.",
+      "skillLists": [
+        "shooting",
+        "speed"
+      ],
+      "skillNote": "Et les compétences spéciales des Hommes-lézards.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Compétences des skinks",
+          "effect": "Peau écailleuse, Sang-froid, Aquatique et Né dans la jungle"
+        },
+        {
+          "id": "r2",
+          "name": "Peau de caméléon",
+          "effect": "L'ennemi divise son Initiative par deux pour le repérer caché ; -2 pour le toucher au tir"
+        },
+        {
+          "id": "r3",
+          "name": "Infiltration",
+          "effect": "Se place n'importe où hors de vue et à plus de 12\" de tout ennemi"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "clan_skryre_rat_ogre",
+      "name": "Rat-ogre du clan Skryre",
+      "nameEn": "Clan Skryre Rat Ogre",
+      "grade": "1b",
+      "source": "Town Cryer 25 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 100,
+      "upkeep": null,
+      "upkeepNote": "Un fragment de malepierre avant chaque partie (pas d'or).",
+      "rating": 25,
+      "race": null,
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 5,
+        "T": 5,
+        "W": 3,
+        "I": 1,
+        "A": 3,
+        "Ld": 10
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "skaven"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Bandes skavens seulement."
+      },
+      "equipment": [],
+      "equipmentNote": "Crocs et griffes, petit lance-feu warp au bras (6\", F4, -1 sauvegarde) ; sauvegarde 4+.",
+      "skillLists": [],
+      "skillNote": "Ne gagne pas d'expérience.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "r2",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "r3",
+          "name": "Bio-machinerie",
+          "effect": "Immunisé à la psychologie, ne quitte jamais un combat"
+        },
+        {
+          "id": "r4",
+          "name": "Alimenté à la malepierre",
+          "effect": "Pas de solde, mais un fragment de malepierre avant chaque partie"
+        },
+        {
+          "id": "r5",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir"
+        },
+        {
+          "id": "r6",
+          "name": "Immunisé au poison",
+          "effect": "Insensible aux poisons"
+        },
+        {
+          "id": "r7",
+          "name": "Peu fiable",
+          "effect": "Début de chaque tour, 1D6 : sur 1, jet sur la table de défaillance"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true
+    },
+    {
+      "id": "dark_elf_assassin",
+      "name": "Assassin elfe noir",
+      "nameEn": "Dark Elf Assassin",
+      "grade": "1b",
+      "source": "Town Cryer 12 (Lustrie) ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 70,
+      "upkeep": 25,
+      "rating": 25,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 5,
+        "BS": 5,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 7,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "mal"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande maléfique."
+      },
+      "equipment": [
+        "dark_elf_blade",
+        "dagger",
+        "repeater_crossbow",
+        "dark_venom",
+        "light_armour",
+        "elven_cloak"
+      ],
+      "equipmentNote": "Cape sombre (compte comme une cape elfique).",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "skillNote": "Et les compétences propres aux Elfes noirs.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Tueur parfait",
+          "effect": "Toutes ses attaques ont -1 supplémentaire à la sauvegarde"
+        },
+        {
+          "id": "r2",
+          "name": "Haine ancestrale",
+          "effect": "Hait les Hauts Elfes"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "duellist",
+      "name": "Duelliste",
+      "nameEn": "Duellist",
+      "grade": "1b",
+      "source": "Town Cryer 13 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 35,
+      "upkeep": 15,
+      "rating": 18,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 2,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "skaven",
+          "mort_vivant"
+        ],
+        "exceptWarbands": [],
+        "text": "Toute bande sauf Skavens et Morts-vivants."
+      },
+      "equipment": [
+        "duelling_pistol",
+        "sword",
+        "dagger"
+      ],
+      "equipmentNote": "Une cape (compte comme une rondache).",
+      "skillLists": [
+        "combat",
+        "shooting"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Lame virevoltante",
+          "effect": "Peut parer avec épée et rondache selon les règles normales"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "dwarf_pathfinder",
+      "name": "Pisteur nain",
+      "nameEn": "Dwarf Pathfinder",
+      "grade": "1b",
+      "source": "Nemesis Crown ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 35,
+      "upkeep": 15,
+      "rating": 12,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "nain",
+          "humain"
+        ],
+        "warbands": [],
+        "exceptTags": [
+          "chaos"
+        ],
+        "exceptWarbands": [],
+        "text": "Toute bande naine ou humaine (sauf les fidèles du Chaos). Une bande avec un Elfe paie 5 co d'entretien de plus."
+      },
+      "costVariants": [
+        {
+          "text": "Bande avec un Elfe",
+          "upkeep": 20,
+          "ifRace": "elfe"
+        }
+      ],
+      "equipment": [
+        "axe",
+        "dagger",
+        "crossbow",
+        "light_armour"
+      ],
+      "skillLists": [
+        "combat",
+        "shooting"
+      ],
+      "skillNote": "Et les compétences naines, ou Pisteur.",
+      "specialSkills": [
+        {
+          "id": "dwarf_pathfinder_1",
+          "name": "Pisteur",
+          "effect": "Peut s'infiltrer (comme la compétence skaven)",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Explorateur",
+          "effect": "À l'exploration, lance un dé de plus et en écarte un au choix"
+        },
+        {
+          "id": "r2",
+          "name": "Dur à tuer",
+          "effect": "Hors de combat seulement sur 6 au jet de blessure ; 5 : sonné"
+        },
+        {
+          "id": "r3",
+          "name": "Tête dure",
+          "effect": "Ignore la règle spéciale « Assommer » des masses, gourdins…"
+        },
+        {
+          "id": "r4",
+          "name": "Haine des Orques et Gobelins",
+          "effect": "Hait les Orques et les Gobelins"
+        },
+        {
+          "id": "r5",
+          "name": "Magie",
+          "effect": "Ne peut jamais lancer de sorts ni prendre Savoir des arcanes"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "dwarf_treasure_hunter",
+      "name": "Chasseur de trésors nain",
+      "nameEn": "Dwarf Treasure Hunter",
+      "grade": "1b",
+      "source": "Fanatic Magazine 8 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 55,
+      "upkeep": 30,
+      "rating": 24,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 5,
+        "BS": 4,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg",
+          "chasseurs_de_sorcieres"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires et Chasseurs de sorcières (pas les Chasseurs de trésors nains). Une bande avec des Elfes paie le double d'entretien."
+      },
+      "costVariants": [
+        {
+          "text": "Bande avec des Elfes : entretien doublé",
+          "upkeep": 60,
+          "ifRace": "elfe"
+        }
+      ],
+      "equipment": [
+        "gromril_armour",
+        "helmet",
+        "dagger",
+        "hammer"
+      ],
+      "equipmentNote": "Pioche de mineur (arme à deux mains), cartes au trésor et lanterne frontale.",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Dur à tuer",
+          "effect": "Hors de combat seulement sur 6 au jet de blessure ; 5 : sonné"
+        },
+        {
+          "id": "r2",
+          "name": "Tête dure",
+          "effect": "Ignore la règle spéciale « Assommer » des masses, gourdins…"
+        },
+        {
+          "id": "r3",
+          "name": "Haine des Orques et Gobelins",
+          "effect": "Hait les Orques et les Gobelins"
+        },
+        {
+          "id": "r4",
+          "name": "Lanterne frontale",
+          "effect": "Utilise une lanterne en gardant les deux mains libres"
+        },
+        {
+          "id": "r5",
+          "name": "Cartes au trésor",
+          "effect": "Fin de partie, s'il n'a pas été mis hors de combat : 1D6 sur la table des cartes (embuscade, faux, +1 fragment, bière, dé d'exploration en plus, dé choisi)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "elf_mage",
+      "name": "Mage elfe",
+      "nameEn": "Elf Mage",
+      "grade": "1b",
+      "source": "Fanatic Magazine 5 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 45,
+      "upkeep": null,
+      "upkeepNote": "Aucun entretien : il ne reste qu'une bataille.",
+      "rating": 23,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 2,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires humains."
+      },
+      "equipment": [
+        "elven_cloak"
+      ],
+      "equipmentNote": "Un bâton.",
+      "skillLists": [],
+      "skillNote": "Ne reste pas assez longtemps pour apprendre des compétences.",
+      "spellList": "spells_of_the_djedhi",
+      "startingSpells": 3,
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Fey",
+          "effect": "Les sorts hostiles ne l'affectent pas sur 4+ (D6)"
+        },
+        {
+          "id": "r2",
+          "name": "Sorcellerie",
+          "effect": "A la compétence Sorcellerie"
+        },
+        {
+          "id": "r3",
+          "name": "Vagabond",
+          "effect": "Ne reste qu'une bataille ; la bande doit ensuite livrer une bataille sans Mage elfe avant d'en engager un autre"
+        },
+        {
+          "id": "r4",
+          "name": "Sorcier",
+          "effect": "Trois sorts tirés sur les Sorts des Djed'hi"
+        }
+      ],
+      "gainsXp": false,
+      "leavesAfterBattle": true
+    },
+    {
+      "id": "gaoler",
+      "name": "Geôlier",
+      "nameEn": "Gaoler",
+      "grade": "1b",
+      "source": "Groupe Facebook Mordheim ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 18,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 4,
+        "T": 4,
+        "W": 2,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "chasseurs_de_sorcieres"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Chasseurs de sorcières."
+      },
+      "equipment": [
+        "flail"
+      ],
+      "equipmentNote": "Lourde chaîne de clés (compte comme un fléau) ou deux marteaux ou gourdins. Aucune armure.",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Dévot",
+          "effect": "Avec un prêtre de Sigmar dans la bande, il ne part pas s'il n'est pas payé, mais ne combat pas tant qu'il ne l'est pas"
+        },
+        {
+          "id": "r2",
+          "name": "Insensible à la douleur",
+          "effect": "-1 à tous ses jets de blessure ; un résultat de 0 est ignoré"
+        },
+        {
+          "id": "r3",
+          "name": "Haine",
+          "effect": "Hait les Skavens, Possédés, Hommes-bêtes, Carnaval du Chaos et Morts-vivants"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "halfling_thief",
+      "name": "Voleur halfling",
+      "nameEn": "Halfling Thief",
+      "grade": "1b",
+      "source": "Fanatic Magazine 7 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 25,
+      "upkeep": 15,
+      "upkeepNote": "Selon la règle Allié douteux (1D6 après chaque partie).",
+      "rating": 14,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 4,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "nain"
+        ],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg",
+          "kislevites"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires humains, Kislevites, bandes elfes sylvains ou naines."
+      },
+      "equipment": [
+        "sword",
+        "dagger",
+        "throwing_knives",
+        "rope_and_hook"
+      ],
+      "skillLists": [
+        "speed",
+        "shooting"
+      ],
+      "specialSkills": [
+        {
+          "id": "halfling_thief_1",
+          "name": "Furtif",
+          "effect": "Peut se cacher après avoir couru, et courir à 8\" d'un ennemi s'il commence et finit caché",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Infiltration",
+          "effect": "Se déploie après l'adversaire, hors de vue et à plus de 12\" de tout ennemi"
+        },
+        {
+          "id": "r2",
+          "name": "Crochetage",
+          "effect": "Ouvre une porte verrouillée sur un test d'Initiative"
+        },
+        {
+          "id": "r3",
+          "name": "Tire-laine",
+          "effect": "S'il a combattu sans être mis hors de combat, la bande gagne un trésor de plus"
+        },
+        {
+          "id": "r4",
+          "name": "Allié douteux",
+          "effect": "Après chaque partie, 1D6 : 1 il s'enfuit avec les trésors de la réserve ; 2-5 entretien de 15 co ; 6 aucun entretien"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "human_scout",
+      "name": "Éclaireur humain",
+      "nameEn": "Human Scout",
+      "grade": "1b",
+      "source": "Nemesis Crown ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 10,
+      "upkeep": 5,
+      "rating": 9,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 6
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "peau_verte",
+          "homme_bete"
+        ],
+        "exceptWarbands": [
+          "culte_des_possedes"
+        ],
+        "text": "Toute bande sauf Orques, Gobelins, Hommes-bêtes et Possédés."
+      },
+      "equipment": [
+        "bow",
+        "sword",
+        "dagger"
+      ],
+      "skillLists": [
+        "combat",
+        "speed"
+      ],
+      "skillNote": "Plus Tir rapide, Œil d'aigle ou Tireur d'élite (Tir), ou une compétence d'Éclaireur.",
+      "specialSkills": [
+        {
+          "id": "human_scout_1",
+          "name": "Chasseur expert",
+          "effect": "Caché, n'est repéré qu'à la moitié de l'Initiative ; tire à l'arc sans se révéler",
+          "restriction": null
+        },
+        {
+          "id": "human_scout_2",
+          "name": "Embusqué",
+          "effect": "Peut s'infiltrer",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Pas un combattant",
+          "effect": "Mis hors de combat, il quitte la bande sur 1-3 au lieu de 1-2"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "kislev_ranger",
+      "name": "Rôdeuse kislévite",
+      "nameEn": "Kislev Ranger",
+      "grade": "1b",
+      "source": "Fanatic Magazine 6 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 15,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "nain"
+        ],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg",
+          "chasseurs_de_sorcieres"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires, Chasseurs de sorcières et Nains."
+      },
+      "equipment": [
+        "bow",
+        "sword"
+      ],
+      "equipmentNote": "Une cape de chasseur.",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "skillNote": "Et ses compétences de Rôdeuse.",
+      "specialSkills": [
+        {
+          "id": "kislev_ranger_1",
+          "name": "Appel animal",
+          "effect": "Cachée : les ennemis à 18\" qui ne chargent pas font un test de Cd, sinon elle les déplace",
+          "restriction": null
+        },
+        {
+          "id": "kislev_ranger_2",
+          "name": "Herboristerie",
+          "effect": "Rend 1 PV sur 4+ à une figurine amie en contact (ou elle-même) en phase de ralliement",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Tir au cœur",
+          "effect": "Contre un grand monstre : 6 pour toucher puis 5+ pour blesser le tue net, sans sauvegarde"
+        },
+        {
+          "id": "r2",
+          "name": "Solitaire",
+          "effect": "Immunisée aux tests « seul au combat »"
+        },
+        {
+          "id": "r3",
+          "name": "Chercheuse",
+          "effect": "Si elle n'a pas été mise hors de combat, modifie un dé d'exploration de +1 ou -1"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "mule_skinner",
+      "name": "Muletier",
+      "nameEn": "Mule Skinner",
+      "grade": "1b",
+      "source": "Town Cryer 14 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 35,
+      "upkeep": 15,
+      "rating": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "skaven",
+          "mort_vivant"
+        ],
+        "exceptWarbands": [
+          "culte_des_possedes"
+        ],
+        "text": "Toute bande sauf Possédés, Skavens et Morts-vivants."
+      },
+      "equipment": [
+        "dagger"
+      ],
+      "equipmentNote": "Un fouet (4\", F-1, ne peut être paré, désarme, +1 à la sauvegarde).",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "skillNote": "Peut aussi apprendre Connaissance de la rue et Marchandage (Érudition).",
+      "specialSkills": [
+        {
+          "id": "mule_skinner_1",
+          "name": "Maître du fouet",
+          "effect": "Relance ses jets pour toucher au fouet",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Dresseur",
+          "effect": "Commence avec une compétence de dressage d'animaux (au choix)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "nomad_scout",
+      "name": "Guide nomade",
+      "nameEn": "Nomad Scout",
+      "grade": "1b",
+      "source": "Town Cryer 19 (Khemri) ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande."
+      },
+      "equipment": [
+        "sword",
+        "bow"
+      ],
+      "equipmentNote": "Cimeterre (compte comme une épée).",
+      "skillLists": [
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Fils du désert",
+          "effect": "La bande modifie de +1 ou -1 le jet sur la table des sources d'eau"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "norse_shaman",
+      "name": "Chaman nordique",
+      "nameEn": "Norse Shaman",
+      "grade": "1b",
+      "source": "Town Cryer 12 (Lustrie), Border Town Burning ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 45,
+      "upkeep": 25,
+      "rating": 25,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "humain",
+          "nordique"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Bandes humaines, nordiques et Maraudeurs du Chaos."
+      },
+      "equipment": [
+        "sword"
+      ],
+      "equipmentNote": "Bâton runique et une épée ou une hache.",
+      "skillLists": [
+        "combat",
+        "academic"
+      ],
+      "skillNote": "Ou une rune de plus à la place d'une compétence.",
+      "spellList": "norse_runes",
+      "startingSpells": 2,
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Runes",
+          "effect": "Commence avec deux runes nordiques ; lancées comme des prières, même en armure"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "old_prospector",
+      "name": "Vieux prospecteur",
+      "nameEn": "Old Prospector",
+      "grade": "1b",
+      "source": "Nemesis Crown ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": null,
+      "upkeep": null,
+      "hireNote": "2 trésors (fragments de malepierre).",
+      "upkeepNote": "1 trésor (fragment de malepierre) après chaque partie.",
+      "rating": 15,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 9
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "nain"
+        ],
+        "exceptWarbands": [],
+        "text": "Toute bande sauf les Nains."
+      },
+      "equipment": [
+        "blunderbuss"
+      ],
+      "equipmentNote": "Pioche (arme à deux mains).",
+      "skillLists": [
+        "strength",
+        "speed"
+      ],
+      "skillNote": "Il a les compétences Chasseur de malepierre et Résistant.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Endurci",
+          "effect": "Immunisé à la peur"
+        },
+        {
+          "id": "r2",
+          "name": "Qui trouve garde",
+          "effect": "Garde les trésors ou fragments supplémentaires qu'il trouve dans un scénario"
+        },
+        {
+          "id": "r3",
+          "name": "Vieux bougre",
+          "effect": "Fin de chaque partie, 1D6 : sur 1, il quitte la bande"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "pathfinder",
+      "name": "Pisteur",
+      "nameEn": "Pathfinder",
+      "grade": "1b",
+      "source": "Town Cryer 12 (Lustrie) ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 60,
+      "upkeep": 15,
+      "rating": 25,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande."
+      },
+      "equipment": [
+        "sword",
+        "dagger",
+        "long_bow",
+        "rope_and_hook",
+        "healing_herbs"
+      ],
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "skillNote": "Et les compétences propres aux Pisteurs.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Connaissance du terrain",
+          "effect": "Ignore les malus de terrain et contourne les obstacles infranchissables"
+        },
+        {
+          "id": "r2",
+          "name": "Mythes et légendes",
+          "effect": "À l'exploration, s'il n'a pas été mis hors de combat, relance un dé"
+        }
+      ],
+      "gainsXp": true,
+      "todo": "La page ne détaille pas les compétences propres aux Pisteurs."
+    },
+    {
+      "id": "priest_of_morr",
+      "name": "Prêtre de Morr",
+      "nameEn": "Priest Of Morr",
+      "grade": "1b",
+      "source": "Town Cryer 12 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 35,
+      "upkeep": null,
+      "upkeepNote": "Aucun entretien : c'est un Héros de la bande.",
+      "rating": null,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 9
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Nouveau Héros des bandes de Mercenaires, qui remplace un de leurs Héros (pas les Chasseurs de sorcières ni les Sœurs de Sigmar)."
+      },
+      "equipment": [
+        "dagger"
+      ],
+      "equipmentNote": "Une faux (F+1, difficile à utiliser, deux mains). Aucune armure.",
+      "skillLists": [
+        "academic",
+        "speed"
+      ],
+      "spellList": "funerary_rites",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Solitaire",
+          "effect": "Ne subit pas la règle « seul au combat »"
+        },
+        {
+          "id": "r2",
+          "name": "Rites funéraires",
+          "effect": "Choisit un rite funéraire, utilisé avec les règles de magie"
+        }
+      ],
+      "gainsXp": true,
+      "startingXp": 8,
+      "countsAsHero": true,
+      "notes": "Compte parmi les Héros de la bande ; commence avec 8 XP. Valeur de bande : celle d'un Héros (5 points plus son expérience)."
+    },
+    {
+      "id": "runesmith_journeyman",
+      "name": "Compagnon forgeron des runes",
+      "nameEn": "Runesmith Journeyman",
+      "grade": "1b",
+      "source": "Nemesis Crown ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 15,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg",
+          "chasseurs_de_sorcieres"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires et Chasseurs de sorcières. Une bande avec des Elfes paie 30 co d'entretien au lieu de 15."
+      },
+      "costVariants": [
+        {
+          "text": "Bande avec des Elfes",
+          "upkeep": 30,
+          "ifRace": "elfe"
+        }
+      ],
+      "equipment": [
+        "gromril_weapon",
+        "heavy_armour"
+      ],
+      "equipmentNote": "Marteau en gromril.",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "skillNote": "Ou la compétence Usage des runes.",
+      "spellList": "journeyman_runes",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Forgeron des runes",
+          "effect": "Grave des runes temporaires avant la bataille (commence avec une rune)"
+        },
+        {
+          "id": "r2",
+          "name": "Armurier",
+          "effect": "S'il n'a pas été mis hors de combat : un objet par phase de commerce (haches, marteaux, épées, armes à deux mains, casques, boucliers, armures) avec 2D6 co de remise"
+        },
+        {
+          "id": "r3",
+          "name": "Armure",
+          "effect": "Aucun malus de mouvement dû à l'armure"
+        },
+        {
+          "id": "r4",
+          "name": "Haine des Orques et Gobelins",
+          "effect": "Hait les Orques et les Gobelins"
+        },
+        {
+          "id": "r5",
+          "name": "Dur à tuer",
+          "effect": "Hors de combat seulement sur 6 au jet de blessure ; 5 : sonné"
+        },
+        {
+          "id": "r6",
+          "name": "Tête dure",
+          "effect": "Ignore la règle spéciale « Assommer » des masses, gourdins…"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "shadow_warrior",
+      "name": "Guerrier fantôme",
+      "nameEn": "Shadow Warrior",
+      "grade": "1b",
+      "source": "Town Cryer 13 (Lustrie) ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 35,
+      "upkeep": 15,
+      "rating": 12,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "humain"
+        ],
+        "warbands": [
+          "guerriers_fantomes"
+        ],
+        "exceptTags": [
+          "mal"
+        ],
+        "exceptWarbands": [],
+        "text": "Bandes hauts-elfes et humaines, sauf les bandes maléfiques ou avec un franc-tireur maléfique."
+      },
+      "equipment": [
+        "sword",
+        "long_bow",
+        "dagger",
+        "shield",
+        "light_armour"
+      ],
+      "skillLists": [
+        "combat",
+        "shooting"
+      ],
+      "skillNote": "Et les compétences spéciales des Guerriers fantômes (Town Cryer 10).",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Haine des Elfes noirs",
+          "effect": "Hait les Elfes noirs"
+        },
+        {
+          "id": "r2",
+          "name": "Vue perçante",
+          "effect": "Repère les ennemis cachés à deux fois son Initiative en pas"
+        },
+        {
+          "id": "r3",
+          "name": "Ennemis jurés",
+          "effect": "Pas d'entretien après une bataille contre des Elfes noirs"
+        },
+        {
+          "id": "r4",
+          "name": "Infiltration",
+          "effect": "Peut s'infiltrer"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "snake_charmer",
+      "name": "Charmeur de serpents",
+      "nameEn": "Snake Charmer",
+      "grade": "1b",
+      "source": "Town Cryer 19 (Khemri) ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 40,
+      "upkeep": 10,
+      "rating": 5,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "bien"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande du bien (humains, Elfes, Nains…)."
+      },
+      "equipment": [
+        "dagger",
+        "sword"
+      ],
+      "equipmentNote": "Cimeterre (compte comme une épée). Commence avec trois serpents.",
+      "skillLists": [
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Charmeur",
+          "effect": "Contrôle jusqu'à 5 serpents à 6\" ; au-delà, ils se déplacent au hasard"
+        },
+        {
+          "id": "r2",
+          "name": "Immunisé au poison",
+          "effect": "Insensible aux poisons"
+        },
+        {
+          "id": "r3",
+          "name": "Venimeux",
+          "effect": "Les serpents attaquent avec du Lotus noir"
+        },
+        {
+          "id": "r4",
+          "name": "Animaux",
+          "effect": "Les serpents ne gagnent pas d'expérience"
+        },
+        {
+          "id": "r5",
+          "name": "Chasseur de serpents",
+          "effect": "Après chaque partie, s'il n'a pas été mis hors de combat : sous son Initiative, attrape un serpent ; sinon sur 1 (D6), une touche de F3"
+        }
+      ],
+      "companions": [
+        {
+          "name": "Serpent",
+          "profile": {
+            "M": 4,
+            "WS": 3,
+            "BS": 0,
+            "S": 1,
+            "T": 2,
+            "W": 1,
+            "I": 5,
+            "A": 1,
+            "Ld": 5
+          },
+          "note": "Trois au départ, cinq au plus"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "thief",
+      "name": "Voleur",
+      "nameEn": "Thief",
+      "grade": "1b",
+      "source": "Town Cryer 19 (Khemri) ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 22,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "mort_vivant"
+        ],
+        "exceptWarbands": [],
+        "text": "Toute bande sauf les Morts-vivants."
+      },
+      "equipment": [
+        "dagger",
+        "dagger"
+      ],
+      "equipmentNote": "Cape de voleur.",
+      "skillLists": [
+        "combat",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Cape de voleur",
+          "effect": "-1 pour le toucher au tir ; distance de repérage doublée quand il est caché"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "tomb_robber",
+      "name": "Pilleur de tombes",
+      "nameEn": "Tomb Robber",
+      "grade": "1b",
+      "source": "Town Cryer 19 (Khemri) ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "bien"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande du bien (humains, Elfes, Nains…)."
+      },
+      "equipment": [
+        "sword",
+        "crossbow_pistol",
+        "rope_and_hook"
+      ],
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Explorateur",
+          "effect": "À l'exploration, modifie un dé de -1 ou +1"
+        },
+        {
+          "id": "r2",
+          "name": "Pièges",
+          "effect": "A la compétence Expert en pièges (Town Cryer 17)"
+        },
+        {
+          "id": "r3",
+          "name": "Réflexes",
+          "effect": "Sauvegarde spéciale de 5+ contre toute attaque (4+ avec Esquive)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "warrior_priest_of_sigmar",
+      "name": "Prêtre-guerrier de Sigmar",
+      "nameEn": "Warrior Priest Of Sigmar",
+      "grade": "1b",
+      "source": "Town Cryer 28 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 40,
+      "upkeep": 20,
+      "rating": 16,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "peau_verte",
+          "skaven",
+          "mal"
+        ],
+        "exceptWarbands": [
+          "chasseurs_de_sorcieres",
+          "mercenaires_middenheim",
+          "culte_des_possedes"
+        ],
+        "text": "Toute bande sauf Chasseurs de sorcières, Mercenaires de Middenheim, Possédés, Orques et Gobelins, Skavens et autres bandes maléfiques."
+      },
+      "equipment": [
+        "shield",
+        "light_armour"
+      ],
+      "equipmentNote": "Marteau de Sigmar.",
+      "skillLists": [
+        "academic"
+      ],
+      "skillNote": "Ou une nouvelle prière tirée sur les Prières de Sigmar.",
+      "spellList": "prayers_of_sigmar",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Prières",
+          "effect": "Utilise les Prières de Sigmar"
+        }
+      ],
+      "gainsXp": true,
+      "todo": "La page ne donne pas le nombre de prières de départ."
+    },
+    {
+      "id": "witch",
+      "name": "Sorcière",
+      "nameEn": "Witch",
+      "grade": "1b",
+      "source": "Town Cryer 13 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 14,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 2,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [
+          "chasseurs_de_sorcieres",
+          "soeurs_de_sigmar"
+        ],
+        "text": "Toute bande sauf Chasseurs de sorcières et Sœurs de Sigmar."
+      },
+      "equipment": [],
+      "equipmentNote": "Un bâton.",
+      "skillLists": [
+        "academic"
+      ],
+      "skillNote": "Ou un nouveau sort tiré sur Charmes et maléfices (recommandation du site).",
+      "spellList": "charms_and_hexes",
+      "startingSpells": 2,
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Sorcière",
+          "effect": "Deux sorts tirés sur Charmes et maléfices"
+        },
+        {
+          "id": "r2",
+          "name": "Recluse",
+          "effect": "Pour l'engager, le chef doit faire 4+ sur 1D6, sinon nouvel essai après la partie suivante"
+        },
+        {
+          "id": "r3",
+          "name": "Potions",
+          "effect": "Avant la bataille, un Héros boit une potion : 1D6 sur la table des potions"
+        },
+        {
+          "id": "r4",
+          "name": "Réticente",
+          "effect": "Ne charge jamais et reste à 8\" ou plus des ennemis"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "witch_hunter",
+      "name": "Chasseur de sorcières",
+      "nameEn": "Witch Hunter",
+      "grade": "1b",
+      "source": "Nemesis Crown ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 15,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "humain"
+        ],
+        "warbands": [],
+        "exceptTags": [
+          "chaos"
+        ],
+        "exceptWarbands": [],
+        "text": "Toute bande humaine non vouée au Chaos ; une seule bataille avec une bande de Chasseurs de sorcières."
+      },
+      "equipment": [
+        "sword",
+        "dagger",
+        "blessed_water"
+      ],
+      "equipmentNote": "Pistolet de duel ou pistolet-arbalète ; chaque partie, une fiole d'eau bénite et de l'ail.",
+      "skillLists": [
+        "combat",
+        "speed",
+        "shooting",
+        "academic",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Au bûcher !",
+          "effect": "Hait les lanceurs de sorts ennemis ; ne sert pas une bande avec un lanceur de sorts, sauf un prêtre de Sigmar, Ulric, Taal ou Morr"
+        },
+        {
+          "id": "r2",
+          "name": "Au nom de Sigmar",
+          "effect": "Relance les tests de peur ratés"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "wolf_priest_of_ulric",
+      "name": "Prêtre-loup d'Ulric",
+      "nameEn": "Wolf Priest of Ulric",
+      "grade": "1b",
+      "source": "Town Cryer 8 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1b",
+      "hireCost": 60,
+      "upkeep": null,
+      "upkeepNote": "Aucun entretien : c'est un Héros de la bande.",
+      "rating": null,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_middenheim"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires de Middenheim seulement, en remplacement d'un Champion."
+      },
+      "equipment": [
+        "wolfcloak"
+      ],
+      "equipmentNote": "Aucune armure sauf la cape en peau de loup blanc (6+), comprise dans son coût. Armes contondantes seulement (marteaux, masses, gourdins, fléaux, morgensterns et leur version à deux mains) et dague.",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "spellList": "prayers_of_ulric",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Haine",
+          "effect": "Hait les Répurgateurs, Prêtres-guerriers, Matriarches et Sœurs supérieures"
+        },
+        {
+          "id": "r2",
+          "name": "Compagnon loup",
+          "effect": "Peut être accompagné d'un loup (homme de main, 25 co), animal sans expérience"
+        }
+      ],
+      "companions": [
+        {
+          "name": "Loup",
+          "profile": {
+            "M": 6,
+            "WS": 4,
+            "BS": 0,
+            "S": 4,
+            "T": 4,
+            "W": 1,
+            "I": 4,
+            "A": 2,
+            "Ld": 5
+          },
+          "note": "Homme de main à 25 co ; fourrure : sauvegarde 6+"
+        }
+      ],
+      "gainsXp": true,
+      "countsAsHero": true,
+      "notes": "Remplace un Champion de la bande et compte parmi ses Héros. Valeur de bande : celle d'un Héros.",
+      "todo": "La page ne donne pas le nombre de prières de départ."
+    },
+    {
+      "id": "bone_goliath",
+      "name": "Goliath d'os",
+      "nameEn": "Bone Goliath",
+      "grade": "1c",
+      "source": "Border Town Burning ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1c",
+      "hireCost": 225,
+      "upkeep": null,
+      "upkeepNote": "Aucun entretien : il est construit.",
+      "rating": 50,
+      "race": null,
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 0,
+        "S": 5,
+        "T": 5,
+        "W": 3,
+        "I": 2,
+        "A": 3,
+        "Ld": 6
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Seuls les Morts sans repos (Restless Dead) peuvent construire un Goliath d'os."
+      },
+      "equipment": [],
+      "equipmentNote": "Ni arme ni armure, sans pénalité.",
+      "skillLists": [],
+      "skillNote": "Ne gagne jamais d'expérience.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "r2",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir (mais charge)"
+        },
+        {
+          "id": "r3",
+          "name": "Immunisé à la psychologie",
+          "effect": "Ne quitte jamais un combat"
+        },
+        {
+          "id": "r4",
+          "name": "Immunisé au poison",
+          "effect": "Insensible aux poisons"
+        },
+        {
+          "id": "r5",
+          "name": "Construction morte-vivante",
+          "effect": "Ignore une blessure sur 4+ (pas contre la magie)"
+        },
+        {
+          "id": "r6",
+          "name": "Assemblage",
+          "effect": "Le Liche perd 1D3 PV de départ (minimum 1) ; pas d'objet rare cherché ce tour-là"
+        },
+        {
+          "id": "r7",
+          "name": "Grande cible",
+          "effect": "Grande cible pour les tirs"
+        },
+        {
+          "id": "r8",
+          "name": "Sans douleur",
+          "effect": "Sonné compte comme à terre"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true
+    },
+    {
+      "id": "cathayan_merchant",
+      "name": "Marchand de Cathay",
+      "nameEn": "Cathayan Merchant",
+      "grade": "1c",
+      "source": "Border Town Burning ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1c",
+      "hireCost": 20,
+      "upkeep": 10,
+      "rating": 10,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "humain",
+          "nain"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande avec des Humains ou des Nains, Moines de Cathay compris."
+      },
+      "equipment": [
+        "sword"
+      ],
+      "skillLists": [
+        "academic"
+      ],
+      "specialSkills": [
+        {
+          "id": "cathayan_merchant_1",
+          "name": "Tailleur de pierre",
+          "effect": "À la vente de la malepierre, 1D6 : 1-2 perd 2D6 co, 3-5 gagne 2D6 co, 6 gagne 3D6 co",
+          "restriction": null
+        },
+        {
+          "id": "cathayan_merchant_2",
+          "name": "Gardien",
+          "effect": "Obtient un garde du corps qui reste à 1\" de lui et intercepte tirs et charges ; ni XP ni entretien",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Marchandage",
+          "effect": "Une fois par après-partie, -2D6 co sur un objet (minimum 1 co)"
+        },
+        {
+          "id": "r2",
+          "name": "Prêteur sur gages",
+          "effect": "S'il n'a pas été mis hors de combat : +2D6 co par objet vendu"
+        },
+        {
+          "id": "r3",
+          "name": "Trafiquant",
+          "effect": "Après la partie, s'il n'a pas été mis hors de combat : Marché noir ou Marchandises exotiques, 1D6 sur la table ; prix de base"
+        }
+      ],
+      "companions": [
+        {
+          "name": "Garde du corps",
+          "profile": {
+            "M": 4,
+            "WS": 4,
+            "BS": 2,
+            "S": 4,
+            "T": 3,
+            "W": 1,
+            "I": 3,
+            "A": 1,
+            "Ld": 8
+          },
+          "note": "Compétence Gardien : épée, armure légère, bouclier et casque"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "chaos_centaur",
+      "name": "Centaure du Chaos",
+      "nameEn": "Chaos Centaur",
+      "grade": "1c",
+      "source": "Border Town Burning ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1c",
+      "hireCost": 65,
+      "upkeep": 25,
+      "rating": 20,
+      "race": null,
+      "profile": {
+        "M": 8,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "homme_bete",
+          "nordique"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Hommes-bêtes, Maraudeurs du Chaos, Ogres et Nordiques."
+      },
+      "equipment": [
+        "throwing_knives",
+        "shield"
+      ],
+      "equipmentNote": "Haches de jet (comptent comme des couteaux de lancer), et une épée ou une lance (+1 F en charge). Attaques : 1 (2).",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "skillNote": "Ou une nouvelle mutation.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Ivre",
+          "effect": "Début de tour, 1D6 : 1 stupidité, 6 frénésie"
+        },
+        {
+          "id": "r2",
+          "name": "Sylvestre",
+          "effect": "Aucune pénalité de mouvement en forêt"
+        },
+        {
+          "id": "r3",
+          "name": "Piétinement",
+          "effect": "Une attaque supplémentaire, sans bonus ni malus d'arme"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "coachman",
+      "name": "Cocher",
+      "nameEn": "Coachman",
+      "grade": "1c",
+      "source": "Border Town Burning ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1c",
+      "hireCost": 20,
+      "upkeep": 10,
+      "rating": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "skaven",
+          "homme_bete",
+          "peau_verte"
+        ],
+        "exceptWarbands": [],
+        "text": "Toute bande sauf Skavens, Hommes-bêtes, Orques et Gobelins."
+      },
+      "equipment": [
+        "sword",
+        "light_armour"
+      ],
+      "equipmentNote": "Un fouet.",
+      "skillLists": [
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Conducteur",
+          "effect": "Relance une fois la table « Hors de contrôle » d'un chariot"
+        },
+        {
+          "id": "r2",
+          "name": "Homme à tout faire",
+          "effect": "Répare une roue d'un chariot immobile au contact"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "grave_robber",
+      "name": "Pilleur de sépultures",
+      "nameEn": "Grave Robber",
+      "grade": "1c",
+      "source": "Border Town Burning ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1c",
+      "hireCost": 45,
+      "upkeep": 18,
+      "rating": 15,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 6
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "morts_vivants",
+          "gardiens_des_tombes"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande avec un Vampire, un Nécromancien ou un Liche."
+      },
+      "equipment": [
+        "axe",
+        "dagger",
+        "toughened_leathers"
+      ],
+      "equipmentNote": "Pioche (compte comme une hache) et lanterne.",
+      "skillLists": [
+        "combat",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Haine",
+          "effect": "Les figurines qui utilisent les Prières de Sigmar le haïssent"
+        },
+        {
+          "id": "r2",
+          "name": "Pillage de tombes",
+          "effect": "À l'exploration, s'il n'a pas été mis hors de combat : 2D6 sur la table (renvoyé, rien, D6+3 co, D6+8 co, un Zombie, un artefact)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "hobgoblin_scout",
+      "name": "Éclaireur hobgobelin",
+      "nameEn": "Hobgoblin Scout",
+      "grade": "1c",
+      "source": "Border Town Burning ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1c",
+      "hireCost": 45,
+      "upkeep": 20,
+      "rating": 19,
+      "race": null,
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Nains du Chaos et Ogres."
+      },
+      "equipment": [
+        "dagger",
+        "short_bow",
+        "shield"
+      ],
+      "equipmentNote": "Monte un loup géant.",
+      "skillLists": [
+        "shooting"
+      ],
+      "skillNote": "Et Monte ; ou une compétence propre aux Éclaireurs hobgobelins.",
+      "specialSkills": [
+        {
+          "id": "hobgoblin_scout_1",
+          "name": "Espion",
+          "effect": "Après le déploiement : redéploie 1D3 figurines, ou se place à plus de 18\" de tout ennemi",
+          "restriction": null
+        },
+        {
+          "id": "hobgoblin_scout_2",
+          "name": "Tir en course",
+          "effect": "Tire à l'arc en courant, à -2 pour toucher",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Monte",
+          "effect": "A la compétence Monter un loup géant"
+        },
+        {
+          "id": "r2",
+          "name": "Solitaire",
+          "effect": "N'utilise jamais le Cd du chef ; jamais seul au combat"
+        },
+        {
+          "id": "r3",
+          "name": "Traître",
+          "effect": "Haï des peaux-vertes ; la bande ne peut engager aucun autre franc-tireur peau-verte"
+        }
+      ],
+      "companions": [
+        {
+          "name": "Loup géant",
+          "profile": {
+            "M": 9,
+            "WS": 3,
+            "BS": 0,
+            "S": 3,
+            "T": 3,
+            "W": 1,
+            "I": 4,
+            "A": 1,
+            "Ld": 4
+          },
+          "note": "Sa monture"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "ninja",
+      "name": "Ninja",
+      "nameEn": "Ninja",
+      "grade": "1c",
+      "source": "Border Town Burning ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1c",
+      "hireCost": 70,
+      "upkeep": null,
+      "hireNote": "70 + 3D6 co : saisissez le prix payé.",
+      "upkeepNote": "Aucun entretien : il part après la bataille.",
+      "rating": 45,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 2,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "skaven",
+          "peau_verte",
+          "homme_bete",
+          "nordique"
+        ],
+        "exceptWarbands": [],
+        "text": "Moines de Cathay et toute bande sauf Skavens, Orques et Gobelins, Hommes-bêtes, Maraudeurs du Chaos, Nordiques et Nains du Chaos."
+      },
+      "equipment": [
+        "sword",
+        "sword",
+        "rope_and_hook"
+      ],
+      "equipmentNote": "Paire d'épées, étoiles de lancer, une bombe fumigène.",
+      "skillLists": [],
+      "skillNote": "Maître d'armes, Combattant au couteau, Escalade, Art de la mort silencieuse et Saut de la foi (Moines de Cathay).",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Strictement professionnel",
+          "effect": "Engagé pour une seule bataille : ni entretien ni expérience"
+        },
+        {
+          "id": "r2",
+          "name": "Secret",
+          "effect": "Ne compte pas dans la bande pour les tests de déroute"
+        }
+      ],
+      "gainsXp": false,
+      "leavesAfterBattle": true
+    },
+    {
+      "id": "pyromaniac",
+      "name": "Pyromane",
+      "nameEn": "Pyromaniac",
+      "grade": "1c",
+      "source": "Border Town Burning ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1c",
+      "hireCost": 25,
+      "upkeep": 10,
+      "rating": 9,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Caravanes marchandes, Moines de Cathay et Mercenaires."
+      },
+      "equipment": [],
+      "equipmentNote": "Fusées et pétards (illimités).",
+      "skillLists": [],
+      "skillNote": "Ne choisit que ses compétences spéciales.",
+      "specialSkills": [
+        {
+          "id": "pyromaniac_1",
+          "name": "Science des fusées",
+          "effect": "Modifie de +1 ou -1 le jet sur la table des feux d'artifice",
+          "restriction": null
+        },
+        {
+          "id": "pyromaniac_2",
+          "name": "Artificier",
+          "effect": "Au lieu du dé d'artillerie, un test d'Initiative fait exploser la fusée",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Pyromane fou",
+          "effect": "Lance une fusée ou des pétards chaque tour ; se déplace mais ne court ni ne charge"
+        },
+        {
+          "id": "r2",
+          "name": "Fusées",
+          "effect": "Une fusée par phase de tir (dé d'artillerie) : touche de F4, met le feu sur 4+ ; incident : table des feux d'artifice"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "swordsmith",
+      "name": "Forgeron d'épées",
+      "nameEn": "Swordsmith",
+      "grade": "1c",
+      "source": "Border Town Burning ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-1c",
+      "hireCost": 60,
+      "upkeep": 15,
+      "rating": 10,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "chasseurs_de_sorcieres",
+          "soeurs_de_sigmar",
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Caravanes marchandes, Moines de Cathay, Chasseurs de sorcières, Sœurs de Sigmar et Mercenaires."
+      },
+      "equipment": [
+        "hammer",
+        "toughened_leathers"
+      ],
+      "skillLists": [
+        "academic",
+        "strength"
+      ],
+      "skillNote": "Ou ses compétences propres.",
+      "specialSkills": [
+        {
+          "id": "swordsmith_1",
+          "name": "Affûtage",
+          "effect": "S'il n'a pas été mis hors de combat : jusqu'à trois épées ont « Tranchant » à la bataille suivante",
+          "restriction": null
+        },
+        {
+          "id": "swordsmith_2",
+          "name": "Maréchal-ferrant",
+          "effect": "Montures équines mises hors de combat retirées seulement sur 1",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Maître artisan",
+          "effect": "Rareté des épées longues de Cathay et Épées-dragons -1 par 2 XP du Forgeron"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "beggar",
+      "name": "Mendiant",
+      "nameEn": "Beggar",
+      "grade": "2a",
+      "source": "Fanatic Online 94 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 10,
+      "upkeep": 5,
+      "rating": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 1,
+        "BS": 1,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 5
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande ; les bandes maléfiques paient 15 co pour l'engager."
+      },
+      "costVariants": [
+        {
+          "text": "Bande maléfique",
+          "hireCost": 15,
+          "ifTags": [
+            "mal"
+          ]
+        }
+      ],
+      "equipment": [
+        "club"
+      ],
+      "skillLists": [
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Récupération",
+          "effect": "S'il n'a pas été mis hors de combat, un dé d'exploration de plus"
+        },
+        {
+          "id": "r2",
+          "name": "Inoffensif",
+          "effect": "L'ennemi peut l'ignorer pour la cible la plus proche et pour charger un autre ennemi à 2\""
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "chaos_fury",
+      "name": "Furie du Chaos",
+      "nameEn": "Chaos Fury",
+      "grade": "2a",
+      "source": "Groupe Facebook Mordheim ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 30,
+      "upkeep": 20,
+      "rating": 25,
+      "race": null,
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 2,
+        "Ld": 10
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "chaos"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Bandes vouées au Chaos, par un rituel d'invocation d'un lanceur de sorts (une tentative après chaque partie, test de Cd, prix payé même en cas d'échec)."
+      },
+      "equipment": [],
+      "equipmentNote": "Griffes ; ni arme ni armure.",
+      "skillLists": [],
+      "skillNote": "Ne gagne jamais d'expérience.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "r2",
+          "name": "Chair démoniaque",
+          "effect": "Sauvegarde 5+ non modifiable, annulée par les armes bénies ou magiques ; attaques magiques"
+        },
+        {
+          "id": "r3",
+          "name": "Esprit démoniaque",
+          "effect": "Immunisée à toute psychologie"
+        },
+        {
+          "id": "r4",
+          "name": "Instabilité démoniaque",
+          "effect": "Hors de combat : bannie sur 1-3 (pas de jet de blessure) ; bannie si son invocateur meurt ou part"
+        },
+        {
+          "id": "r5",
+          "name": "Vol",
+          "effect": "Se déplace de 12\" en volant, verticalement, saute sans chute"
+        },
+        {
+          "id": "r6",
+          "name": "Malveillante",
+          "effect": "Après avoir mis un ennemi hors de combat, reste immobile au mouvement suivant"
+        }
+      ],
+      "gainsXp": false
+    },
+    {
+      "id": "cursed_hillman",
+      "name": "Montagnard maudit",
+      "nameEn": "Cursed Hillman",
+      "grade": "2a",
+      "source": "Fanatic Online 49 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 60,
+      "upkeep": 25,
+      "rating": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "mort_vivant",
+          "homme_bete"
+        ],
+        "warbands": [
+          "culte_des_possedes"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Morts-vivants, Hommes-bêtes ou Possédés."
+      },
+      "equipment": [
+        "axe",
+        "dagger",
+        "long_bow"
+      ],
+      "equipmentNote": "Lourde cape de fourrure (5+ contre les tirs, 6+ au corps à corps). En loup, aucune arme.",
+      "skillLists": [
+        "shooting",
+        "speed"
+      ],
+      "skillNote": "Et ses compétences propres.",
+      "specialSkills": [
+        {
+          "id": "cursed_hillman_1",
+          "name": "Contrôle",
+          "effect": "Se transforme en phase de tir sur 2+",
+          "restriction": null
+        },
+        {
+          "id": "cursed_hillman_2",
+          "name": "Rage",
+          "effect": "+1 CC, +1 F, +1 I et +1 A (exige Contrôle)",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Chasseur",
+          "effect": "Tire à l'arc sans malus après un demi-mouvement"
+        },
+        {
+          "id": "r2",
+          "name": "Chair fragile",
+          "effect": "-1 E au corps à corps"
+        },
+        {
+          "id": "r3",
+          "name": "Lycanthrope",
+          "effect": "À chaque PV perdu, 1D6 : sur 4+ il devient loup-garou ; sinon jet de blessure à -1"
+        }
+      ],
+      "companions": [
+        {
+          "name": "Forme de loup",
+          "profile": {
+            "M": 7,
+            "WS": 4,
+            "BS": 0,
+            "S": 4,
+            "T": 4,
+            "W": 2,
+            "I": 5,
+            "A": 2,
+            "Ld": 6
+          },
+          "note": "Attaques 2 (3) ; morsure à -1 F"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "dark_mage",
+      "name": "Mage noir",
+      "nameEn": "Dark Mage",
+      "grade": "2a",
+      "source": "Letters of the Damned 6 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 35,
+      "upkeep": 15,
+      "rating": 18,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "bien"
+        ],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg"
+        ],
+        "exceptTags": [
+          "mort_vivant"
+        ],
+        "exceptWarbands": [
+          "soeurs_de_sigmar",
+          "chasseurs_de_sorcieres"
+        ],
+        "text": "Mercenaires humains et bandes du bien ; pas les Morts-vivants, Sœurs de Sigmar ni Chasseurs de sorcières."
+      },
+      "equipment": [],
+      "equipmentNote": "Un bâton.",
+      "skillLists": [
+        "academic"
+      ],
+      "skillNote": "Ou un nouveau sort (Magie noire ou Magie mineure).",
+      "spellList": "dark_magic",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Sorcier",
+          "effect": "Un sort tiré sur la Magie noire ; d'autres ensuite sur la Magie noire ou la Magie mineure"
+        },
+        {
+          "id": "r2",
+          "name": "Méprise les profanateurs",
+          "effect": "Hait les Nécromanciens et les lanceurs de Nécromancie"
+        },
+        {
+          "id": "r3",
+          "name": "Sûr de lui",
+          "effect": "Immunisé aux tests « seul au combat »"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "dwarf_slayer_pirate",
+      "name": "Tueur pirate nain",
+      "nameEn": "Dwarf Slayer Pirate",
+      "grade": "2a",
+      "source": "Fanatic Online 45 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 14,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg",
+          "averlanders",
+          "ostlanders",
+          "kislevites",
+          "chasseurs_de_sorcieres",
+          "tileens_miragliens",
+          "tileens_remasiens",
+          "tileens_trantiens",
+          "chasseurs_de_tresors_nains",
+          "bandits_hochland",
+          "pirates"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires, Averlanders, Ostlanders, Kislevites, Chasseurs de sorcières, Tiléens, Chasseurs de trésors nains, Bandits et Pirates. Avec un Elfe : 20 co d'entretien au lieu de 15."
+      },
+      "costVariants": [
+        {
+          "text": "Bande avec un Elfe",
+          "upkeep": 20,
+          "ifRace": "elfe"
+        }
+      ],
+      "equipment": [
+        "sword",
+        "superior_blackpowder",
+        "pistol"
+      ],
+      "equipmentNote": "Et beaucoup, beaucoup de pistolets.",
+      "skillLists": [
+        "combat",
+        "shooting"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Vœu de mort",
+          "effect": "Immunisé à la psychologie ; jamais de test « seul au combat »"
+        },
+        {
+          "id": "r2",
+          "name": "Dur à tuer",
+          "effect": "Hors de combat seulement sur 6 au jet de blessure ; 5 : sonné"
+        },
+        {
+          "id": "r3",
+          "name": "Tête dure",
+          "effect": "Ignore la règle spéciale « Assommer » des masses, gourdins…"
+        },
+        {
+          "id": "r4",
+          "name": "Bardé de pistolets",
+          "effect": "Ne recharge jamais ; au corps à corps, pistolets au premier round seulement, puis comme un gourdin"
+        },
+        {
+          "id": "r5",
+          "name": "Ivrogne",
+          "effect": "La bande trouve la bière de Bugman sur Rare 6, pour 2D6 co de plus"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "emissary_of_chaos",
+      "name": "Émissaire du Chaos",
+      "nameEn": "Emissary of Chaos",
+      "grade": "2a",
+      "source": "Fanatic Online 94 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 50,
+      "upkeep": 20,
+      "rating": 25,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 5,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 9
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "homme_bete"
+        ],
+        "warbands": [
+          "elfes_noirs",
+          "culte_des_possedes",
+          "carnaval_du_chaos",
+          "nordiques"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Elfes noirs, Possédés, Carnaval du Chaos, Nordiques et Hommes-bêtes."
+      },
+      "equipment": [
+        "helmet",
+        "shield",
+        "sword"
+      ],
+      "equipmentNote": "Armure du Chaos (sauvegarde 4+).",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "skillNote": "Et Érudition s'il sert Tzeentch.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Dieu du Chaos",
+          "effect": "Selon son dieu : Khorne frénésie et +1 A ; Tzeentch un sort des Rituels du Chaos (même en armure) ; Nurgle attaques empoisonnées (Lotus noir) et peur ; Slaanesh test de Cd pour le charger, -1 pour le toucher au corps à corps"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "estalian_diestro",
+      "name": "Diestro estalien",
+      "nameEn": "Estalian Diestro",
+      "grade": "2a",
+      "source": "Letters of the Damned 2 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 35,
+      "upkeep": 15,
+      "rating": 18,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "homme_bete",
+          "skaven",
+          "mort_vivant"
+        ],
+        "exceptWarbands": [
+          "culte_des_possedes",
+          "carnaval_du_chaos",
+          "tileens_miragliens",
+          "tileens_remasiens",
+          "tileens_trantiens",
+          "ostlanders"
+        ],
+        "text": "Toute bande sauf celles du Chaos (Possédés, Carnaval, Hommes-bêtes, Skavens), Morts-vivants, Tiléens et Ostlanders."
+      },
+      "equipment": [
+        "rapier",
+        "main_gauche",
+        "light_armour"
+      ],
+      "skillLists": [
+        "combat",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "fallen_sister",
+      "name": "Sœur déchue",
+      "nameEn": "The Fallen Sister",
+      "grade": "2a",
+      "source": "Fanatic Online 25 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 55,
+      "upkeep": 15,
+      "rating": 22,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "skaven",
+          "mort_vivant"
+        ],
+        "exceptWarbands": [
+          "chasseurs_de_sorcieres",
+          "soeurs_de_sigmar"
+        ],
+        "text": "Toute bande sauf Skavens, Morts-vivants, Chasseurs de sorcières et Sœurs de Sigmar."
+      },
+      "equipment": [
+        "steel_whip",
+        "sigmarite_warhammer",
+        "dagger",
+        "sling",
+        "light_armour"
+      ],
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "skillNote": "Ou un nouveau sort tiré sur la Magie mineure.",
+      "spellList": "lesser_magic",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Sorcière",
+          "effect": "Un sort tiré sur la Magie mineure"
+        },
+        {
+          "id": "r2",
+          "name": "Sorcière guerrière",
+          "effect": "Lance ses sorts en armure"
+        },
+        {
+          "id": "r3",
+          "name": "Honteuse et craintive",
+          "effect": "Test de Cd pour charger une Sœur de Sigmar ou un Prêtre-guerrier des Chasseurs de sorcières"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "goblin_lantern_bearer",
+      "name": "Porte-lanterne gobelin",
+      "nameEn": "Goblin Lantern Bearer",
+      "grade": "2a",
+      "source": "Fanatic Online 89 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 15,
+      "upkeep": 5,
+      "rating": 5,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "La source ne dit pas quelles bandes peuvent l'engager."
+      },
+      "equipment": [
+        "dagger"
+      ],
+      "equipmentNote": "Une lanterne.",
+      "skillLists": [
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Malin (pour un Gobelin)",
+          "effect": "Ne subit pas l'animosité"
+        },
+        {
+          "id": "r2",
+          "name": "Très chanceux",
+          "effect": "Mis hors de combat : 1 perdu, 2-6 survit"
+        },
+        {
+          "id": "r3",
+          "name": "Petit",
+          "effect": "S'il n'a pas été mis hors de combat : +3 au total des dés d'exploration pour la malepierre"
+        }
+      ],
+      "gainsXp": true,
+      "todo": "La source ne dit pas quelles bandes peuvent l'engager (« May be Hired: ? »)."
+    },
+    {
+      "id": "gravesman",
+      "name": "Fossoyeur",
+      "nameEn": "Gravesman",
+      "grade": "2a",
+      "source": "Letters of the Damned 5 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 25,
+      "upkeep": 15,
+      "rating": 15,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "mort_vivant"
+        ],
+        "exceptWarbands": [
+          "carnaval_du_chaos"
+        ],
+        "text": "Toute bande sauf Morts-vivants et Carnaval du Chaos."
+      },
+      "equipment": [
+        "halberd",
+        "dagger"
+      ],
+      "equipmentNote": "Pelle (compte comme une hallebarde) et pied-de-biche.",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [],
+      "gainsXp": true,
+      "todo": "La page ne détaille pas ses règles spéciales."
+    },
+    {
+      "id": "halfling_knight",
+      "name": "Chevalier halfling",
+      "nameEn": "Halfling Knight",
+      "grade": "2a",
+      "source": "Fanatic Online 94 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 20,
+      "upkeep": 10,
+      "rating": 12,
+      "race": "halfling",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 9
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "bien"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande du bien."
+      },
+      "equipment": [
+        "sword",
+        "heavy_armour",
+        "helmet",
+        "shield",
+        "barding"
+      ],
+      "equipmentNote": "Lance de cavalerie, chien de guerre (monture).",
+      "skillLists": [
+        "combat",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Tueur de grandes créatures",
+          "effect": "+1 F en chargeant une grande créature (en plus de la lance)"
+        }
+      ],
+      "companions": [
+        {
+          "name": "Chien",
+          "profile": {
+            "M": 5,
+            "WS": 4,
+            "BS": 0,
+            "S": 4,
+            "T": 3,
+            "W": 1,
+            "I": 4,
+            "A": 1,
+            "Ld": 5
+          },
+          "note": "Sa monture ; mouvement réduit par le caparaçon"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "imperial_tactician",
+      "name": "Tacticien impérial",
+      "nameEn": "Imperial Tactician",
+      "grade": "2a",
+      "source": "Fanatic Online 94 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 40,
+      "upkeep": 20,
+      "rating": 16,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 9
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "humain"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande humaine."
+      },
+      "equipment": [
+        "double_handed",
+        "helmet",
+        "dagger"
+      ],
+      "equipmentNote": "Épée à deux mains, armure de plates (sauvegarde 4+, -1 M).",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialSkills": [
+        {
+          "id": "imperial_tactician_1",
+          "name": "Fouilles organisées",
+          "effect": "La bande relance un dé d'exploration",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Tacticien expert",
+          "effect": "Après le déploiement, déplace jusqu'à 1D3+1 de vos guerriers"
+        },
+        {
+          "id": "r2",
+          "name": "Lecture de la bataille",
+          "effect": "Tant qu'il n'est pas hors de combat, la bande réussit son premier test de déroute"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "Profil de la source : M 4 (3 avec son armure de plates)."
+    },
+    {
+      "id": "knight_of_the_white_wolf",
+      "name": "Chevalier du Loup blanc",
+      "nameEn": "Knight of the White Wolf",
+      "grade": "2a",
+      "source": "Groupe Facebook Mordheim ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 55,
+      "upkeep": 20,
+      "rating": 18,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 9
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "mercenaires_reikland",
+          "mercenaires_middenheim",
+          "mercenaires_marienburg"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Mercenaires humains ; jamais avec un Prêtre-guerrier. Entretien divisé par deux chez les Mercenaires de Middenheim."
+      },
+      "costVariants": [
+        {
+          "text": "Mercenaires de Middenheim",
+          "upkeep": 10,
+          "ifWarbands": [
+            "mercenaires_middenheim"
+          ]
+        }
+      ],
+      "excludes": [
+        "warrior_priest_of_sigmar"
+      ],
+      "equipment": [
+        "heavy_armour",
+        "wolfcloak"
+      ],
+      "equipmentNote": "Grand marteau à deux mains (compte comme un marteau de cavalier).",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "skillNote": "Commence avec Charge irrésistible et Monter un destrier ; et Cavalerie.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Fierté d'Ar-Ulric",
+          "effect": "Ses compagnons peuvent utiliser son Cd, sauf pour la déroute"
+        },
+        {
+          "id": "r2",
+          "name": "Cavalier",
+          "effect": "Peut monter un destrier de la bande (+5 à la valeur de bande)"
+        },
+        {
+          "id": "r3",
+          "name": "Parmi les loups",
+          "effect": "Entretien divisé par deux chez les Mercenaires de Middenheim"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "ninja_gnoblar",
+      "name": "Gnoblar ninja",
+      "nameEn": "Ninja Gnoblar",
+      "grade": "2a",
+      "source": "Mordheimer Information Centre ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 35,
+      "upkeep": 10,
+      "rating": 8,
+      "race": null,
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 6
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande sans créature qui provoque la peur, sauf les Ogres ; il part si la bande en recrute une."
+      },
+      "equipment": [
+        "toughened_leathers"
+      ],
+      "equipmentNote": "Robe de ninja (cuir durci), shurikens (étoiles de lancer furtives), bô (+1 A, parade, deux mains).",
+      "skillLists": [
+        "shooting",
+        "speed"
+      ],
+      "specialSkills": [
+        {
+          "id": "ninja_gnoblar_1",
+          "name": "Sauteur expert",
+          "effect": "Saute jusqu'à 4\" et relance un test d'Initiative raté pour sauter",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Furtif",
+          "effect": "Lance ses shurikens caché ; la cible peut le repérer sur un test d'Initiative"
+        },
+        {
+          "id": "r2",
+          "name": "De toit en toit",
+          "effect": "Le saut ne réduit pas son mouvement"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "ogre_slave_master",
+      "name": "Maître esclavagiste ogre",
+      "nameEn": "Ogre Slave Master",
+      "grade": "2a",
+      "source": "Fanatic Online 89 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 90,
+      "upkeep": 35,
+      "rating": 40,
+      "race": "ogre",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 2,
+        "S": 4,
+        "T": 4,
+        "W": 3,
+        "I": 4,
+        "A": 2,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "homme_bete"
+        ],
+        "warbands": [
+          "culte_des_possedes",
+          "carnaval_du_chaos"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Possédés, Carnaval du Chaos et Hommes-bêtes."
+      },
+      "equipment": [
+        "axe",
+        "club",
+        "light_armour"
+      ],
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Esclavagiste",
+          "effect": "Désigne une proie comme le Chasseur de primes ; mise hors de combat, elle devient son esclave ; +1D3 XP si la bande gagne"
+        },
+        {
+          "id": "r2",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "r3",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": true
+    },
+    {
+      "id": "slaver",
+      "name": "Esclavagiste",
+      "nameEn": "Slaver",
+      "grade": "2a",
+      "source": "Fanatic Online 94 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 20,
+      "upkeep": 10,
+      "rating": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "mal"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande maléfique."
+      },
+      "equipment": [
+        "spear",
+        "net",
+        "light_armour",
+        "helmet",
+        "dagger"
+      ],
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Esclavagiste",
+          "effect": "Tout guerrier qu'il met hors de combat est capturé et doit être vendu (Héros D6×10 co, hommes de main D6×3 co)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "swashbuckler",
+      "name": "Bretteur",
+      "nameEn": "Swashbuckler",
+      "grade": "2a",
+      "source": "Fanatic Online 94 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 16,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "mal"
+        ],
+        "exceptWarbands": [],
+        "text": "Toute bande non maléfique."
+      },
+      "equipment": [
+        "rapier",
+        "dagger",
+        "light_armour",
+        "duelling_pistol"
+      ],
+      "skillLists": [
+        "speed",
+        "shooting",
+        "combat"
+      ],
+      "skillNote": "Avec Escalade, il gagne aussi 1D3\" de course ou de charge en escaladant.",
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Acrobate",
+          "effect": "Pas de test d'Initiative blessé à 1\" d'un bord"
+        },
+        {
+          "id": "r2",
+          "name": "Agile",
+          "effect": "Court ou charge en escaladant"
+        },
+        {
+          "id": "r3",
+          "name": "Charismatique",
+          "effect": "Les adversaires du sexe opposé (Sœurs de Sigmar, Amazones) font un test de Cd pour le charger"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "ungor_trapper",
+      "name": "Trappeur ungor",
+      "nameEn": "Ungor Trapper",
+      "grade": "2a",
+      "source": "Groupe Facebook Mordheim ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 20,
+      "upkeep": 10,
+      "rating": 12,
+      "race": "ungor",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "homme_bete"
+        ],
+        "warbands": [
+          "culte_des_possedes",
+          "nordiques"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Hommes-bêtes, Culte des possédés, Nordiques, Maraudeurs du Chaos."
+      },
+      "equipment": [
+        "bow",
+        "dagger",
+        "club",
+        "rope_and_hook"
+      ],
+      "skillLists": [
+        "speed",
+        "shooting"
+      ],
+      "skillNote": "Et ses compétences propres (par l'expérience seulement).",
+      "specialSkills": [
+        {
+          "id": "ungor_trapper_1",
+          "name": "Mutant",
+          "effect": "Peut acheter une mutation",
+          "restriction": null
+        },
+        {
+          "id": "ungor_trapper_2",
+          "name": "Sans peur",
+          "effect": "Immunisé à la peur et aux tests « seul au combat »",
+          "restriction": null
+        },
+        {
+          "id": "ungor_trapper_3",
+          "name": "Haine des hommes",
+          "effect": "Hait les bandes humaines",
+          "restriction": null
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Pièges",
+          "effect": "Pose un piège en passant son tour ; une figurine à 2\" le déclenche sur 3+ (touche de F4)"
+        },
+        {
+          "id": "r2",
+          "name": "Vue perçante",
+          "effect": "Repère les ennemis cachés à deux fois son Initiative"
+        },
+        {
+          "id": "r3",
+          "name": "Juste un idiot",
+          "effect": "Mis hors de combat, il part sur 1-3 avec 10 co d'entretien (sauf avec Sans peur)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "weaponsmith",
+      "name": "Armurier",
+      "nameEn": "Weaponsmith",
+      "grade": "2a",
+      "source": "Emanuele Intrieri ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 16,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [
+          "mort_vivant",
+          "skaven",
+          "peau_verte",
+          "homme_bete",
+          "mal"
+        ],
+        "exceptWarbands": [
+          "culte_des_possedes",
+          "carnaval_du_chaos"
+        ],
+        "text": "Toute bande sauf Possédés, Morts-vivants, Skavens, Carnaval du Chaos, Orques et Gobelins, Hommes-bêtes et autres bandes maléfiques."
+      },
+      "equipment": [
+        "hammer",
+        "crossbow",
+        "buckler",
+        "light_armour",
+        "helmet"
+      ],
+      "skillLists": [
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Entretien",
+          "effect": "Avant chaque partie, 1D6 : améliore armures, casques, rondaches ou boucliers des Héros pour la partie"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "wood_elf_hunter",
+      "name": "Chasseur elfe sylvain",
+      "nameEn": "Wood Elf Hunter",
+      "grade": "2a",
+      "source": "Letters of the Damned 2 ; https://mordheimer.pages.dev/docs/campaigns/hired-swords/grade-2a",
+      "hireCost": 50,
+      "upkeep": 20,
+      "rating": 22,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 5,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "bien"
+        ],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande du bien."
+      },
+      "equipment": [
+        "elf_bow",
+        "sword",
+        "light_armour",
+        "hunting_arrows"
+      ],
+      "skillLists": [
+        "speed",
+        "shooting"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Traque",
+          "effect": "Reste caché après avoir tiré à l'arc sur 4+"
+        },
+        {
+          "id": "r2",
+          "name": "Proie",
+          "effect": "Début de partie, désigne un ennemi : +1 pour le toucher"
+        },
+        {
+          "id": "r3",
+          "name": "Vue perçante",
+          "effect": "Repère les ennemis cachés à deux fois son Initiative en pas"
+        }
+      ],
+      "gainsXp": true
+    }
+  ]
+}

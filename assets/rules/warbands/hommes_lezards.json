@@ -4,6 +4,9 @@
   "name": "Hommes-lézards",
   "nameEn": "Lizardmen",
   "grade": "1b",
+  "tags": [
+    "homme_lezard"
+  ],
   "source": "Town Cryer 11 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/lizardmen (consulté le 29 décembre 2026)",
   "startingGold": 500,
   "minWarriors": 3,

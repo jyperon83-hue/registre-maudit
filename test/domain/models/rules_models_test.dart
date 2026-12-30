@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordheim_app/data/rules/rules_loader.dart';
+import 'package:mordheim_app/domain/models/rules/hired_sword.dart';
 import 'package:mordheim_app/domain/models/rules/equipment.dart';
 import 'package:mordheim_app/domain/models/rules/profile.dart';
 import 'package:mordheim_app/domain/models/rules/progression_rules.dart';
@@ -110,7 +111,12 @@ void main() {
 
   test('les modèles se resérialisent sans perte', () {
     for (final w in catalog.warbands) {
-      expect(WarbandDef.fromJson(w.toJson()), w, reason: w.id);
+      // Les types de francs-tireurs sont ajoutés par le catalogue, hors du
+      // fichier de la bande.
+      expect(WarbandDef.fromJson(w.toJson()), w.copyWith(hiredSwordTypes: []), reason: w.id);
+    }
+    for (final h in catalog.hiredSwords.values) {
+      expect(HiredSwordDef.fromJson(h.toJson()), h, reason: h.id);
     }
     final p = catalog.progression;
     expect(ProgressionRules.fromJson(p.toJson()), p);

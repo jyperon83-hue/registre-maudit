@@ -4,6 +4,10 @@
   "name": "Morts-vivants",
   "nameEn": "Undead",
   "grade": "core",
+  "tags": [
+    "mort_vivant",
+    "mal"
+  ],
   "source": "Livre de règles Mordheim",
   "startingGold": 500,
   "minWarriors": 3,

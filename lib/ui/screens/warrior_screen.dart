@@ -546,6 +546,7 @@ class WarriorScreen extends ConsumerWidget {
   static WarbandState _rename(WarbandState s, String id, String name) => s.copyWith(
     heroes: [for (final h in s.heroes) h.id == id ? h.copyWith(name: name) : h],
     henchmen: [for (final h in s.henchmen) h.id == id ? h.copyWith(name: name) : h],
+    hiredSwords: [for (final h in s.hiredSwords) h.id == id ? h.copyWith(name: name) : h],
   );
 
   static String _itemLabel(RulesCatalog catalog, OwnedItem owned) => itemLabel(catalog, owned);

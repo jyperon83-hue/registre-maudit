@@ -19,6 +19,7 @@ import 'generated/schema_v3.dart' as v3db;
 import 'generated/schema_v4.dart' as v4db;
 import 'generated/schema_v5.dart' as v5db;
 import 'generated/schema_v6.dart' as v6db;
+import 'generated/schema_v7.dart' as v7db;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -42,12 +43,15 @@ void main() {
     (2, 4),
     (3, 4),
     (5, 6),
-    (1, 7),
-    (2, 7),
-    (3, 7),
-    (4, 7),
     (5, 7),
     (6, 7),
+    (1, 8),
+    (2, 8),
+    (3, 8),
+    (4, 8),
+    (5, 8),
+    (6, 8),
+    (7, 8),
   ]) {
     test('v$from → v$to : le schéma migré est celui d\'une base neuve', () async {
       final connection = await verifier.startAt(from);
@@ -192,6 +196,40 @@ void main() {
           item: OwnedItem(item: OwnedItem.customId, name: 'Carte'),
           baseCost: 0,
         ),
+      ],
+    );
+    await repo.save('b', next);
+    expect((await repo.load('b'))!.state, next);
+    await db.close();
+  });
+
+  test('v7 → v8 : guerriers et journal d\'or intacts ; francs-tireurs ensuite enregistrés', () async {
+    final schema = await verifier.schemaAt(7);
+    final v7 = v7db.DatabaseAtV7(schema.newConnection());
+    for (final sql in [
+      "INSERT INTO warbands (id, type_id, name, starting_gold, created_at, status) "
+          "VALUES ('b', 'skaven_eshin', 'Les Griffes', 500, 1764806400, 'active')",
+      "INSERT INTO warriors VALUES ('chef', 'b', 'assassin_adept', 'Skrikk', 1, 1, 20, 0)",
+      "INSERT INTO warriors VALUES ('v', 'b', 'verminkin', '', 0, 3, 0, 1)",
+      "INSERT INTO warband_gold (warband_id, position, date, kind, amount, label) "
+          "VALUES ('b', 0, 1764806400, 'start', 100, '')",
+    ]) {
+      await v7.customStatement(sql);
+    }
+    await v7.close();
+
+    final db = AppDatabase(schema.newConnection());
+    final repo = WarbandRepository(db);
+    final stored = (await repo.load('b'))!.state;
+    expect(stored.heroes.single.id, 'chef');
+    expect(stored.henchmen.single.size, 3);
+    expect(stored.hiredSwords, isEmpty);
+    expect(stored.gold.single.warriorId, isNull);
+    final next = stored.copyWith(
+      hiredSwords: [const WarriorState(id: 'ogre', typeId: 'ogre_bodyguard', hirePrice: 80)],
+      gold: [
+        ...stored.gold,
+        GoldEntry(date: DateTime(2026, 12, 30), kind: GoldKind.upkeep, amount: -30, label: 'Ogre', warriorId: 'ogre'),
       ],
     );
     await repo.save('b', next);

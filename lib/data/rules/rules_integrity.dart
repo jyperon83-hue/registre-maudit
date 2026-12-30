@@ -19,6 +19,7 @@ List<RulesError> checkRulesIntegrity({
   required JsonMap injuries,
   required JsonMap exploration,
   required JsonMap trading,
+  required JsonMap hiredSwords,
   required Map<String, JsonMap> warbands,
 }) {
   final errors = <RulesError>[];
@@ -78,6 +79,16 @@ List<RulesError> checkRulesIntegrity({
       }
     }
   }
+  _checkHiredSwords(
+    hiredSwords,
+    warbands,
+    errors,
+    warbandIds: warbandIds,
+    itemIds: itemIds,
+    skillListIds: skillListIds,
+    spellListIds: spellLists.keys.toSet(),
+    races: races,
+  );
   warbands.forEach((file, json) {
     _WarbandChecker(
       file,
@@ -90,6 +101,75 @@ List<RulesError> checkRulesIntegrity({
     ).check();
   });
   return errors;
+}
+
+/// Francs-tireurs (lot B) : étiquettes des bandes connues, et chaque
+/// référence (bandes, objets, listes, races, autres francs-tireurs) résolue.
+void _checkHiredSwords(
+  JsonMap doc,
+  Map<String, JsonMap> warbands,
+  List<RulesError> errors, {
+  required Set<String> warbandIds,
+  required Set<String> itemIds,
+  required Set<String> skillListIds,
+  required Set<String> spellListIds,
+  required Set<String> races,
+}) {
+  const file = RulesLoader.hiredSwordsFile;
+  final tags = (doc['tags']! as JsonMap).keys.toSet();
+  warbands.forEach((warbandFile, json) {
+    final own = ((json['tags'] as List?) ?? const []).cast<String>();
+    for (var i = 0; i < own.length; i++) {
+      if (!tags.contains(own[i])) {
+        errors.add(
+          RulesError(warbandFile, 'étiquette inconnue : « ${own[i]} » (hired_swords.json > tags)', path: 'tags[$i]'),
+        );
+      }
+    }
+  });
+  final list = (doc['hiredSwords']! as List).cast<JsonMap>();
+  final ids = _ids(list, file, 'hiredSwords', errors);
+  void check(Object? values, Set<String> known, String what, String path) {
+    final l = ((values as List?) ?? const []).cast<String>();
+    for (var j = 0; j < l.length; j++) {
+      if (!known.contains(l[j])) errors.add(RulesError(file, '$what inconnu(e) : « ${l[j]} »', path: '$path[$j]'));
+    }
+  }
+
+  for (var i = 0; i < list.length; i++) {
+    final h = list[i];
+    final at = 'hiredSwords[$i]';
+    final by = h['hiredBy']! as JsonMap;
+    check(by['tags'], tags, 'étiquette', '$at.hiredBy.tags');
+    check(by['exceptTags'], tags, 'étiquette', '$at.hiredBy.exceptTags');
+    check(by['warbands'], warbandIds, 'bande', '$at.hiredBy.warbands');
+    check(by['exceptWarbands'], warbandIds, 'bande', '$at.hiredBy.exceptWarbands');
+    final variants = ((h['costVariants'] as List?) ?? const []).cast<JsonMap>();
+    for (var j = 0; j < variants.length; j++) {
+      final v = variants[j];
+      check(v['ifTags'], tags, 'étiquette', '$at.costVariants[$j].ifTags');
+      check(v['ifWarbands'], warbandIds, 'bande', '$at.costVariants[$j].ifWarbands');
+      if (v['ifRace'] case final String race when !races.contains(race)) {
+        errors.add(RulesError(file, 'race inconnue : « $race »', path: '$at.costVariants[$j].ifRace'));
+      }
+      if (v['hireCost'] == null && v['upkeep'] == null) {
+        errors.add(RulesError(file, 'variante sans prix ni entretien', path: '$at.costVariants[$j]'));
+      }
+    }
+    check(h['excludes'], ids, 'franc-tireur', '$at.excludes');
+    check(h['equipment'], itemIds, 'objet', '$at.equipment');
+    check(h['skillLists'], skillListIds, 'liste de compétences', '$at.skillLists');
+    if (h['race'] case final String race when !races.contains(race)) {
+      errors.add(RulesError(file, 'race inconnue : « $race »', path: '$at.race'));
+    }
+    if (h['spellList'] case final String spells when !spellListIds.contains(spells)) {
+      errors.add(RulesError(file, 'liste de sorts inconnue : « $spells »', path: '$at.spellList'));
+    }
+    if (h['startingSpells'] != null && h['spellList'] == null) {
+      errors.add(RulesError(file, 'sorts de départ sans liste de sorts', path: '$at.startingSpells'));
+    }
+    _ids((h['specialSkills'] as List?) ?? const [], file, '$at.specialSkills', errors);
+  }
 }
 
 /// Ids d'une liste d'objets, en signalant les doublons.

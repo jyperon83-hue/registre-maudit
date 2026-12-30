@@ -4,6 +4,10 @@
   "name": "Kislevites",
   "nameEn": "Kislevites",
   "grade": "1a",
+  "tags": [
+    "humain",
+    "bien"
+  ],
   "source": "Town Cryer 16",
   "startingGold": 500,
   "minWarriors": 3,

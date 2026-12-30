@@ -4,6 +4,11 @@
   "name": "Culte des Possédés",
   "nameEn": "Cult of the Possessed",
   "grade": "core",
+  "tags": [
+    "humain",
+    "chaos",
+    "mal"
+  ],
   "source": "Livre de règles Mordheim",
   "startingGold": 500,
   "minWarriors": 3,

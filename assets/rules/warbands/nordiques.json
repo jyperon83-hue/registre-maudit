@@ -4,6 +4,10 @@
   "name": "Explorateurs nordiques",
   "nameEn": "Norse Explorers",
   "grade": "1b",
+  "tags": [
+    "humain",
+    "nordique"
+  ],
   "source": "Town Cryer 13, Border Town Burning — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/norse (consulté le 29 décembre 2026)",
   "startingGold": 500,
   "minWarriors": 3,

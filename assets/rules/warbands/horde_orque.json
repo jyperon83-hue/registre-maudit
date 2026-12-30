@@ -4,6 +4,10 @@
   "name": "Horde orque",
   "nameEn": "Orc Mob",
   "grade": "1a",
+  "tags": [
+    "peau_verte",
+    "mal"
+  ],
   "source": "Town Cryer 6",
   "startingGold": 500,
   "minWarriors": 3,

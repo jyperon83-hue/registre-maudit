@@ -4,6 +4,9 @@
   "name": "Bandits du Hochland",
   "nameEn": "Hochland Bandits",
   "grade": "1b",
+  "tags": [
+    "humain"
+  ],
   "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/hochland-bandits (consulté le 29 décembre 2026)",
   "startingGold": 500,
   "minWarriors": 3,

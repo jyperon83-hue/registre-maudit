@@ -4,6 +4,10 @@
   "name": "Skaven du Clan Pestilens",
   "nameEn": "Skaven of Clan Pestilens",
   "grade": "1b",
+  "tags": [
+    "skaven",
+    "mal"
+  ],
   "source": "Town Cryer 29 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/skaven-pestilens (consulté le 29 décembre 2026)",
   "startingGold": 500,
   "minWarriors": 3,

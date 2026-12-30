@@ -4,6 +4,10 @@
   "name": "Averlanders",
   "nameEn": "Averlanders",
   "grade": "1a",
+  "tags": [
+    "humain",
+    "bien"
+  ],
   "source": "Town Cryer 10",
   "startingGold": 500,
   "minWarriors": 3,

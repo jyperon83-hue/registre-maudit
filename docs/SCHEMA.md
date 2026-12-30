@@ -17,6 +17,7 @@ assets/rules/
     injuries.json          # blessures graves (V2-2)
     exploration.json       # exploration et vente de malepierre (V2-2)
     trading.json           # commerce et recrutement entre les parties (V2-2)
+    hired_swords.json      # francs-tireurs et étiquettes de bandes (lot B)
   warbands/
     <id>.json              # une bande par fichier
   schema/
@@ -66,6 +67,7 @@ Schéma : `schema/warband.schema.json`.
 | `name`, `nameEn` | texte | `name` oui | Nom français, et nom anglais facultatif. |
 | `family` | id | non | Regroupe les variantes d'une même bande (ex. `mercenaires` pour Reikland, Middenheim et Marienburg). |
 | `grade` | grade | oui | Voir l'index. |
+| `tags` | liste d'ids | oui | Étiquettes de la bande (`humain`, `bien`, `mal`, `chaos`…), déclarées dans `common/hired_swords.json > tags` : elles disent quels francs-tireurs la bande peut engager. Choix d'interprétation listés dans `docs/REMARQUES.md`. |
 | `source` | texte | oui | Publication d'origine. |
 | `startingGold` | entier ≥ 1 | oui | Budget de départ en co (500 par défaut, 600 pour Marienburg). |
 | `minWarriors`, `maxWarriors` | entier ≥ 1 | oui | Effectif minimum et maximum. `min ≤ max`. |
@@ -249,6 +251,37 @@ Un effet (`TableEffect`) a un `type` et des champs selon ce type :
 | `newHenchmen` | `{xpRoll, goldPerXp, text}` : recrues d'un groupe qui a de l'XP. |
 | `noSecondLeader`, `deadEquipmentLost` | Booléens de règle. |
 
+## `common/hired_swords.json` (francs-tireurs, lot B)
+
+Source : pages « Hired Swords » de mordheimer.pages.dev (Core, 1a, 1b, 1c, 2a) ; textes résumés en français.
+
+| Champ | Description |
+| --- | --- |
+| `rules` | `{source, text[]}` : règles générales (Livre de règles, « Hired Swords »), affichées à l'écran d'engagement. |
+| `tags` | Étiquettes des bandes : id → libellé. |
+| `hiredSwords[]` | Un franc-tireur (champs ci-dessous). |
+
+| Champ d'un franc-tireur | Type | Requis | Description |
+| --- | --- | --- | --- |
+| `id`, `name`, `nameEn`, `grade`, `source` | | oui | Identité, grade Broheim et source (publication ; page du site). |
+| `hireCost` | entier ou `null` | oui | Prix d'engagement en co ; `null` s'il ne se paie pas en or (`hireNote`, ex. Vieux prospecteur : 2 trésors). Un prix variable (Ninja : 70 + 3D6) est saisi par le joueur. |
+| `upkeep` | entier ou `null` | oui | Entretien en co après chaque bataille ; `null` s'il n'y en a pas ou s'il ne se paie pas en or (`upkeepNote`). |
+| `rating` | entier ou `null` | oui | Points de valeur de bande, plus 1 par point d'XP ; `null` : comme un Héros (5 + XP). |
+| `race` | id ou `null` | oui | Race des maximums raciaux ; `null` si la source n'en donne pas (aucun avertissement). |
+| `profile` | profil | oui | 9 caractéristiques entières. |
+| `hiredBy` | objet | oui | `{any, tags[], warbands[], exceptTags[], exceptWarbands[], text}` : autorisé si `any`, ou une étiquette de `tags`, ou une bande de `warbands` ; sauf une étiquette de `exceptTags` ou une bande de `exceptWarbands`. `text` : texte de la source. |
+| `costVariants[]` | | non | `{text, hireCost?, upkeep?, ifRace?, ifTags?, ifWarbands?}` : prix ou entretien différent si la bande compte un guerrier de cette race, a cette étiquette ou est cette bande (ex. Tueur de trolls : 20 co avec un Elfe). |
+| `excludes` | ids | non | Francs-tireurs incompatibles (ex. Bandit de grand chemin et Garde des routes). |
+| `equipment`, `equipmentNote` | | oui, non | Objets fournis (catalogue) et le reste en texte (choix, objets hors catalogue). |
+| `skillLists`, `skillNote`, `specialSkills[]` | | oui, non, non | Listes de compétences, précisions, et compétences propres (`{id, name, effect, restriction}`, liste `franc_tireur_<id>`). |
+| `spellList`, `startingSpells` | | non | Liste de sorts (`common/spells.json`) et nombre de sorts de départ. |
+| `specialRules[]`, `companions[]` | | oui, non | Règles spéciales `{id, name, effect}` ; montures et animaux `{name, profile, note}` (affichés). |
+| `gainsXp`, `startingXp`, `largeCreature` | | oui, non, non | Comme pour un guerrier. |
+| `countsAsHero` | booléen | non | Remplace un Héros (Prêtre de Morr, Prêtre-loup) : compte parmi les 6 Héros et dans l'effectif. |
+| `leavesAfterBattle` | booléen | non | Engagé pour une seule bataille (Ninja, Mage elfe). |
+| `warbandSizeBonus` | entier | non | Effectif maximum augmenté (Éclaireur halfling : +1). |
+| `notes`, `todo` | texte | non | Précisions ; donnée manquante dans la source. |
+
 ## Contrôles de cohérence (étape 3)
 
 - Index : identifiants uniques ; `id` et `grade` identiques à ceux du fichier de la bande.
@@ -258,6 +291,7 @@ Un effet (`TableEffect`) a un `type` et des champs selon ce type :
 - Contraintes (Héros et hommes de main) : champs requis selon le `type` ; `units` seulement pour `maxNotMoreThan`, sans `unit`.
 - Sorts : la table D6 couvre 1 à 6 une seule fois ; identifiants uniques.
 - Après-partie : la table D66 des Héros et chaque jet secondaire couvrent toutes les valeurs du dé une seule fois ; champs requis selon le type d'effet ; `item` → catalogue (et `pair` seulement pour un objet vendu par paire) ; `reroll` → ids de la table ; `onlyFor`, `notFor`, `leaderSuccession.exceptions[].warband` → bandes de l'index ; `successor`, `neverLeader`, `newLeader.type` → Héros de la bande, `newLeader.type` → type chef ; `collapsesWithoutSuccessor` demande `successor`, `noSuccessor` demande `newLeader`, `learnMagic` demande un chef avec une liste de sorts ; un lieu par multiple de 2 à 6 dés ; tranches de malepierre et d'effectif contiguës ; une valeur d'or par tranche d'effectif.
+- Francs-tireurs : ids uniques ; `tags` des bandes → `tags` du fichier ; `hiredBy` et `costVariants` → étiquettes et bandes de l'index, `ifRace` → races ; une variante a un prix ou un entretien ; `excludes` → francs-tireurs ; `equipment` → catalogue ; `skillLists` → listes standard ; `spellList` → `common/spells.json`, et `startingSpells` demande `spellList` ; `race` → races.
 - Progression : seuils strictement croissants ; tables 2D6 et seconds jets D6 complets et sans chevauchement ; champ requis selon `result` ; tranches d'outsider contiguës.
 
 ## Points à confirmer

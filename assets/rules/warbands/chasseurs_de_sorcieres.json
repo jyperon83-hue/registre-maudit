@@ -4,6 +4,10 @@
   "name": "Chasseurs de sorcières",
   "nameEn": "Witch Hunters",
   "grade": "core",
+  "tags": [
+    "humain",
+    "bien"
+  ],
   "source": "Livre de règles Mordheim",
   "startingGold": 500,
   "minWarriors": 3,

@@ -132,6 +132,12 @@ class Warriors extends Table {
   /// Ordre d'affichage dans la bande.
   IntColumn get position => integer()();
 
+  /// Franc-tireur (v8, lot B) : rangé dans `WarbandState.hiredSwords`.
+  BoolColumn get hiredSword => boolean().withDefault(const Constant(false))();
+
+  /// Prix d'engagement payé, pour un franc-tireur (v8).
+  IntColumn get hirePrice => integer().nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -208,7 +214,7 @@ class FreeGames extends Table {
 
 /// Ligne du journal d'or d'une bande (V2-3), dans l'ordre de saisie.
 /// [kind] : nom d'un `GoldKind` (`start`, `income`, `sale`, `purchase`,
-/// `recruitment`, `adjustment`, `exploration`).
+/// `recruitment`, `upkeep`, `adjustment`, `exploration`).
 @DataClassName('GoldEntryRow')
 class WarbandGold extends Table {
   TextColumn get warbandId => text().references(Warbands, #id, onDelete: KeyAction.cascade)();
@@ -218,6 +224,9 @@ class WarbandGold extends Table {
   TextColumn get kind => text()();
   IntColumn get amount => integer()();
   TextColumn get label => text().withDefault(const Constant(''))();
+
+  /// Franc-tireur dont c'est l'entretien (v8, `upkeep`).
+  TextColumn get warriorId => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {warbandId, position};
@@ -262,7 +271,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'bandes'));
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -304,6 +313,13 @@ class AppDatabase extends _$AppDatabase {
           await m.addColumn(warbandStash, warbandStash.name);
           await m.addColumn(warbandStash, warbandStash.note);
         }
+      }
+      // v8 (lot B) : francs-tireurs et leur entretien.
+      if (from < 8 && to >= 8) {
+        await m.addColumn(warriors, warriors.hiredSword);
+        await m.addColumn(warriors, warriors.hirePrice);
+        // Avant v5, le journal d'or vient d'être créé avec cette colonne.
+        if (from >= 5) await m.addColumn(warbandGold, warbandGold.warriorId);
       }
     },
     beforeOpen: (details) async {

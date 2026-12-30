@@ -4,6 +4,10 @@
   "name": "Guerriers fantômes",
   "nameEn": "Shadow Warriors",
   "grade": "1b",
+  "tags": [
+    "elfe",
+    "bien"
+  ],
   "source": "Town Cryer 10, Mordheim Annual 2002 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/shadow-warriors (consulté le 29 décembre 2026)",
   "startingGold": 500,
   "minWarriors": 3,

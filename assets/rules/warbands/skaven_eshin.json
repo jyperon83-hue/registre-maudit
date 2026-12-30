@@ -4,6 +4,10 @@
   "name": "Skaven du Clan Eshin",
   "nameEn": "Skaven of Clan Eshin",
   "grade": "core",
+  "tags": [
+    "skaven",
+    "mal"
+  ],
   "source": "Livre de règles Mordheim",
   "startingGold": 500,
   "minWarriors": 3,

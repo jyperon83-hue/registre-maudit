@@ -4,6 +4,11 @@
   "name": "Carnaval du Chaos",
   "nameEn": "Carnival of Chaos",
   "grade": "1a",
+  "tags": [
+    "humain",
+    "chaos",
+    "mal"
+  ],
   "source": "Empire in Flames",
   "startingGold": 500,
   "minWarriors": 3,

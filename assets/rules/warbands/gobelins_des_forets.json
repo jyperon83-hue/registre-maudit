@@ -4,6 +4,10 @@
   "name": "Gobelins des forêts",
   "nameEn": "Forest Goblins",
   "grade": "1b",
+  "tags": [
+    "peau_verte",
+    "mal"
+  ],
   "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/forest-goblins (consulté le 29 décembre 2026)",
   "startingGold": 500,
   "minWarriors": 3,

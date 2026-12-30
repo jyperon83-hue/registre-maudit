@@ -4,6 +4,10 @@
   "name": "Chasseurs de trésors nains",
   "nameEn": "Dwarf Treasure Hunters",
   "grade": "1a",
+  "tags": [
+    "nain",
+    "bien"
+  ],
   "source": "Town Cryer 4",
   "startingGold": 500,
   "minWarriors": 3,

@@ -4,6 +4,11 @@
   "name": "Hommes-bêtes pillards",
   "nameEn": "Beastmen Raiders",
   "grade": "1a",
+  "tags": [
+    "homme_bete",
+    "chaos",
+    "mal"
+  ],
   "source": "Empire in Flames",
   "startingGold": 500,
   "minWarriors": 3,

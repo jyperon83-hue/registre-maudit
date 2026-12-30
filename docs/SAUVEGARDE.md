@@ -9,7 +9,7 @@ Le code est dans `lib/data/backup/backup_file.dart` (lecture, écriture, contrô
 | Champ | Type | Contenu |
 | --- | --- | --- |
 | `format` | texte | Toujours `feuille-de-bande/sauvegarde`. Tout autre fichier est refusé. |
-| `version` | entier | Version du format, actuellement `4` (la version 2 ajoute les retraits au journal, la version 3 les parties libres et les sorts de départ, la version 4 le journal d'or et la réserve, la version 5 les blessures graves, le chef désigné et la malepierre gardée ; les fichiers des versions précédentes restent lisibles). Un fichier d'une version plus récente que l'application est refusé, avec une invitation à mettre l'application à jour. |
+| `version` | entier | Version du format, actuellement `6` (la version 2 ajoute les retraits au journal, la version 3 les parties libres et les sorts de départ, la version 4 le journal d'or et la réserve, la version 5 les blessures graves, le chef désigné et la malepierre gardée, la version 6 les francs-tireurs et leur entretien ; les fichiers des versions précédentes restent lisibles). Un fichier d'une version plus récente que l'application est refusé, avec une invitation à mettre l'application à jour. |
 | `kind` | texte | `warband` (une bande) ou `campaign` (une campagne complète). |
 | `exportedAt` | date | Date et heure de l'export. |
 | `campaign` | objet | Campagne, présente seulement pour `campaign`. |
@@ -55,6 +55,11 @@ Depuis la version 5 (V2-4) :
 - le journal d'un guerrier peut contenir des entrées `injury` (blessure grave) : `name` (résultat de la table), `stat` et `value` (caractéristique perdue, facultatives), `text` (effet à retenir) ;
 - `state.leaderId` : id du Héros désigné chef après la mort ou le départ du chef (`null` sinon) ; il suit les nouveaux ids à l'import d'une copie ;
 - `state.wyrdstone` : fragments de malepierre gardés, non vendus (0 par défaut).
+
+Depuis la version 6 (francs-tireurs) :
+
+- `state.hiredSwords` : francs-tireurs engagés, au même format que les guerriers (`typeId` : id de `common/hired_swords.json`), avec `hirePrice` (prix d'engagement payé) ; vide par défaut ;
+- une ligne du journal d'or peut avoir `kind` `upkeep` (entretien après une partie) et `warriorId` (franc-tireur concerné, nouvel id à l'import d'une copie).
 
 Une entrée `retirement` (version 2) marque des figurines mortes ou renvoyées : `count` (1 pour un Héros, nombre de membres pour un groupe) et `reason` (`dead` ou `dismissed`). La taille du groupe (`size`) compte toujours les figurines achetées ; les figurines encore dans la bande sont `size` moins la somme des `count`.
 

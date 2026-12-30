@@ -632,6 +632,342 @@
           "difficulty": 8
         }
       ]
+    },
+    "lesser_magic": {
+      "name": "Magie mineure",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "fires_of_uzhul",
+          "name": "Feux d'U'Zhul",
+          "difficulty": 7
+        },
+        {
+          "d6": 2,
+          "id": "flight_of_zimmeran",
+          "name": "Vol de Zimmeran",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "dread_of_aramar",
+          "name": "Effroi d'Aramar",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "silver_arrows_of_arha",
+          "name": "Flèches d'argent d'Arha",
+          "difficulty": 7
+        },
+        {
+          "d6": 5,
+          "id": "luck_of_shemtek",
+          "name": "Chance de Shemtek",
+          "difficulty": 6
+        },
+        {
+          "d6": 6,
+          "id": "sword_of_rezhebel",
+          "name": "Épée de Rezhebel",
+          "difficulty": 8
+        }
+      ]
+    },
+    "charms_and_hexes": {
+      "name": "Charmes et maléfices",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "scry",
+          "name": "Divination",
+          "difficulty": 6
+        },
+        {
+          "d6": 2,
+          "id": "curse",
+          "name": "Malédiction",
+          "difficulty": 6
+        },
+        {
+          "d6": 3,
+          "id": "dust_of_the_blind",
+          "name": "Poussière aveuglante",
+          "difficulty": 9
+        },
+        {
+          "d6": 4,
+          "id": "age_of_stone",
+          "name": "Âge de pierre",
+          "difficulty": 8
+        },
+        {
+          "d6": 5,
+          "id": "warriors_bane",
+          "name": "Fléau du guerrier",
+          "difficulty": 7
+        },
+        {
+          "d6": 6,
+          "id": "cure",
+          "name": "Guérison",
+          "difficulty": 6
+        }
+      ]
+    },
+    "funerary_rites": {
+      "name": "Rites funéraires",
+      "isPrayer": true,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "morrs_protection",
+          "name": "Protection de Morr",
+          "difficulty": 6
+        },
+        {
+          "d6": 2,
+          "id": "death_holds_no_fear",
+          "name": "La mort n'effraie pas",
+          "difficulty": null
+        },
+        {
+          "d6": 3,
+          "id": "sanctity_of_the_fallen",
+          "name": "Sanctification des morts",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "hand_of_morr",
+          "name": "Main de Morr",
+          "difficulty": 9
+        },
+        {
+          "d6": 5,
+          "id": "do_you_know_who_i_am",
+          "name": "Savez-vous qui je suis ?",
+          "difficulty": 7
+        },
+        {
+          "d6": 6,
+          "id": "i_am_death",
+          "name": "Je suis la mort !",
+          "difficulty": 8
+        }
+      ]
+    },
+    "norse_runes": {
+      "name": "Runes nordiques",
+      "isPrayer": true,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "howl_of_the_north",
+          "name": "Hurlement du Nord",
+          "difficulty": 9
+        },
+        {
+          "d6": 2,
+          "id": "angvars_fury",
+          "name": "Fureur d'Angvar",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "elveks_cold_spear",
+          "name": "Lance glacée d'Elvek",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "gift_of_the_fates",
+          "name": "Don des Parques",
+          "difficulty": 7
+        },
+        {
+          "d6": 5,
+          "id": "kiss_of_frost",
+          "name": "Baiser du givre",
+          "difficulty": 6
+        },
+        {
+          "d6": 6,
+          "id": "bears_might",
+          "name": "Force de l'ours",
+          "difficulty": 9
+        }
+      ]
+    },
+    "prayers_of_ulric": {
+      "name": "Prières d'Ulric",
+      "isPrayer": true,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "snow_squall",
+          "name": "Bourrasque de neige",
+          "difficulty": 6
+        },
+        {
+          "d6": 2,
+          "id": "hammerschlag",
+          "name": "Hammerschlag",
+          "difficulty": 10
+        },
+        {
+          "d6": 3,
+          "id": "bloodlust",
+          "name": "Soif de sang",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "wolfs_hunger",
+          "name": "Faim du loup",
+          "difficulty": 7
+        },
+        {
+          "d6": 5,
+          "id": "ulrics_howl",
+          "name": "Hurlement d'Ulric",
+          "difficulty": 10
+        },
+        {
+          "d6": 6,
+          "id": "call_of_ulric",
+          "name": "Appel d'Ulric",
+          "difficulty": 10
+        }
+      ]
+    },
+    "spells_of_the_djedhi": {
+      "name": "Sorts des Djed'hi",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "divination_of_shirath",
+          "name": "Divination de Shirath",
+          "difficulty": 6
+        },
+        {
+          "d6": 2,
+          "id": "shimmering_shield",
+          "name": "Bouclier chatoyant",
+          "difficulty": 7
+        },
+        {
+          "d6": 3,
+          "id": "statue_of_light",
+          "name": "Statue de lumière",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "fleeting_shadows",
+          "name": "Ombres fugaces",
+          "difficulty": 8
+        },
+        {
+          "d6": 5,
+          "id": "hunters_fury",
+          "name": "Fureur du chasseur",
+          "difficulty": 9
+        },
+        {
+          "d6": 6,
+          "id": "silent_guardian",
+          "name": "Gardien silencieux",
+          "difficulty": 9
+        }
+      ]
+    },
+    "dark_magic": {
+      "name": "Magie noire",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "banishment",
+          "name": "Bannissement",
+          "difficulty": 8
+        },
+        {
+          "d6": 2,
+          "id": "soul_render",
+          "name": "Déchireur d'âme",
+          "difficulty": 8
+        },
+        {
+          "d6": 3,
+          "id": "shade_mount",
+          "name": "Monture d'ombre",
+          "difficulty": 8
+        },
+        {
+          "d6": 4,
+          "id": "jozuns_decay",
+          "name": "Décrépitude de Jozun",
+          "difficulty": 9
+        },
+        {
+          "d6": 5,
+          "id": "cowel_of_pain",
+          "name": "Manteau de douleur",
+          "difficulty": 6
+        },
+        {
+          "d6": 6,
+          "id": "doom_and_dark",
+          "name": "Ruine et ténèbres",
+          "difficulty": 7
+        }
+      ]
+    },
+    "journeyman_runes": {
+      "name": "Runes du compagnon",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "rune_of_iron",
+          "name": "Rune de fer (sauvegarde invulnérable 6+, armure)",
+          "difficulty": 6
+        },
+        {
+          "d6": 2,
+          "id": "rune_of_stone",
+          "name": "Rune de pierre (+1 à la sauvegarde, armure)",
+          "difficulty": 6
+        },
+        {
+          "d6": 3,
+          "id": "rune_of_fury",
+          "name": "Rune de furie (+1 A, arme)",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "rune_of_striking",
+          "name": "Rune de frappe (+1 CC, arme)",
+          "difficulty": 6
+        },
+        {
+          "d6": 5,
+          "id": "rune_of_speed",
+          "name": "Rune de vitesse (+1 I, arme)",
+          "difficulty": 5
+        },
+        {
+          "d6": 6,
+          "id": "rune_of_cleaving",
+          "name": "Rune de tranchant (+1 F, arme)",
+          "difficulty": 8
+        }
+      ]
     }
   }
 }

@@ -1,6 +1,7 @@
 // Ensemble des données de règles chargées au démarrage.
 
 import 'equipment.dart';
+import 'hired_sword.dart';
 import 'post_battle_rules.dart';
 import 'progression_rules.dart';
 import 'skills.dart';
@@ -22,7 +23,13 @@ class RulesCatalog {
     required this.exploration,
     required this.trading,
     this.itemRules = const [],
-  }) : warbands = List.unmodifiable(warbands);
+    List<HiredSwordDef> hiredSwords = const [],
+    this.hiredSwordRules = const HiredSwordGeneralRules(source: '', text: []),
+    this.warbandTags = const {},
+  }) : hiredSwords = {for (final h in hiredSwords) h.id: h},
+       warbands = List.unmodifiable([
+         for (final w in warbands) w.copyWith(hiredSwordTypes: [for (final h in hiredSwords) h.asWarrior]),
+       ]);
 
   /// Bandes activées dans `index.json`, dans l'ordre de l'index.
   final List<WarbandDef> warbands;
@@ -46,6 +53,19 @@ class RulesCatalog {
 
   /// Glossaire des règles spéciales nommées de l'équipement.
   final List<ItemRule> itemRules;
+
+  /// Francs-tireurs (common/hired_swords.json), par id.
+  final Map<String, HiredSwordDef> hiredSwords;
+
+  /// Règles générales des francs-tireurs (source et résumé).
+  final HiredSwordGeneralRules hiredSwordRules;
+
+  /// Libellés des étiquettes de bandes (hired_swords.json > tags).
+  final Map<String, String> warbandTags;
+
+  /// Francs-tireurs que la bande peut engager (`hiredBy`).
+  List<HiredSwordDef> hiredSwordsFor(WarbandDef warband) =>
+      hiredSwords.values.where((h) => h.hiredBy.allows(warband)).toList();
 
   /// Description de la règle d'objet [rule] (ex. « Lourd : +2 F au premier
   /// tour seulement ») : l'entrée du glossaire dont un libellé commence la
@@ -71,6 +91,14 @@ class RulesCatalog {
   /// liste spéciale de la bande ou liste supplémentaire de la bande.
   SkillList? skillList(WarbandDef warband, String listId) {
     if (warband.specialSkills?.id == listId) return warband.specialSkills;
-    return warband.extraSkillLists[listId] ?? skillLists[listId];
+    return warband.extraSkillLists[listId] ?? skillLists[listId] ?? _hiredSwordSkillList(listId);
+  }
+
+  /// Compétences propres d'un franc-tireur (`HiredSwordDef.specialSkillListId`).
+  SkillList? _hiredSwordSkillList(String listId) {
+    for (final h in hiredSwords.values) {
+      if (h.specialSkillListId == listId) return h.specialSkillList;
+    }
+    return null;
   }
 }

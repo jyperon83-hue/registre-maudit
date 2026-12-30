@@ -4,6 +4,10 @@
   "name": "Amazones (Lustrie)",
   "nameEn": "Amazons (Lustria)",
   "grade": "1b",
+  "tags": [
+    "humain",
+    "bien"
+  ],
   "source": "Town Cryer 15 — https://mordheimer.pages.dev/docs/warbands/grade-1b-warbands/amazons-lustria (consulté le 29 décembre 2026)",
   "startingGold": 500,
   "minWarriors": 3,
