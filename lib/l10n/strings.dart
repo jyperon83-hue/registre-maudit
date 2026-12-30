@@ -134,6 +134,14 @@ abstract final class Strings {
   // Campagnes (F14 à F17)
   static const campaigns = 'Campagnes';
   static const warbandsTab = 'Bandes';
+  static const homeTab = 'Accueil';
+  static const homeTagline = 'Bandes, campagnes et parties, hors ligne.';
+  static const resume = 'Reprendre';
+  static String resumeGame(String campaign, int number) => 'Partie $number en cours · $campaign';
+  static const chooseWarband = 'Choisir une bande';
+  static const theme = 'Thème';
+  static const themeDark = 'Sombre';
+  static const themeLight = 'Clair';
   static const newCampaign = 'Nouvelle campagne';
   static const noCampaigns = 'Aucune campagne pour l\'instant.\nCréez une campagne et inscrivez-y vos bandes.';
   static const campaignName = 'Nom de la campagne';

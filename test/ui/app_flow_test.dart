@@ -16,13 +16,22 @@ import 'package:mordheim_app/domain/models/warband/warband_state.dart';
 import 'package:mordheim_app/data/rules/rules_providers.dart';
 import 'package:mordheim_app/l10n/strings.dart';
 import 'package:mordheim_app/ui/app.dart';
+import 'package:mordheim_app/ui/state/settings.dart';
 import 'package:mordheim_app/ui/state/export.dart';
 
 import '../support/fake_files.dart';
 import '../support/rules_sources.dart';
 
 /// Lance l'application sur [db] et les vraies règles.
-Future<void> pumpApp(WidgetTester tester, AppDatabase db, {MemoryRulesSource? source, FileGateway? files}) async {
+/// Lance l'application ; sauf [home], passe à l'onglet des bandes.
+Future<void> pumpApp(
+  WidgetTester tester,
+  AppDatabase db, {
+  MemoryRulesSource? source,
+  FileGateway? files,
+  SettingsStore? settings,
+  bool home = false,
+}) async {
   // Téléphone de 6 pouces (SPEC §4) : 1080 × 2400 pixels, soit 393 × 873.
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.75;
@@ -36,11 +45,16 @@ Future<void> pumpApp(WidgetTester tester, AppDatabase db, {MemoryRulesSource? so
           return db;
         }),
         fileGatewayProvider.overrideWithValue(files ?? FakeFiles()),
+        settingsStoreProvider.overrideWithValue(settings ?? MemorySettingsStore()),
       ],
       child: const MordheimApp(),
     ),
   );
   await tester.pumpAndSettle();
+  if (!home && find.text(Strings.warbandsTab).evaluate().isNotEmpty) {
+    await tester.tap(find.text(Strings.warbandsTab));
+    await tester.pumpAndSettle();
+  }
 }
 
 /// « Fermer l'application » : démonte tout, ce qui ferme la base.
@@ -1008,6 +1022,60 @@ void main() {
     final stored = (await WarbandRepository(db).load('b'))!.state;
     expect(stored.heroes.single.equipment.single.name, 'Couronne de Némésis');
     expect(stored.gold.single.amount, 440, reason: 'gratuit');
+    await closeApp(tester);
+  });
+
+  testWidgets('retours de test : accueil, « Reprendre » et thème clair ou sombre', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 30);
+    await WarbandRepository(db).create(
+      'b',
+      const WarbandState(typeId: 'skaven_eshin', name: 'Les Griffes', startingGold: 500),
+      createdAt: day,
+    );
+    final settings = MemorySettingsStore(const AppSettings(lastWarbandId: 'b'));
+    await pumpApp(tester, db, settings: settings, home: true);
+    expect(find.text(Strings.appTitle), findsOneWidget);
+    expect(find.text(Strings.disclaimer), findsOneWidget);
+    MaterialApp app() => tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app().themeMode, ThemeMode.dark, reason: 'sombre par défaut');
+
+    // Thème clair choisi : appliqué et gardé.
+    await tapText(tester, Strings.themeLight);
+    expect(app().themeMode, ThemeMode.light);
+    expect(settings.settings.themeMode, ThemeMode.light);
+
+    // « Reprendre » : la dernière bande ouverte.
+    await scrollTo(tester, find.text(Strings.resume));
+    await tapText(tester, Strings.resume);
+    expect(find.text('Les Griffes'), findsWidgets);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+
+    // Accès rapide aux bandes.
+    await tapText(tester, Strings.myWarbands);
+    expect(find.widgetWithText(AppBar, Strings.myWarbands), findsOneWidget);
+    await closeApp(tester);
+  });
+
+  testWidgets('retours de test : l\'accueil propose de reprendre la partie en cours', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 30);
+    await WarbandRepository(db).create(
+      'b',
+      const WarbandState(typeId: 'skaven_eshin', name: 'Les Griffes', startingGold: 500),
+      createdAt: day,
+    );
+    final campaigns = CampaignRepository(db);
+    await campaigns.create(Campaign(id: 'c', name: 'Hiver', startDate: day), ['b']);
+    await campaigns.recordGame(
+      CampaignGame(id: 'g', campaignId: 'c', number: 1, date: day, warbandIds: const ['b']),
+      const [],
+    );
+    await pumpApp(tester, db, home: true);
+    expect(find.text(Strings.resumeGame('Hiver', 1)), findsOneWidget);
+    await tapText(tester, Strings.resumeGame('Hiver', 1));
+    expect(find.text(Strings.closeGame), findsOneWidget);
     await closeApp(tester);
   });
 }

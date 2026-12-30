@@ -161,6 +161,9 @@ Sources : mordheimer.pages.dev (pages Campaigns et Trading Post), citées dans c
 - **« 11-15 doit couvrir 11 à 15 »** : non reproduit. Les données et la recherche prennent tout l'intervalle (13 donne « Mort ») et la saisie accepte tous les D66. Test ajouté sur chaque valeur de chaque table et sous-table (blessures, exploration) et sur la saisie d'un 13. Exemple de jet demandé à l'utilisateur.
 - **Artefact / objet de quête** : objet libre saisi (nom, description), gratuit, sans jet de rareté, hors liste d'équipement et hors limites d'armes, donné à un guerrier (fiche) ou mis en réserve (Trésor et réserve). Un seul exemplaire suffit pour un groupe. Base de données v7 (colonnes `name`, `note`).
 
+- **Thème** : sombre noir et vert « malepierre » par défaut, clair au choix (accueil, réglage gardé dans `settings.json` du dossier de l'application, hors de la base et hors des sauvegardes). Couleurs seulement : aucun logo, police ni illustration Games Workshop. Le PDF reste noir sur blanc.
+- **Accueil** : nouvel onglet « Accueil » (titre, « Reprendre » vers la partie en cours ou la dernière bande ouverte, accès aux bandes, nouvelle bande, campagnes, parties libres d'une bande, import, thème, À propos). La mention « non officielle » reste en bas de l'écran principal. Pas de numéro de version affiché (aucun paquet pour le lire) : à ajouter en L6.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

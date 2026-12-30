@@ -8,6 +8,7 @@ import '../../domain/models/rules/warband_def.dart';
 import '../../domain/models/warband/advance.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
+import '../state/settings.dart';
 import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
@@ -66,7 +67,13 @@ class WarbandScreen extends ConsumerWidget {
         appBar: AppBar(),
         body: Center(child: Text('$error')),
       ),
-      data: (data) => _WarbandView(warbandId: warbandId, data: data),
+      data: (data) {
+        // Dernière bande ouverte : raccourci « Reprendre » de l'accueil.
+        Future.microtask(() {
+          if (context.mounted) ref.read(settingsProvider.notifier).setLastWarband(warbandId);
+        });
+        return _WarbandView(warbandId: warbandId, data: data);
+      },
     );
   }
 }

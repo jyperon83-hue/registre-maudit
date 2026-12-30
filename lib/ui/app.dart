@@ -5,14 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/rules/rules_providers.dart';
 import '../l10n/strings.dart';
 import 'screens/home_screen.dart';
+import 'state/settings.dart';
+import 'theme/app_theme.dart';
 import 'widgets/disclaimer_banner.dart';
 import 'widgets/rules_error_view.dart';
 
-class MordheimApp extends StatelessWidget {
+class MordheimApp extends ConsumerWidget {
   const MordheimApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
       title: Strings.appTitle,
       debugShowCheckedModeBanner: false,
@@ -20,7 +22,10 @@ class MordheimApp extends StatelessWidget {
       locale: const Locale('fr'),
       supportedLocales: const [Locale('fr')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF6B4E2E), useMaterial3: true),
+      // Sombre noir et vert par défaut, clair au choix (réglages).
+      theme: lightTheme(),
+      darkTheme: darkTheme(),
+      themeMode: ref.watch(settingsProvider.select((s) => s.value?.themeMode)) ?? ThemeMode.dark,
       home: const _RulesGate(),
     );
   }
