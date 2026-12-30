@@ -276,7 +276,7 @@ Le profil courant d'un guerrier est **calculé** : profil de base (JSON) + progr
 
 ### 5.5 Exigences non fonctionnelles
 
-- Hors ligne complet ; aucune donnée envoyée sur Internet en V1.
+- Hors ligne complet ; aucune donnée envoyée sur Internet en V1. Le lot D échange des données seulement sur le réseau local (Wi-Fi commun ou partage de connexion), sans serveur extérieur ni Internet.
 - Démarrage en moins de 2 secondes sur un téléphone milieu de gamme.
 - Aucune perte de données : écriture transactionnelle, migrations de schéma testées.
 - Pas de texte ni d'illustration copiés des livres GW dans l'application publiée : noms, coûts et profils uniquement, sans les textes d'ambiance (point de vigilance pour la publication sur les stores).
@@ -308,6 +308,16 @@ Les données des nouvelles règles sont saisies depuis les sites cités dans ce 
 | V2-3 — Trésor et achats entre les parties | Journal d'or de la bande (revenus, ventes, achats, recrutements) ouvert à la première partie sur le trésor restant ; trésor = somme du journal (avant : budget − dépenses) ; réserve d'équipement ; recrues d'un groupe expérimenté (2D6, +2 co par XP) ; vente à moitié prix une fois la bande commencée ; objets rares avec jet de rareté saisi | Tests : revenu ajouté au trésor ; objet revendu à moitié prix ; objet rare refusé si le jet est insuffisant ; aucun dé lancé |
 | V2-4 — Séquence d'après-partie | Assistant à la clôture d'une partie : blessures graves, XP, exploration, vente, achats, succession du chef | Tests : chaque résultat de la table D66 produit l'effet attendu ; homme de main mort sur 1-2 ; malepierre et revenus conformes aux tables ; nouveau chef désigné reconnu par la validation ; l'instantané de la partie reflète l'après-partie |
 | V2-5 — Bandes du grade 1b | Les 23 bandes de §3.2, filtre des bandes par grade à la création | Les 23 bandes se chargent ; une bande remplie au maximum de chaque liste tient sur une page A4 |
+
+### 6.4 Lot D : campagne partagée en réseau local (décidé le 30 décembre 2026)
+
+Un joueur (l'organisateur) ouvre une campagne en réseau local : son téléphone en garde la référence (parties, instantanés) et la sert sur le Wi-Fi commun ou le partage de connexion d'un téléphone. Les autres joueurs voient la campagne ouverte, entrent son code à 6 chiffres et y inscrivent leur bande. Chaque téléphone garde une copie complète de la campagne ; chaque joueur ne modifie que ses propres bandes, celles des autres sont visibles en entier, en lecture seule.
+
+| Étape | Contenu | Critères d'acceptation |
+| --- | --- | --- |
+| D1 — Données et synchronisation | Base v9 : bande distante (lecture seule), campagne partagée (rôle, code, adresse) ; paquet de synchronisation (campagne, parties, instantanés, bandes) et sa fusion, en Dart pur | Tests : une bande distante reçue est créée puis remplacée par sa version suivante ; une bande locale n'est jamais écrasée par un paquet reçu ; parties et instantanés fusionnés sans doublon ; migration v8 → v9 testée |
+| D2 — Transport | Serveur HTTP local sur le téléphone de l'organisateur, découverte mDNS (Bonjour), code de campagne, saisie manuelle de l'adresse en secours ; aucun serveur extérieur | Tests (boucle locale) : un joueur rejoint avec le bon code, est refusé avec un mauvais ; il reçoit la campagne et envoie sa bande |
+| D3 — Écrans et déroulé | Ouvrir ou rejoindre une campagne, état de la connexion ; n'importe quel joueur déclare une partie (l'organisateur la contrôle et la diffuse) ; chaque joueur fait l'après-partie de sa bande, envoyée à la fin ; la partie se clôture quand toutes les bandes engagées l'ont envoyée (ou par l'organisateur, avec la dernière version reçue) ; bandes adverses consultables en lecture seule | Parcours testé : deux appareils simulés, une partie déclarée par un joueur, après-partie de chacun, instantanés identiques sur les deux copies |
 
 ### 6.1 Livrables attendus de Claude Code
 
@@ -342,6 +352,7 @@ Huit décisions sont prises ; les autres points restent à trancher avant ou pen
 | Campagnes et historique | Les bandes et leur évolution sont sauvegardées dans le temps (un instantané par partie). Une campagne regroupe plusieurs bandes de départ. |
 | Périmètre des bandes | V1 limitée aux 13 bandes Core + 1a (15 listes avec les variantes de Mercenaires). Les autres bandes déjà saisies restent dans le dépôt mais ne sont pas activées en V1. |
 | Sources des bandes | Aucun nouveau document source : Claude Code part des fichiers JSON existants. Les Ostermarkers (grade 1b) sont hors périmètre. |
+| Campagne partagée (lot D, 30/12/2026) | Réseau local seulement (Wi-Fi commun ou partage de connexion). N'importe quel joueur déclare une partie ; une bande est envoyée aux autres à la fin de son après-partie (et à chaque reconnexion) ; les bandes adverses sont visibles en entier, en lecture seule. |
 | Fimirs (retours de test, 29/12/2026) | Ajoutés à la demande de l'utilisateur, hors des grades prévus : « Lords of the Marsh », grade 2b (supplémentaire) sur Broheim. Le grade `2b` est ajouté au format. |
 | Sources des bandes 1b (V2-5, 29/12/2026) | 22 bandes saisies depuis mordheimer.pages.dev, les Ostermarkers depuis Fanatic Online 19 (Broheim) : liste des Mercenaires du livre de règles et règles propres. Trous signalés dans `docs/REMARQUES.md`. |
 | Langue | Français, pour l'interface comme pour les données (noms des bandes, guerriers, équipements, compétences). |
