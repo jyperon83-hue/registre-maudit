@@ -148,6 +148,10 @@ class RulesLoader {
       injuries: InjuryRules.fromJson(injuries),
       exploration: ExplorationRules.fromJson(exploration),
       trading: TradingRules.fromJson(trading),
+      itemRules: [
+        for (final r in (equipment['specialRules'] as List? ?? const []).cast<Map<String, Object?>>())
+          ItemRule.fromJson(r),
+      ],
     );
   }
 

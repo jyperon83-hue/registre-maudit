@@ -27,13 +27,23 @@ class SkillHint extends StatelessWidget {
       preferBelow: false,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(name, style: theme.textTheme.bodyMedium),
-            const SizedBox(width: 2),
-            Icon(Icons.help_outline, size: 16, color: theme.colorScheme.primary, semanticLabel: 'Effet de $name'),
-          ],
+        // Texte qui passe à la ligne, le « ? » à la fin.
+        child: Text.rich(
+          TextSpan(
+            text: '$name ',
+            style: theme.textTheme.bodyMedium,
+            children: [
+              WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: Icon(
+                  Icons.help_outline,
+                  size: 16,
+                  color: theme.colorScheme.primary,
+                  semanticLabel: 'Effet de $name',
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

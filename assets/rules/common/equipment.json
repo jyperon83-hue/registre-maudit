@@ -2117,5 +2117,250 @@
       "source": "Opulent Goods, Mordheim Annual 2002 ; https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
     }
   ],
-  "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026)."
+  "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026).",
+  "specialRules": [
+    {
+      "id": "deux_mains",
+      "name": "Deux mains",
+      "match": [
+        "Deux mains",
+        "À deux mains",
+        "La hampe compte comme une arme à deux mains"
+      ],
+      "text": "Le guerrier ne peut utiliser ni bouclier, ni rondache, ni arme supplémentaire au corps à corps. S'il a un bouclier, il garde son bonus de +1 à la sauvegarde d'armure contre les tirs.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "parade_rondache",
+      "name": "Parade (premier coup)",
+      "match": [
+        "Parade du premier coup",
+        "Pare le premier coup"
+      ],
+      "text": "Le guerrier peut parer le premier coup de chaque round de corps à corps. Quand l'adversaire touche, il lance 1D6 : si le résultat est supérieur au meilleur jet pour toucher de l'adversaire, le coup est paré et l'attaque est annulée. On ne peut pas parer une attaque dont la Force est au moins le double de la sienne.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/armour (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "parade",
+      "name": "Parade",
+      "match": [
+        "Parade"
+      ],
+      "text": "Quand l'adversaire lance pour toucher, le guerrier peut lancer 1D6 : si le résultat est supérieur au meilleur jet pour toucher de l'adversaire, le coup est paré et l'attaque est annulée. On ne peut pas parer une attaque dont la Force est au moins le double de la sienne : elle est trop puissante pour être arrêtée.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "frappe_en_dernier",
+      "name": "Frappe en dernier",
+      "match": [
+        "Frappe en dernier"
+      ],
+      "text": "L'arme est si lourde que le guerrier frappe toujours en dernier, même quand il charge.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "frappe_en_premier",
+      "name": "Frappe en premier",
+      "match": [
+        "Frappe en premier",
+        "Compte comme une lance"
+      ],
+      "text": "Le guerrier frappe en premier, avant l'ordre d'Initiative, dans la situation indiquée (lance du livre de règles : au premier tour de chaque corps à corps).",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "commotion",
+      "name": "Commotion",
+      "match": [
+        "Commotion",
+        "Sonne sur 2-4"
+      ],
+      "text": "Au jet de blessure, un résultat de 2 à 4 compte comme « sonné ».",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "lourd",
+      "name": "Lourd",
+      "match": [
+        "Lourd",
+        "Lourde"
+      ],
+      "text": "L'arme est épuisante à manier : son bonus de Force ne s'applique qu'au premier tour de chaque corps à corps.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "tranchant",
+      "name": "Tranchant",
+      "match": [
+        "Tranchant"
+      ],
+      "text": "Modificateur de sauvegarde supplémentaire de -1 : un guerrier de Force 4 armé d'une hache impose un modificateur de -2 quand il touche au corps à corps.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "paire",
+      "name": "Paire",
+      "match": [
+        "Paire"
+      ],
+      "text": "L'arme s'utilise par paire, une dans chaque main : le guerrier gagne une Attaque supplémentaire.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "ne_peut_pas_etre_pare",
+      "name": "Ne peut pas être paré",
+      "match": [
+        "Ne peut pas être paré"
+      ],
+      "text": "Une figurine attaquée par cette arme ne peut pas parer avec une épée ni avec une rondache.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "difficile_a_manier",
+      "name": "Difficile à manier",
+      "match": [
+        "Difficile à manier"
+      ],
+      "text": "Le guerrier ne peut tenir ni seconde arme ni rondache dans l'autre main : manier l'arme demande toute son habileté. Il peut porter un bouclier normalement.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "claquement",
+      "name": "Claquement",
+      "match": [
+        "Claquement"
+      ],
+      "text": "Quand le porteur charge, il gagne +1 A pour ce tour. Quand il est chargé, il gagne +1 A, utilisable seulement contre le chargeur et qui frappe en premier. Chargé par plusieurs ennemis, il ne gagne que +1 A au total. Avec deux fouets, seul le premier donne ce bonus.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "arme_de_cavalerie",
+      "name": "Arme de cavalerie",
+      "match": [
+        "Arme de cavalerie"
+      ],
+      "text": "Le guerrier doit posséder un cheval de guerre : l'arme ne s'utilise qu'à cheval.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "bouger_ou_tirer",
+      "name": "Bouger ou tirer",
+      "match": [
+        "Bouger ou tirer",
+        "Tirer ou bouger"
+      ],
+      "text": "On ne peut pas bouger et tirer au même tour, sauf pour pivoter sur place face à la cible ou pour se relever.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "arme_de_jet_maladroite",
+      "name": "Arme de jet maladroite",
+      "match": [
+        "Arme de jet maladroite"
+      ],
+      "text": "Pas de malus de portée, mais le malus de -1 pour toucher s'applique si le guerrier a bougé ce tour.",
+      "source": "Town Cryer 9 — https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "arme_de_jet",
+      "name": "Arme de jet",
+      "match": [
+        "Arme de jet"
+      ],
+      "text": "Pas de malus de portée ni de mouvement : l'arme est parfaitement équilibrée pour le lancer. Elle ne s'utilise pas au corps à corps.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/missile (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "rechargement",
+      "name": "Rechargement",
+      "match": [
+        "Rechargement",
+        "Préparation"
+      ],
+      "text": "Recharger prend un tour complet : l'arme ne tire qu'un tour sur deux. Avec une paire de pistolets, le guerrier peut tirer à chaque tour.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "modificateur_sauvegarde",
+      "name": "Modificateur de sauvegarde",
+      "match": [
+        "Modificateur de sauvegarde"
+      ],
+      "text": "L'arme perce l'armure mieux que sa Force ne le laisse penser : un guerrier blessé fait sa sauvegarde d'armure avec le modificateur indiqué.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "corps_a_corps_pistolet",
+      "name": "Utilisable au corps à corps",
+      "match": [
+        "Utilisable au corps à corps"
+      ],
+      "text": "Avec un pistolet et une autre arme de corps à corps, le guerrier gagne +1 Attaque de Force 4 avec un modificateur de sauvegarde de -2, une seule fois par combat. Avec une paire de pistolets, il combat avec 2 Attaques au premier tour du corps à corps. Ces attaques utilisent sa CC et peuvent être parées ; elles touchent à Force 4 quelle que soit sa Force.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "precision",
+      "name": "Précision",
+      "match": [
+        "Précision"
+      ],
+      "text": "Tous les tirs et attaques au corps à corps du pistolet de duel ont +1 pour toucher.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "choix_de_la_cible",
+      "name": "Choix de la cible",
+      "match": [
+        "Choix de la cible"
+      ],
+      "text": "Le tireur peut viser n'importe quel ennemi en vue, pas seulement le plus proche.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "mitraille",
+      "name": "Mitraille",
+      "match": [
+        "Mitraille"
+      ],
+      "text": "Tracez une ligne droite de 16\" de long et 1\" de large depuis le tireur : toutes les figurines sur son passage subissent automatiquement une touche de Force 3.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "un_seul_tir",
+      "name": "Un seul tir par bataille",
+      "match": [
+        "Un seul tir par bataille"
+      ],
+      "text": "Le chargement est si long que l'arme ne tire qu'une fois par bataille.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "deux_canons",
+      "name": "Deux canons",
+      "match": [
+        "Deux canons"
+      ],
+      "text": "Le porteur déclare s'il tire un canon ou les deux. Un canon : tir normal. Les deux : un seul jet pour toucher, puis un jet pour blesser par tir (chaque coup critique compte à part). Ensuite, deux marqueurs : il en retire un à chacune de ses phases de tir (un canon rechargé).",
+      "source": "Nemesis Crown Supplement — https://mordheimer.pages.dev/docs/weapons-armour/blackpowder (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "aucune_sauvegarde",
+      "name": "Aucune sauvegarde d'armure",
+      "match": [
+        "Aucune sauvegarde d'armure"
+      ],
+      "text": "La lame tranche n'importe quoi : un guerrier blessé n'a droit à aucune sauvegarde d'armure.",
+      "source": "Town Cryer 23 — https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "venin_lotus_noir",
+      "name": "Lotus noir",
+      "match": [
+        "Venin (lotus noir)",
+        "Un 6 pour toucher blesse automatiquement"
+      ],
+      "text": "Un 6 pour toucher blesse automatiquement. On lance quand même le dé de blessure : sur un 6, c'est un coup critique, sinon une blessure normale. Les sauvegardes d'armure s'appliquent normalement.",
+      "source": "Livre de règles — https://mordheimer.pages.dev/docs/weapons-armour/miscellaneous-equipment (consulté le 29 décembre 2026)"
+    }
+  ]
 }

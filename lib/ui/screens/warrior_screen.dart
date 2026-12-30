@@ -20,6 +20,7 @@ import '../widgets/advance_text.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import '../widgets/trading_dialogs.dart';
+import '../widgets/item_rules.dart';
 import 'equipment_screen.dart';
 import 'progression_dialogs.dart';
 
@@ -225,6 +226,10 @@ class WarriorScreen extends ConsumerWidget {
             for (final (index, owned) in w.equipment.indexed)
               ListTile(
                 title: Text(_itemLabel(catalog, owned)),
+                // Règles spéciales, avec leur description au « ? ».
+                subtitle: (catalog.equipment[owned.item]?.rules.isEmpty ?? true)
+                    ? null
+                    : ItemRules(catalog: catalog, item: catalog.equipment[owned.item]!),
                 trailing: !editable
                     ? null
                     : IconButton(

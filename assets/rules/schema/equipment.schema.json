@@ -134,6 +134,47 @@
     "raritySource": {
       "type": "string",
       "minLength": 1
+    },
+    "specialRules": {
+      "description": "Glossaire des règles spéciales nommées de l'équipement (retours de test 30/12/2026) : une règle d'objet commençant par un des libellés de match reçoit cette description.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "match",
+          "text",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "match": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   }
 }

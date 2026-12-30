@@ -14,6 +14,7 @@ import '../../domain/models/rules/rules_catalog.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
 import '../state/warband_editor.dart';
+import '../widgets/item_rules.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
 import '../widgets/trading_dialogs.dart';
@@ -110,7 +111,14 @@ class TreasuryScreen extends ConsumerWidget {
             for (final (index, s) in state.stash.indexed)
               ListTile(
                 title: Text(_itemName(catalog, s.item)),
-                subtitle: Text('Prix de base : ${Strings.co(s.baseCost)}'),
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Prix de base : ${Strings.co(s.baseCost)}'),
+                    if (catalog.equipment[s.item.item] case final item? when item.rules.isNotEmpty)
+                      ItemRules(catalog: catalog, item: item),
+                  ],
+                ),
                 trailing: PopupMenuButton<String>(
                   onSelected: (choice) => choice == 'sell'
                       ? runAction(

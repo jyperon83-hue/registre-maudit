@@ -908,11 +908,53 @@ void main() {
     );
     await pumpApp(tester, db);
     await tapText(tester, 'Les Griffes');
-    expect(find.text('Coup précis'), findsOneWidget);
-    await tester.tap(find.descendant(of: find.byType(Tooltip), matching: find.byIcon(Icons.help_outline)));
+    expect(find.textContaining('Coup précis', findRichText: true), findsOneWidget);
+    await tester.tap(find.byTooltip('+1 aux jets de blessure causés au corps à corps'));
     await tester.pumpAndSettle();
     expect(find.text('+1 aux jets de blessure causés au corps à corps'), findsOneWidget);
     await tester.pump(const Duration(seconds: 9)); // fin de l'infobulle
+    await closeApp(tester);
+  });
+
+  testWidgets('retours de test : règles spéciales des armes au « ? » (feuille et fiche du guerrier)', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 30);
+    await WarbandRepository(db).create(
+      'b',
+      const WarbandState(
+        typeId: 'skaven_eshin',
+        name: 'Les Griffes',
+        startingGold: 500,
+        heroes: [
+          WarriorState(
+            id: 'chef',
+            typeId: 'assassin_adept',
+            name: 'Skrikk',
+            equipment: [OwnedItem(item: 'sword')],
+          ),
+        ],
+      ),
+      createdAt: day,
+    );
+    await pumpApp(tester, db);
+    await tapText(tester, 'Les Griffes');
+    // Feuille de bande : l'objet, avec toutes ses règles au « ? ».
+    await tester.tap(
+      find.ancestor(of: find.textContaining('Épée', findRichText: true), matching: find.byType(Tooltip)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Parade : Quand l\'adversaire lance pour toucher'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 9));
+
+    // Fiche du guerrier : chaque règle, avec son « ? ».
+    await tapText(tester, 'Skrikk');
+    expect(find.textContaining('Parade', findRichText: true), findsOneWidget);
+    await tester.tap(
+      find.ancestor(of: find.textContaining('Parade', findRichText: true), matching: find.byType(Tooltip)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Parade : Quand l\'adversaire lance pour toucher'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 9));
     await closeApp(tester);
   });
 }

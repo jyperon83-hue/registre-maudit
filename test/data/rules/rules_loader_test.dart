@@ -24,6 +24,25 @@ void main() {
   setUp(() => source = MemoryRulesSource.real());
 
   group('données réelles', () {
+    // Retours de test (30/12/2026) : règles spéciales de l'équipement
+    // décrites au « ? ». Livre de règles : la hallebarde est seulement à
+    // deux mains ; « frappe en dernier » est la règle de l'arme à deux mains.
+    test('glossaire des règles d\'équipement : hallebarde, arme à deux mains, libellé le plus long', () async {
+      final catalog = await RulesLoader(source).load();
+      expect(catalog.equipment['halberd']!.rules.map((r) => catalog.itemRuleFor(r)?.id), ['deux_mains']);
+      expect(catalog.equipment['double_handed']!.rules.map((r) => catalog.itemRuleFor(r)?.id), [
+        'deux_mains',
+        'frappe_en_dernier',
+      ]);
+      expect(catalog.itemRuleFor('Arme de jet maladroite : pas de malus')!.id, 'arme_de_jet_maladroite');
+      expect(catalog.itemRuleFor('Parade du premier coup à chaque round')!.id, 'parade_rondache');
+      expect(catalog.itemRuleFor('+1 pour toucher'), isNull);
+      // Toutes les armes de corps à corps à règle nommée du livre en ont une.
+      for (final id in ['sword', 'mace', 'axe', 'flail', 'spear', 'morning_star', 'steel_whip', 'pistol', 'handgun']) {
+        expect(catalog.equipment[id]!.rules.any((r) => catalog.itemRuleFor(r) != null), isTrue, reason: id);
+      }
+    });
+
     test('les 15 listes V1 (Core + 1a) et les bandes du grade 1b (V2-5) se chargent sans erreur', () async {
       final catalog = await RulesLoader(source).load();
       final ids = catalog.warbands.map((w) => w.id).toSet();
@@ -352,6 +371,14 @@ void main() {
       expect(errors, contains(contains('objet inconnu dans common/equipment.json : « laser »')));
       expect(errors, contains(contains('résultat inconnu : « inconnu »')));
       expect(errors, contains(contains('bande inconnue : « elfes »')));
+    });
+
+    test('glossaire des règles d\'équipement : libellé sans objet signalé', () async {
+      source.editJson('common/equipment.json', (j) {
+        ((j['specialRules']! as List).first as Map)['match'] = ['Règle fantôme'];
+      });
+      final errors = await loadErrors(source);
+      expect(errors, contains(contains('aucune règle d\'objet ne commence par « Règle fantôme »')));
     });
 
     test('succession du chef : types de Héros connus et exceptions cohérentes', () async {

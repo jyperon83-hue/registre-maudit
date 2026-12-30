@@ -11,6 +11,7 @@ import '../../l10n/strings.dart';
 import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
+import '../widgets/item_rules.dart';
 import '../widgets/skill_hint.dart';
 import 'experience_screen.dart';
 import 'free_games_screen.dart';
@@ -466,7 +467,6 @@ class _Section extends ConsumerWidget {
           Builder(
             builder: (context) {
               final type = def.warrior(w.typeId)!;
-              final items = w.equipment.map((i) => catalog.equipment[i.item]?.name ?? i.item).join(', ');
               final group = !data.state.isHero(w.id);
               // Un groupe compte ses membres actifs ; ses retirés sont
               // signalés à part (leur coût reste dans le total).
@@ -482,7 +482,20 @@ class _Section extends ConsumerWidget {
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text([if (kind.isNotEmpty) kind, if (items.isNotEmpty) items].join('\n')),
+                    if (kind.isNotEmpty) Text(kind),
+                    // Équipement, avec ses règles spéciales au « ? ».
+                    if (w.equipment.isNotEmpty)
+                      Wrap(
+                        spacing: 12,
+                        children: [
+                          for (final i in w.equipment)
+                            ItemHint(
+                              catalog: catalog,
+                              label: catalog.equipment[i.item]?.name ?? i.item,
+                              item: catalog.equipment[i.item],
+                            ),
+                        ],
+                      ),
                     // Compétences, avec leur effet au « ? » (retours de test).
                     if (w.skills.isNotEmpty)
                       Wrap(

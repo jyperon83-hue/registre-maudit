@@ -55,6 +55,28 @@ List<RulesError> checkRulesIntegrity({
       }
     }
   }
+  // Glossaire des règles spéciales (retours de test) : ids uniques, et
+  // chaque libellé commence au moins une règle d'objet.
+  final glossary = ((equipment['specialRules'] as List?) ?? const []).cast<JsonMap>();
+  _ids(glossary, RulesLoader.equipmentFile, 'specialRules', errors);
+  final itemRules = [
+    for (final i in catalogItems) ...((i['rules'] as List?) ?? const []).cast<String>().map((r) => r.toLowerCase()),
+  ];
+  for (var i = 0; i < glossary.length; i++) {
+    final match = (glossary[i]['match']! as List).cast<String>();
+    for (var j = 0; j < match.length; j++) {
+      final m = match[j].toLowerCase();
+      if (!itemRules.any((r) => r.startsWith(m))) {
+        errors.add(
+          RulesError(
+            RulesLoader.equipmentFile,
+            'aucune règle d\'objet ne commence par « ${match[j]} »',
+            path: 'specialRules[$i].match[$j]',
+          ),
+        );
+      }
+    }
+  }
   warbands.forEach((file, json) {
     _WarbandChecker(
       file,

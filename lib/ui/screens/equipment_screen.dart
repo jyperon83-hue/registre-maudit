@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../widgets/item_rules.dart';
 import '../../data/rules/rules_providers.dart';
 import '../../domain/engine/creation_actions.dart';
 import '../../domain/engine/creation_engine.dart';
@@ -145,13 +146,15 @@ class _ItemTile extends ConsumerWidget {
     return ListTile(
       enabled: blocked == null,
       title: Text(label),
-      subtitle: Text(
-        [
-          if (rare) '${Strings.rareLevel(item.rarity.level!)} : jet de rareté',
-          item.rules.join(' · '),
-          ?blocked,
-          ?entry.note,
-        ].where((s) => s.isNotEmpty).join('\n'),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (rare) Text('${Strings.rareLevel(item.rarity.level!)} : jet de rareté'),
+          // Règles spéciales, avec leur description au « ? ».
+          if (item.rules.isNotEmpty) ItemRules(catalog: ref.watch(rulesCatalogProvider).requireValue, item: item),
+          if (blocked != null) Text(blocked),
+          if (entry.note case final note? when note.isNotEmpty) Text(note),
+        ],
       ),
       trailing: Text(price, textAlign: TextAlign.end),
       onTap: () => _buy(context, ref, label),

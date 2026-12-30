@@ -118,3 +118,19 @@ abstract class EquipmentEntry with _$EquipmentEntry {
 
   factory EquipmentEntry.fromJson(Map<String, Object?> json) => _$EquipmentEntryFromJson(json);
 }
+
+/// Règle spéciale nommée de l'équipement, avec sa description sourcée
+/// (common/equipment.json > specialRules). Une règle d'objet qui commence
+/// par un des libellés [match] reçoit cette description (retours de test).
+@freezed
+abstract class ItemRule with _$ItemRule {
+  const factory ItemRule({
+    required String id,
+    required String name,
+    required List<String> match,
+    required String text,
+    required String source,
+  }) = _ItemRule;
+
+  factory ItemRule.fromJson(Map<String, Object?> json) => _$ItemRuleFromJson(json);
+}

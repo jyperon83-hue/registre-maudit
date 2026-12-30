@@ -150,6 +150,13 @@ Sources : mordheimer.pages.dev (pages Campaigns et Trading Post), citées dans c
 - **Chefs lanceurs de sorts sans règle de succession dans la source** : Amazones (2 listes), Rôdeurs nains, Fimirs (TODO). La règle générale s'applique : le successeur ne lance pas les sorts du chef d'origine (l'appli l'indique).
 - **Nordiques** : le Wulfen est maintenant exclu de la succession (avant : texte affiché seulement).
 
+### Retours de test (30/12/2026) — lot A
+
+- **Règles spéciales de l'équipement** : glossaire de 27 règles nommées (`equipment.json > specialRules`), traduit du livre de règles et des suppléments sur mordheimer (pages weapons-armour). Affichées avec un « ? » sur la fiche du guerrier, dans la liste d'achat, dans la réserve et, sur la feuille de bande, au « ? » de chaque objet. Les règles déjà détaillées dans leur libellé (ex. « +1 pour toucher ») n'ont pas de « ? ».
+- **Hallebarde** : la source (livre de règles) ne lui donne que « Deux mains » (+1 en Force). « Frappe en dernier » est la règle de l'arme à deux mains (+2 en Force), déjà saisie. Pas de changement des données.
+- « Frappe en premier » : la condition change selon l'arme (premier tour, quand il est chargé…) ; la description reste générale et renvoie au libellé de l'objet.
+- Eau bénite, relique sacrée, arcs et armure légère n'ont aucune règle saisie (`rules` vide) : à compléter si besoin.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

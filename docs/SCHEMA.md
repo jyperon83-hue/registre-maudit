@@ -155,7 +155,7 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 
 ## `common/equipment.json`
 
-`{schemaVersion, source, note?, raritySource?, items[]}`. `raritySource` : source des raretés complétées en V2-2. Chaque objet :
+`{schemaVersion, source, note?, raritySource?, items[], specialRules[]?}`. `raritySource` : source des raretés complétées en V2-2. Chaque objet :
 
 | Champ | Type | Obligatoire | Description |
 | --- | --- | --- | --- |
@@ -172,6 +172,8 @@ Le prix payé est celui de la liste de la bande, pas celui du catalogue commun.
 | `rules[]` | texte | oui | Résumés des règles de l'objet. |
 | `source` | texte | non | Source d'un objet propre à une bande (V2-5). |
 | `warbands[]` | id | non | Objet réservé à ces bandes au comptoir (source : « X only »). Absent : toutes les bandes. |
+
+`specialRules[]` (retours de test, 30/12/2026) : glossaire des règles spéciales nommées, affichées avec un « ? ». Chaque entrée : `{id, name, match[], text, source}`. Une règle d'objet (`rules[]`) qui commence par un des libellés de `match` (sans tenir compte de la casse, le plus long l'emportant) reçoit la description `text`. Une règle sans entrée s'affiche seule : son texte se suffit. Contrôle : ids uniques, chaque libellé de `match` commence au moins une règle d'objet.
 
 ## `common/skills.json`
 

@@ -21,6 +21,7 @@ class RulesCatalog {
     required this.injuries,
     required this.exploration,
     required this.trading,
+    this.itemRules = const [],
   }) : warbands = List.unmodifiable(warbands);
 
   /// Bandes activées dans `index.json`, dans l'ordre de l'index.
@@ -42,6 +43,27 @@ class RulesCatalog {
   final InjuryRules injuries;
   final ExplorationRules exploration;
   final TradingRules trading;
+
+  /// Glossaire des règles spéciales nommées de l'équipement.
+  final List<ItemRule> itemRules;
+
+  /// Description de la règle d'objet [rule] (ex. « Lourd : +2 F au premier
+  /// tour seulement ») : l'entrée du glossaire dont un libellé commence la
+  /// règle, le plus long l'emportant ; `null` si aucune.
+  ItemRule? itemRuleFor(String rule) {
+    final text = rule.toLowerCase();
+    ItemRule? best;
+    var bestLength = 0;
+    for (final r in itemRules) {
+      for (final m in r.match) {
+        if (m.length > bestLength && text.startsWith(m.toLowerCase())) {
+          best = r;
+          bestLength = m.length;
+        }
+      }
+    }
+    return best;
+  }
 
   WarbandDef? warband(String id) => warbands.where((w) => w.id == id).firstOrNull;
 
