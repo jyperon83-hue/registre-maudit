@@ -518,6 +518,13 @@
         "gainsXp": {
           "type": "boolean"
         },
+        "xpMultiplier": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "largeCreature": {
+          "type": "boolean"
+        },
         "options": {
           "$ref": "#/$defs/options"
         },

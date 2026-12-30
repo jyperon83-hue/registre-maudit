@@ -103,6 +103,8 @@ Schéma : `schema/warband.schema.json`.
 | `startingSpells` | entier ≥ 1 | non | Sorts ou prières de départ, tirés par le joueur avant la première partie du lanceur (V2-1). Exige `spellList`. Absent : non renseigné (le joueur n'est pas invité à les choisir). |
 | `specialRules[]` | règle spéciale | oui | |
 | `gainsXp` | booléen | oui | |
+| `xpMultiplier` | entier ≥ 2 | non | Il faut ce multiple d'XP pour progresser (ex. trolls de la Couvée de Ghurash). |
+| `largeCreature` | booléen | non | Grande créature : 20 points de valeur de bande au lieu de 5 (défaut : non). |
 | `options` | `{list, min}` | non | Options payantes : clé de `purchasableOptions` et nombre minimum à prendre. |
 | `constraints[]` | contrainte | non | Comme pour les hommes de main (V2-5, ex. Écuyers des Chevaliers bretonniens). |
 | `notes` | texte | non | |
