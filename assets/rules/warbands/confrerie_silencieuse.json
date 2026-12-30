@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "id": "confrerie_silencieuse",
+  "name": "Confrérie silencieuse",
+  "nameEn": "Silent Brotherhood",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "Silent Brotherhood (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Silent%20Brotherhood.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Modus operandi : un par Héros, conditions (équipement, ordre d'acquisition, Tireur interdit au Maître) non contrôlées.",
+    "Arbalète et arc long : réservés au modus Tireur (contrôlé seulement pour les Héros).",
+    "Contrats : or et XP à saisir (ajustement d'or, journal d'XP).",
+    "Tableau de compétences relu sur la page rendue."
+  ],
+  "specialRules": [
+    {
+      "id": "assignments",
+      "name": "Contrats",
+      "effect": "Un Héros non mis hors de combat peut remplir un contrat au lieu d'explorer (ni dé d'exploration ni recherche d'objet rare) : D6, 1 échec (rate la partie suivante), 2-5 2D6 co et +1 XP, 6 3D6 co et D3 XP"
+    },
+    {
+      "id": "sworn_brotherhood",
+      "name": "Confrérie jurée",
+      "effect": "Recruter un Héros en campagne : test de Cd du chef ; raté, pas de nouveau Héros après cette partie"
+    },
+    {
+      "id": "the_silence",
+      "name": "Le silence",
+      "effect": "Ni arme à poudre noire ni animal, francs-tireurs compris"
+    }
+  ],
+  "specialSkills": {
+    "id": "brotherhood_special",
+    "name": "Compétences de la confrérie",
+    "skills": [
+      {
+        "id": "cutthroat",
+        "name": "Égorgeur",
+        "effect": "-1 supplémentaire à la sauvegarde adverse avec une paire de dagues",
+        "restriction": null
+      },
+      {
+        "id": "hit_and_run",
+        "name": "Frapper et fuir",
+        "effect": "Fin de phase de corps à corps, test de Cd : réussi, se désengage d'un mouvement normal sans riposte",
+        "restriction": null
+      },
+      {
+        "id": "backstabber",
+        "name": "Poignardeur",
+        "effect": "Charge un ennemi qu'il ne voit pas (à portée, non caché) : +1 pour toucher et +1 aux blessures au premier round",
+        "restriction": null
+      },
+      {
+        "id": "infiltration_sb",
+        "name": "Infiltration",
+        "effect": "Déployé après l'adversaire, hors de vue et à plus de 12\" de tout ennemi",
+        "restriction": null
+      },
+      {
+        "id": "hide_in_shadows",
+        "name": "Caché dans les ombres",
+        "effect": "À 1\" d'un mur ou obstacle : test d'Initiative pour le charger ou lui tirer dessus",
+        "restriction": null
+      },
+      {
+        "id": "master_of_poisons",
+        "name": "Maître des poisons",
+        "effect": "Arts toxiques : D3-1 doses de venin noir au lieu du lotus noir",
+        "restriction": "Empoisonneur seulement"
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "silent_master",
+      "name": "Maître silencieux",
+      "nameEn": "Silent Master",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 80,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 2,
+        "Ld": 8
+      },
+      "equipmentList": "sb",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed",
+        "brotherhood_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "perfect_killer",
+          "name": "Tueur parfait",
+          "effect": "-1 supplémentaire à la sauvegarde adverse (tir et corps à corps)"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "modus",
+        "min": 0
+      }
+    },
+    {
+      "id": "sb_poisoner",
+      "name": "Empoisonneur",
+      "nameEn": "Poisoner",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "sb",
+      "skillLists": [
+        "combat",
+        "academic",
+        "speed",
+        "brotherhood_special"
+      ],
+      "specialRules": [
+        {
+          "id": "toxic_trades",
+          "name": "Arts toxiques",
+          "effect": "Au lieu de chercher un objet rare, fabrique une dose de lotus noir pour la partie suivante (ni vendue ni échangée)"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "modus",
+        "min": 0
+      }
+    },
+    {
+      "id": "sb_assassin",
+      "name": "Assassin",
+      "nameEn": "Assassin",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "sb",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "brotherhood_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true,
+      "options": {
+        "list": "modus",
+        "min": 0
+      }
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "sb_agent",
+      "name": "Agent de la confrérie",
+      "nameEn": "Brotherhood agent",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "sb",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "sb_novice",
+      "name": "Novice de la confrérie",
+      "nameEn": "Brotherhood novice",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "sb",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "sb_thug",
+      "name": "Voyou",
+      "nameEn": "Thug",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "thugs",
+      "specialRules": [
+        {
+          "id": "loudmouths",
+          "name": "Grandes gueules",
+          "effect": "Ne deviennent jamais Héros (relancent « Le gars a du talent »)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "sb": {
+      "name": "Équipement de la confrérie",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "long_daggers",
+          "cost": 10,
+          "restrictedTo": [
+            "silent_master",
+            "sb_poisoner",
+            "sb_assassin"
+          ]
+        },
+        {
+          "item": "double_handed",
+          "cost": 15,
+          "restrictedTo": [
+            "silent_master",
+            "sb_poisoner",
+            "sb_assassin"
+          ]
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "blowpipe",
+          "cost": 25
+        },
+        {
+          "item": "crossbow",
+          "cost": 25,
+          "restrictedTo": [
+            "silent_master",
+            "sb_poisoner",
+            "sb_assassin"
+          ],
+          "note": "Modus Tireur seulement"
+        },
+        {
+          "item": "crossbow_pistol",
+          "cost": 35
+        },
+        {
+          "item": "long_bow",
+          "cost": 15,
+          "restrictedTo": [
+            "silent_master",
+            "sb_poisoner",
+            "sb_assassin"
+          ],
+          "note": "Modus Tireur seulement"
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 15
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "buckler",
+          "cost": 5,
+          "note": "Cape (compte comme une rondache)"
+        },
+        {
+          "item": "rope_and_hook",
+          "cost": 5
+        },
+        {
+          "item": "dark_venom",
+          "cost": 30
+        },
+        {
+          "item": "black_lotus",
+          "cost": 10
+        },
+        {
+          "item": "contact_black_marketeer",
+          "cost": 20,
+          "restrictedTo": [
+            "silent_master",
+            "sb_poisoner",
+            "sb_assassin"
+          ]
+        },
+        {
+          "item": "contact_fence",
+          "cost": 30,
+          "restrictedTo": [
+            "silent_master",
+            "sb_poisoner",
+            "sb_assassin"
+          ]
+        },
+        {
+          "item": "contact_rumour_monger",
+          "cost": 30,
+          "restrictedTo": [
+            "silent_master",
+            "sb_poisoner",
+            "sb_assassin"
+          ]
+        },
+        {
+          "item": "contact_spy",
+          "cost": 30,
+          "restrictedTo": [
+            "silent_master",
+            "sb_poisoner",
+            "sb_assassin"
+          ]
+        },
+        {
+          "item": "contact_thief",
+          "cost": 25,
+          "restrictedTo": [
+            "silent_master",
+            "sb_poisoner",
+            "sb_assassin"
+          ]
+        }
+      ]
+    },
+    "thugs": {
+      "name": "Équipement des voyous",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 15
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  },
+  "purchasableOptions": {
+    "modus": {
+      "name": "Modus operandi",
+      "pricing": "flat",
+      "pricingNote": "Un seul par Héros, choisi au recrutement (ou au lieu d'une compétence) ; le prix comprend l'équipement de base ; un second exemplaire seulement quand les trois sont présents.",
+      "items": [
+        {
+          "id": "mo_sniper",
+          "name": "Tireur",
+          "cost": 30,
+          "effect": "Arbalète ou arc long, épée, corde et grappin. Caché, tire et reste caché (la cible non mise hors de combat teste son Initiative pour le repérer) ; +1 CT, -1 CC ; pas de compétences de Combat. Pas pour le Maître silencieux"
+        },
+        {
+          "id": "mo_executor",
+          "name": "Exécuteur",
+          "cost": 35,
+          "effect": "Hache et épée, ou arme à deux mains ; armure légère. En chargeant : +1 I et +1 pour toucher, mais ses adversaires ont +1 pour le toucher ce tour ; pas de compétences de Tir"
+        },
+        {
+          "id": "mo_lurker",
+          "name": "Rôdeur",
+          "cost": 35,
+          "effect": "Sarbacane, ou dagues longues et couteaux de lancer. Se cache même après avoir couru ; jamais d'armure"
+        }
+      ]
+    }
+  }
+}

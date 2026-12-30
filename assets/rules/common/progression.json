@@ -599,11 +599,24 @@
       "I": 2,
       "A": 4,
       "Ld": 10
+    },
+    "troll_ghurash": {
+      "name": "Troll (Couvée de Ghurash)",
+      "M": 6,
+      "WS": 6,
+      "BS": 3,
+      "S": 6,
+      "T": 5,
+      "W": 5,
+      "I": 4,
+      "A": 6,
+      "Ld": 6
     }
   },
   "racialMaximumsNote": "Maximums raciaux : https://mordheimer.pages.dev/docs/campaigns/experience (consulté le 29 décembre 2026). Saurus : la source indique « 4+1 » en Attaques ; 4 est retenu.",
   "racesWithoutMaximums": {
     "animal": "Animal ou créature sans maximums publiés",
-    "mort_vivant": "Mort-vivant (Revenant, Garde des tombes…) : maximums non publiés par la source"
+    "mort_vivant": "Mort-vivant (Revenant, Garde des tombes…) : maximums non publiés par la source",
+    "automate": "Automate : maximums non publiés par la source (n'apprend rien, gain physique seulement)"
   }
 }

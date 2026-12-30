@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "id": "couvee_de_ghurash",
+  "name": "Couvée de Ghurash",
+  "nameEn": "The Brood of Ghurash",
+  "grade": "2b",
+  "tags": [],
+  "source": "The Brood of Ghurash (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Brood%20Of%20Ghurash.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Hommes de main : survie sur 2+ (au lieu de 3+) ; la blessure grave 16-35 vaut guérison complète : à appliquer à la main.",
+    "Mutations (mineures, majeures, sublimes) : renvoi au supplément Sealed City, effets non saisis (TODO).",
+    "Aucun franc-tireur (Mentalité de couvée) ; -2 aux jets de rareté (à soustraire du jet saisi).",
+    "Tableau de compétences relu sur la page rendue."
+  ],
+  "specialRules": [
+    {
+      "id": "slow_witted",
+      "name": "Lent d'esprit",
+      "effect": "Gagnent la moitié de l'expérience"
+    },
+    {
+      "id": "always_hungry_bog",
+      "name": "Toujours affamés",
+      "effect": "Chaque Héros compte pour deux à la vente de pierres de lune"
+    },
+    {
+      "id": "brood_mentality",
+      "name": "Mentalité de couvée",
+      "effect": "Stupides ; +1 en Cd aux tests de stupidité par membre de la bande à 6\" ; jamais de franc-tireur"
+    },
+    {
+      "id": "hoard",
+      "name": "Magot",
+      "effect": "Ne vendent jamais d'objet rare (échange possible contre des membres capturés) ; -2 aux jets de rareté"
+    },
+    {
+      "id": "regenerate_bog",
+      "name": "Régénération",
+      "effect": "Blessures graves : 16-35 = guérison complète ; hommes de main hors de combat : survivent sur 2+ ; pas si la dernière blessure vient du feu"
+    },
+    {
+      "id": "aquatic",
+      "name": "Aquatiques",
+      "effect": "Traversent l'eau sans pénalité ; à couvert dans l'eau"
+    },
+    {
+      "id": "accelerated_evolution",
+      "name": "Évolution accélérée",
+      "effect": "À chaque progression d'un Héros, peut consommer des pierres de lune : D6 + pierres ; 5-6 mutation mineure, 7-8 mineure ou majeure, 9+ toute mutation. Mutations stygiennes : renvoi au supplément Sealed City (table et effets non saisis) ; à noter en objet libre ou en note"
+    }
+  ],
+  "specialSkills": {
+    "id": "brood_special",
+    "name": "Compétences de la couvée",
+    "skills": [
+      {
+        "id": "the_terror",
+        "name": "La Terreur",
+        "effect": "Les ennemis au corps à corps avec lui testent « Seul contre tous » à chaque fin de tour, même avec des amis à 6\"",
+        "restriction": "Seulement avec au moins quatre mutations"
+      },
+      {
+        "id": "mother_knows_best",
+        "name": "Maman sait",
+        "effect": "Utilise le bonus de Mentalité de couvée pour les tests de déroute",
+        "restriction": "Mère de la couvée seulement"
+      },
+      {
+        "id": "ground_pounder",
+        "name": "Martèlement",
+        "effect": "Phase de tir : toute figurine non grande à D6\" réussit un test d'Initiative ou est à terre",
+        "restriction": null
+      },
+      {
+        "id": "titanic_strength",
+        "name": "Force titanesque",
+        "effect": "Touche sans blesser : la cible réussit un test de Force ou est à terre",
+        "restriction": null
+      },
+      {
+        "id": "hurl",
+        "name": "Lancer",
+        "effect": "Au lieu de tirer, lance une figurine de taille normale à son contact (à terre, sonnée ou consentante) à CT+D6\" ; si elle heurte un guerrier, les deux subissent une touche de Force égale à l'Endurance de l'autre",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "broodmother",
+      "name": "Mère de la couvée",
+      "nameEn": "Broodmother",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 140,
+      "startingXp": 10,
+      "race": "troll_ghurash",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 2,
+        "S": 5,
+        "T": 4,
+        "W": 3,
+        "I": 2,
+        "A": 3,
+        "Ld": 5
+      },
+      "equipmentList": "bog",
+      "skillLists": [
+        "combat",
+        "strength",
+        "brood_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        }
+      ],
+      "gainsXp": true,
+      "xpMultiplier": 2,
+      "largeCreature": true
+    },
+    {
+      "id": "firstborn",
+      "name": "Premier-né",
+      "nameEn": "Firstborn",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 105,
+      "startingXp": 4,
+      "race": "troll_ghurash",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 2,
+        "S": 4,
+        "T": 4,
+        "W": 3,
+        "I": 1,
+        "A": 2,
+        "Ld": 4
+      },
+      "equipmentList": "bog",
+      "skillLists": [
+        "strength",
+        "brood_special"
+      ],
+      "specialRules": [
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        }
+      ],
+      "gainsXp": true,
+      "xpMultiplier": 2,
+      "largeCreature": true
+    },
+    {
+      "id": "brood_youth",
+      "name": "Jeune",
+      "nameEn": "Youth",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "troll_ghurash",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 2,
+        "S": 4,
+        "T": 3,
+        "W": 2,
+        "I": 1,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": "bog",
+      "skillLists": [
+        "strength",
+        "brood_special"
+      ],
+      "specialRules": [
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        }
+      ],
+      "gainsXp": true,
+      "xpMultiplier": 2,
+      "largeCreature": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "brood_children",
+      "name": "Enfant",
+      "nameEn": "Children",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "troll_ghurash",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 2,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 1,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": "bog",
+      "specialRules": [
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "xpMultiplier": 2
+    },
+    {
+      "id": "newborn",
+      "name": "Nouveau-né",
+      "nameEn": "Newborn",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "troll_ghurash",
+      "profile": {
+        "M": 6,
+        "WS": 2,
+        "BS": 1,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 1,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": "bog",
+      "specialRules": [
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité"
+        },
+        {
+          "id": "nestlings",
+          "name": "Oisillons",
+          "effect": "Mis hors de combat au corps à corps : les Héros de la couvée qui le voient haïssent l'auteur jusqu'à la fin de la partie ; les Héros interceptent toujours les charges contre eux"
+        },
+        {
+          "id": "too_little",
+          "name": "Trop petit",
+          "effect": "Ne devient jamais Héros (relance « Le gars a du talent »)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "xpMultiplier": 2
+    },
+    {
+      "id": "baneworm",
+      "name": "Ver du fléau",
+      "nameEn": "Baneworm",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 2,
+        "BS": 0,
+        "S": 3,
+        "T": 2,
+        "W": 1,
+        "I": 4,
+        "A": 2,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "mer_creature",
+          "name": "Créature marine",
+          "effect": "Vit sous l'eau mais se tortille sur la terre ferme (mutations stygiennes)"
+        },
+        {
+          "id": "lurker",
+          "name": "Rôdeur",
+          "effect": "Caché au tour précédent : sa charge compte comme une charge plongeante"
+        },
+        {
+          "id": "animal_bog",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience, n'escalade pas ; ni régénération ni mentalité de couvée"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "bog": {
+      "name": "Équipement de la couvée",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true,
+          "restrictedTo": [
+            "brood_children",
+            "newborn"
+          ]
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "throwing_knives",
+          "cost": 10,
+          "note": "Armes de jet"
+        }
+      ]
+    }
+  }
+}

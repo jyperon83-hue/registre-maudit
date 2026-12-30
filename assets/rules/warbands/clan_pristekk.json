@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "id": "clan_pristekk",
+  "name": "Clan Pristekk",
+  "nameEn": "Clan Pristekk",
+  "grade": "2b",
+  "tags": [
+    "skaven",
+    "mal"
+  ],
+  "source": "Clan Pristekk (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Clan%20Pristekk.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 20,
+  "notes": [
+    "Effectif : 15 au plus, mais les rats géants peuvent porter la bande à 20 (non contrôlé : le maximum est réglé à 20).",
+    "Guerriers des clans : « 0-5 » sur leur fiche, « nombre quelconque » dans le choix des guerriers ; la fiche fait foi ici (à confirmer).",
+    "Bâton électrique : 10 co dans la liste, 15 co dans la description ; la liste fait foi ici (à confirmer).",
+    "Bestioles converties (Éleveur) : nouveaux hommes de main animaux, profils dans le supplément Sealed City (non saisis).",
+    "Sort de départ du Sorcier : un, comme le Sorcier skaven (même magie).",
+    "Tableau de compétences relu sur la page rendue."
+  ],
+  "specialRules": [],
+  "specialSkills": {
+    "id": "pristekk_special",
+    "name": "Compétences du clan Pristekk",
+    "skills": [
+      {
+        "id": "black_hunger_cp",
+        "name": "Faim noire",
+        "effect": "Déclarée au début de son tour : +1 A et +D3\" de mouvement ; D3 touches de F3 sans sauvegarde en fin de tour",
+        "restriction": null
+      },
+      {
+        "id": "bloated",
+        "name": "Boursouflé",
+        "effect": "+1 PV et +1 E, -1 M ; compte double à la vente de pierres de lune",
+        "restriction": "Avec Faim noire seulement"
+      },
+      {
+        "id": "thing_handler",
+        "name": "Dresseur",
+        "effect": "Les rats géants, rats-ogres et bestioles converties à 6\" utilisent son Cd",
+        "restriction": null
+      },
+      {
+        "id": "enrage",
+        "name": "Enrager",
+        "effect": "Au lieu de bouger : jusqu'à A rats, rats-ogres ou bestioles à 4\" deviennent frénétiques pour le tour mais subissent une touche de F2 (F4 pour les grandes cibles) ; demande une arme à claquement",
+        "restriction": null
+      },
+      {
+        "id": "breeder",
+        "name": "Éleveur",
+        "effect": "Au lieu de chercher un objet rare, convertit une « bestiole » capturée (une pierre de lune ou D6 jetons) : D6, 1 explose (test d'I ou blessure grave), 2-3 stupide, 4-5 réussite, 6 frénétique et stupide",
+        "restriction": null
+      },
+      {
+        "id": "mutating_experiment",
+        "name": "Expérience mutante",
+        "effect": "Un Héros (lui compris) tire sur la table des mutations stygiennes, une relance d'un dé du D66",
+        "restriction": "Chef et maître de meute ; plusieurs fois"
+      }
+    ]
+  },
+  "spellLists": [
+    "horned_rat"
+  ],
+  "heroes": [
+    {
+      "id": "pristekk_chieftain",
+      "name": "Chef de clan",
+      "nameEn": "Chieftain",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "pm",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed",
+        "pristekk_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "pristekk_sorcerer",
+      "name": "Sorcier du clan Pristekk",
+      "nameEn": "Clan Pristekk sorcerer",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 12,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "cr",
+      "skillLists": [
+        "academic",
+        "speed",
+        "pristekk_special"
+      ],
+      "spellList": "horned_rat",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Magie du Rat cornu"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "packmaster",
+      "name": "Maître de meute",
+      "nameEn": "Packmaster",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "pm",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "pristekk_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "underling",
+      "name": "Sous-fifre",
+      "nameEn": "Underling",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "cr",
+      "skillLists": [
+        "combat",
+        "speed",
+        "pristekk_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "pristekk_clanrat",
+      "name": "Guerrier des clans",
+      "nameEn": "Clanrat",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "cr",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "pristekk_giant_rat",
+      "name": "Rat géant",
+      "nameEn": "Giant rat",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 2,
+        "BS": 0,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "countless",
+          "name": "Innombrables",
+          "effect": "Peuvent porter la bande à 20 guerriers"
+        },
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "pristekk_rat_ogre",
+      "name": "Rat-ogre",
+      "nameEn": "Rat ogre",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 210,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 3,
+        "S": 5,
+        "T": 5,
+        "W": 3,
+        "I": 4,
+        "A": 3,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "stupidity_ro",
+          "name": "Stupidité",
+          "effect": "Stupide sauf avec un Héros skaven à 6\""
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "pm": {
+      "name": "Équipement des maîtres de meute",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "thinglash",
+          "cost": 10
+        },
+        {
+          "item": "thing_catcher",
+          "cost": 25
+        },
+        {
+          "item": "shock_rod",
+          "cost": 10,
+          "note": "Prix de la liste (15 co dans la description)"
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "net",
+          "cost": 5
+        }
+      ]
+    },
+    "cr": {
+      "name": "Équipement des guerriers des clans",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

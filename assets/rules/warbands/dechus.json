@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "id": "dechus",
+  "name": "Les Déchus",
+  "nameEn": "The Fallen",
+  "grade": "2b",
+  "tags": [
+    "mort_vivant",
+    "mal"
+  ],
+  "source": "The Fallen (Relics of the Crusades, p. 39) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=13",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Prix en dinars, comptés comme des couronnes d'or.",
+    "Goules : sans équipement comme hommes de main ; promues Héros, elles prennent la liste des déchus.",
+    "Tableau de compétences relu sur la page rendue."
+  ],
+  "specialRules": [
+    {
+      "id": "eaters_of_flesh_band",
+      "name": "Mangeurs de chair (bande)",
+      "effect": "Ennemi mis hors de combat par un Mangeur de chair : -1 au jet de blessure grave d'un Héros ; homme de main perdu sur 1-3"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "revenant",
+      "name": "Revenant",
+      "nameEn": "Revenant",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 110,
+      "startingXp": 20,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 4,
+        "W": 2,
+        "I": 5,
+        "A": 2,
+        "Ld": 8
+      },
+      "equipmentList": "fa",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "eaters_of_flesh",
+          "name": "Mangeurs de chair",
+          "effect": "Met hors de combat un ennemi vivant sans être au contact d'un ennemi : test de Cd, raté il le dévore D3 tours (ou jusqu'à être touché)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "butcher",
+      "name": "Boucher",
+      "nameEn": "Butcher",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 8,
+      "race": "goule",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 2,
+        "Ld": 6
+      },
+      "equipmentList": "fa",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "eaters_of_flesh",
+          "name": "Mangeurs de chair",
+          "effect": "Met hors de combat un ennemi vivant sans être au contact d'un ennemi : test de Cd, raté il le dévore D3 tours (ou jusqu'à être touché)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "scavenger",
+      "name": "Charognard",
+      "nameEn": "Scavenger",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "fa",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "fallen_ghoul",
+      "name": "Goule",
+      "nameEn": "Ghoul",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "goule",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 2,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "sgull",
+      "name": "Sgull",
+      "nameEn": "Sgull",
+      "type": "henchman",
+      "min": 0,
+      "max": 3,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 60,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 0,
+        "S": 3,
+        "T": 4,
+        "W": 2,
+        "I": 3,
+        "A": 2,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "flyers_sgull",
+          "name": "Volants",
+          "effect": "Ignorent le terrain et se déplacent sous tout angle"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "wild_dog",
+      "name": "Chien sauvage",
+      "nameEn": "Wild dog",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "fa": {
+      "name": "Équipement des déchus",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3,
+          "note": "Marteau ou masse"
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "short_bow",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 15
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

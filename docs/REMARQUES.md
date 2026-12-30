@@ -232,6 +232,28 @@ Fournée 3, Mutiny in Marienburg (12 bandes) :
 - Guet de Marienburg : constabulaire (ville, fleuve, marais) à noter ; carte de Marienburg sans règles (TODO).
 - Correction : les sources des objets propres aux bandes 2b portaient deux dates de consultation ; une seule est gardée.
 
+Fournée 4, Karak Azgal (8), Sealed City (5 listes, la Garde de maison en 3 maisons → 7), Lustria (2), Karak Eight Peaks (2), Relics of the Crusades (6) :
+- **À valider avec toi** :
+  - Aventuriers de Karak Azgal : pas de chef fixe dans la source ; le Noble impérial est saisi comme chef (le vrai chef est tiré avant chaque bataille).
+  - Révolte des esclaves skavens (Karak Eight Peaks) : **non ajoutée** ; le scan ne donne ni l'effectif maximum ni le tableau de compétences (TODO). Il faudrait le PDF complet « Death Under The Eight Peaks ».
+  - Hommes-lézards et Gobelins forestiers de Lustria : **non dupliqués** ; mêmes coûts et profils que les listes 1b, sauf le profil du Chaman gobelin forestier (Lustria : M5 CC2 CT2 F3 E3 PV1 I4 A1 Cd5). Le Clan Pestilens de Lustria, lui, diffère (coûts, effectifs) : ajouté à part.
+- **Schéma** : un Héros peut désormais avoir `xpMultiplier` et `largeCreature` (trolls de la Couvée de Ghurash).
+- **Prix différents entre la liste et la description** (prix de la liste appliqué) : armure de plates de la maison Baluardo (55 / 70 co), bâton électrique du clan Pristekk (10 / 15 co).
+- **Effectifs contradictoires** (fiche retenue) : guerriers des clans Pristekk (« 0-5 » / « nombre quelconque »), eunuques des Esclavagistes (0-3 / 0-5).
+- **Effectif porté à 20 par des hommes de main** (rats géants Pristekk, esclaves Skryre d'Araby) : maximum réglé à 20, la limite de 15 pour les autres n'est pas contrôlée.
+- **Objets sans règles dans ces listes** (TODO, rareté inconnue) : pistolet et fusil mécaniques, jeton d'orichalque, bâton des Horlogers ; pavois de la Garde ; fouet, mule et esclave de Relics (règles dans la 1re partie du supplément).
+- **Mutations stygiennes** (Couvée de Ghurash, Horlogers, Pristekk) et bestioles converties : renvoi au livre Sealed City, non saisies ; à noter en objets libres.
+- Gobelins de la nuit (Karak Azgal) et Croissant tordu : entretien du troll (15 co) à saisir ; bande de Snotlings achetée par 5 ; Chevaucheur de squig sans liste de compétences (TODO).
+- Strigoi : capacités de lignée en options (première au prix, suivantes au double) ; sorts de départ du Vampire non précisés (TODO) ; chauves-souris ou chauves-souris géantes, jamais les deux (non contrôlé).
+- Orques sauvages : animosité et compétences orques reprises de la Horde orque (Town Cryer 6) ; familier unique non contrôlé.
+- Clan Angrund : liste des Chasseurs de trésors nains plus le Brise-fer (Endurance 3 lue sur le scan, sans doute 4 ; XP de départ non donnée, 0 saisi ; armure de gromril « toujours portée » sans dire si elle est comprise dans le prix).
+- Garde de maison : la compétence de départ du Commandant (Toile d'acier, Marchandage, Langue de bataille) est à ajouter à la main.
+- Confrérie silencieuse : modus operandi en options (un par Héros, conditions non contrôlées) ; contacts de la pègre comme objets réservés aux Héros.
+- Hauts Elfes : prix réduits (ithilmar, vin et cape elfiques) seulement à la création ; francs-tireurs « de sang haut elfe » non contrôlés.
+- Couvée de Ghurash : aucun franc-tireur, même ceux ouverts à toutes les bandes (exclusion ajoutée).
+- Relics of the Crusades : prix en dinars comptés comme des couronnes ; Tribus arabes en 3 tribus avec le domaine d'études du Lettré en option (Occultisme : sorts de départ non précisés, TODO ; compétences sacrées non saisies) ; francs-tireurs Crimashin et Saint homme ajoutés ; l'Éclair en chaîne des lames de malepierre est à noter à la main.
+- Correction : URL des sources Sealed City et Lustria (« downloads » en double) ; la bande des Gobelins de la nuit de Karak Azgal a l'identifiant `gobelins_de_la_nuit_karak_azgal`.
+
 ## Publication (L6)
 
 - **Identifiant de l'application** : `fr.jyp.registremaudit` (Android et iOS), décidé le 29 décembre 2026. Définitif dès la première publication sur le Play Store.

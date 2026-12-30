@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "id": "horlogers",
+  "name": "Horlogers",
+  "nameEn": "Clockworkers",
+  "grade": "2b",
+  "tags": [
+    "humain",
+    "nain"
+  ],
+  "source": "Clockworkers (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Clockworkers.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Emplacements des automates (Soldat : 2 + 1 armure ; Démon : 4 + 1 armure ; arme à deux mains et de tir : 2) : non contrôlés.",
+    "Pistolet et fusil mécaniques : règles dans le supplément Sealed City, non reprises (TODO) ; rareté non donnée.",
+    "Bâton (3 co) : règles non données (TODO).",
+    "Lois de construction : effets à lire dans la source (non saisis) ; ce ne sont pas des sorts.",
+    "Promotion : le nouveau chef peut apprendre des Lois de construction à ses progressions (non contrôlé).",
+    "Chaque Soldat mécanique forme son propre groupe (groupe d'un seul).",
+    "Tableau de compétences relu sur la page rendue."
+  ],
+  "specialRules": [],
+  "specialSkills": {
+    "id": "clockworker_special",
+    "name": "Compétences des horlogers",
+    "skills": [
+      {
+        "id": "experimental_enhancements",
+        "name": "Améliorations expérimentales",
+        "effect": "Au lieu de chercher un objet rare, 3D6 co : jet sur la table des mutations stygiennes, appliqué à un automate",
+        "restriction": "Apprenti seulement"
+      },
+      {
+        "id": "moonstone_infusion",
+        "name": "Infusion de pierre de lune",
+        "effect": "Avant la partie, +1 par jeton d'orichalque à une caractéristique (sauf E et PV) d'un automate, une fois par caractéristique",
+        "restriction": null
+      },
+      {
+        "id": "puppeteer",
+        "name": "Marionnettiste",
+        "effect": "Les automates à 12\" ignorent « Besoin d'ordres »",
+        "restriction": null
+      },
+      {
+        "id": "rogue_control",
+        "name": "Contre-ordre",
+        "effect": "Au lieu de tirer : un automate ou une arme mécanique à 12\" en vue ; 2D6 > Cd de la cible : elle s'arrête jusqu'à son prochain mouvement",
+        "restriction": null
+      },
+      {
+        "id": "gift_of_sentience",
+        "name": "Don de conscience",
+        "effect": "Au lieu de chercher un objet rare : D3 pierres de lune ; un Soldat mécanique perd Besoin d'ordres, Insensible à la psychologie et Sans cervelle",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "laws_of_construction"
+  ],
+  "heroes": [
+    {
+      "id": "master_of_clocks",
+      "name": "Maître des horloges",
+      "nameEn": "Master of Clocks",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 65,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 4,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "cwh",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "clockworker_special"
+      ],
+      "spellList": "laws_of_construction",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "laws",
+          "name": "Lois de construction",
+          "effect": "Commence avec une Loi de construction"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "dwarf_engineer_cw",
+      "name": "Ingénieur nain",
+      "nameEn": "Dwarf engineer",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 12,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "cwh",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "armour_dwarf",
+          "name": "Armure",
+          "effect": "Pas de pénalité de mouvement en armure"
+        },
+        {
+          "id": "hard_to_kill",
+          "name": "Dur à tuer",
+          "effect": "Blessures : 1-2 à terre, 3-5 sonné, 6 hors de combat"
+        },
+        {
+          "id": "hard_head",
+          "name": "Tête dure",
+          "effect": "Ignore les règles des masses, gourdins…"
+        },
+        {
+          "id": "smithery",
+          "name": "Forge",
+          "effect": "Au lieu de chercher un objet rare, intègre à un automate une arme qu'il possède (deux mains et tir : 2 emplacements)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "metallurgist",
+      "name": "Métallurgiste",
+      "nameEn": "Metallurgist",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "cwh",
+      "skillLists": [
+        "academic",
+        "speed",
+        "clockworker_special"
+      ],
+      "specialRules": [
+        {
+          "id": "moonstone_refinery",
+          "name": "Raffinage",
+          "effect": "Au lieu de chercher un objet rare, change une pierre de lune en D6 jetons d'orichalque"
+        },
+        {
+          "id": "hellish_tincture",
+          "name": "Teinture infernale",
+          "effect": "Une fois par partie, lancée comme l'eau bénite : met le feu à la cible ; sur 1 pour toucher, c'est lui qui prend feu"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "apprentice_cw",
+      "name": "Apprenti",
+      "nameEn": "Apprentice",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "cwh",
+      "skillLists": [
+        "academic",
+        "speed",
+        "clockworker_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "handyman",
+      "name": "Homme à tout faire",
+      "nameEn": "Handyman",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "cwm",
+      "specialRules": [
+        {
+          "id": "crude",
+          "name": "Rustre",
+          "effect": "Promu Héros : compétences de Combat et de Force"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "ladsGotTalentSkillLists": {
+        "only": [
+          "combat",
+          "strength"
+        ]
+      }
+    },
+    {
+      "id": "clockwork_soldier",
+      "name": "Soldat mécanique",
+      "nameEn": "Clockwork soldier",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "automate",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "cwc",
+      "specialRules": [
+        {
+          "id": "construct",
+          "name": "Automate",
+          "effect": "Besoin d'ordres (sans Héros à 6\" et hors combat, D6 : 1-2 ni mouvement ni tir) ; insensible à la psychologie, à la douleur et au poison ; ne court pas ; sans cervelle ; équipement intégré par emplacements, jamais retiré"
+        },
+        {
+          "id": "solitary",
+          "name": "Entretien solitaire",
+          "effect": "Chacun forme son propre groupe"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "clockwork_fiend",
+      "name": "Démon mécanique",
+      "nameEn": "Clockwork fiend",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 240,
+      "startingXp": 0,
+      "race": "automate",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 5,
+        "T": 5,
+        "W": 3,
+        "I": 1,
+        "A": 3,
+        "Ld": 8
+      },
+      "equipmentList": "cwc",
+      "specialRules": [
+        {
+          "id": "construct",
+          "name": "Automate",
+          "effect": "Besoin d'ordres (sans Héros à 6\" et hors combat, D6 : 1-2 ni mouvement ni tir) ; insensible à la psychologie, à la douleur et au poison ; ne court pas ; sans cervelle ; équipement intégré par emplacements, jamais retiré"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "lumbering",
+          "name": "Mastodonte",
+          "effect": "Infusion de pierre de lune : deux jetons par +1"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "cwh": {
+      "name": "Équipement des Héros",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "staff_cw",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15,
+          "note": "Marteau à deux mains"
+        },
+        {
+          "item": "clockwork_pistol",
+          "cost": 25
+        },
+        {
+          "item": "clockwork_rifle",
+          "cost": 40,
+          "restrictedTo": [
+            "master_of_clocks",
+            "dwarf_engineer_cw"
+          ]
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50,
+          "restrictedTo": [
+            "master_of_clocks",
+            "dwarf_engineer_cw"
+          ]
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "orichalcum_token",
+          "cost": 10
+        }
+      ]
+    },
+    "cwm": {
+      "name": "Équipement des hommes à tout faire",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "double_handed",
+          "cost": 15,
+          "note": "Marteau à deux mains"
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "cwc": {
+      "name": "Équipement des automates",
+      "items": [
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "clockwork_pistol",
+          "cost": 25
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "clockwork_rifle",
+          "cost": 40,
+          "note": "2 emplacements"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15,
+          "note": "2 emplacements"
+        },
+        {
+          "item": "halberd",
+          "cost": 10,
+          "note": "2 emplacements"
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        }
+      ]
+    }
+  }
+}

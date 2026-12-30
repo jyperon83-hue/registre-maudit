@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 1,
+  "id": "strigoi_karak_azgal",
+  "name": "Strigoi (Karak Azgal)",
+  "nameEn": "Strigoi Undead",
+  "grade": "2b",
+  "tags": [
+    "mort_vivant",
+    "mal"
+  ],
+  "source": "Strigoi Undead v2.1 (Karak Azgal, p. 50) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Chauves-souris : jusqu'à 5 Chauves-souris ou jusqu'à 2 Chauves-souris géantes, jamais les deux (non contrôlé).",
+    "Sort de départ du Vampire : nécromancie, nombre non précisé (TODO).",
+    "Tableau de compétences relu d'après la position des croix."
+  ],
+  "specialRules": [
+    {
+      "id": "dead_leader",
+      "name": "Chef mort",
+      "effect": "Vampire tué : irremplaçable sur le moment, les morts-vivants s'effondrent (perdus avec leur équipement) ; un Héros devient chef par intérim ; après une partie, un nouveau Vampire peut être acheté et redevient chef"
+    },
+    {
+      "id": "hired_strigoi",
+      "name": "Francs-tireurs",
+      "effect": "Voyant strigany ; Nécromancien (seulement sans vampire)"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [
+    "necromancy"
+  ],
+  "heroes": [
+    {
+      "id": "strigoi_vampire",
+      "name": "Vampire strigoi",
+      "nameEn": "Strigoi Vampire",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 125,
+      "startingXp": 20,
+      "race": "vampire",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 4,
+        "S": 4,
+        "T": 4,
+        "W": 2,
+        "I": 5,
+        "A": 2,
+        "Ld": 8
+      },
+      "equipmentList": null,
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "spellList": "necromancy",
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "bestial",
+          "name": "Bestial",
+          "effect": "Sauvegarde invulnérable de 6+"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Magie nécromantique"
+        },
+        {
+          "id": "bloodline",
+          "name": "Lignée",
+          "effect": "Capacités de lignée au lieu de chercher un objet rare"
+        },
+        {
+          "id": "no_equipment",
+          "name": "Sans équipement",
+          "effect": "N'utilise ni arme ni équipement"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "bloodline",
+        "min": 0
+      }
+    },
+    {
+      "id": "charnel_guard",
+      "name": "Garde du charnier",
+      "nameEn": "Charnel Guard",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 8,
+      "race": "goule",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 2,
+        "Ld": 6
+      },
+      "equipmentList": null,
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "cunning",
+          "name": "Rusé",
+          "effect": "Peut prendre Maniement d'armes ou Expert en armes et apprendre à utiliser toute arme"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "Pas d'équipement, sauf quelques os comme armes primitives."
+    },
+    {
+      "id": "strigany_ka",
+      "name": "Strigany",
+      "nameEn": "Strigany",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "und",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "living",
+          "name": "Vivant",
+          "effect": "Aucune règle de mort-vivant"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "ghoul_ka",
+      "name": "Goule",
+      "nameEn": "Ghoul",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "goule",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 2,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true,
+      "notes": "Pas d'équipement, sauf quelques os."
+    },
+    {
+      "id": "skeleton_ka",
+      "name": "Squelette",
+      "nameEn": "Skeleton",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 0,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 1,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "und",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir",
+          "poudre_noire"
+        ]
+      },
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        },
+        {
+          "id": "no_brain",
+          "name": "Sans cervelle",
+          "effect": "Ne gagne jamais d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "bat",
+      "name": "Chauve-souris",
+      "nameEn": "Bat",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 8,
+        "WS": 2,
+        "BS": 0,
+        "S": 3,
+        "T": 2,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "living",
+          "name": "Vivant",
+          "effect": "Aucune règle de mort-vivant"
+        },
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "flyers",
+          "name": "Volants",
+          "effect": "Ignorent le terrain et chargent toute figurine en vue, sans interception"
+        },
+        {
+          "id": "squishy",
+          "name": "Fragile",
+          "effect": "Blessures : 1-2 à terre, 3 sonné, 4-6 hors de combat"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "fell_bat",
+      "name": "Chauve-souris géante",
+      "nameEn": "Fell Bat",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 80,
+      "startingXp": 0,
+      "race": "mort_vivant",
+      "profile": {
+        "M": 8,
+        "WS": 3,
+        "BS": 0,
+        "S": 3,
+        "T": 3,
+        "W": 2,
+        "I": 3,
+        "A": 2,
+        "Ld": 6
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "flyers",
+          "name": "Volants",
+          "effect": "Ignorent le terrain et chargent toute figurine en vue, sans interception"
+        },
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "may_not_run",
+          "name": "Ne court pas",
+          "effect": "Ne peut pas courir, mais charge normalement"
+        },
+        {
+          "id": "immune_psychology",
+          "name": "Insensible à la psychologie",
+          "effect": "N'est jamais affecté par la psychologie ni seul"
+        },
+        {
+          "id": "immune_poison",
+          "name": "Insensible au poison",
+          "effect": "N'est pas affecté par le poison"
+        },
+        {
+          "id": "no_pain",
+          "name": "Insensible à la douleur",
+          "effect": "Traite les résultats « Sonné » comme « À terre »"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "und": {
+      "name": "Équipement des morts-vivants",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 5
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 10,
+          "restrictedTo": [
+            "strigany_ka"
+          ]
+        },
+        {
+          "item": "short_bow",
+          "cost": 5,
+          "restrictedTo": [
+            "strigany_ka"
+          ]
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "corpse_liquor",
+          "cost": 10,
+          "note": "10 + D6 co"
+        }
+      ]
+    }
+  },
+  "purchasableOptions": {
+    "bloodline": {
+      "name": "Capacités de lignée",
+      "pricing": "first_normal_then_double",
+      "pricingNote": "Au lieu de chercher un objet rare ; la première au prix indiqué, les suivantes au double ; chacune une fois.",
+      "items": [
+        {
+          "id": "curse_of_the_undead",
+          "name": "Malédiction des morts-vivants",
+          "cost": 50,
+          "effect": "Hors de combat : sur 5+, régénère et ne fait pas de jet de blessure grave"
+        },
+        {
+          "id": "infinite_hatred",
+          "name": "Haine infinie",
+          "cost": 75,
+          "effect": "Relance ses jets pour toucher ratés au premier tour de chaque combat"
+        },
+        {
+          "id": "quick_blood",
+          "name": "Sang vif",
+          "cost": 40,
+          "effect": "Sauvegarde invulnérable de 5+"
+        },
+        {
+          "id": "blood_lust",
+          "name": "Soif de sang",
+          "cost": 50,
+          "effect": "Frénétique"
+        },
+        {
+          "id": "master_strike",
+          "name": "Coup de maître",
+          "cost": 40,
+          "effect": "Coup critique sur 5 ou 6"
+        },
+        {
+          "id": "dark_acolyte",
+          "name": "Acolyte noir",
+          "cost": 35,
+          "effect": "+1 pour lancer ses sorts"
+        },
+        {
+          "id": "bat_wings",
+          "name": "Ailes de chauve-souris",
+          "cost": 50,
+          "effect": "Vole jusqu'à 12\" ; ignore terrain et escalade"
+        },
+        {
+          "id": "revulsion",
+          "name": "Répulsion",
+          "cost": 30,
+          "effect": "-1 en Cd aux tests de peur qu'il provoque"
+        },
+        {
+          "id": "infected_wound",
+          "name": "Blessure infectée",
+          "cost": 30,
+          "effect": "Effet du lotus noir ; pas avec la liqueur de cadavre"
+        },
+        {
+          "id": "blood_kiss",
+          "name": "Baiser de sang",
+          "cost": 75,
+          "effect": "Vole un PV à un ennemi sonné ou mis hors de combat par lui (pour la bataille)"
+        },
+        {
+          "id": "iron_sinews",
+          "name": "Muscles de fer",
+          "cost": 40,
+          "effect": "+1 en Force, au-delà du maximum racial"
+        },
+        {
+          "id": "hunter",
+          "name": "Chasseur",
+          "cost": 25,
+          "effect": "Repère les ennemis cachés à deux fois son Initiative"
+        }
+      ]
+    }
+  }
+}

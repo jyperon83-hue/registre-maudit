@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "id": "aventuriers_karak_azgal",
+  "name": "Aventuriers (Karak Azgal)",
+  "nameEn": "Adventurers (Karak Azgal)",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "Adventurers Warband v2.0 (Karak Azgal, p. 19) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 4,
+  "maxWarriors": 15,
+  "notes": [
+    "Pas de chef fixe : l'application exige un type chef ; le Noble impérial (« chef né ») est saisi comme chef. Le vrai chef est tiré avant chaque bataille (à noter, ou par le chef désigné après la partie). À valider avec l'utilisateur.",
+    "Capitaine impérial : seulement par « Le gars a du talent » d'une Chair à canon (deux compétences des listes ordinaires, liste de la Chair à canon) ; pas recrutable.",
+    "Héritage du Noble (D6 à la création) : 1-2 relance le premier test de psychologie raté, 3-4 provoque la peur chez Orques, Gobelins et Skavens, 5-6 relance un dé par bataille ; à noter.",
+    "Barbare : Cd 10 (7 quand il est chef, « Dim-witted ») ; profil saisi à 10.",
+    "Vivacité féerique : renvoi au Town Cryer 12 (TODO)."
+  ],
+  "specialRules": [
+    {
+      "id": "no_fixed_leader",
+      "name": "Pas de chef attitré",
+      "effect": "Chaque Héros (sauf le Capitaine) reçoit un numéro de 1 à 5 ; avant chaque bataille, un D6 désigne le chef (sur un numéro sans Héros, pas de chef)"
+    },
+    {
+      "id": "squabbles",
+      "name": "Chamailleries",
+      "effect": "Nain chef : l'Elfe reste à plus de 6\" de lui (et inversement) ; Sorcier chef : le Barbare reste à plus de 6\" (et inversement) ; ils peuvent quand même rejoindre son combat. Noble chef : aucun effet"
+    },
+    {
+      "id": "max_heroes_6",
+      "name": "Six Héros",
+      "effect": "Six Héros au plus"
+    },
+    {
+      "id": "hired_adv",
+      "name": "Francs-tireurs",
+      "effect": "Tueur de trolls, Lance libre (sans cheval), Sorcier-renégat, Duelliste, Ranger elfe, Éclaireur halfling, Gladiateur, Tireur tiléen, Assassin impérial"
+    }
+  ],
+  "specialSkills": null,
+  "extraSkillLists": {
+    "adv_elf_special": {
+      "name": "Compétences de l'Elfe",
+      "skills": [
+        {
+          "id": "fey",
+          "name": "Féerique",
+          "effect": "Un sort ou un parchemin ne l'affecte pas sur 4+ au D6",
+          "restriction": null
+        },
+        {
+          "id": "chosen_white_tower",
+          "name": "Élu de la Tour blanche",
+          "effect": "Pare sans rondache ni épée ; relance la parade s'il en a",
+          "restriction": null
+        },
+        {
+          "id": "fey_quickness",
+          "name": "Vivacité féerique",
+          "effect": "Comme dans le Town Cryer 12 (TODO : texte absent)",
+          "restriction": null
+        }
+      ]
+    },
+    "adv_barbarian_special": {
+      "name": "Compétences du Barbare",
+      "skills": [
+        {
+          "id": "hard_to_kill_barb",
+          "name": "Dur à tuer",
+          "effect": "Blessures : 5 sonné, 6 seulement hors de combat",
+          "restriction": null
+        },
+        {
+          "id": "ferocious_charge_barb",
+          "name": "Charge féroce",
+          "effect": "Double ses Attaques en chargeant, à -1 pour toucher",
+          "restriction": null
+        },
+        {
+          "id": "instinctive_warrior",
+          "name": "Guerrier instinctif",
+          "effect": "Pare avec son arme à deux mains comme avec une épée",
+          "restriction": null
+        }
+      ]
+    },
+    "adv_noble_special": {
+      "name": "Compétences du Noble",
+      "skills": [
+        {
+          "id": "trading_flair",
+          "name": "Sens du commerce",
+          "effect": "Relance un dé en cherchant un objet rare ; après chaque bataille, sur 5+, -2D6 co sur un objet acheté",
+          "restriction": null
+        },
+        {
+          "id": "taunt_noble",
+          "name": "Provocation",
+          "effect": "Un ennemi à 10\" réussit un test de Cd ou doit charger le Noble, même hors de portée",
+          "restriction": null
+        }
+      ]
+    },
+    "adv_dwarf_special": {
+      "name": "Compétences du Nain",
+      "skills": [
+        {
+          "id": "magic_resistant",
+          "name": "Résistant à la magie",
+          "effect": "Un sort ou un parchemin ne l'affecte pas sur 4+ au D6",
+          "restriction": null
+        },
+        {
+          "id": "ferocious_charge_dw",
+          "name": "Charge féroce",
+          "effect": "Livre de règles p. 151",
+          "restriction": null
+        },
+        {
+          "id": "monster_slayer",
+          "name": "Tueur de monstres",
+          "effect": "Livre de règles p. 151",
+          "restriction": null
+        },
+        {
+          "id": "berserker",
+          "name": "Berserker",
+          "effect": "Livre de règles p. 151",
+          "restriction": null
+        }
+      ]
+    }
+  },
+  "spellLists": [
+    "lesser_magic"
+  ],
+  "heroes": [
+    {
+      "id": "imperial_noble",
+      "name": "Noble impérial",
+      "nameEn": "Imperial Noble",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 30,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "nob",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed",
+        "adv_noble_special"
+      ],
+      "specialRules": [
+        {
+          "id": "honorable",
+          "name": "Honorable",
+          "effect": "N'attaque jamais un adversaire à terre ou sonné"
+        },
+        {
+          "id": "family_heirloom",
+          "name": "Héritage familial",
+          "effect": "Épée ou pistolet de famille : D6 à la création (voir les notes)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "wizard",
+      "name": "Sorcier",
+      "nameEn": "Wizard",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "wiz",
+      "skillLists": [
+        "academic"
+      ],
+      "spellList": "lesser_magic",
+      "startingSpells": 2,
+      "specialRules": [
+        {
+          "id": "wizard_rule",
+          "name": "Sorcier",
+          "effect": "Commence avec deux sorts de Magie mineure"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "elf_adventurer",
+      "name": "Elfe",
+      "nameEn": "Elf",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "elf",
+      "skillLists": [
+        "shooting",
+        "speed",
+        "adv_elf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "hatred",
+          "name": "Haine",
+          "effect": "Hait les Elfes noirs"
+        },
+        {
+          "id": "seeker",
+          "name": "Chercheur",
+          "effect": "S'il n'est pas hors de combat : modifie un dé d'exploration de +1 ou -1"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "barbarian",
+      "name": "Barbare",
+      "nameEn": "Barbarian",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 10
+      },
+      "equipmentList": "bar",
+      "skillLists": [
+        "combat",
+        "strength",
+        "adv_barbarian_special"
+      ],
+      "specialRules": [
+        {
+          "id": "frenzy",
+          "name": "Frénésie",
+          "effect": "Sujet à la frénésie"
+        },
+        {
+          "id": "dim_witted",
+          "name": "Simple d'esprit",
+          "effect": "Chef : Cd 7 pour les guerriers à 6\" et les tests de déroute"
+        },
+        {
+          "id": "no_armour",
+          "name": "Sans armure",
+          "effect": "Ne porte jamais d'armure"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "dwarf_adventurer",
+      "name": "Nain",
+      "nameEn": "Dwarf",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 30,
+      "startingXp": 8,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "dw",
+      "skillLists": [
+        "combat",
+        "strength",
+        "adv_dwarf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "hard_to_kill",
+          "name": "Dur à tuer",
+          "effect": "Livre de règles p. 151"
+        },
+        {
+          "id": "hard_head",
+          "name": "Tête dure",
+          "effect": "Livre de règles p. 151"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "cannon_fodder",
+      "name": "Chair à canon",
+      "nameEn": "Cannon Fodder",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "cf",
+      "specialRules": [
+        {
+          "id": "mixed_bunch",
+          "name": "Joyeux mélange",
+          "effect": "Promu par « Le gars a du talent » : devient Capitaine impérial (un seul), deux compétences des listes ordinaires"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "wiz": {
+      "name": "Équipement du Sorcier",
+      "items": [
+        {
+          "item": "mace",
+          "cost": 3,
+          "note": "Bâton"
+        },
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        }
+      ]
+    },
+    "elf": {
+      "name": "Équipement de l'Elfe",
+      "items": [
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "mace",
+          "cost": 3,
+          "note": "Gourdin, masse ou marteau"
+        },
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "elf_bow",
+          "cost": 35
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "elven_cloak",
+          "cost": 100
+        }
+      ]
+    },
+    "dw": {
+      "name": "Équipement du Nain",
+      "items": [
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "mace",
+          "cost": 3,
+          "note": "Gourdin, masse ou marteau"
+        },
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "dwarf_axe",
+          "cost": 15
+        },
+        {
+          "item": "gromril_weapon",
+          "cost": null,
+          "costMultiplier": 3,
+          "note": "3 fois le prix de l'arme"
+        },
+        {
+          "item": "pistol",
+          "cost": 15
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        }
+      ]
+    },
+    "nob": {
+      "name": "Équipement du Noble impérial",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "rapier",
+          "cost": 15
+        },
+        {
+          "item": "sword_breaker",
+          "cost": 30
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 25,
+          "costBrace": 50
+        },
+        {
+          "item": "crossbow_pistol",
+          "cost": 35
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        }
+      ]
+    },
+    "bar": {
+      "name": "Équipement du Barbare",
+      "items": [
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        }
+      ]
+    },
+    "cf": {
+      "name": "Équipement de la chair à canon",
+      "items": [
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "mace",
+          "cost": 3,
+          "note": "Gourdin, masse ou marteau"
+        },
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        }
+      ]
+    }
+  }
+}

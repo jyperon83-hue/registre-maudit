@@ -1853,7 +1853,8 @@
       "warbands": [
         "guerriers_fantomes",
         "elfes_sylvains_arden",
-        "fantomes_des_mers"
+        "fantomes_des_mers",
+        "hauts_elfes"
       ],
       "rarityNote": "Prix au comptoir : 50 + 3D6 co.",
       "rarity": 10,
@@ -3043,6 +3044,656 @@
       "rarity": null,
       "rules": [],
       "source": "Watchmen (supplément Mutiny in Marienburg, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/mutinyinmarienburg/Watchmen.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "sword_breaker",
+      "name": "Brise-épée",
+      "category": "corps_a_corps",
+      "cost": 30,
+      "strength": "Utilisateur",
+      "rarity": 8,
+      "rules": [
+        "Parade",
+        "Piège la lame : après une parade réussie, sur 4+ l'arme adverse est brisée"
+      ],
+      "source": "Mordheim Annual 2002 ; Mordheimer : https://mordheimer.pages.dev/docs/weapons-armour/close-combat (consulté le 29 décembre 2026)"
+    },
+    {
+      "id": "warplock_jezzail",
+      "name": "Jezzail à malepierre",
+      "category": "poudre_noire",
+      "cost": 175,
+      "range": 36,
+      "strength": "5",
+      "warbands": [
+        "clan_skryre"
+      ],
+      "rarityNote": "Héros du clan Skryre seulement, achetable dès la création.",
+      "rarity": 11,
+      "rules": [
+        "Modificateur de sauvegarde -3",
+        "Tirer ou bouger",
+        "Préparer le tir : un tir tous les deux tours",
+        "Choix de la cible : tout ennemi en vue",
+        "Assistant : un Skaven au contact ; sans lui, porté à demi-vitesse et -1 pour toucher ; si l'équipe est visée, l'assistant est touché d'abord",
+        "Pavois (Town Cryer 7) possible avec un assistant (TODO : objet absent)"
+      ],
+      "source": "Skaven Clan Skryre v1.1 (Karak Azgal, p. 40) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "poison_daggers",
+      "name": "Dagues empoisonnées",
+      "category": "corps_a_corps",
+      "cost": 25,
+      "strength": "Utilisateur",
+      "warbands": [
+        "gobelins_de_la_nuit_karak_azgal",
+        "croissant_tordu"
+      ],
+      "rarityNote": "Fanatiques seulement.",
+      "rarity": "commun",
+      "rules": [
+        "Une paire de dagues enduites de jus de champignon calice de mort, renouvelé gratuitement après chaque partie : effet du lotus noir"
+      ],
+      "source": "Night Goblins v2.1 (Karak Azgal, p. 44) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "corpse_liquor",
+      "name": "Liqueur de cadavre",
+      "category": "divers",
+      "cost": 10,
+      "warbands": [
+        "strigoi_karak_azgal"
+      ],
+      "rarityNote": "Prix : 10 + D6 co.",
+      "rarity": 9,
+      "rules": [
+        "Arme ou griffes enduites : un 6 pour toucher blesse automatiquement (jet quand même : 6, coup critique) ; sauvegardes normales",
+        "Un achat dure une bataille pour un guerrier"
+      ],
+      "source": "Strigoi Undead v2.1 (Karak Azgal, p. 50) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "skull_busta",
+      "name": "Casse-crâne",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur +1",
+      "warbands": [
+        "orques_sauvages_karak_azgal"
+      ],
+      "rarityNote": "Orques sauvages seulement.",
+      "rarity": 6,
+      "rules": [
+        "Premier tour de combat : +1 en Force et commotion comme un marteau ; ensuite, marteau normal",
+        "Jamais monté, jamais par les gobelins, avec aucune autre arme (bouclier permis)",
+        "Vacillant : 2-4 donnent « Sonné » au jet de blessure",
+        "Cogneur : un casque ne sauve de « Sonné » que sur 6 (heaume de chevalier : 4+)"
+      ],
+      "source": "Savage Orcs v1.1 (Karak Azgal, p. 56) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "warpaint",
+      "name": "Peintures de guerre",
+      "category": "divers",
+      "cost": 5,
+      "warbands": [
+        "orques_sauvages_karak_azgal"
+      ],
+      "rarityNote": "Orques sauvages et Gobbos sauvages.",
+      "rarity": 6,
+      "rules": [
+        "Usage unique : sauvegarde invulnérable de 6+"
+      ],
+      "source": "Savage Orcs v1.1 (Karak Azgal, p. 56) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "kumfy_gear",
+      "name": "Tenue confortable",
+      "category": "armure",
+      "cost": 75,
+      "warbands": [
+        "orques_sauvages_karak_azgal"
+      ],
+      "rarityNote": "Toute bande orque, pas les gobelins ; rareté non donnée.",
+      "rarity": null,
+      "rules": [
+        "Sauvegarde d'armure de 5+ et 5+ contre le feu et le froid",
+        "Pas avec les peintures de guerre ni une armure légère"
+      ],
+      "source": "Savage Orcs v1.1 (Karak Azgal, p. 56) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "effigy_of_mork",
+      "name": "Effigie de Mork",
+      "category": "divers",
+      "cost": 30,
+      "warbands": [
+        "orques_sauvages_karak_azgal"
+      ],
+      "rarity": 7,
+      "rules": [
+        "Ignore la première touche de la bataille",
+        "Relance le premier test de Cd de la bande ; portée par le Boss, relance le premier test de déroute",
+        "Jamais avec un porte-bonheur ou une relique sacrée"
+      ],
+      "source": "Savage Orcs v1.1 (Karak Azgal, p. 56) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "war_boar",
+      "name": "Sanglier de guerre",
+      "category": "divers",
+      "cost": 90,
+      "warbands": [
+        "orques_sauvages_karak_azgal"
+      ],
+      "rarityNote": "Familier d'un Héros (monté par lui seul) ou monture.",
+      "rarity": 11,
+      "rules": [
+        "Profil : M7 CC3 CT0 F3 E4 PV1 I3 A1 Cd3",
+        "Charge féroce : +2 F en chargeant (le sanglier seulement)",
+        "Peau épaisse : +1 de plus à la sauvegarde du cavalier"
+      ],
+      "source": "Savage Orcs v1.1 (Karak Azgal, p. 56) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "giant_wolf_pet",
+      "name": "Loup géant (familier)",
+      "category": "divers",
+      "cost": 40,
+      "warbands": [
+        "orques_sauvages_karak_azgal"
+      ],
+      "rarityNote": "Familier d'un Héros : prix réduit car il n'est pas monté.",
+      "rarity": 10,
+      "rules": [
+        "Profil : M9 CC3 CT0 F3 E3 PV1 I4 A1 Cd4",
+        "Ne peut être monté par un orque",
+        "Pas dans une bande qui a déjà des araignées géantes"
+      ],
+      "source": "Savage Orcs v1.1 (Karak Azgal, p. 56) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "giant_spider_pet",
+      "name": "Araignée géante (familier)",
+      "category": "divers",
+      "cost": 50,
+      "warbands": [
+        "orques_sauvages_karak_azgal"
+      ],
+      "rarityNote": "Familier d'un Héros : prix réduit car elle n'est pas montée.",
+      "rarity": 11,
+      "rules": [
+        "Profil : M7 CC3 CT0 F3(4) E3 PV1 I4 A1 Cd4",
+        "Attaques empoisonnées : F4 sans modifier la sauvegarde",
+        "Marche sur les murs ; saute 2\" (charge plongeante)",
+        "Ne peut être montée par un orque",
+        "Pas dans une bande qui a déjà des loups géants"
+      ],
+      "source": "Savage Orcs v1.1 (Karak Azgal, p. 56) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "clockwork_pistol",
+      "name": "Pistolet mécanique",
+      "category": "tir",
+      "cost": 25,
+      "warbands": [
+        "horlogers"
+      ],
+      "rarity": null,
+      "rules": [
+        "Règles dans le supplément Sealed City, non reprises par cette liste (TODO)"
+      ],
+      "source": "Clockworkers (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Clockworkers.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "clockwork_rifle",
+      "name": "Fusil mécanique",
+      "category": "tir",
+      "cost": 40,
+      "warbands": [
+        "horlogers"
+      ],
+      "rarity": null,
+      "rules": [
+        "Règles dans le supplément Sealed City, non reprises par cette liste (TODO)"
+      ],
+      "source": "Clockworkers (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Clockworkers.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "orichalcum_token",
+      "name": "Jeton d'orichalque",
+      "category": "divers",
+      "cost": 10,
+      "warbands": [
+        "horlogers",
+        "clan_pristekk"
+      ],
+      "rarity": null,
+      "rules": [
+        "Infusion de pierre de lune : +1 à une caractéristique (sauf E et PV) d'un automate pour une partie, par jeton"
+      ],
+      "source": "Clockworkers (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Clockworkers.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "bramstetter_thesis",
+      "name": "Thèse de Bramstetter sur les automates",
+      "category": "divers",
+      "cost": 100,
+      "warbands": [
+        "horlogers"
+      ],
+      "rarityNote": "Prix : 100 + D6×10 co.",
+      "rarity": 8,
+      "rules": [
+        "Ouvrage de référence : +1 pour activer une Loi de construction"
+      ],
+      "source": "Clockworkers (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Clockworkers.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "staff_cw",
+      "name": "Bâton",
+      "category": "corps_a_corps",
+      "cost": 3,
+      "warbands": [
+        "horlogers"
+      ],
+      "rarity": null,
+      "rules": [
+        "Règles non données par la liste (TODO)"
+      ],
+      "source": "Clockworkers (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Clockworkers.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "plate_armour_hg",
+      "name": "Armure de plates",
+      "category": "armure",
+      "cost": 70,
+      "warbands": [
+        "garde_fierezza",
+        "garde_halcon",
+        "garde_baluardo"
+      ],
+      "save": "4+",
+      "rarity": 7,
+      "rules": [
+        "Sauvegarde de base de 4+",
+        "-1 en Mouvement"
+      ],
+      "source": "House Guard (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/House%20Guard.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "pike_hg",
+      "name": "Pique",
+      "category": "corps_a_corps",
+      "cost": 10,
+      "strength": "Utilisateur",
+      "warbands": [
+        "garde_fierezza",
+        "garde_halcon",
+        "garde_baluardo"
+      ],
+      "rarity": 8,
+      "rules": [
+        "Deux mains : ni bouclier, ni arme supplémentaire au corps à corps ; +1 à la sauvegarde contre les tirs avec un bouclier",
+        "Frappe en premier au premier tour d'un corps à corps (+1 en Initiative ce tour)"
+      ],
+      "source": "House Guard (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/House%20Guard.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "pavise_hg",
+      "name": "Pavois",
+      "category": "armure",
+      "cost": 20,
+      "warbands": [
+        "garde_fierezza",
+        "garde_halcon",
+        "garde_baluardo"
+      ],
+      "rarity": null,
+      "rules": [
+        "Règles dans le supplément Sealed City, non reprises par cette liste (TODO)"
+      ],
+      "source": "House Guard (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/House%20Guard.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "long_daggers",
+      "name": "Dagues longues",
+      "category": "corps_a_corps",
+      "cost": 10,
+      "strength": "Utilisateur",
+      "warbands": [
+        "confrerie_silencieuse"
+      ],
+      "rarity": 6,
+      "rules": [
+        "Paire : attaque supplémentaire pour deux armes",
+        "Parade comme une épée"
+      ],
+      "source": "Silent Brotherhood (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Silent%20Brotherhood.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "contact_black_marketeer",
+      "name": "Contact : trafiquant",
+      "category": "divers",
+      "cost": 20,
+      "warbands": [
+        "confrerie_silencieuse"
+      ],
+      "rarityNote": "Prix : 20 + D6 co.",
+      "rarity": 6,
+      "rules": [
+        "Contact : au lieu de chercher un objet rare, le Héros paie le pot-de-vin pour en obtenir l'avantage",
+        "Pot-de-vin : D6 co ; jet sur la table du marché noir du Marchand (franc-tireur) et achat"
+      ],
+      "source": "Silent Brotherhood (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Silent%20Brotherhood.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "contact_fence",
+      "name": "Contact : receleur",
+      "category": "divers",
+      "cost": 30,
+      "warbands": [
+        "confrerie_silencieuse"
+      ],
+      "rarityNote": "Prix : 30 + D6 co.",
+      "rarity": 6,
+      "rules": [
+        "Contact : au lieu de chercher un objet rare, le Héros paie le pot-de-vin pour en obtenir l'avantage",
+        "Pas de pot-de-vin ; vend un objet rare de la réserve : D6, 1-3 moitié du prix, 4-5 prix plein, 6 une fois et demie"
+      ],
+      "source": "Silent Brotherhood (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Silent%20Brotherhood.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "contact_rumour_monger",
+      "name": "Contact : colporteur de rumeurs",
+      "category": "divers",
+      "cost": 30,
+      "warbands": [
+        "confrerie_silencieuse"
+      ],
+      "rarityNote": "Prix : 30 + 2D6 co.",
+      "rarity": 6,
+      "rules": [
+        "Contact : au lieu de chercher un objet rare, le Héros paie le pot-de-vin pour en obtenir l'avantage",
+        "Pot-de-vin : 2D6 co ; une bande de la campagne a +1 ou -1 à ses prochains jets de rareté"
+      ],
+      "source": "Silent Brotherhood (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Silent%20Brotherhood.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "contact_spy",
+      "name": "Contact : espion",
+      "category": "divers",
+      "cost": 30,
+      "warbands": [
+        "confrerie_silencieuse"
+      ],
+      "rarityNote": "Prix : 30 + D6 co.",
+      "rarity": 7,
+      "rules": [
+        "Contact : au lieu de chercher un objet rare, le Héros paie le pot-de-vin pour en obtenir l'avantage",
+        "Pot-de-vin : 3D6 co ; après le déploiement de la prochaine partie, redéploie jusqu'à D3 guerriers (amis ou ennemis)"
+      ],
+      "source": "Silent Brotherhood (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Silent%20Brotherhood.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "contact_thief",
+      "name": "Contact : voleur",
+      "category": "divers",
+      "cost": 25,
+      "warbands": [
+        "confrerie_silencieuse"
+      ],
+      "rarityNote": "Prix : 25 + D6 co.",
+      "rarity": 5,
+      "rules": [
+        "Contact : au lieu de chercher un objet rare, le Héros paie le pot-de-vin pour en obtenir l'avantage",
+        "Pot-de-vin : moitié du prix de l'objet volé ; objet commun volé sur 2+, rare sur 2D6 > rareté ; raté, D6 : 6, le voleur est pendu"
+      ],
+      "source": "Silent Brotherhood (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Silent%20Brotherhood.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "thinglash",
+      "name": "Fouet à bestioles",
+      "category": "corps_a_corps",
+      "cost": 10,
+      "strength": "Utilisateur",
+      "warbands": [
+        "clan_pristekk"
+      ],
+      "rarity": "commun",
+      "rules": [
+        "+1 à la sauvegarde adverse (6+ sans armure)",
+        "Ne peut être paré",
+        "Claquement : +1 A en chargeant ; chargé, +1 A contre le chargeur, frappé en premier (un seul bonus)",
+        "Exciter : hors du corps à corps, les rats géants, rats-ogres et bestioles à 4\" haïssent tous les ennemis"
+      ],
+      "source": "Clan Pristekk (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Clan%20Pristekk.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "thing_catcher",
+      "name": "Attrape-bestiole",
+      "category": "corps_a_corps",
+      "cost": 25,
+      "strength": "Utilisateur",
+      "warbands": [
+        "clan_pristekk"
+      ],
+      "rarity": 9,
+      "rules": [
+        "Deux mains",
+        "Capture : un animal ou une grande figurine mise hors de combat par lui est capturé (pas de blessure grave)"
+      ],
+      "source": "Clan Pristekk (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Clan%20Pristekk.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "shock_rod",
+      "name": "Bâton électrique",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur",
+      "warbands": [
+        "clan_pristekk"
+      ],
+      "rarity": 6,
+      "rules": [
+        "Frappe en premier",
+        "Deux mains",
+        "Électrocution : 1-4 donnent « Sonné » au jet de blessure"
+      ],
+      "source": "Clan Pristekk (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/Clan%20Pristekk.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "mage_staff_hoeth",
+      "name": "Bâton de mage de Hoeth",
+      "category": "corps_a_corps",
+      "cost": 20,
+      "strength": "Utilisateur / +1",
+      "warbands": [
+        "hauts_elfes"
+      ],
+      "rarityNote": "Maître du savoir seulement.",
+      "rarity": 10,
+      "rules": [
+        "Une ou deux mains : à une main, compte comme un gourdin ; à deux mains, gourdin et +1 en Force",
+        "Commotion : 2-4 donnent « Sonné » au jet de blessure"
+      ],
+      "source": "High Elf Warband (Lustria) (supplément Lustria, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/lustria/High%20Elves.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "elven_greatsword",
+      "name": "Grande épée elfique",
+      "category": "corps_a_corps",
+      "cost": 25,
+      "strength": "Utilisateur +2",
+      "warbands": [
+        "hauts_elfes"
+      ],
+      "rarityNote": "Gardien de l'épée seulement.",
+      "rarity": 10,
+      "rules": [
+        "Deux mains (avec un bouclier, +1 à la sauvegarde contre les tirs)",
+        "Frappe en dernier, même en chargeant",
+        "Parade comme une épée"
+      ],
+      "source": "High Elf Warband (Lustria) (supplément Lustria, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/lustria/High%20Elves.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "plague_censer_lus",
+      "name": "Encensoir de peste (Lustria)",
+      "category": "corps_a_corps",
+      "cost": 75,
+      "strength": "Utilisateur +2",
+      "warbands": [
+        "clan_pestilens_lustrie"
+      ],
+      "rarityNote": "Champions de la peste seulement ; prix au comptoir : 75 + 5D6 co.",
+      "rarity": 12,
+      "rules": [
+        "Lourd : +2 en Force au premier round seulement",
+        "Deux mains : ni bouclier, ni rondache, ni autre arme (bouclier : +1 contre les tirs)",
+        "Brouillard de mort : -1 pour toucher au tir contre le porteur ; une figurine touchée fait un jet égal ou inférieur à son Endurance, sinon une blessure (pas de critique) ; 6 blesse toujours, sans sauvegarde d'armure ; en plus de la touche du fléau"
+      ],
+      "source": "Clan Pestilens Warband (Lustria) (supplément Lustria, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/lustria/Clan%20Pestilens.pdf (consulté le 30 décembre 2026)"
+    },
+    {
+      "id": "scourge_rel",
+      "name": "Fouet (Araby)",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "warbands": [
+        "clan_skryre_araby",
+        "esclavagistes"
+      ],
+      "rarity": null,
+      "rules": [
+        "Règles dans la première partie du supplément Relics of the Crusades, non reprises (TODO)"
+      ],
+      "source": "Clan Skryre (Relics of the Crusades, p. 32) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=6"
+    },
+    {
+      "id": "mule_rel",
+      "name": "Mule",
+      "category": "divers",
+      "cost": 30,
+      "warbands": [
+        "tribu_ghutani",
+        "tribu_muzil",
+        "tribu_turjuk"
+      ],
+      "rarity": null,
+      "rules": [
+        "Règles dans la première partie du supplément Relics of the Crusades, non reprises (TODO)"
+      ],
+      "source": "Arabian Tribes (Relics of the Crusades, p. 30) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=4"
+    },
+    {
+      "id": "poison_wind_globe_rel",
+      "name": "Globe de vent empoisonné (Araby)",
+      "category": "tir",
+      "cost": 15,
+      "range": 6,
+      "warbands": [
+        "clan_skryre_araby"
+      ],
+      "rarityNote": "Prix : 15 + D6 co.",
+      "rarity": 6,
+      "rules": [
+        "Lancé : ni malus de portée ni de mouvement",
+        "Vent empoisonné : ignore le couvert et les sauvegardes ; D3 blessures sur 3+ à la cible, une blessure sur 4+ à chacun à 2\" ; touche aussi les morts-vivants",
+        "Lâché : sur 1 pour toucher, touche le lanceur ; peut être lâché sur une figurine au contact"
+      ],
+      "source": "Clan Skryre (Relics of the Crusades, p. 32) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=6"
+    },
+    {
+      "id": "warp_blades",
+      "name": "Lames de malepierre",
+      "category": "divers",
+      "cost": 40,
+      "warbands": [
+        "clan_skryre_araby"
+      ],
+      "rarityNote": "Prix : 40 + D6 co.",
+      "rarity": 8,
+      "rules": [
+        "Fixées sur une lance, un bâton ou une hallebarde : +1 en Force et connaissance du sort Éclair en chaîne"
+      ],
+      "source": "Clan Skryre (Relics of the Crusades, p. 32) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=6"
+    },
+    {
+      "id": "gas_mask_rel",
+      "name": "Masque à gaz (Araby)",
+      "category": "divers",
+      "cost": 5,
+      "warbands": [
+        "clan_skryre_araby"
+      ],
+      "rarity": 6,
+      "rules": [
+        "Vent empoisonné : affecté seulement sur 6+"
+      ],
+      "source": "Clan Skryre (Relics of the Crusades, p. 32) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=6"
+    },
+    {
+      "id": "insulation_robe",
+      "name": "Robe d'isolation",
+      "category": "armure",
+      "cost": 30,
+      "warbands": [
+        "clan_skryre_araby"
+      ],
+      "rarityNote": "Prix : 30 + 2D6 co.",
+      "rarity": 9,
+      "rules": [
+        "Sauvegarde non modifiée de 3+ contre les dégâts électriques (Éclair en chaîne raté…)",
+        "-1 en Mouvement et en Initiative"
+      ],
+      "source": "Clan Skryre (Relics of the Crusades, p. 32) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=6"
+    },
+    {
+      "id": "trappers_pole",
+      "name": "Perche de trappeur",
+      "category": "corps_a_corps",
+      "cost": 15,
+      "strength": "Utilisateur",
+      "warbands": [
+        "esclavagistes"
+      ],
+      "rarity": 6,
+      "rules": [
+        "Comme une lance",
+        "Trappeur : un animal sans expérience mis hors de combat par lui rejoint la bande sur 1-2 à son jet de blessure"
+      ],
+      "source": "Slavers (Relics of the Crusades, p. 37) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=11"
+    },
+    {
+      "id": "manacles",
+      "name": "Fers",
+      "category": "divers",
+      "cost": 20,
+      "warbands": [
+        "esclavagistes"
+      ],
+      "rarityNote": "Prix : 20 + D6 co.",
+      "rarity": 8,
+      "rules": [
+        "C'est à moi : un homme de main vivant mis hors de combat par lui rejoint la bande sur 1 (humain, comme nouvel esclave, sans ses biens) ; non humain : vendu 2D6 co"
+      ],
+      "source": "Slavers (Relics of the Crusades, p. 37) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=11"
+    },
+    {
+      "id": "slave_rel",
+      "name": "Esclave",
+      "category": "divers",
+      "cost": 8,
+      "warbands": [
+        "esclavagistes"
+      ],
+      "rarity": null,
+      "rules": [
+        "Profil et règles de l'esclave dans la première partie du supplément (TODO)"
+      ],
+      "source": "Slavers (Relics of the Crusades, p. 37) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=11"
     }
   ],
   "raritySource": "Rareté de l'eau bénite, de la relique sacrée, des flèches de chasse, de l'aiguillon à squig et des champignons fous : https://mordheimer.pages.dev/docs/trading-post (consulté le 29 décembre 2026).",

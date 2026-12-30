@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "id": "tribu_muzil",
+  "name": "Tribu muzil",
+  "nameEn": "Arabian Tribe (Muzil)",
+  "family": "tribus_arabes",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "Arabian Tribes (Relics of the Crusades, p. 29) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=3",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Prix en dinars, comptés comme des couronnes d'or.",
+    "Domaine d'études du Lettré : un seul (non contrôlé) ; Occultisme : sorcier de Magie mineure, nombre de sorts de départ non donné (TODO).",
+    "Tableaux de compétences relus sur la page rendue."
+  ],
+  "specialRules": [
+    {
+      "id": "two_scholars",
+      "name": "Érudits",
+      "effect": "Jusqu'à 2 Lettrés"
+    },
+    {
+      "id": "slaves_rise",
+      "name": "Esclaves affranchis",
+      "effect": "Un esclave peut devenir chef de la bande"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [
+    "lesser_magic"
+  ],
+  "heroes": [
+    {
+      "id": "tribu_muzil_emir",
+      "name": "Émir",
+      "nameEn": "Emir",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "arab",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "tribu_muzil_scholar",
+      "name": "Lettré",
+      "nameEn": "Scholar",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 30,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "arab",
+      "skillLists": [
+        "shooting",
+        "speed"
+      ],
+      "spellList": "lesser_magic",
+      "specialRules": [
+        {
+          "id": "field",
+          "name": "Domaine d'études",
+          "effect": "Choisi au recrutement : cartographie, physiologie, poésie, théologie, occultisme"
+        }
+      ],
+      "gainsXp": true,
+      "options": {
+        "list": "fields",
+        "min": 1
+      }
+    },
+    {
+      "id": "tribu_muzil_askar",
+      "name": "Askar",
+      "nameEn": "Askar",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "arab",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "tribu_muzil_townsman",
+      "name": "Citadin",
+      "nameEn": "Townsman",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "town",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "tribu_muzil_mamluk",
+      "name": "Mamelouk",
+      "nameEn": "Mamluk",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "arab",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "arab": {
+      "name": "Équipement de la tribu",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "mule_rel",
+          "cost": 30
+        },
+        {
+          "item": "riding_horse",
+          "cost": 40
+        }
+      ]
+    },
+    "town": {
+      "name": "Équipement des citadins",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  },
+  "purchasableOptions": {
+    "fields": {
+      "name": "Domaine d'études",
+      "pricing": "flat",
+      "pricingNote": "Un seul, choisi au recrutement ; gratuit.",
+      "items": [
+        {
+          "id": "cartography",
+          "name": "Cartographie",
+          "cost": 0,
+          "effect": "Ajoute ou retire 1 à un dé d'exploration"
+        },
+        {
+          "id": "physiology",
+          "name": "Physiologie",
+          "cost": 0,
+          "effect": "Après les blessures graves, un Héros relance son résultat"
+        },
+        {
+          "id": "poetry",
+          "name": "Poésie",
+          "cost": 0,
+          "effect": "Si la bande a gagné sa dernière bataille, +1 en Cd au premier test du chef ; une fois par partie, un tour : +1 CC et +1 A aux amis à 6\""
+        },
+        {
+          "id": "theology",
+          "name": "Théologie",
+          "cost": 0,
+          "effect": "Accès aux compétences sacrées (non saisies)"
+        },
+        {
+          "id": "occult",
+          "name": "Occultisme",
+          "cost": 0,
+          "effect": "Sorcier : Magie mineure"
+        }
+      ]
+    }
+  }
+}

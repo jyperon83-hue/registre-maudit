@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "id": "guildes_naines",
+  "name": "Guildes naines (Karak Azgal)",
+  "nameEn": "Dwarf Guildsmen",
+  "grade": "2b",
+  "tags": [
+    "nain",
+    "bien"
+  ],
+  "source": "Dwarf Guildsmen v1.1 (Karak Azgal, p. 25) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Règles, listes d'équipement et compétences spéciales des Chasseurs de trésors nains (Town Cryer 6), sauf « Mineurs incomparables ».",
+    "Trois guildes (mineurs, ingénieurs, brasseurs) : leurs règles sont listées ; noms des types selon la guilde (voir le PDF).",
+    "Tableau de compétences relu d'après la position des croix."
+  ],
+  "specialRules": [
+    {
+      "id": "hard_to_kill",
+      "name": "Difficiles à tuer",
+      "effect": "Hors de combat seulement sur un 6 au jet de blessure"
+    },
+    {
+      "id": "hard_head",
+      "name": "Tête dure",
+      "effect": "Ignore les règles spéciales des masses, gourdins…"
+    },
+    {
+      "id": "armour",
+      "name": "Armure",
+      "effect": "Aucun malus de mouvement dû à l'armure"
+    },
+    {
+      "id": "hate_greenskins",
+      "name": "Haine des peaux-vertes",
+      "effect": "Hait les Orques et les Gobelins"
+    },
+    {
+      "id": "grudgebearers",
+      "name": "Rancuniers",
+      "effect": "Aucune épée à louer ni Dramatis Personae elfe"
+    },
+    {
+      "id": "shame",
+      "name": "Honte",
+      "effect": "Un Héros mis hors de combat à son premier ou deuxième tour, ou seul contre un adversaire de CC2 ou F2, ou par un animal, devient Tueur de trolls : perd ses capacités (dont Chef), garde ses compétences, insensible à la psychologie, accès aux compétences de Tueur ; un chef devenu Tueur est remplacé comme s'il était mort"
+    },
+    {
+      "id": "miners_guild",
+      "name": "Mineurs",
+      "effect": "Jusqu'à 3 figurines (de taille humaine) déployées n'importe où à la fin du premier tour, à plus de 8\" de l'ennemi"
+    },
+    {
+      "id": "engineers_guild",
+      "name": "Ingénieurs",
+      "effect": "+6\" à la portée des armes de tir de la bande tant qu'un Forgeron d'armes ou le Maître artisan est dans la bande"
+    },
+    {
+      "id": "brewers_guild",
+      "name": "Brasseurs",
+      "effect": "Avant chaque bataille, D3 Héros nains boivent (D6) : 1-2 XXXXXX insensible à la peur, 3-4 Bière de troll frénétique, 5-6 Bière spéciale +1 CC et +1 F (jamais au-delà de 10)"
+    }
+  ],
+  "specialSkills": {
+    "id": "dwarf_special",
+    "name": "Compétences naines",
+    "skills": [
+      {
+        "id": "master_of_blades",
+        "name": "Maître des lames",
+        "effect": "Pare sur une égalité, peut parer deux fois avec deux armes de parade",
+        "restriction": null
+      },
+      {
+        "id": "extra_tough",
+        "name": "Coriace",
+        "effect": "Peut relancer une fois le jet de blessure grave",
+        "restriction": null
+      },
+      {
+        "id": "resource_hunter",
+        "name": "Chercheur de ressources",
+        "effect": "Modifie un dé d'exploration de +1 ou -1",
+        "restriction": null
+      },
+      {
+        "id": "true_grit",
+        "name": "Cran",
+        "effect": "Blessures : 1-3 à terre, 4-5 sonné, 6 hors de combat",
+        "restriction": null
+      },
+      {
+        "id": "thick_skull",
+        "name": "Crâne épais",
+        "effect": "3+ (2+ avec casque) pour ignorer un résultat sonné",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "master_craftsman",
+      "name": "Maître artisan",
+      "nameEn": "Dwarf Master Craftsman",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 85,
+      "startingXp": 20,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 5,
+        "BS": 4,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "arquebusier_nain",
+      "skillLists": [
+        "shooting",
+        "academic",
+        "strength",
+        "dwarf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "expert_craftsman",
+      "name": "Artisan expert",
+      "nameEn": "Dwarf Expert Craftsman",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 10,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "arquebusier_nain",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "dwarf_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "dwarf_apprentice",
+      "name": "Apprenti nain",
+      "nameEn": "Dwarf Apprentice",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "arquebusier_nain",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "dwarf_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "dwarf_artisan",
+      "name": "Artisan nain",
+      "nameEn": "Dwarf Artisan",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "guerrier_nain",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "dwarf_labourer",
+      "name": "Manœuvre nain",
+      "nameEn": "Dwarf Labourer",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "guerrier_nain",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "dwarf_thunderer",
+      "name": "Arquebusier nain",
+      "nameEn": "Dwarf Thunderer",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "arquebusier_nain",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "guerrier_nain": {
+      "name": "Équipement des Guerriers nains",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "dwarf_axe",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "gromril_weapon",
+          "cost": null,
+          "costMultiplier": 3,
+          "note": "3 fois le prix de l'arme, à la création seulement"
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "gromril_armour",
+          "cost": 75
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "arquebusier_nain": {
+      "name": "Équipement des Arquebusiers nains",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "handgun",
+          "cost": 35
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

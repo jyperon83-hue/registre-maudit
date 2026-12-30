@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "id": "clan_skryre_araby",
+  "name": "Clan Skryre (Araby)",
+  "nameEn": "Clan Skryre (Araby)",
+  "grade": "2b",
+  "tags": [
+    "skaven",
+    "mal"
+  ],
+  "source": "Clan Skryre (Relics of the Crusades, p. 32) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=6",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 20,
+  "notes": [
+    "Prix en dinars, comptés comme des couronnes d'or.",
+    "Effectif : 15, mais les esclaves peuvent porter la bande à 20 (maximum réglé à 20, non contrôlé au-delà).",
+    "Sort de départ de l'Ingénieur : un, comme le Sorcier skaven (même magie).",
+    "Éclair en chaîne : donné par les lames de malepierre (sort à noter à la main).",
+    "Fouet : règles dans la première partie du supplément (TODO).",
+    "Tableau de compétences relu sur la page rendue."
+  ],
+  "specialRules": [
+    {
+      "id": "warpstone_tokens",
+      "name": "Jetons de malepierre",
+      "effect": "Une pierre de malepierre échangée donne D3 jetons ; un sorcier en consomme avant de lancer : +1 par jeton ; sur un double, il est hors de combat"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [
+    "horned_rat"
+  ],
+  "heroes": [
+    {
+      "id": "warlock_engineer_rel",
+      "name": "Ingénieur prêtre",
+      "nameEn": "Warlock Engineer",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 70,
+      "startingXp": 20,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "skh",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "spellList": "horned_rat",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Magie du Rat cornu"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "skaven_overseer_rel",
+      "name": "Surveillant",
+      "nameEn": "Skaven Overseer",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "skaven",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "skh",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "slave_driver",
+          "name": "Garde-chiourme",
+          "effect": "Les esclaves à 3\" (6\" avec un fouet) utilisent son Cd"
+        },
+        {
+          "id": "slave_master",
+          "name": "Maître d'esclaves",
+          "effect": "S'il n'a pas été mis hors de combat, les esclaves ignorent « Vite venus, vite partis »"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "apprentice_warlock_rel",
+      "name": "Apprenti ingénieur",
+      "nameEn": "Apprentice Warlock",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 18,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": "skh",
+      "skillLists": [
+        "shooting",
+        "academic",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "verminkin_rel",
+      "name": "Vermine",
+      "nameEn": "Verminkin",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "skm",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "skaven_slave_rel",
+      "name": "Esclave skaven",
+      "nameEn": "Skaven slave",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 6,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 2
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "slave_dagger",
+          "name": "Armes de fortune",
+          "effect": "Compte comme armé d'une dague, aucun autre équipement"
+        },
+        {
+          "id": "life_is_cheap",
+          "name": "La vie ne vaut rien",
+          "effect": "On peut tirer dans un combat qui ne compte que des ennemis et des esclaves (touches réparties au hasard)"
+        },
+        {
+          "id": "easy_come",
+          "name": "Vite venus, vite partis",
+          "effect": "Après les blessures, D3 esclaves sont retirés de la bande"
+        },
+        {
+          "id": "numerous",
+          "name": "Nombreux",
+          "effect": "Peuvent porter la bande à 20"
+        },
+        {
+          "id": "worthless",
+          "name": "Sans valeur",
+          "effect": "Comptent pour une demi-figurine au test de déroute"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "giant_rat_rel",
+      "name": "Rat géant",
+      "nameEn": "Giant rat",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 2,
+        "BS": 0,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "skh": {
+      "name": "Équipement des Héros",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "double_handed",
+          "cost": 15,
+          "note": "Bâton ou arme à deux mains"
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "scourge_rel",
+          "cost": 15
+        },
+        {
+          "item": "warp_blades",
+          "cost": 40
+        },
+        {
+          "item": "poison_wind_globe_rel",
+          "cost": 15
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "gas_mask_rel",
+          "cost": 5
+        },
+        {
+          "item": "insulation_robe",
+          "cost": 30,
+          "note": "30 + 2D6 co"
+        }
+      ]
+    },
+    "skm": {
+      "name": "Équipement des hommes de main",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "toughened_leathers",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

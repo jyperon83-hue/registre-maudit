@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 1,
+  "id": "hauts_elfes",
+  "name": "Hauts Elfes",
+  "nameEn": "High Elves",
+  "grade": "2b",
+  "tags": [
+    "elfe",
+    "bien"
+  ],
+  "source": "High Elf Warband (Lustria) (supplément Lustria, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/lustria/High%20Elves.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Prix réduits (arme et armure d'ithilmar, vin et cape elfiques) : seulement à la création ; ensuite, prix et rareté du livre de règles (à saisir).",
+    "Nouveaux sorts du Maître du savoir : Haute magie ou Magie mineure.",
+    "Francs-tireurs : seulement ceux de sang haut elfe (non contrôlé).",
+    "Tableau de compétences relu sur la page rendue."
+  ],
+  "specialRules": [
+    {
+      "id": "excellent_sight",
+      "name": "Vue perçante",
+      "effect": "Repèrent les ennemis cachés à deux fois leur Initiative"
+    },
+    {
+      "id": "haughty",
+      "name": "Hautains",
+      "effect": "Seulement des francs-tireurs de sang haut elfe ; aucun équipement nain (gromril compris)"
+    },
+    {
+      "id": "honorable",
+      "name": "Honorables",
+      "effect": "Ni poison ni drogue"
+    },
+    {
+      "id": "old_ways",
+      "name": "Les anciennes voies",
+      "effect": "Jamais de poudre noire"
+    },
+    {
+      "id": "resolve",
+      "name": "Résolution",
+      "effect": "Cd 10 aux tests de déroute contre les Elfes noirs ; jamais de déroute volontaire"
+    }
+  ],
+  "specialSkills": {
+    "id": "high_elf_special",
+    "name": "Compétences des Hauts Elfes",
+    "skills": [
+      {
+        "id": "high_sorcery",
+        "name": "Haute sorcellerie",
+        "effect": "Quand un sorcier ennemi réussit un sort, le dissipe en faisant plus que son jet",
+        "restriction": "Maître du savoir seulement"
+      },
+      {
+        "id": "stand_and_fire",
+        "name": "Tenir et tirer",
+        "effect": "Test de Cd réussi : tire à -1 sur un chargeur ; à terre ou sonné, il s'arrête à mi-chemin",
+        "restriction": null
+      },
+      {
+        "id": "miniath",
+        "name": "Miniath",
+        "effect": "Pare avec toute arme ; s'il peut déjà parer, une parade supplémentaire",
+        "restriction": null
+      },
+      {
+        "id": "unerring_strike",
+        "name": "Frappe infaillible",
+        "effect": "Relance les jets pour blesser ratés",
+        "restriction": null
+      },
+      {
+        "id": "fey_quickness",
+        "name": "Vivacité féerique",
+        "effect": "Évite les attaques au corps à corps ou de tir sur 6 (4+ avec Pas de côté ou Esquive dans le domaine concerné)",
+        "restriction": null
+      }
+    ]
+  },
+  "extraSkillLists": {
+    "ranger_special": {
+      "name": "Compétences de rôdeur",
+      "skills": [
+        {
+          "id": "fey_he",
+          "name": "Féerique",
+          "effect": "Les sorts hostiles ne l'affectent pas sur 4+",
+          "restriction": null
+        },
+        {
+          "id": "luck_he",
+          "name": "Chance",
+          "effect": "Une fois par partie, relance un de ses propres dés",
+          "restriction": null
+        }
+      ]
+    }
+  },
+  "spellLists": [
+    "high_elf_magic",
+    "lesser_magic"
+  ],
+  "heroes": [
+    {
+      "id": "loremaster",
+      "name": "Maître du savoir",
+      "nameEn": "Loremaster",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 80,
+      "startingXp": 20,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "he",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir",
+          "armure",
+          "poudre_noire"
+        ],
+        "excludeItems": [
+          "axe",
+          "halberd",
+          "spear",
+          "double_handed",
+          "elven_greatsword",
+          "ithilmar_weapon"
+        ]
+      },
+      "skillLists": [
+        "academic",
+        "speed",
+        "high_elf_special"
+      ],
+      "spellList": "high_elf_magic",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Haute magie ; commence avec un sort de Haute magie ; ensuite Haute magie ou Magie mineure"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "Seulement épée, dague ou bâton de mage."
+    },
+    {
+      "id": "sword_warden",
+      "name": "Gardien de l'épée",
+      "nameEn": "Sword Warden",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 11,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 5,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "he",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "tir",
+          "poudre_noire"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed",
+        "high_elf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "sword_master_protege",
+          "name": "Protégé des maîtres des épées",
+          "effect": "Avec une épée ou une grande épée (pas une arme à deux mains) : -1 pour le toucher au tir (sauf poudre noire)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "he_ranger",
+      "name": "Rôdeur",
+      "nameEn": "Ranger",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 45,
+      "startingXp": 8,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "cad",
+      "skillLists": [
+        "shooting",
+        "speed",
+        "high_elf_special",
+        "ranger_special"
+      ],
+      "specialRules": [
+        {
+          "id": "seeker",
+          "name": "Chercheur",
+          "effect": "S'il n'est pas hors de combat, modifie un dé d'exploration de ±1"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "seaguard",
+      "name": "Garde maritime",
+      "nameEn": "Seaguard",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 6,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "he",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "he_cadet",
+      "name": "Cadet",
+      "nameEn": "Cadet",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "elfe",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "cad",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "he": {
+      "name": "Équipement des Hauts Elfes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "mage_staff_hoeth",
+          "cost": 20,
+          "restrictedTo": [
+            "loremaster"
+          ]
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "elven_greatsword",
+          "cost": 25,
+          "restrictedTo": [
+            "sword_warden"
+          ]
+        },
+        {
+          "item": "ithilmar_weapon",
+          "cost": null,
+          "costMultiplier": 2,
+          "note": "2 fois le prix de l'arme. Prix de création (comptoir de la Citadelle du Crépuscule) ; ensuite, prix et rareté du livre de règles"
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "elf_bow",
+          "cost": 35
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "ithilmar_armour",
+          "cost": 60,
+          "note": "Prix de création (comptoir de la Citadelle du Crépuscule) ; ensuite, prix et rareté du livre de règles"
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "cad": {
+      "name": "Équipement des cadets",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "elf_bow",
+          "cost": 35,
+          "restrictedTo": [
+            "he_ranger"
+          ]
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "elven_wine",
+          "cost": 50,
+          "restrictedTo": [
+            "loremaster",
+            "sword_warden",
+            "he_ranger"
+          ],
+          "note": "Prix de création (comptoir de la Citadelle du Crépuscule) ; ensuite, prix et rareté du livre de règles"
+        },
+        {
+          "item": "elven_cloak",
+          "cost": 75,
+          "restrictedTo": [
+            "loremaster",
+            "sword_warden",
+            "he_ranger"
+          ],
+          "note": "Prix de création (comptoir de la Citadelle du Crépuscule) ; ensuite, prix et rareté du livre de règles"
+        }
+      ]
+    }
+  }
+}

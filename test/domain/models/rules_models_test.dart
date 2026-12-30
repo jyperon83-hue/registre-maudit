@@ -85,6 +85,10 @@ void main() {
         'field_trebuchet', // Chevaliers des Landes amères : « spécial »
         'steel_cloth', // Mootlanders militants
         'falconry_glove', 'watch_carriage', 'marienburg_map', // Guet de Marienburg
+        'kumfy_gear', // Orques sauvages de Karak Azgal
+        'clockwork_pistol', 'clockwork_rifle', 'orichalcum_token', 'staff_cw', // Horlogers (Sealed City)
+        'pavise_hg', // Garde de la maison Baluardo
+        'scourge_rel', 'mule_rel', 'slave_rel', // Relics of the Crusades
       },
     );
     for (final i in unknown) {

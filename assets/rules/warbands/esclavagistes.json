@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "id": "esclavagistes",
+  "name": "Esclavagistes",
+  "nameEn": "Slavers",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "Slavers (Relics of the Crusades, p. 37) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=11",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 20,
+  "notes": [
+    "Prix en dinars, comptés comme des couronnes d'or.",
+    "Effectif : 20, mais le recrutement limite à 12 sans les esclaves (achetés comme équipement des Héros, 8 co).",
+    "Esclave : profil et règles dans la première partie du supplément (TODO) ; à ajouter en ajustement ou objet libre.",
+    "Eunuques : « jusqu'à cinq » dans le choix des guerriers, « 0-3 » sur leur fiche ; la fiche fait foi ici (à confirmer). Chiens : absents du choix des guerriers, 0-3 sur leur fiche.",
+    "Fouet : règles dans la première partie du supplément (TODO).",
+    "Tableau de compétences relu sur la page rendue."
+  ],
+  "specialRules": [
+    {
+      "id": "slave_trade",
+      "name": "Traite d'esclaves",
+      "effect": "Compte toujours une pierre de malepierre de plus après chaque bataille (vente d'esclaves non combattants)"
+    },
+    {
+      "id": "freed_slave",
+      "name": "Affranchi",
+      "effect": "« Le gars a du talent » pour un esclave : test de Cd ; réussi, il devient Garde de caravane ; raté, il devient Eunuque dans son propre groupe"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "slave_merchant",
+      "name": "Marchand d'esclaves",
+      "nameEn": "Slave merchant",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 60,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "sl",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "slaver_overseer",
+      "name": "Surveillant",
+      "nameEn": "Overseer",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "sl",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "slave_driver_h",
+          "name": "Garde-chiourme",
+          "effect": "Les esclaves à 3\" (6\" avec un fouet) utilisent son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "caravan_guard",
+      "name": "Garde de caravane",
+      "nameEn": "Caravan guard",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "sl",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "eunuch",
+      "name": "Eunuque",
+      "nameEn": "Eunuch",
+      "type": "henchman",
+      "min": 0,
+      "max": 3,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 10
+      },
+      "equipmentList": "sl",
+      "specialRules": [
+        {
+          "id": "broken_spirit",
+          "name": "Esprit brisé",
+          "effect": "Réussit tout test de Cd tant que le Marchand n'est pas hors de combat ; ne devient jamais chef"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": false
+    },
+    {
+      "id": "slaver_ogre",
+      "name": "Ogre",
+      "nameEn": "Ogre",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 160,
+      "startingXp": 0,
+      "race": "ogre",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 2,
+        "S": 4,
+        "T": 4,
+        "W": 3,
+        "I": 3,
+        "A": 2,
+        "Ld": 7
+      },
+      "equipmentList": "sl",
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "slow_witted_ogre",
+          "name": "Lent d'esprit",
+          "effect": "Progresse deux fois moins vite"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": true,
+      "canBecomeHero": true,
+      "xpMultiplier": 2
+    },
+    {
+      "id": "slaver_hound",
+      "name": "Chien",
+      "nameEn": "Hound",
+      "type": "henchman",
+      "min": 0,
+      "max": 3,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        },
+        {
+          "id": "keen_scent",
+          "name": "Flair",
+          "effect": "Avec un chien, les esclaves ignorent « Je me tire »"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "sl": {
+      "name": "Équipement des esclavagistes",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "rapier",
+          "cost": 15
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "trappers_pole",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "scourge_rel",
+          "cost": 15
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "short_bow",
+          "cost": 10
+        },
+        {
+          "item": "bow",
+          "cost": 15
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "manacles",
+          "cost": 20,
+          "restrictedTo": [
+            "slave_merchant",
+            "slaver_overseer",
+            "caravan_guard"
+          ],
+          "note": "20 + D6 co"
+        },
+        {
+          "item": "slave_rel",
+          "cost": 8,
+          "restrictedTo": [
+            "slave_merchant",
+            "slaver_overseer",
+            "caravan_guard"
+          ]
+        }
+      ]
+    }
+  }
+}

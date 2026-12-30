@@ -13,6 +13,7 @@ import 'package:mordheim_app/domain/engine/progression_actions.dart';
 import 'package:mordheim_app/domain/engine/progression_engine.dart';
 import 'package:mordheim_app/domain/engine/rule_violation.dart';
 import 'package:mordheim_app/domain/models/rules/rules_catalog.dart';
+import 'package:mordheim_app/domain/models/rules/warband_def.dart';
 import 'package:mordheim_app/domain/models/warband/advance.dart';
 import 'package:mordheim_app/domain/models/warband/warband_state.dart';
 
@@ -65,8 +66,8 @@ void main() {
 
   group('données', () {
     test('72 francs-tireurs communs chargés, plus ceux des bandes 2b, chacun avec sa source', () {
-      // Lot C : francs-tireurs propres à une bande 2b (ex. Spécialistes des Corsaires).
-      final common = rules.hiredSwords.values.where((h) => !h.hiredBy.warbands.any(grade2bWarbands.contains));
+      // Lot C : francs-tireurs des suppléments 2b (Spécialistes des Corsaires, Crimashin de Relics…).
+      final common = rules.hiredSwords.values.where((h) => h.grade != Grade.g2b);
       expect(common, hasLength(72));
       expect(common.every((h) => h.source.contains('mordheimer.pages.dev')), isTrue);
       expect(rules.hiredSwords.values.every((h) => h.source.contains('https://')), isTrue);

@@ -295,7 +295,8 @@
           "mort_vivant"
         ],
         "exceptWarbands": [
-          "culte_des_possedes"
+          "culte_des_possedes",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Skavens, Morts-vivants et Possédés."
       },
@@ -347,7 +348,9 @@
         "exceptTags": [
           "skaven"
         ],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande sauf Skavens."
       },
       "equipment": [
@@ -402,7 +405,9 @@
           "mort_vivant",
           "skaven"
         ],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande sauf Morts-vivants et Skavens."
       },
       "equipment": [
@@ -447,7 +452,8 @@
         "exceptTags": [],
         "exceptWarbands": [
           "chasseurs_de_sorcieres",
-          "soeurs_de_sigmar"
+          "soeurs_de_sigmar",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Chasseurs de sorcières et Sœurs de Sigmar."
       },
@@ -589,7 +595,8 @@
         ],
         "exceptWarbands": [
           "culte_des_possedes",
-          "carnaval_du_chaos"
+          "carnaval_du_chaos",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Skavens, Hommes-bêtes, Morts-vivants, Orques et Gobelins, Possédés et Carnaval du Chaos."
       },
@@ -651,7 +658,8 @@
         "exceptWarbands": [
           "soeurs_de_sigmar",
           "chasseurs_de_sorcieres",
-          "guerriers_fantomes"
+          "guerriers_fantomes",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Sœurs de Sigmar, Chasseurs de sorcières et Elfes du bien ; jamais avec un Garde des routes."
       },
@@ -737,7 +745,8 @@
         ],
         "exceptWarbands": [
           "chasseurs_de_sorcieres",
-          "soeurs_de_sigmar"
+          "soeurs_de_sigmar",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Chasseurs de sorcières, Sœurs de Sigmar, Orques et Gobelins, Skavens."
       },
@@ -893,7 +902,9 @@
           "peau_verte",
           "mort_vivant"
         ],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande sauf Skavens, Orques et Morts-vivants."
       },
       "equipment": [
@@ -1107,7 +1118,8 @@
           "peau_verte"
         ],
         "exceptWarbands": [
-          "culte_des_possedes"
+          "culte_des_possedes",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Possédés, Morts-vivants, Skavens et Orques."
       },
@@ -1362,7 +1374,9 @@
           "skaven",
           "mort_vivant"
         ],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande sauf Skavens et Morts-vivants."
       },
       "equipment": [
@@ -1788,7 +1802,8 @@
           "homme_bete"
         ],
         "exceptWarbands": [
-          "culte_des_possedes"
+          "culte_des_possedes",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Orques, Gobelins, Hommes-bêtes et Possédés."
       },
@@ -1937,7 +1952,8 @@
           "mort_vivant"
         ],
         "exceptWarbands": [
-          "culte_des_possedes"
+          "culte_des_possedes",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Possédés, Skavens et Morts-vivants."
       },
@@ -1993,7 +2009,9 @@
         "tags": [],
         "warbands": [],
         "exceptTags": [],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande."
       },
       "equipment": [
@@ -2096,7 +2114,9 @@
         "exceptTags": [
           "nain"
         ],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande sauf les Nains."
       },
       "equipment": [
@@ -2153,7 +2173,9 @@
         "tags": [],
         "warbands": [],
         "exceptTags": [],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande."
       },
       "equipment": [
@@ -2517,7 +2539,9 @@
         "exceptTags": [
           "mort_vivant"
         ],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande sauf les Morts-vivants."
       },
       "equipment": [
@@ -2631,7 +2655,8 @@
         "exceptWarbands": [
           "chasseurs_de_sorcieres",
           "mercenaires_middenheim",
-          "culte_des_possedes"
+          "culte_des_possedes",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Chasseurs de sorcières, Mercenaires de Middenheim, Possédés, Orques et Gobelins, Skavens et autres bandes maléfiques."
       },
@@ -2683,7 +2708,8 @@
         "exceptTags": [],
         "exceptWarbands": [
           "chasseurs_de_sorcieres",
-          "soeurs_de_sigmar"
+          "soeurs_de_sigmar",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Chasseurs de sorcières et Sœurs de Sigmar."
       },
@@ -3114,7 +3140,9 @@
           "homme_bete",
           "peau_verte"
         ],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande sauf Skavens, Hommes-bêtes, Orques et Gobelins."
       },
       "equipment": [
@@ -3317,7 +3345,9 @@
           "homme_bete",
           "nordique"
         ],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Moines de Cathay et toute bande sauf Skavens, Orques et Gobelins, Hommes-bêtes, Maraudeurs du Chaos, Nordiques et Nains du Chaos."
       },
       "equipment": [
@@ -3501,7 +3531,9 @@
         "tags": [],
         "warbands": [],
         "exceptTags": [],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande ; les bandes maléfiques paient 15 co pour l'engager."
       },
       "costVariants": [
@@ -3945,7 +3977,8 @@
           "tileens_miragliens",
           "tileens_remasiens",
           "tileens_trantiens",
-          "ostlanders"
+          "ostlanders",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf celles du Chaos (Possédés, Carnaval, Hommes-bêtes, Skavens), Morts-vivants, Tiléens et Ostlanders."
       },
@@ -3992,7 +4025,8 @@
         ],
         "exceptWarbands": [
           "chasseurs_de_sorcieres",
-          "soeurs_de_sigmar"
+          "soeurs_de_sigmar",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Skavens, Morts-vivants, Chasseurs de sorcières et Sœurs de Sigmar."
       },
@@ -4115,7 +4149,8 @@
           "mort_vivant"
         ],
         "exceptWarbands": [
-          "carnaval_du_chaos"
+          "carnaval_du_chaos",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Morts-vivants et Carnaval du Chaos."
       },
@@ -4365,7 +4400,9 @@
         "tags": [],
         "warbands": [],
         "exceptTags": [],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande sans créature qui provoque la peur, sauf les Ogres ; il part si la bande en recrute une."
       },
       "equipment": [
@@ -4540,7 +4577,9 @@
         "exceptTags": [
           "mal"
         ],
-        "exceptWarbands": [],
+        "exceptWarbands": [
+          "couvee_de_ghurash"
+        ],
         "text": "Toute bande non maléfique."
       },
       "equipment": [
@@ -4692,7 +4731,8 @@
         ],
         "exceptWarbands": [
           "culte_des_possedes",
-          "carnaval_du_chaos"
+          "carnaval_du_chaos",
+          "couvee_de_ghurash"
         ],
         "text": "Toute bande sauf Possédés, Morts-vivants, Skavens, Carnaval du Chaos, Orques et Gobelins, Hommes-bêtes et autres bandes maléfiques."
       },
@@ -5054,6 +5094,175 @@
       ],
       "gainsXp": false,
       "leavesAfterBattle": true
+    },
+    {
+      "id": "black_orc_bodyguard",
+      "name": "Garde du corps orque noir",
+      "nameEn": "Black Orc Bodyguard",
+      "grade": "2b",
+      "source": "Black Orc Bodyguard v1.1 (Karak Azgal, p. 62) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)",
+      "hireCost": 60,
+      "upkeep": 40,
+      "rating": 15,
+      "race": "orque",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [],
+        "warbands": [
+          "gobelins_de_la_nuit_karak_azgal",
+          "orques_sauvages_karak_azgal"
+        ],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande de peaux-vertes (ici : Gobelins de la nuit et Orques sauvages de Karak Azgal)"
+      },
+      "equipment": [
+        "heavy_armour",
+        "helmet",
+        "axe",
+        "axe"
+      ],
+      "equipmentNote": "Armure lourde et casque ; deux haches ou une arme à deux mains.",
+      "skillLists": [
+        "combat",
+        "strength"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Je t'ai dit « la ferme »",
+          "effect": "Les orques et gobelins à 6\" de lui ignorent l'animosité"
+        },
+        {
+          "id": "r2",
+          "name": "C'est qui l'chef !",
+          "effect": "Si le chef gobelin de la nuit est mis hors de combat, il devient chef pour la bataille ; s'il est tué, il devient chef pour de bon (en gardant son entretien) et ne compte pas pour la vente"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "Peut aussi prendre les compétences orques spéciales."
+    },
+    {
+      "id": "crimashin",
+      "name": "Crimashin",
+      "nameEn": "Crimashin",
+      "grade": "2b",
+      "source": "Hired swords (Relics of the Crusades, p. 42) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=16",
+      "hireCost": 40,
+      "upkeep": 15,
+      "rating": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 5,
+        "A": 2,
+        "Ld": 7
+      },
+      "hiredBy": {
+        "any": true,
+        "tags": [],
+        "warbands": [],
+        "exceptTags": [],
+        "exceptWarbands": [],
+        "text": "Toute bande, si ses adversaires ont une valeur de bande de plus de 250"
+      },
+      "equipment": [
+        "dagger",
+        "sword"
+      ],
+      "equipmentNote": "Dague en gromril (arme en gromril) et épée.",
+      "skillLists": [
+        "combat",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Infiltration",
+          "effect": "Commence avec la compétence Infiltration"
+        },
+        {
+          "id": "r2",
+          "name": "Un adversaire digne",
+          "effect": "Ne rejoint une bande que si ses adversaires ont une valeur de bande de plus de 250"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "Prix en dinars, comptés comme des couronnes d'or."
+    },
+    {
+      "id": "holy_man",
+      "name": "Saint homme",
+      "nameEn": "Holy Man",
+      "grade": "2b",
+      "source": "Hired swords (Relics of the Crusades, p. 42) (supplément Relics of the Crusades, grade 2b) — https://www.broheim.net/downloads/fo/97RelicsoftheCrusadesPt2.pdf (consulté le 30 décembre 2026) #page=16",
+      "hireCost": 30,
+      "upkeep": 15,
+      "rating": 12,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "hiredBy": {
+        "any": false,
+        "tags": [
+          "humain"
+        ],
+        "warbands": [],
+        "exceptTags": [
+          "mort_vivant"
+        ],
+        "exceptWarbands": [],
+        "text": "Pas de bande avec un lanceur de sorts, des morts-vivants ou des non-humains (animaux exceptés)"
+      },
+      "equipment": [
+        "double_handed",
+        "hammer"
+      ],
+      "equipmentNote": "Bâton et arme contondante : comptent comme une arme à deux mains et un marteau.",
+      "skillLists": [
+        "strength"
+      ],
+      "spellList": "prayers_of_sigmar",
+      "startingSpells": 2,
+      "specialRules": [
+        {
+          "id": "r1",
+          "name": "Vrai croyant",
+          "effect": "Commence avec deux sorts de l'Intervention divine (les Prières de Sigmar)"
+        },
+        {
+          "id": "r2",
+          "name": "Saint",
+          "effect": "Engagé par une bande qui suit Sigmar ou l'Unique : 20 co au lieu de 30"
+        }
+      ],
+      "gainsXp": true,
+      "notes": "Prix en dinars, comptés comme des couronnes d'or. Compétences sacrées non saisies (TODO)."
     }
   ]
 }

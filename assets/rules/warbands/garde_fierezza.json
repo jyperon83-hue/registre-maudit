@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "id": "garde_fierezza",
+  "name": "Garde de la maison Fierezza",
+  "nameEn": "House Guard (House Fierezza)",
+  "family": "garde_de_maison",
+  "grade": "2b",
+  "tags": [
+    "humain"
+  ],
+  "source": "House Guard (Sealed City) (supplément Sealed City, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/sealedcity/House%20Guard.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 15,
+  "notes": [
+    "Le Commandant commence avec la compétence Toile d'acier : à ajouter à la main (journal, compétence).",
+    "Tableau de compétences propre à la maison.",
+    "Tableaux de compétences relus sur la page rendue."
+  ],
+  "specialRules": [
+    {
+      "id": "chain_of_command",
+      "name": "Chaîne de commandement",
+      "effect": "Chef hors de combat : un chef temporaire est désigné comme s'il était mort, avec la règle Chef jusqu'à la fin de la partie (on recommence s'il tombe)"
+    },
+    {
+      "id": "personal_guard",
+      "name": "Garde rapprochée",
+      "effect": "Interceptent à 3\" (au lieu de 2\") les charges contre un Héros ami"
+    },
+    {
+      "id": "dueling_pride",
+      "name": "Fierté du duel",
+      "effect": "Les Héros relancent les touches ratées au premier tour de combat contre des Héros ennemis"
+    },
+    {
+      "id": "martial_finesse",
+      "name": "Finesse martiale",
+      "effect": "Le Commandant commence avec la compétence Toile d'acier"
+    }
+  ],
+  "specialSkills": null,
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "hg_commander",
+      "name": "Commandant",
+      "nameEn": "Commander",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 65,
+      "startingXp": 20,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 4,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 8
+      },
+      "equipmentList": "hgh",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "strength",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "hg_sergeant",
+      "name": "Sergent",
+      "nameEn": "Sergeant",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 35,
+      "startingXp": 8,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hgh",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "hg_adjutant",
+      "name": "Aide de camp",
+      "nameEn": "Adjutant",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "hgh",
+      "skillLists": [
+        "combat",
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "relay_orders",
+          "name": "Relayer les ordres",
+          "effect": "S'il peut utiliser le Cd du chef, les guerriers à 6\" de lui le peuvent aussi (12\" avec Langue de bataille)"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "hg_guard",
+      "name": "Garde",
+      "nameEn": "Guard",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 25,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hgm",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "hg_pikeman",
+      "name": "Piquier",
+      "nameEn": "Pikeman",
+      "type": "henchman",
+      "min": 0,
+      "max": 4,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hgm",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure"
+        ]
+      },
+      "specialRules": [
+        {
+          "id": "pikewall",
+          "name": "Mur de piques",
+          "effect": "Chargé avec une arme qui frappe en premier : relance les touches ratées"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "hg_warhound",
+      "name": "Chien de guerre",
+      "nameEn": "Warhound",
+      "type": "henchman",
+      "min": 0,
+      "max": 4,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "animal",
+      "profile": {
+        "M": 6,
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false
+    }
+  ],
+  "equipmentLists": {
+    "hgh": {
+      "name": "Équipement des Héros",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "pike_hg",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 40
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "rapier",
+          "cost": 15
+        },
+        {
+          "item": "sword_breaker",
+          "cost": 30
+        }
+      ]
+    },
+    "hgm": {
+      "name": "Équipement des hommes de main",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "pike_hg",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "long_bow",
+          "cost": 15
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

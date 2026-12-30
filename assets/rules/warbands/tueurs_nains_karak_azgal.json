@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "id": "tueurs_nains_karak_azgal",
+  "name": "Tueurs nains (Karak Azgal)",
+  "nameEn": "Dwarf Slayers (Karak Azgal)",
+  "grade": "2b",
+  "tags": [
+    "nain",
+    "bien"
+  ],
+  "source": "Dwarf Slayers v1.2 (Karak Azgal, p. 32) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 12,
+  "notes": [
+    "Règles, liste des Guerriers nains et compétences des Chasseurs de trésors nains (Town Cryer 6), sauf « Mineurs incomparables ».",
+    "Archiviste : un seul, nain ou humain (D6 au recrutement : 1-4 nain, 5-6 humain) ; deux types, la limite commune n'est pas contrôlée. L'humain utilise la liste des Mercenaires.",
+    "Cicatrices et tatouages : à saisir comme objets libres (or dépensé en ajustement).",
+    "Tableau de compétences relu d'après la position des croix."
+  ],
+  "specialRules": [
+    {
+      "id": "hard_to_kill",
+      "name": "Difficiles à tuer",
+      "effect": "Hors de combat seulement sur un 6 au jet de blessure"
+    },
+    {
+      "id": "hard_head",
+      "name": "Tête dure",
+      "effect": "Ignore les règles spéciales des masses, gourdins…"
+    },
+    {
+      "id": "armour",
+      "name": "Armure",
+      "effect": "Aucun malus de mouvement dû à l'armure"
+    },
+    {
+      "id": "hate_greenskins",
+      "name": "Haine des peaux-vertes",
+      "effect": "Hait les Orques et les Gobelins"
+    },
+    {
+      "id": "grudgebearers",
+      "name": "Rancuniers",
+      "effect": "Aucune épée à louer ni Dramatis Personae elfe"
+    },
+    {
+      "id": "mighty_doom",
+      "name": "Fin glorieuse",
+      "effect": "Pas de test de déroute avant 50 % de pertes ; jamais de fuite volontaire"
+    },
+    {
+      "id": "shame",
+      "name": "Honte",
+      "effect": "Un Héros (pas déjà Tueur) mis hors de combat à son premier ou deuxième tour, ou seul contre un adversaire de CC2 ou F2, ou par un animal, devient Tueur : perd ses capacités (dont Chef), garde ses compétences, insensible à la psychologie, accès aux compétences de Tueur"
+    },
+    {
+      "id": "scars_tattoos",
+      "name": "Cicatrices et tatouages",
+      "effect": "Au lieu de chercher un objet rare, un Héros Tueur tente une cicatrice ou un tatouage (difficulté = rareté) : cicatrices de gromril (40 co, 8), d'acier (30, 7), de vitesse (30, 7), de peur (50, 8), de fureur (30, 7) ; tatouages de pierre (20, 6), de passage (10, 6), de haine (50, 8), de chance (10, 6). Une cicatrice par bande, trois par guerrier, jamais la même combinaison"
+    }
+  ],
+  "specialSkills": {
+    "id": "dwarf_special",
+    "name": "Compétences naines",
+    "skills": [
+      {
+        "id": "master_of_blades",
+        "name": "Maître des lames",
+        "effect": "Pare sur une égalité, peut parer deux fois avec deux armes de parade",
+        "restriction": null
+      },
+      {
+        "id": "extra_tough",
+        "name": "Coriace",
+        "effect": "Peut relancer une fois le jet de blessure grave",
+        "restriction": null
+      },
+      {
+        "id": "resource_hunter",
+        "name": "Chercheur de ressources",
+        "effect": "Modifie un dé d'exploration de +1 ou -1",
+        "restriction": null
+      },
+      {
+        "id": "true_grit",
+        "name": "Cran",
+        "effect": "Blessures : 1-3 à terre, 4-5 sonné, 6 hors de combat",
+        "restriction": null
+      },
+      {
+        "id": "thick_skull",
+        "name": "Crâne épais",
+        "effect": "3+ (2+ avec casque) pour ignorer un résultat sonné",
+        "restriction": null
+      }
+    ]
+  },
+  "extraSkillLists": {
+    "troll_slayer_special": {
+      "name": "Compétences de Tueur de trolls",
+      "skills": [
+        {
+          "id": "ferocious_charge",
+          "name": "Charge féroce",
+          "effect": "Double ses attaques en charge, -1 pour toucher",
+          "restriction": null
+        },
+        {
+          "id": "monster_slayer",
+          "name": "Tueur de monstres",
+          "effect": "Blesse toujours sur 4+",
+          "restriction": null
+        },
+        {
+          "id": "berserker",
+          "name": "Berserker",
+          "effect": "+1 pour toucher au corps à corps en charge",
+          "restriction": null
+        }
+      ]
+    }
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "giant_slayer",
+      "name": "Tueur de géants",
+      "nameEn": "Giant Slayer",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 85,
+      "startingXp": 20,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 5,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 2,
+        "I": 2,
+        "A": 2,
+        "Ld": 9
+      },
+      "equipmentList": "guerrier_nain",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure",
+          "tir",
+          "poudre_noire"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "strength",
+        "dwarf_special",
+        "troll_slayer_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        },
+        {
+          "id": "slayer_no_missile",
+          "name": "Tueur",
+          "effect": "Jamais d'arme de tir ni d'armure"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "troll_slayer_ka",
+      "name": "Tueur de trolls",
+      "nameEn": "Troll Slayer",
+      "type": "hero",
+      "min": 0,
+      "max": 3,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 10,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "guerrier_nain",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure",
+          "tir",
+          "poudre_noire"
+        ]
+      },
+      "skillLists": [
+        "combat",
+        "strength",
+        "dwarf_special",
+        "troll_slayer_special"
+      ],
+      "specialRules": [
+        {
+          "id": "slayer_no_missile",
+          "name": "Tueur",
+          "effect": "Jamais d'arme de tir ni d'armure"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "rememberer_dwarf",
+      "name": "Archiviste (nain)",
+      "nameEn": "Rememberer (Dwarf)",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "guerrier_nain",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "dwarf_special"
+      ],
+      "specialRules": [
+        {
+          "id": "rememberer",
+          "name": "Archiviste",
+          "effect": "Une fois par partie, un Héros Tueur à 6\" de lui, contre une grande créature, relance ses jets pour toucher ratés"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "rememberer_human",
+      "name": "Archiviste (humain)",
+      "nameEn": "Rememberer (Human)",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "humain",
+      "profile": {
+        "M": 4,
+        "WS": 4,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "mercenaire",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "academic",
+        "speed"
+      ],
+      "specialRules": [
+        {
+          "id": "rememberer",
+          "name": "Archiviste",
+          "effect": "Une fois par partie, un Héros Tueur à 6\" de lui, contre une grande créature, relance ses jets pour toucher ratés"
+        }
+      ],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "slayer_ka",
+      "name": "Tueur",
+      "nameEn": "Slayer",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 40,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 3,
+        "BS": 2,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "guerrier_nain",
+      "equipmentRestriction": {
+        "excludeCategories": [
+          "armure",
+          "tir",
+          "poudre_noire"
+        ]
+      },
+      "specialRules": [
+        {
+          "id": "slayer_no_missile",
+          "name": "Tueur",
+          "effect": "Jamais d'arme de tir ni d'armure"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "dwarf_clansman_ka",
+      "name": "Guerrier de clan",
+      "nameEn": "Dwarf Clansman",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 35,
+      "startingXp": 0,
+      "race": "nain",
+      "profile": {
+        "M": 3,
+        "WS": 4,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 9
+      },
+      "equipmentList": "guerrier_nain",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "guerrier_nain": {
+      "name": "Équipement des Guerriers nains",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "dwarf_axe",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "gromril_weapon",
+          "cost": null,
+          "costMultiplier": 3,
+          "note": "3 fois le prix de l'arme, à la création seulement"
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "gromril_armour",
+          "cost": 75
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "mercenaire": {
+      "name": "Équipement des Mercenaires",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "mace",
+          "cost": 3
+        },
+        {
+          "item": "hammer",
+          "cost": 3
+        },
+        {
+          "item": "axe",
+          "cost": 5
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "morning_star",
+          "cost": 15
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "crossbow",
+          "cost": 25
+        },
+        {
+          "item": "pistol",
+          "cost": 15,
+          "costBrace": 30
+        },
+        {
+          "item": "duelling_pistol",
+          "cost": 25,
+          "costBrace": 50
+        },
+        {
+          "item": "bow",
+          "cost": 10
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "heavy_armour",
+          "cost": 50
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "buckler",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

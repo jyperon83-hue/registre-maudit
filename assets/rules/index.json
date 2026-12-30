@@ -525,6 +525,181 @@
       "grade": "2b",
       "file": "warbands/guet_de_marienburg.json",
       "enabled": true
+    },
+    {
+      "id": "aventuriers_karak_azgal",
+      "name": "Aventuriers (Karak Azgal)",
+      "grade": "2b",
+      "file": "warbands/aventuriers_karak_azgal.json",
+      "enabled": true
+    },
+    {
+      "id": "guildes_naines",
+      "name": "Guildes naines (Karak Azgal)",
+      "grade": "2b",
+      "file": "warbands/guildes_naines.json",
+      "enabled": true
+    },
+    {
+      "id": "tueurs_nains_karak_azgal",
+      "name": "Tueurs nains (Karak Azgal)",
+      "grade": "2b",
+      "file": "warbands/tueurs_nains_karak_azgal.json",
+      "enabled": true
+    },
+    {
+      "id": "clan_mors",
+      "name": "Skavens du clan Mors",
+      "grade": "2b",
+      "file": "warbands/clan_mors.json",
+      "enabled": true
+    },
+    {
+      "id": "clan_skryre",
+      "name": "Skavens du clan Skryre",
+      "grade": "2b",
+      "file": "warbands/clan_skryre.json",
+      "enabled": true
+    },
+    {
+      "id": "gobelins_de_la_nuit_karak_azgal",
+      "name": "Gobelins de la nuit (Karak Azgal)",
+      "grade": "2b",
+      "file": "warbands/gobelins_de_la_nuit_karak_azgal.json",
+      "enabled": true
+    },
+    {
+      "id": "strigoi_karak_azgal",
+      "name": "Strigoi (Karak Azgal)",
+      "grade": "2b",
+      "file": "warbands/strigoi_karak_azgal.json",
+      "enabled": true
+    },
+    {
+      "id": "orques_sauvages_karak_azgal",
+      "name": "Orques sauvages (Karak Azgal)",
+      "grade": "2b",
+      "file": "warbands/orques_sauvages_karak_azgal.json",
+      "enabled": true
+    },
+    {
+      "id": "couvee_de_ghurash",
+      "name": "Couvée de Ghurash",
+      "grade": "2b",
+      "file": "warbands/couvee_de_ghurash.json",
+      "enabled": true
+    },
+    {
+      "id": "horlogers",
+      "name": "Horlogers",
+      "grade": "2b",
+      "file": "warbands/horlogers.json",
+      "enabled": true
+    },
+    {
+      "id": "garde_fierezza",
+      "name": "Garde de la maison Fierezza",
+      "grade": "2b",
+      "file": "warbands/garde_fierezza.json",
+      "enabled": true
+    },
+    {
+      "id": "garde_halcon",
+      "name": "Garde de la maison Halcon",
+      "grade": "2b",
+      "file": "warbands/garde_halcon.json",
+      "enabled": true
+    },
+    {
+      "id": "garde_baluardo",
+      "name": "Garde de la maison Baluardo",
+      "grade": "2b",
+      "file": "warbands/garde_baluardo.json",
+      "enabled": true
+    },
+    {
+      "id": "confrerie_silencieuse",
+      "name": "Confrérie silencieuse",
+      "grade": "2b",
+      "file": "warbands/confrerie_silencieuse.json",
+      "enabled": true
+    },
+    {
+      "id": "clan_pristekk",
+      "name": "Clan Pristekk",
+      "grade": "2b",
+      "file": "warbands/clan_pristekk.json",
+      "enabled": true
+    },
+    {
+      "id": "hauts_elfes",
+      "name": "Hauts Elfes",
+      "grade": "2b",
+      "file": "warbands/hauts_elfes.json",
+      "enabled": true
+    },
+    {
+      "id": "clan_pestilens_lustrie",
+      "name": "Clan Pestilens (Lustria)",
+      "grade": "2b",
+      "file": "warbands/clan_pestilens_lustrie.json",
+      "enabled": true
+    },
+    {
+      "id": "clan_angrund",
+      "name": "Clan Angrund",
+      "grade": "2b",
+      "file": "warbands/clan_angrund.json",
+      "enabled": true
+    },
+    {
+      "id": "croissant_tordu",
+      "name": "Croissant tordu (gobelins de la nuit)",
+      "grade": "2b",
+      "file": "warbands/croissant_tordu.json",
+      "enabled": true
+    },
+    {
+      "id": "tribu_ghutani",
+      "name": "Tribu ghutani",
+      "grade": "2b",
+      "file": "warbands/tribu_ghutani.json",
+      "enabled": true
+    },
+    {
+      "id": "tribu_muzil",
+      "name": "Tribu muzil",
+      "grade": "2b",
+      "file": "warbands/tribu_muzil.json",
+      "enabled": true
+    },
+    {
+      "id": "tribu_turjuk",
+      "name": "Tribu turjuk",
+      "grade": "2b",
+      "file": "warbands/tribu_turjuk.json",
+      "enabled": true
+    },
+    {
+      "id": "clan_skryre_araby",
+      "name": "Clan Skryre (Araby)",
+      "grade": "2b",
+      "file": "warbands/clan_skryre_araby.json",
+      "enabled": true
+    },
+    {
+      "id": "esclavagistes",
+      "name": "Esclavagistes",
+      "grade": "2b",
+      "file": "warbands/esclavagistes.json",
+      "enabled": true
+    },
+    {
+      "id": "dechus",
+      "name": "Les Déchus",
+      "grade": "2b",
+      "file": "warbands/dechus.json",
+      "enabled": true
     }
   ]
 }

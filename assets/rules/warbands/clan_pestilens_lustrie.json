@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "id": "clan_pestilens_lustrie",
+  "name": "Clan Pestilens (Lustria)",
+  "nameEn": "Clan Pestilens (Lustria)",
+  "grade": "2b",
+  "tags": [
+    "skaven",
+    "mal"
+  ],
+  "source": "Clan Pestilens Warband (Lustria) (supplément Lustria, grade 2b) — https://www.broheim.net/downloads/warbands/supplement/lustria/Clan%20Pestilens.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 20,
+  "notes": [
+    "Encensoir de peste à 100 co : prix de création ; ensuite 75 + 5D6 co, Rare 12 (à saisir).",
+    "Pas de lanceur de sorts dans cette liste.",
+    "Tableau de compétences relu sur la page rendue."
+  ],
+  "specialRules": [],
+  "specialSkills": {
+    "id": "pestilens_lus_special",
+    "name": "Compétences du clan Pestilens",
+    "skills": [
+      {
+        "id": "cloud_of_flies_lus",
+        "name": "Nuée de mouches",
+        "effect": "-1 pour toucher aux figurines à son contact (sauf Pestilens et suivants de Nurgle)",
+        "restriction": null
+      },
+      {
+        "id": "frenzy_lus",
+        "name": "Frénésie",
+        "effect": "Sujet à la frénésie",
+        "restriction": null
+      },
+      {
+        "id": "resilience_lus",
+        "name": "Résistance",
+        "effect": "+1 en Endurance (seul moyen d'atteindre E5)",
+        "restriction": null
+      },
+      {
+        "id": "no_pain_lus",
+        "name": "Insensible à la douleur",
+        "effect": "Traite « Sonné » comme « À terre »",
+        "restriction": null
+      },
+      {
+        "id": "fear_lus",
+        "name": "Peur",
+        "effect": "Provoque la peur",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [],
+  "heroes": [
+    {
+      "id": "plague_priest_lus",
+      "name": "Prêtre de la peste",
+      "nameEn": "Plague Priest",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 65,
+      "startingXp": 20,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "hl",
+      "skillLists": [
+        "combat",
+        "academic",
+        "strength",
+        "speed",
+        "pestilens_lus_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "plague_champion_lus",
+      "name": "Champion de la peste",
+      "nameEn": "Plague Champion",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 40,
+      "startingXp": 8,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 4,
+        "BS": 3,
+        "S": 4,
+        "T": 4,
+        "W": 1,
+        "I": 5,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "hl",
+      "skillLists": [
+        "combat",
+        "strength",
+        "speed",
+        "pestilens_lus_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    },
+    {
+      "id": "monk_initiate_lus",
+      "name": "Moine initié",
+      "nameEn": "Monk Initiate",
+      "type": "hero",
+      "min": 0,
+      "max": 2,
+      "isLeader": false,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "hl",
+      "skillLists": [
+        "combat",
+        "speed",
+        "pestilens_lus_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "plague_monk_lus",
+      "name": "Moine de la peste",
+      "nameEn": "Plague Monk",
+      "type": "henchman",
+      "min": 0,
+      "max": 7,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 30,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 4,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "hm",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "clanrat_lus",
+      "name": "Guerrier des clans",
+      "nameEn": "Clan Rat",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "hm",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "skaven_slave_lus",
+      "name": "Esclave skaven",
+      "nameEn": "Skaven Slave",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 10,
+      "startingXp": 0,
+      "race": "skaven",
+      "profile": {
+        "M": 5,
+        "WS": 2,
+        "BS": 2,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": "hm",
+      "specialRules": [
+        {
+          "id": "doomed",
+          "name": "Condamné",
+          "effect": "« Le gars a du talent » : il est exécuté par le chef (retiré de la feuille)"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    }
+  ],
+  "equipmentLists": {
+    "hl": {
+      "name": "Équipement des Héros",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "flail",
+          "cost": 15
+        },
+        {
+          "item": "halberd",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Bâton"
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "plague_censer_lus",
+          "cost": 100,
+          "restrictedTo": [
+            "plague_champion_lus"
+          ],
+          "note": "Prix de création ; ensuite, prix et rareté du livre de règles"
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "warplock_pistol",
+          "cost": 35,
+          "costBrace": 70
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    },
+    "hm": {
+      "name": "Équipement des hommes de main",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "club",
+          "cost": 3,
+          "note": "Gourdin ou bâton"
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "flail",
+          "cost": 15,
+          "restrictedTo": [
+            "plague_monk_lus"
+          ]
+        },
+        {
+          "item": "sling",
+          "cost": 2
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        }
+      ]
+    }
+  }
+}

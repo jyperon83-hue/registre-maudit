@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "id": "gobelins_de_la_nuit_karak_azgal",
+  "name": "Gobelins de la nuit (Karak Azgal)",
+  "nameEn": "Night Goblins (Karak Azgal)",
+  "grade": "2b",
+  "tags": [
+    "peau_verte",
+    "mal"
+  ],
+  "source": "Night Goblins v2.1 (Karak Azgal, p. 44) (supplément Karak Azgal, grade 2b) — https://www.broheim.net/downloads/campaigns/karakazgal/Karak%20Azgal.pdf (consulté le 30 décembre 2026)",
+  "startingGold": 500,
+  "minWarriors": 3,
+  "maxWarriors": 20,
+  "notes": [
+    "Sort de départ du Chaman : un, comme le Chaman orque (Magie Waaagh!, même renvoi).",
+    "Entretien du troll (15 co) : à saisir en ajustement d'or.",
+    "Bande de Snotlings : achetée par 5 (50 co, 10 co pour remplacer chacun).",
+    "Champignons fous : communs à 25 co pour la bande (le catalogue les donne Rare 9).",
+    "Tableau de compétences relu d'après la position des croix."
+  ],
+  "specialRules": [
+    {
+      "id": "animosity_ng",
+      "name": "Animosité",
+      "effect": "Début de chaque tour, D6 : sur 1, les Gobelins de la nuit se chamaillent et ne font rien du tour (pas les trolls, squigs, snotlings…)"
+    },
+    {
+      "id": "hate_stunties",
+      "name": "Haine",
+      "effect": "Hait les Nains (sauf les Fanatiques)"
+    },
+    {
+      "id": "hired_ng",
+      "name": "Francs-tireurs",
+      "effect": "Garde du corps orque noir ; Snerik (personnage)"
+    }
+  ],
+  "specialSkills": {
+    "id": "night_goblin_special",
+    "name": "Compétences des gobelins de la nuit",
+    "skills": [
+      {
+        "id": "ded_shooty",
+        "name": "Tir d'enfer",
+        "effect": "+6\" à la portée de ses armes de tir (pas les filets)",
+        "restriction": null
+      },
+      {
+        "id": "sneaky_git",
+        "name": "Sale fourbe",
+        "effect": "Déplace D3 guerriers de sa bande après tout le déploiement",
+        "restriction": "Grand chef seulement"
+      },
+      {
+        "id": "infiltrate_ng",
+        "name": "Infiltration",
+        "effect": "Comme la compétence skaven",
+        "restriction": null
+      },
+      {
+        "id": "netter",
+        "name": "Lanceur de filet",
+        "effect": "Charge au filet : lancer comme au livre ; touché et pas libéré, la cible est à terre et la charge aboutit ; raté, charge ratée (arrêt à 1\"). Pris au filet : touché automatiquement ; s'en libère à sa récupération (sans rien faire d'autre, frappe en dernier)",
+        "restriction": null
+      }
+    ]
+  },
+  "spellLists": [
+    "waaagh_magic"
+  ],
+  "heroes": [
+    {
+      "id": "ng_big_boss",
+      "name": "Grand chef",
+      "nameEn": "Big Boss",
+      "type": "hero",
+      "min": 1,
+      "max": 1,
+      "isLeader": true,
+      "cost": 45,
+      "startingXp": 17,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 7
+      },
+      "equipmentList": "ng",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "strength",
+        "speed",
+        "night_goblin_special"
+      ],
+      "specialRules": [
+        {
+          "id": "leader",
+          "name": "Chef",
+          "effect": "Les guerriers à 6\" ou moins peuvent utiliser son Cd"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "ng_shaman",
+      "name": "Chaman",
+      "nameEn": "Shaman",
+      "type": "hero",
+      "min": 0,
+      "max": 1,
+      "isLeader": false,
+      "cost": 50,
+      "startingXp": 10,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "ng",
+      "skillLists": [
+        "shooting",
+        "academic",
+        "speed",
+        "night_goblin_special"
+      ],
+      "spellList": "waaagh_magic",
+      "startingSpells": 1,
+      "specialRules": [
+        {
+          "id": "wizard",
+          "name": "Sorcier",
+          "effect": "Magie Waaagh! (Best of Town Cryer)"
+        }
+      ],
+      "gainsXp": true
+    },
+    {
+      "id": "ng_boss",
+      "name": "Chef",
+      "nameEn": "Boss",
+      "type": "hero",
+      "min": 0,
+      "max": 4,
+      "isLeader": false,
+      "cost": 25,
+      "startingXp": 6,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 3,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 2,
+        "A": 1,
+        "Ld": 6
+      },
+      "equipmentList": "ng",
+      "skillLists": [
+        "combat",
+        "shooting",
+        "speed",
+        "night_goblin_special"
+      ],
+      "specialRules": [],
+      "gainsXp": true
+    }
+  ],
+  "henchmen": [
+    {
+      "id": "night_goblin",
+      "name": "Gobelin de la nuit",
+      "nameEn": "Night Goblin",
+      "type": "henchman",
+      "min": 0,
+      "max": null,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "ng",
+      "specialRules": [],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "ng_fanatic",
+      "name": "Fanatique",
+      "nameEn": "Fanatic",
+      "type": "henchman",
+      "min": 0,
+      "max": 2,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 20,
+      "startingXp": 0,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 3,
+        "S": 3,
+        "T": 3,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": "fan",
+      "specialRules": [
+        {
+          "id": "addict",
+          "name": "Accro",
+          "effect": "Sans champignons fous avant la bataille, il ne joue pas ; sinon il les mange"
+        },
+        {
+          "id": "looney",
+          "name": "Cinglé",
+          "effect": "Frénétique ; teste les séquelles après la bataille (livre de règles)"
+        },
+        {
+          "id": "frantic",
+          "name": "Frénétique",
+          "effect": "Frappe toujours en premier, sans tenir compte des armes ni de l'Initiative"
+        }
+      ],
+      "gainsXp": true,
+      "largeCreature": false,
+      "canBecomeHero": true
+    },
+    {
+      "id": "ng_cave_squig",
+      "name": "Squig des cavernes",
+      "nameEn": "Cave Squig",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 1,
+      "groupMax": 5,
+      "cost": 15,
+      "startingXp": 0,
+      "race": "gobelin",
+      "profile": {
+        "M": "2D6",
+        "WS": 4,
+        "BS": 0,
+        "S": 4,
+        "T": 3,
+        "W": 1,
+        "I": 4,
+        "A": 1,
+        "Ld": 5
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "squig_move",
+          "name": "Mouvement",
+          "effect": "2D6\" ; ne court ni ne charge, mais attaque ce qu'il touche (compte comme une charge)"
+        },
+        {
+          "id": "minderz",
+          "name": "Gardiens",
+          "effect": "Doit rester à 6\" d'un Gobelin de la nuit, sinon il s'emballe (2D6\" au hasard, hors de contrôle)"
+        },
+        {
+          "id": "animal",
+          "name": "Animal",
+          "effect": "Ne gagne pas d'expérience"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "constraints": [
+        {
+          "type": "maxNotMoreThan",
+          "unit": "night_goblin",
+          "text": "Jamais plus de Squigs que de Gobelins de la nuit"
+        }
+      ]
+    },
+    {
+      "id": "troll",
+      "name": "Troll",
+      "nameEn": "Troll",
+      "type": "henchman",
+      "min": 0,
+      "max": 1,
+      "groupMin": 1,
+      "groupMax": 1,
+      "cost": 200,
+      "startingXp": 0,
+      "race": "gobelin",
+      "profile": {
+        "M": 6,
+        "WS": 3,
+        "BS": 1,
+        "S": 5,
+        "T": 4,
+        "W": 3,
+        "I": 1,
+        "A": 3,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "fear",
+          "name": "Peur",
+          "effect": "Provoque la peur"
+        },
+        {
+          "id": "stupidity",
+          "name": "Stupidité",
+          "effect": "Sujet à la stupidité"
+        },
+        {
+          "id": "regeneration",
+          "name": "Régénération",
+          "effect": "Ignore une blessure sur 4+, sauf le feu"
+        },
+        {
+          "id": "dumb_monster",
+          "name": "Monstre stupide",
+          "effect": "Ne gagne pas d'expérience, n'apprend pas de compétence"
+        },
+        {
+          "id": "vomit",
+          "name": "Vomi",
+          "effect": "Peut remplacer ses attaques par une touche automatique F5 sans sauvegarde"
+        },
+        {
+          "id": "large_target",
+          "name": "Grande cible",
+          "effect": "Peut être pris pour cible même s'il n'est pas le plus proche"
+        },
+        {
+          "id": "always_hungry",
+          "name": "Toujours affamé",
+          "effect": "Entretien de 15 co après chaque partie ; à défaut, le Grand chef peut sacrifier trois Snotlings ou deux Squigs ; sinon le troll s'en va"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": true,
+      "canBecomeHero": false
+    },
+    {
+      "id": "snotling",
+      "name": "Snotling",
+      "nameEn": "Snotling",
+      "type": "henchman",
+      "min": 0,
+      "max": 5,
+      "groupMin": 5,
+      "groupMax": 5,
+      "cost": 10,
+      "startingXp": 0,
+      "race": "gobelin",
+      "profile": {
+        "M": 4,
+        "WS": 2,
+        "BS": 2,
+        "S": 2,
+        "T": 2,
+        "W": 1,
+        "I": 3,
+        "A": 1,
+        "Ld": 4
+      },
+      "equipmentList": null,
+      "specialRules": [
+        {
+          "id": "mob",
+          "name": "Bande",
+          "effect": "Achetés par 5 (50 co) ; bougent et combattent ensemble"
+        },
+        {
+          "id": "weedy",
+          "name": "Chétifs",
+          "effect": "Blessures : 1 à terre, 2-3 sonné, 4-6 hors de combat"
+        },
+        {
+          "id": "dodgy",
+          "name": "Esquiveurs",
+          "effect": "Sauvegarde de 6+ contre les tirs"
+        },
+        {
+          "id": "pointy_stick",
+          "name": "Bâton pointu",
+          "effect": "Compte comme une dague (+1 à la sauvegarde adverse, ou 6+)"
+        }
+      ],
+      "gainsXp": false,
+      "largeCreature": false,
+      "canBecomeHero": false,
+      "notes": "Bâton pointu gratuit (compte comme une dague)."
+    }
+  ],
+  "equipmentLists": {
+    "ng": {
+      "name": "Équipement des gobelins de la nuit",
+      "items": [
+        {
+          "item": "dagger",
+          "cost": 2,
+          "firstFree": true
+        },
+        {
+          "item": "sword",
+          "cost": 10
+        },
+        {
+          "item": "spear",
+          "cost": 10
+        },
+        {
+          "item": "club",
+          "cost": 3
+        },
+        {
+          "item": "short_bow",
+          "cost": 5
+        },
+        {
+          "item": "light_armour",
+          "cost": 20
+        },
+        {
+          "item": "shield",
+          "cost": 5
+        },
+        {
+          "item": "helmet",
+          "cost": 10
+        },
+        {
+          "item": "mad_cap_mushrooms",
+          "cost": 25,
+          "note": "Commun pour les Gobelins de la nuit"
+        }
+      ]
+    },
+    "fan": {
+      "name": "Équipement des fanatiques",
+      "items": [
+        {
+          "item": "poison_daggers",
+          "cost": 25
+        },
+        {
+          "item": "double_handed",
+          "cost": 15
+        },
+        {
+          "item": "ball_and_chain",
+          "cost": 15
+        },
+        {
+          "item": "mad_cap_mushrooms",
+          "cost": 25,
+          "note": "Commun pour les Gobelins de la nuit"
+        }
+      ]
+    }
+  }
+}

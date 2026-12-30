@@ -1178,6 +1178,90 @@
           "difficulty": 7
         }
       ]
+    },
+    "laws_of_construction": {
+      "name": "Lois de construction",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "law_offense",
+          "name": "Offensive",
+          "difficulty": 7
+        },
+        {
+          "d6": 2,
+          "id": "law_motion",
+          "name": "Mouvement",
+          "difficulty": 6
+        },
+        {
+          "d6": 3,
+          "id": "law_defense",
+          "name": "Défense",
+          "difficulty": 7
+        },
+        {
+          "d6": 4,
+          "id": "law_sacrifice",
+          "name": "Sacrifice",
+          "difficulty": 9
+        },
+        {
+          "d6": 5,
+          "id": "law_protection",
+          "name": "Protection",
+          "difficulty": 7
+        },
+        {
+          "d6": 6,
+          "id": "law_rampage",
+          "name": "Saccage",
+          "difficulty": 10
+        }
+      ]
+    },
+    "high_elf_magic": {
+      "name": "Haute magie",
+      "isPrayer": false,
+      "spells": [
+        {
+          "d6": 1,
+          "id": "word_of_power",
+          "name": "Mot de pouvoir",
+          "difficulty": 8
+        },
+        {
+          "d6": 2,
+          "id": "fiery_wrath",
+          "name": "Courroux ardent",
+          "difficulty": 8
+        },
+        {
+          "d6": 3,
+          "id": "phoenix_crown",
+          "name": "Couronne du phénix",
+          "difficulty": 9
+        },
+        {
+          "d6": 4,
+          "id": "roar_of_the_dragon",
+          "name": "Rugissement du dragon",
+          "difficulty": 8
+        },
+        {
+          "d6": 5,
+          "id": "anger_of_the_earth",
+          "name": "Colère de la terre",
+          "difficulty": 10
+        },
+        {
+          "d6": 6,
+          "id": "light_of_glory",
+          "name": "Lumière de gloire",
+          "difficulty": 8
+        }
+      ]
     }
   }
 }
