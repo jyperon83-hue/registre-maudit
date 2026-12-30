@@ -20,9 +20,11 @@ import '../../domain/models/warband/advance.dart';
 import '../../domain/models/warband/warband_state.dart';
 import '../../l10n/strings.dart';
 import '../state/campaigns.dart';
+import '../state/shared.dart';
 import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/editor_actions.dart';
+import '../widgets/share_flow.dart';
 import 'experience_screen.dart';
 import 'hire_sword_screen.dart';
 import 'treasury_screen.dart';
@@ -62,6 +64,19 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
   void dispose() {
     _dice.dispose();
     super.dispose();
+  }
+
+  /// Fin de l'assistant. Dans une campagne partagée (lot D), la bande part
+  /// chez l'organisateur (ou y est notée rendue) ; un échec d'envoi n'empêche
+  /// pas de finir : « Envoyer ma bande » reste sur l'écran de la partie.
+  Future<void> _finish() async {
+    final game = ref.read(openGameProvider(warbandId));
+    if (game != null) {
+      final error = await ref.read(sharedSyncProvider.notifier).report(warbandId, game);
+      if (!mounted) return;
+      if (error != null) showSnack(context, error);
+    }
+    Navigator.pop(context, true);
   }
 
   /// D6 saisis, ex. « 3 3 5 » ou « 335 ».
@@ -401,7 +416,7 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
               const SizedBox(width: 16),
               Expanded(
                 child: FilledButton(
-                  onPressed: last ? () => Navigator.pop(context, true) : () => setState(() => _step++),
+                  onPressed: last ? _finish : () => setState(() => _step++),
                   child: Text(last ? Strings.finish : Strings.next),
                 ),
               ),

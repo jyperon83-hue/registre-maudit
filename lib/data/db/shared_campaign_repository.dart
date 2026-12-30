@@ -39,7 +39,7 @@ class SharedCampaignRepository {
     };
     return SyncBundle(
       version: data.campaign.syncVersion,
-      campaign: data.campaign.copyWith(sharedRole: null, shareCode: null, hostAddress: null),
+      campaign: data.campaign.copyWith(sharedRole: null, shareCode: null, hostAddress: null, syncVersion: 0),
       games: data.games,
       snapshots: data.snapshots,
       warbands: [

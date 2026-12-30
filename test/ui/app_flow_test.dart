@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordheim_app/data/db/app_database.dart';
 import 'package:mordheim_app/data/db/campaign_repository.dart';
+import 'package:mordheim_app/data/db/shared_campaign_repository.dart';
+import 'package:mordheim_app/domain/models/campaign/shared_campaign.dart';
 import 'package:mordheim_app/domain/models/campaign/campaign.dart';
 import 'package:mordheim_app/data/db/db_providers.dart';
 import 'package:mordheim_app/data/db/warband_repository.dart';
@@ -17,8 +19,10 @@ import 'package:mordheim_app/data/rules/rules_providers.dart';
 import 'package:mordheim_app/l10n/strings.dart';
 import 'package:mordheim_app/ui/app.dart';
 import 'package:mordheim_app/ui/state/settings.dart';
+import 'package:mordheim_app/ui/state/shared.dart';
 import 'package:mordheim_app/ui/state/export.dart';
 
+import '../support/fake_share.dart';
 import '../support/fake_files.dart';
 import '../support/rules_sources.dart';
 
@@ -46,6 +50,8 @@ Future<void> pumpApp(
         }),
         fileGatewayProvider.overrideWithValue(files ?? FakeFiles()),
         settingsStoreProvider.overrideWithValue(settings ?? MemorySettingsStore()),
+        sharedSyncProvider.overrideWith(IdleSharedSync.new),
+        campaignDiscoveryProvider.overrideWithValue(FixedDiscovery()),
       ],
       child: const MordheimApp(),
     ),
@@ -1165,6 +1171,93 @@ void main() {
     expect(find.text(Strings.resumeGame('Hiver', 1)), findsOneWidget);
     await tapText(tester, Strings.resumeGame('Hiver', 1));
     expect(find.text(Strings.closeGame), findsOneWidget);
+    await closeApp(tester);
+  });
+
+  testWidgets('lot D : campagne partagée vue par un joueur, bande adverse en lecture seule', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final day = DateTime(2026, 12, 30);
+    await WarbandRepository(db).create(
+      'm',
+      const WarbandState(typeId: 'skaven_eshin', name: 'Les Griffes', startingGold: 500),
+      createdAt: day,
+    );
+    await SharedCampaignRepository(db).apply(
+      SyncBundle(
+        version: 4,
+        campaign: Campaign(id: 'c', name: 'Soirée', startDate: day),
+        games: [
+          CampaignGame(
+            id: 'g',
+            campaignId: 'c',
+            number: 1,
+            date: day,
+            warbandIds: const ['h', 'm'],
+            reported: const ['h'],
+          ),
+        ],
+        snapshots: const [],
+        warbands: [
+          SharedWarband(
+            id: 'h',
+            owner: 'Alice',
+            ownerDevice: 'autre',
+            createdAt: day,
+            state: const WarbandState(typeId: 'mercenaires_reikland', name: 'Les Loups', startingGold: 500),
+          ),
+          SharedWarband(
+            id: 'm',
+            owner: 'Bruno',
+            ownerDevice: 'moi',
+            createdAt: day,
+            state: const WarbandState(typeId: 'skaven_eshin', name: 'Les Griffes', startingGold: 500),
+          ),
+        ],
+      ),
+      deviceId: 'moi',
+      hostAddress: '192.168.1.20:47474',
+      shareCode: '123456',
+    );
+    await pumpApp(tester, db);
+    // La bande reçue n'est pas dans l'onglet Bandes.
+    expect(find.text('Les Griffes'), findsOneWidget);
+    expect(find.text('Les Loups'), findsNothing);
+
+    await tapText(tester, Strings.campaigns);
+    await tapText(tester, 'Soirée');
+    expect(find.text(Strings.shareMember), findsOneWidget);
+    expect(find.textContaining(Strings.ownedBy('Alice')), findsOneWidget);
+
+    // Partie : l'organisateur clôture ; la bande adverse a rendu son après-partie.
+    await tapText(tester, '${Strings.gameNumber(1)} ${Strings.inProgress}');
+    expect(find.text(Strings.hostCloses), findsOneWidget);
+    expect(find.text(Strings.closeGame), findsNothing);
+    expect(find.textContaining(Strings.reportDone), findsOneWidget);
+    expect(find.text(Strings.sendWarband), findsOneWidget);
+
+    // Bande adverse : lecture seule, sans action de modification.
+    await tapText(tester, 'Les Loups');
+    expect(find.text(Strings.ownedBy('Alice')), findsOneWidget);
+    expect(find.byTooltip(Strings.warbandHistory), findsNothing);
+    await closeApp(tester);
+  });
+
+  testWidgets('lot D : rejoindre une campagne, bouton actif une fois tout saisi', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    await WarbandRepository(db)
+        .create('m', const WarbandState(typeId: 'skaven_eshin', name: 'Les Griffes', startingGold: 500));
+    await pumpApp(tester, db);
+    await tapText(tester, Strings.campaigns);
+    await tester.tap(find.byTooltip(Strings.joinCampaign));
+    await tester.pumpAndSettle();
+    ButtonStyleButton button() => tester.widget<ButtonStyleButton>(find.byKey(const Key('joinButton')));
+    expect(button().onPressed, isNull);
+    await tester.enterText(find.byKey(const Key('hostAddress')), '192.168.1.20:47474');
+    await tester.enterText(find.byKey(const Key('shareCode')), '123456');
+    await tester.pump();
+    expect(button().onPressed, isNull);
+    await tapText(tester, 'Les Griffes');
+    expect(button().onPressed, isNotNull);
     await closeApp(tester);
   });
 }

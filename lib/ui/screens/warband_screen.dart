@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/db/db_providers.dart';
+import '../../data/db/warband_repository.dart';
 import '../../data/rules/rules_providers.dart';
 import '../../domain/models/campaign/campaign.dart';
 import '../../domain/models/rules/warband_def.dart';
@@ -34,15 +35,26 @@ import 'warrior_screen.dart';
 /// Avec [snapshot], la feuille montre la bande telle qu'elle était à ce
 /// moment de la campagne (F16), en lecture seule.
 class WarbandScreen extends ConsumerWidget {
-  const WarbandScreen({super.key, required this.warbandId, this.snapshot});
+  const WarbandScreen({super.key, required this.warbandId, this.snapshot, this.remote});
 
   final String warbandId;
 
   /// Instantané à consulter ; `null` pour l'état courant, modifiable.
   final WarbandSnapshot? snapshot;
 
+  /// Lot D : bande d'un autre joueur d'une campagne partagée, en lecture
+  /// seule.
+  final StoredWarband? remote;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (remote case final r?) {
+      return _WarbandView(
+        warbandId: warbandId,
+        data: EditorState(state: r.state),
+        owner: r.owner ?? '',
+      );
+    }
     if (snapshot case final s?) {
       return _WarbandView(
         warbandId: warbandId,
@@ -80,11 +92,14 @@ class WarbandScreen extends ConsumerWidget {
 }
 
 class _WarbandView extends ConsumerWidget {
-  const _WarbandView({required this.warbandId, required this.data, this.snapshot});
+  const _WarbandView({required this.warbandId, required this.data, this.snapshot, this.owner});
 
   final String warbandId;
   final EditorState data;
   final WarbandSnapshot? snapshot;
+
+  /// Lot D : propriétaire d'une bande reçue (lecture seule).
+  final String? owner;
 
   /// Campagne de l'instantané, ou campagne actuelle de la bande, pour
   /// l'en-tête du PDF.
@@ -104,7 +119,7 @@ class _WarbandView extends ConsumerWidget {
     final violations = engine.validate(state);
     final theme = Theme.of(context);
     final snapshot = this.snapshot;
-    final readOnly = snapshot != null;
+    final readOnly = snapshot != null || owner != null;
     final game = readOnly ? null : ref.watch(openGameProvider(warbandId));
 
     return Scaffold(
@@ -200,6 +215,12 @@ class _WarbandView extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
+          if (owner case final owner?)
+            Card(
+              margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+              color: theme.colorScheme.secondaryContainer,
+              child: ListTile(leading: const Icon(Icons.wifi_tethering), title: Text(Strings.ownedBy(owner))),
+            ),
           if (snapshot != null)
             Card(
               margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),

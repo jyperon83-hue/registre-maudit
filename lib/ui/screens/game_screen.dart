@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/db/campaign_repository.dart';
+import '../../data/db/db_providers.dart';
 import '../../domain/models/campaign/campaign.dart';
 import '../../domain/models/warband/advance.dart';
 import '../../l10n/strings.dart';
 import '../state/campaigns.dart';
+import '../state/shared.dart';
 import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
+import '../widgets/share_flow.dart';
 import 'experience_screen.dart';
 import 'post_battle_screen.dart';
 import 'warband_screen.dart';
@@ -99,6 +102,24 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
                   ? null
                   : () async {
                       setState(() => _saving = true);
+                      final ids = [
+                        for (final w in data.warbands)
+                          if (engaged.contains(w.id)) w.id,
+                      ];
+                      if (data.campaign.sharedRole == SharedRole.member) {
+                        // Lot D : la partie est déclarée chez l'organisateur.
+                        final r = await ref
+                            .read(sharedSyncProvider.notifier)
+                            .declareGame(data.campaign.id, date: _date, warbandIds: ids, winnerId: winner);
+                        if (!context.mounted) return;
+                        if (r.errors.isNotEmpty) {
+                          setState(() => _saving = false);
+                          await showMessage(context, title: Strings.newGame, message: r.errors.join('\n'));
+                          return;
+                        }
+                        Navigator.pop(context, r.gameId);
+                        return;
+                      }
                       final result = await ref
                           .read(campaignActionsProvider)
                           .recordGame(
@@ -140,6 +161,7 @@ class GameScreen extends ConsumerWidget {
     final game = data?.games.where((g) => g.id == gameId).firstOrNull;
     if (data == null || game == null) return Scaffold(appBar: AppBar());
     final theme = Theme.of(context);
+    final member = data.campaign.sharedRole == SharedRole.member;
 
     return Scaffold(
       appBar: AppBar(title: Text(Strings.gameNumber(game.number))),
@@ -162,10 +184,13 @@ class GameScreen extends ConsumerWidget {
                 const DropdownMenuItem(child: Text(Strings.noWinner)),
                 for (final id in game.warbandIds) DropdownMenuItem(value: id, child: Text(data.names[id] ?? id)),
               ],
-              onChanged: (id) async {
-                final violations = await ref.read(campaignActionsProvider).setWinner(game, id);
-                if (violations.isNotEmpty && context.mounted) showRuleErrors(context, violations);
-              },
+              // Lot D : chez un joueur, le vainqueur est celui de l'organisateur.
+              onChanged: member
+                  ? null
+                  : (id) async {
+                      final violations = await ref.read(campaignActionsProvider).setWinner(game, id);
+                      if (violations.isNotEmpty && context.mounted) showRuleErrors(context, violations);
+                    },
             ),
           ),
           Padding(
@@ -173,7 +198,8 @@ class GameScreen extends ConsumerWidget {
             child: Text(Strings.engagedWarbands, style: theme.textTheme.titleMedium),
           ),
           for (final id in game.warbandIds) _EngagedWarband(data: data, game: game, warbandId: id),
-          if (!game.isClosed)
+          if (!game.isClosed && member) const Padding(padding: EdgeInsets.all(16), child: Text(Strings.hostCloses)),
+          if (!game.isClosed && !member)
             Padding(
               padding: const EdgeInsets.all(16),
               child: FilledButton.icon(
@@ -191,7 +217,12 @@ class GameScreen extends ConsumerWidget {
     // Retours de test : l'après-partie de chaque bande engagée s'enchaîne
     // avant la clôture, page par page, pour que l'instantané en tienne
     // compte. Quitter l'assistant sans « Terminer » annule la clôture.
-    for (final id in game.warbandIds) {
+    final data = ref.read(campaignProvider(campaignId)).value;
+    final shared = data?.campaign.isShared ?? false;
+    bool remote(String id) => data?.warbands.where((w) => w.id == id).firstOrNull?.isRemote ?? false;
+    // Lot D : l'organisateur ne fait l'après-partie que de ses bandes, et pas
+    // deux fois.
+    for (final id in game.warbandIds.where((id) => !remote(id) && !(shared && game.reported.contains(id)))) {
       await ref.read(warbandEditorProvider(id).future);
       if (!context.mounted) return;
       final done = await Navigator.push<bool>(
@@ -200,14 +231,28 @@ class GameScreen extends ConsumerWidget {
       );
       if (done != true || !context.mounted) return;
     }
+    var current = game;
+    if (shared) {
+      // La dernière après-partie a pu clôturer la partie d'office.
+      final fresh = await ref.read(campaignRepositoryProvider).load(campaignId);
+      current = fresh?.games.where((g) => g.id == game.id).firstOrNull ?? game;
+      if (!context.mounted) return;
+      if (current.isClosed) {
+        showSnack(context, Strings.autoClosed(game.number));
+        return;
+      }
+    }
+    final awaiting = shared ? ref.read(campaignEngineProvider).awaitingReport(current) : const <String>[];
     final ok = await confirmAction(
       context,
       title: Strings.closeGame,
-      message: Strings.closeGameConfirm(game.number),
+      message: awaiting.isEmpty
+          ? Strings.closeGameConfirm(game.number)
+          : Strings.forceClose([for (final id in awaiting) data?.names[id] ?? id]),
       confirmLabel: Strings.closeGame,
     );
     if (!ok || !context.mounted) return;
-    final violations = await ref.read(campaignActionsProvider).closeGame(game);
+    final violations = await ref.read(campaignActionsProvider).closeGame(current);
     if (!context.mounted) return;
     if (violations.isNotEmpty) {
       showRuleErrors(context, violations);
@@ -247,7 +292,26 @@ class _EngagedWarband extends ConsumerWidget {
               ),
       );
     }
-    final state = data.warbands.where((w) => w.id == warbandId).firstOrNull?.state;
+    final stored = data.warbands.where((w) => w.id == warbandId).firstOrNull;
+    final shared = data.campaign.isShared;
+    final reported = game.reported.contains(warbandId);
+    final reportLine = reported ? Strings.reportDone : Strings.reportAwaited;
+    if (stored != null && stored.isRemote) {
+      // Lot D : bande d'un autre joueur, en lecture seule.
+      return ListTile(
+        title: Text('$name$winner'),
+        subtitle: Text('${Strings.ownedBy(stored.owner ?? '')}\n$reportLine'),
+        isThreeLine: true,
+        trailing: Icon(reported ? Icons.check_circle_outline : Icons.hourglass_empty),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => WarbandScreen(warbandId: warbandId, remote: stored),
+          ),
+        ),
+      );
+    }
+    final state = stored?.state;
     final entered =
         state?.allWarriors.any((w) => w.advances.any((a) => a is ExperienceGain && a.gameId == game.id)) ?? false;
     // Sorts de départ à tirer avant la première partie (V2-1) : rappel ;
@@ -262,6 +326,7 @@ class _EngagedWarband extends ConsumerWidget {
         [
           entered ? Strings.xpEntered : Strings.xpNotEntered,
           if (spellsToChoose > 0) Strings.startingSpellsPending,
+          if (shared) reportLine,
         ].join('\n'),
       ),
       onTap: () =>
@@ -299,6 +364,19 @@ class _EngagedWarband extends ConsumerWidget {
             },
           ),
         ),
+        // Lot D : renvoyer sa bande si l'envoi de fin d'après-partie a échoué.
+        if (data.campaign.sharedRole == SharedRole.member && !reported)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: TextButton.icon(
+              icon: const Icon(Icons.send_outlined),
+              label: const Text(Strings.sendWarband),
+              onPressed: () async {
+                final error = await ref.read(sharedSyncProvider.notifier).report(warbandId, game);
+                if (context.mounted) showSnack(context, error ?? Strings.warbandSent);
+              },
+            ),
+          ),
       ],
     );
   }

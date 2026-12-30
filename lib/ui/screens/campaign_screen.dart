@@ -9,6 +9,8 @@ import '../../domain/models/campaign/campaign.dart';
 import '../../l10n/strings.dart';
 import '../state/campaigns.dart';
 import '../state/export.dart';
+import '../state/shared.dart';
+import '../widgets/share_flow.dart';
 import '../widgets/backup_flow.dart';
 import '../state/warband_editor.dart';
 import '../widgets/dialogs.dart';
@@ -59,6 +61,9 @@ class _CampaignView extends ConsumerWidget {
     final series = engine.ratingSeries(data.snapshots);
     final finished = campaign.status == CampaignStatus.finished;
     final maxGame = data.games.isEmpty ? 0 : data.games.last.number;
+    final member = campaign.sharedRole == SharedRole.member;
+    final host = campaign.sharedRole == SharedRole.host;
+    final share = ref.watch(sharedSyncProvider)[campaign.id];
 
     Widget header(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
@@ -72,10 +77,17 @@ class _CampaignView extends ConsumerWidget {
           PopupMenuButton<String>(
             onSelected: (choice) => _menu(context, ref, choice),
             itemBuilder: (_) => [
-              const PopupMenuItem(value: 'edit', child: Text(Strings.editCampaign)),
+              // Lot D : chez un joueur, la campagne est celle de l'organisateur.
+              if (!member) const PopupMenuItem(value: 'edit', child: Text(Strings.editCampaign)),
+              if (!campaign.isShared) const PopupMenuItem(value: 'share', child: Text(Strings.shareCampaign)),
+              if (host) const PopupMenuItem(value: 'unshare', child: Text(Strings.stopSharing)),
               const PopupMenuItem(value: 'export', child: Text(Strings.exportCampaign)),
-              PopupMenuItem(value: 'status', child: Text(finished ? Strings.reopenCampaign : Strings.finishCampaign)),
-              const PopupMenuItem(value: 'delete', child: Text(Strings.deleteCampaign)),
+              if (!member)
+                PopupMenuItem(value: 'status', child: Text(finished ? Strings.reopenCampaign : Strings.finishCampaign)),
+              if (member)
+                const PopupMenuItem(value: 'leave', child: Text(Strings.leaveSharedCampaign))
+              else
+                const PopupMenuItem(value: 'delete', child: Text(Strings.deleteCampaign)),
             ],
           ),
         ],
@@ -87,6 +99,31 @@ class _CampaignView extends ConsumerWidget {
             title: Text('${campaign.status.label} · ${Strings.startDate} : ${Strings.date(campaign.startDate)}'),
             subtitle: campaign.notes.isEmpty ? null : Text(campaign.notes),
           ),
+          if (campaign.isShared)
+            Card(
+              key: const Key('shareCard'),
+              margin: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+              color: theme.colorScheme.secondaryContainer,
+              child: ListTile(
+                leading: Icon(share?.error == null ? Icons.wifi_tethering : Icons.wifi_tethering_error),
+                title: Text(host ? Strings.shareHosting : Strings.shareMember),
+                subtitle: Text(
+                  host
+                      ? '${Strings.shareDetails(campaign.shareCode ?? '', share?.addresses.join(', ') ?? '…')}\n'
+                            '${share?.error ?? Strings.sharedLocalNote}'
+                      : share?.error ??
+                            (share?.lastSync == null ? Strings.searchingCampaigns : Strings.lastSync(share!.lastSync!)),
+                ),
+                isThreeLine: host,
+                trailing: member
+                    ? IconButton(
+                        tooltip: Strings.refresh,
+                        icon: const Icon(Icons.refresh),
+                        onPressed: () => ref.read(sharedSyncProvider.notifier).refresh(campaign.id),
+                      )
+                    : null,
+              ),
+            ),
           if (open != null)
             Card(
               margin: const EdgeInsets.symmetric(horizontal: 12),
@@ -107,14 +144,19 @@ class _CampaignView extends ConsumerWidget {
             ListTile(
               title: Text(w.state.name),
               subtitle: Text(
+                '${w.isRemote ? '${Strings.ownedBy(w.owner ?? '')}\n' : ''}'
                 '${catalog.warband(w.state.typeId)?.name ?? w.state.typeId}\n'
                 '${Strings.rating} ${creation.rating(w.state)} · ${Strings.treasury} ${Strings.co(creation.treasury(w.state))} · '
                 '${Strings.xp(w.state.totalXp)} · '
                 '${Strings.gamesPlayed} ${engine.gamesPlayed(w.id, data.games)}',
               ),
               isThreeLine: true,
-              onTap: () =>
-                  Navigator.push(context, MaterialPageRoute<void>(builder: (_) => WarbandScreen(warbandId: w.id))),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => WarbandScreen(warbandId: w.id, remote: w.isRemote ? w : null),
+                ),
+              ),
               trailing: PopupMenuButton<String>(
                 onSelected: (choice) async {
                   if (choice == 'history') {
@@ -133,9 +175,11 @@ class _CampaignView extends ConsumerWidget {
                     if (context.mounted) _report(context, violations);
                   }
                 },
-                itemBuilder: (_) => const [
-                  PopupMenuItem(value: 'history', child: Text(Strings.warbandHistory)),
-                  PopupMenuItem(value: 'withdraw', child: Text(Strings.withdraw)),
+                itemBuilder: (_) => [
+                  const PopupMenuItem(value: 'history', child: Text(Strings.warbandHistory)),
+                  // Lot D : seule la campagne de l'organisateur retire une
+                  // bande, et jamais celle d'un autre joueur.
+                  if (!member && !w.isRemote) const PopupMenuItem(value: 'withdraw', child: Text(Strings.withdraw)),
                 ],
               ),
             ),
@@ -256,6 +300,12 @@ class _CampaignView extends ConsumerWidget {
       ),
     );
     if (id == null || !context.mounted) return;
+    if (data.campaign.sharedRole == SharedRole.member) {
+      // Lot D : la bande est inscrite chez l'organisateur.
+      final error = await ref.read(sharedSyncProvider.notifier).sendWarband(data.campaign.id, id);
+      if (context.mounted) showSnack(context, error ?? Strings.warbandSent);
+      return;
+    }
     final violations = await ref.read(campaignActionsProvider).enroll(data, id);
     if (context.mounted) _report(context, violations);
   }
@@ -282,6 +332,29 @@ class _CampaignView extends ConsumerWidget {
             status: campaign.status == CampaignStatus.finished ? CampaignStatus.ongoing : CampaignStatus.finished,
           ),
         );
+      case 'share':
+        if (!await ensurePlayerName(context, ref)) return;
+        await ref.read(sharedSyncProvider.notifier).openSharing(campaign.id);
+      case 'unshare':
+        if (!await confirmAction(
+          context,
+          title: Strings.stopSharing,
+          message: Strings.stopSharingConfirm,
+          confirmLabel: Strings.stopSharing,
+        )) {
+          return;
+        }
+        await ref.read(sharedSyncProvider.notifier).stopSharing(campaign.id);
+      case 'leave':
+        final ok = await confirmAction(
+          context,
+          title: Strings.leaveSharedCampaign,
+          message: Strings.leaveSharedConfirm,
+          confirmLabel: Strings.leaveSharedCampaign,
+        );
+        if (!ok || !context.mounted) return;
+        Navigator.pop(context);
+        await ref.read(sharedSyncProvider.notifier).leave(campaign.id);
       case 'delete':
         final ok = await confirmAction(
           context,

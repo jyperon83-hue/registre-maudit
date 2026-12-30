@@ -63,7 +63,12 @@ class CampaignRepository {
 
   /// Supprime la campagne, ses parties et ses instantanés. Les bandes sont
   /// conservées, hors campagne.
-  Future<void> delete(String id) => (db.delete(db.campaigns)..where((c) => c.id.equals(id))).go();
+  Future<void> delete(String id) => db.transaction(() async {
+    // Lot D : les bandes reçues d'autres joueurs n'existent que par la
+    // campagne partagée ; elles partent avec elle.
+    await (db.delete(db.warbands)..where((w) => w.campaignId.equals(id) & w.ownerDevice.isNotNull())).go();
+    await (db.delete(db.campaigns)..where((c) => c.id.equals(id))).go();
+  });
 
   /// Inscrit une bande à une campagne, ou la retire (`campaignId` null). Ses
   /// instantanés et ses parties passées sont conservés.

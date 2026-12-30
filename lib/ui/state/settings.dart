@@ -10,8 +10,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../data/ids.dart';
+
 class AppSettings {
-  const AppSettings({this.themeMode = ThemeMode.dark, this.lastWarbandId});
+  const AppSettings({this.themeMode = ThemeMode.dark, this.lastWarbandId, this.deviceId, this.playerName = ''});
 
   /// Sombre par défaut ; clair au choix.
   final ThemeMode themeMode;
@@ -19,14 +21,33 @@ class AppSettings {
   /// Dernière bande ouverte, pour « Reprendre ».
   final String? lastWarbandId;
 
-  AppSettings copyWith({ThemeMode? themeMode, String? lastWarbandId}) =>
-      AppSettings(themeMode: themeMode ?? this.themeMode, lastWarbandId: lastWarbandId ?? this.lastWarbandId);
+  /// Lot D : identifiant de l'appareil dans les campagnes partagées (tiré une
+  /// fois, au premier partage).
+  final String? deviceId;
 
-  Map<String, Object?> toJson() => {'theme': themeMode.name, 'lastWarband': lastWarbandId};
+  /// Lot D : nom du joueur montré aux autres dans une campagne partagée.
+  final String playerName;
+
+  AppSettings copyWith({ThemeMode? themeMode, String? lastWarbandId, String? deviceId, String? playerName}) =>
+      AppSettings(
+        themeMode: themeMode ?? this.themeMode,
+        lastWarbandId: lastWarbandId ?? this.lastWarbandId,
+        deviceId: deviceId ?? this.deviceId,
+        playerName: playerName ?? this.playerName,
+      );
+
+  Map<String, Object?> toJson() => {
+    'theme': themeMode.name,
+    'lastWarband': lastWarbandId,
+    if (deviceId != null) 'device': deviceId,
+    if (playerName.isNotEmpty) 'player': playerName,
+  };
 
   factory AppSettings.fromJson(Map<String, Object?> json) => AppSettings(
     themeMode: ThemeMode.values.where((m) => m.name == json['theme']).firstOrNull ?? ThemeMode.dark,
     lastWarbandId: json['lastWarband'] as String?,
+    deviceId: json['device'] as String?,
+    playerName: json['player'] as String? ?? '',
   );
 }
 
@@ -93,4 +114,16 @@ class SettingsController extends AsyncNotifier<AppSettings> {
     final current = state.value ?? const AppSettings();
     if (current.lastWarbandId != id) await _save(current.copyWith(lastWarbandId: id));
   }
+
+  /// Lot D : identifiant de l'appareil, tiré et gardé au premier appel.
+  Future<String> deviceId() async {
+    final current = state.value ?? await future;
+    if (current.deviceId case final id?) return id;
+    final id = newId();
+    await _save(current.copyWith(deviceId: id));
+    return id;
+  }
+
+  Future<void> setPlayerName(String name) async =>
+      _save((state.value ?? await future).copyWith(playerName: name.trim()));
 }

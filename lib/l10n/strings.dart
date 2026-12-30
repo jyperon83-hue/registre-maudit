@@ -390,4 +390,50 @@ abstract final class Strings {
   static String date(DateTime d) =>
       '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
   static String grade(String label) => 'Grade $label';
+
+  // Campagne partagée en réseau local (lot D)
+  static const shareCampaign = 'Ouvrir au partage';
+  static const stopSharing = 'Arrêter le partage';
+  static const leaveSharedCampaign = 'Quitter la campagne partagée';
+  static const joinCampaign = 'Rejoindre une campagne';
+  static const playerName = 'Votre nom de joueur';
+  static const playerNameHint = 'Montré aux autres joueurs de la campagne.';
+  static const shareCode = 'Code de la campagne';
+  static const shareCodeHint = '6 chiffres, donnés par l\'organisateur.';
+  static const hostAddress = 'Adresse de l\'organisateur';
+  static const hostAddressHint = 'Ex. 192.168.1.20:47474';
+  static const foundCampaigns = 'Campagnes trouvées sur le réseau';
+  static const searchingCampaigns = 'Recherche sur le réseau local…';
+  static const noCampaignFound =
+      'Aucune campagne trouvée. Sur un partage de connexion, saisissez l\'adresse affichée par l\'organisateur.';
+  static const chooseYourWarband = 'Votre bande';
+  static const join = 'Rejoindre';
+  static const joined = 'Campagne rejointe.';
+  static const refresh = 'Actualiser';
+  static const sendWarband = 'Envoyer ma bande';
+  static const warbandSent = 'Bande envoyée à l\'organisateur.';
+  static const shareHosting = 'Campagne partagée : vous êtes l\'organisateur';
+  static const shareMember = 'Campagne partagée';
+  static const reportDone = 'Après-partie rendue';
+  static const reportAwaited = 'Après-partie attendue';
+  static const hostCloses =
+      'L\'organisateur clôture la partie quand toutes les bandes engagées ont rendu leur après-partie.';
+  static const notConnected = 'Pas de réponse de l\'organisateur';
+  static const sharedLocalNote =
+      'Gardez l\'application ouverte pendant la soirée : les autres joueurs s\'y connectent.';
+  static const leaveSharedConfirm =
+      'La copie de la campagne et les bandes des autres joueurs sont supprimées de ce téléphone. Vos bandes restent.';
+  static const stopSharingConfirm =
+      'Les autres joueurs ne pourront plus se connecter. La campagne et ses bandes restent sur ce téléphone.';
+  static const warbandOwnedElsewhere = 'Cette bande appartient à un autre joueur.';
+  static const warbandNotEngaged = 'Cette bande n\'est pas engagée dans cette partie.';
+  static const campaignFinishedShare = 'La campagne est terminée.';
+  static const warbandInOtherCampaign = 'Cette bande est déjà inscrite à une autre campagne.';
+  static String shareDetails(String code, String addresses) => 'Code $code · $addresses';
+  static String ownedBy(String owner) => 'Bande de $owner · lecture seule';
+  static String lastSync(DateTime t) =>
+      'Mise à jour à ${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+  static String forceClose(List<String> names) =>
+      'Après-partie pas encore rendue : ${names.join(', ')}. Clôturer avec la dernière version reçue de ces bandes ?';
+  static String autoClosed(int n) => 'Partie $n clôturée : toutes les après-parties sont rendues.';
 }
