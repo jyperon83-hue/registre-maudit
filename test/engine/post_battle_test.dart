@@ -68,6 +68,54 @@ void main() {
     ),
   );
 
+  // Retours de test (30/12/2026) : « 11-15 » couvre 11, 12, 13, 14 et 15.
+  // Chaque valeur possible de chaque table (sous-tables comprises) donne la
+  // ligne dont l'intervalle la contient, et une seule.
+  group('intervalles des tables', () {
+    List<int> faces(String roll) => roll == 'D66'
+        ? [
+            for (var t = 1; t <= 6; t++)
+              for (var u = 1; u <= 6; u++) t * 10 + u,
+          ]
+        : [for (var v = engine.rollRange(roll).min; v <= engine.rollRange(roll).max; v++) v];
+
+    late void Function(List<TableEffect>, String) walk;
+
+    void check(String roll, List<TableResult> table, String where) {
+      for (final v in faces(roll)) {
+        final covering = table.where((r) => v >= r.from && v <= r.to).toList();
+        expect(covering, hasLength(1), reason: '$where : $roll = $v');
+        expect(engine.lookup(table, v), covering.single, reason: '$where : $roll = $v');
+      }
+      for (final r in table) {
+        walk(r.effects, '$where > ${r.name}');
+      }
+    }
+
+    walk = (effects, where) {
+      for (final e in effects) {
+        if (e.type == EffectType.roll) check(e.roll!, e.results, where);
+        for (final o in e.options) {
+          walk(o.effects, '$where > ${o.name}');
+        }
+      }
+    };
+
+    test('blessures graves : 11 à 15 donnent toutes « Mort »', () {
+      for (final v in [11, 12, 13, 14, 15]) {
+        expect(engine.lookup(engine.rules.injuries.heroes, v)!.id, 'mort', reason: '$v');
+      }
+      expect(engine.lookup(engine.rules.injuries.heroes, 16)!.id, 'blessures_multiples');
+    });
+
+    test('toutes les valeurs de toutes les tables et sous-tables', () {
+      check('D66', engine.rules.injuries.heroes, 'Blessures graves');
+      for (final l in engine.rules.exploration.locations) {
+        walk(l.effects, l.name);
+      }
+    });
+  });
+
   group('dés', () {
     test('valeur d\'une expression : fixe, D6x10, 2D6, D3, D66', () {
       expect(engine.valueOf('50', null), 50);

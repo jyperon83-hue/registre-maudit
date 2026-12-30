@@ -722,6 +722,14 @@ void main() {
     // Blessure grave de Skrikk : D66 = 22, blessure à la jambe.
     await tester.tap(find.text(Strings.outOfAction).first);
     await tester.pumpAndSettle();
+    // Retours de test : 13 (dans « 11-15 ») est un D66 accepté ; 17 n'existe pas.
+    FilledButton confirmButton() => tester.widget<FilledButton>(find.widgetWithText(FilledButton, Strings.confirm));
+    await tester.enterText(find.byKey(const Key('rollField')), '13');
+    await tester.pumpAndSettle();
+    expect(confirmButton().onPressed, isNotNull);
+    await tester.enterText(find.byKey(const Key('rollField')), '17');
+    await tester.pumpAndSettle();
+    expect(confirmButton().onPressed, isNull);
     await tester.enterText(find.byKey(const Key('rollField')), '22');
     await tester.pumpAndSettle();
     await tapText(tester, Strings.confirm);
