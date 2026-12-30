@@ -8,7 +8,7 @@
 ## Projet en bref
 - App Flutter (Dart 3), **Android uniquement en V1**, code compatible iOS (aucune dépendance propre à Android).
 - Périmètre V1 : **création de bande** + **progression en expérience** + **campagnes avec historique** (instantané de bande par partie).
-- V1 : 13 bandes Core + 1a (15 listes avec les variantes de Mercenaires). V2-5 : les 23 bandes du grade 1b (25 listes avec les variantes de Tiléens et d'Amazones). Plus les Fimirs (grade 2b), à la demande de l'utilisateur.
+- V1 : 13 bandes Core + 1a (15 listes avec les variantes de Mercenaires). V2-5 : les 23 bandes du grade 1b (25 listes avec les variantes de Tiléens et d'Amazones). Lot C (retours de test) : les bandes du grade 2b de Broheim, 60 listes avec les Fimirs (à la demande de l'utilisateur).
 - Interface et données **en français uniquement**.
 - Fonctionne **entièrement hors ligne**.
 
@@ -46,7 +46,7 @@
   - Sauvegarde JSON (F19) : format dans `lib/data/backup/backup_file.dart`, documenté dans `docs/SAUVEGARDE.md` (le tenir à jour). Export et import (une transaction) dans `lib/data/db/backup_repository.dart`. Un contenu déjà présent est importé comme copie avec de nouveaux ids (`withNewIds`), jamais écrasé.
   - Partage et choix de fichiers par `fileGatewayProvider` (`lib/ui/state/export.dart`) : `printing`, `share_plus`, `file_picker`, compatibles iOS. Les tests le remplacent par `FakeFiles` (`test/support/fake_files.dart`).
   - Sauvegarde automatique Android : `android/app/src/main/res/xml/` (dossier `app_flutter/` de la base).
-- Bandes du grade 1b (V2-5) : objets propres à une bande dans le catalogue commun, avec `source` et `warbands` (objet réservé au comptoir : `CreationEngine.tradingPostItems`) ; options à prix fixe (`pricing: flat`) ; contraintes sur plusieurs types (`units`) et sur les Héros ; races sans maximums (`racesWithoutMaximums`). Filtre par grade à la création de bande (`create_warband_screen.dart`). Les listes de bandes de test sont dans `test/support/rules_sources.dart` (`v1Warbands`, `grade1bWarbands`).
+- Bandes du grade 1b (V2-5) : objets propres à une bande dans le catalogue commun, avec `source` et `warbands` (objet réservé au comptoir : `CreationEngine.tradingPostItems`) ; options à prix fixe (`pricing: flat`) ; contraintes sur plusieurs types (`units`) et sur les Héros ; races sans maximums (`racesWithoutMaximums`). Filtre par grade à la création de bande (`create_warband_screen.dart`). Les listes de bandes de test sont dans `test/support/rules_sources.dart` (`v1Warbands`, `grade1bWarbands`, `grade2bWarbands`). Grade 2b (lot C) : francs-tireurs propres aux suppléments dans `hired_swords.json` (`grade: 2b`) ; un Héros peut avoir `xpMultiplier` et `largeCreature`.
 - Les choix provisoires, données à confirmer et écarts avec la spécification sont listés dans `docs/REMARQUES.md`, à relire avec l'utilisateur en fin de projet : y ajouter chaque nouveau point plutôt que d'interrompre un lot.
 
 ## Commandes
