@@ -95,7 +95,7 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
 
     final dice = _parseDice(_dice.text);
     final explored = dice.isEmpty ? null : engine.explore(dice).outcome;
-    final standing = state.activeHeroes.length;
+    final standing = engine.standingHeroes(state, game?.id);
     final winner = game?.winnerId == warbandId;
     final candidates = engine.successionCandidates(state);
     final ranking = engine.successionRanking(state);
@@ -471,7 +471,7 @@ class _PostBattleScreenState extends ConsumerState<PostBattleScreen> {
       context,
       ref,
       warbandId,
-      (s) => engine.applyHeroInjury(s, w.id, effects, date: DateTime.now(), gameId: game?.id),
+      (s) => engine.applyHeroInjury(s, w.id, effects, result: result, date: DateTime.now(), gameId: game?.id),
       '${Strings.injury} : $name — ${result.name}',
     );
   }

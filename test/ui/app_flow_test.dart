@@ -141,7 +141,12 @@ void main() {
     await tester.pumpAndSettle();
     await tapText(tester, 'Skaven du Clan Eshin  ·  Grade Core');
     expect(find.widgetWithText(TextFormField, '500'), findsOneWidget);
+    // Nom manquant : l'erreur s'affiche, puis disparaît dès la saisie.
+    await tapText(tester, Strings.create);
+    expect(find.text(Strings.nameRequired), findsOneWidget);
     await tester.enterText(find.widgetWithText(TextFormField, Strings.warbandName), 'Les Griffes');
+    await tester.pumpAndSettle();
+    expect(find.text(Strings.nameRequired), findsNothing);
     await tapText(tester, Strings.create);
 
     // 3. Feuille de bande : validation en temps réel (F06).
@@ -761,6 +766,11 @@ void main() {
     expect(find.textContaining('Blessure à la jambe : -1 M'), findsOneWidget);
     await tapText(tester, Strings.applyResults);
     expect(find.text('Blessure à la jambe'), findsOneWidget);
+    // Le message « Annuler » disparaît seul après quelques secondes.
+    expect(find.byType(SnackBar), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsNothing);
 
     // Vermineux hors de combat : 1 et 5, un mort.
     await tester.tap(find.text(Strings.outOfAction).at(2));
@@ -777,7 +787,9 @@ void main() {
     await tapText(tester, Strings.next);
 
     // Exploration : 3 3 5 → 2 fragments et le Cadavre (D6 = 3 : une dague).
+    // Skrikk a été mis hors de combat : seule Ombre lance un dé.
     await scrollTo(tester, find.byKey(const Key('explorationDice')));
+    expect(find.text(Strings.explorationDiceCount(1)), findsOneWidget);
     await tester.enterText(find.byKey(const Key('explorationDice')), '3 3 5');
     await tester.pumpAndSettle();
     expect(find.text(Strings.explorationTotal(11, 2)), findsOneWidget);

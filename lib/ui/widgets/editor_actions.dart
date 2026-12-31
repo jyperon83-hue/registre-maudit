@@ -69,6 +69,8 @@ void showUndoSnack(BuildContext context, WidgetRef ref, String warbandId, String
     ..showSnackBar(
       SnackBar(
         content: Text(label),
+        // Avec un bouton, Flutter laisse sinon le message affiché sans limite.
+        persist: false,
         action: SnackBarAction(
           label: Strings.undo,
           onPressed: () => ref.read(warbandEditorProvider(warbandId).notifier).undo(),

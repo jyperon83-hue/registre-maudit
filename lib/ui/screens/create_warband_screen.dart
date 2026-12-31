@@ -129,6 +129,8 @@ class _CreateWarbandScreenState extends ConsumerState<CreateWarbandScreen> {
               controller: _name,
               decoration: const InputDecoration(labelText: Strings.warbandName),
               textCapitalization: TextCapitalization.sentences,
+              // L'erreur disparaît dès que le nom est saisi.
+              autovalidateMode: AutovalidateMode.onUserInteractionIfError,
               validator: (v) => (v ?? '').trim().isEmpty ? Strings.nameRequired : null,
             ),
             const SizedBox(height: 16),

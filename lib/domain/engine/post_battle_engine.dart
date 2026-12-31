@@ -106,11 +106,15 @@ class PostBattleEngine {
   // ---------------------------------------------------------------------------
 
   /// Applique à un Héros hors de combat les effets de sa blessure grave
-  /// (Livre de règles, « Serious injuries », table D66).
+  /// (Livre de règles, « Serious injuries », table D66). [result] est la ligne
+  /// tirée : si elle ne laisse aucune blessure (ex. « Rétablissement
+  /// complet »), elle est notée au journal sans effet, pour savoir que le
+  /// Héros a été mis hors de combat pendant cette partie ([standingHeroes]).
   EngineResult applyHeroInjury(
     WarbandState state,
     String warriorId,
     List<ResolvedEffect> effects, {
+    TableResult? result,
     required DateTime date,
     String? gameId,
   }) {
@@ -120,7 +124,12 @@ class PostBattleEngine {
       return _reject(ViolationCode.notAHero, 'Seuls les Héros tirent sur la table des blessures graves.');
     }
     if (w.isRetired) return _reject(ViolationCode.warriorRetired, 'Ce Héros a déjà quitté la bande.');
-    return _applyEffects(state, effects, warrior: w, date: date, gameId: gameId);
+    final applied = _applyEffects(state, effects, warrior: w, date: date, gameId: gameId);
+    if (result == null || applied is! Accepted) return applied;
+    final hurt = applied.state.warrior(w.id)!;
+    if (hurt.advances.skip(w.advances.length).any((a) => a is Injury)) return applied;
+    final mark = Advance.injury(date: date, gameId: gameId, name: result.name, text: result.text ?? '');
+    return Accepted(_replace(applied.state, hurt.copyWith(advances: [...hurt.advances, mark])));
   }
 
   /// Hommes de main hors de combat : un D6 chacun, retiré définitivement sur
@@ -161,6 +170,13 @@ class PostBattleEngine {
   // ---------------------------------------------------------------------------
   // Exploration et vente de la malepierre
   // ---------------------------------------------------------------------------
+
+  /// Nombre de Héros encore debout à la fin de la partie [gameId] : ni partis,
+  /// ni mis hors de combat (blessure grave notée pour cette partie). Livre de
+  /// règles, « Exploration » : un Héros hors de combat ne lance pas de dé.
+  int standingHeroes(WarbandState state, String? gameId) => state.activeHeroes
+      .where((h) => gameId == null || !h.advances.any((a) => a is Injury && a.gameId == gameId))
+      .length;
 
   /// Nombre de dés d'exploration (common/exploration.json > dice) : un par
   /// Héros encore debout, un de plus pour le vainqueur, au plus `max`.

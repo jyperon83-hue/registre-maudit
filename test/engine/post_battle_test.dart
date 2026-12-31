@@ -247,6 +247,38 @@ void main() {
     });
   });
 
+  // Livre de règles, « Exploration » : un D6 par Héros qui n'a pas été mis
+  // hors de combat, même s'il s'en sort sans séquelle.
+  group('Héros encore debout', () {
+    WarbandState hurt(int d66) => accepted(
+      engine.applyHeroInjury(
+        band(),
+        'n',
+        leaf(d66),
+        result: engine.lookup(engine.rules.injuries.heroes, d66),
+        date: day,
+        gameId: 'g',
+      ),
+    );
+
+    test('un Héros hors de combat ne compte pas, pour cette partie seulement', () {
+      expect(engine.standingHeroes(band(), 'g'), 2);
+      // Blessure, rétablissement complet, survie avec XP, mort.
+      for (final d66 in [22, 41, 66, 11]) {
+        expect(engine.standingHeroes(hurt(d66), 'g'), 1, reason: '$d66');
+      }
+      expect(engine.standingHeroes(hurt(41), 'g2'), 2);
+    });
+
+    test('un résultat sans séquelle est noté une fois, sans effet', () {
+      final s = hurt(41);
+      expect(s.warrior('n')!.advances.whereType<Injury>().single.name, 'Rétablissement complet');
+      expect(s.warrior('n')!.injuryModifiers.values.every((v) => v == 0), isTrue);
+      expect(creation.rating(s), creation.rating(band()));
+      expect(hurt(22).warrior('n')!.advances.whereType<Injury>(), hasLength(1));
+    });
+  });
+
   group('hommes de main hors de combat (D6)', () {
     test('1-2 : retiré définitivement ; 3-6 : joue la partie suivante', () {
       final s = accepted(engine.applyHenchmanInjuries(band(), 'v', [1, 2, 3], date: day));

@@ -81,7 +81,7 @@ class WelcomeScreen extends ConsumerWidget {
       width: double.infinity,
       child: OutlinedButton.icon(
         style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 14),
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
           alignment: Alignment.centerLeft,
         ),
         icon: Icon(icon),
