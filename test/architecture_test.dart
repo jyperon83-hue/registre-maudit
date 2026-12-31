@@ -16,7 +16,7 @@ void main() {
     // Le seul hasard autorisé : les identifiants aléatoires des guerriers.
     final offenders = [
       for (final file in sources('lib'))
-        if (!file.path.endsWith('lib/data/ids.dart') &&
+        if (!file.path.replaceAll(r'\', '/').endsWith('lib/data/ids.dart') &&
             RegExp(r'\bRandom\b|nextInt|nextDouble').hasMatch(file.readAsStringSync()))
           file.path,
     ];
